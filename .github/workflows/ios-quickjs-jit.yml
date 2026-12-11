@@ -1,0 +1,129 @@
+name: iOS Simulator QuickJS-JIT verification
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/ios-quickjs-jit.yml
+permissions:
+  contents: read
+jobs:
+  ios-jit:
+    runs-on: macos-15
+    timeout-minutes: 45
+    env:
+      UPSTREAM: 9f2a4c5026e27764e2020461f4012c3792ad2f4f
+      TARGET: aarch64-apple-ios-sim
+      CARGO_TARGET_DIR: ${{ github.workspace }}/jit-target
+    steps:
+      - name: Prepare pinned upstream and ARM64 iOS target
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(uname -m)" = arm64
+          git init upstream
+          git -C upstream remote add origin https://github.com/longbridge/quickjs-jit.git
+          git -C upstream fetch --depth=1 origin "$UPSTREAM"
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = "$UPSTREAM"
+          git -C upstream submodule update --init --recursive --depth 1
+          rustup toolchain install 1.92.0 --profile minimal --target "$TARGET"
+          {
+            git -C upstream rev-parse HEAD
+            git -C upstream submodule status --recursive
+            rustc +1.92.0 --version --verbose
+            xcodebuild -version
+            sw_vers
+            uname -m
+          } | tee evidence/environment.txt
+          shasum -a 256 upstream/benchmarks/{scripts/numeric.js,batch-driver.js} | tee evidence/input-sha256.txt
+      - name: Build unmodified official QuickJS-JIT benchmark
+        shell: bash
+        run: |
+          set -euo pipefail
+          export SDKROOT="$(xcrun --sdk iphonesimulator --show-sdk-path)"
+          export LIBCLANG_PATH="$(xcode-select -p)/Toolchains/XcodeDefault.xctoolchain/usr/lib"
+          export IPHONEOS_DEPLOYMENT_TARGET=15.1
+          cargo +1.92.0 build --release --target "$TARGET" --manifest-path upstream/benchmarks/Cargo.toml --bin jit-bench --features rquickjs/bindgen 2>&1 | tee evidence/build.log
+          cp upstream/Cargo.lock evidence/Cargo.lock
+          bin="$CARGO_TARGET_DIR/$TARGET/release/jit-bench"
+          test "$(xcrun lipo -archs "$bin")" = arm64
+          xcrun vtool -show-build "$bin" | tee evidence/macho.txt
+          grep -q 'platform IOSSIMULATOR' evidence/macho.txt
+          codesign --force --sign - "$bin"
+      - name: Run official numeric worker and record native execution counters
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, random, statistics, subprocess
+          def sim(*args, **kw):
+              return subprocess.run(["xcrun", "simctl", *args], text=True, capture_output=True, **kw)
+          out = pathlib.Path("evidence")
+          runtimes = json.loads(sim("list", "-j", "devices", "available", check=True).stdout)["devices"]
+          keys = sorted((k for k in runtimes if ".iOS-" in k),
+                        key=lambda k: tuple(map(int, k.rsplit(".iOS-", 1)[-1].split("-"))), reverse=True)
+          key, device = next((k, d) for k in keys for d in runtimes[k] if d["name"].startswith("iPhone"))
+          out.joinpath("device.json").write_text(json.dumps({"runtime": key, "device": device}, indent=2))
+          udid = device["udid"]
+          if device["state"] != "Booted":
+              sim("boot", udid, check=True, timeout=90)
+          sim("bootstatus", udid, "-b", check=True, timeout=240)
+          bin = pathlib.Path(os.environ["CARGO_TARGET_DIR"], os.environ["TARGET"], "release", "jit-bench")
+          js = pathlib.Path("upstream/benchmarks/scripts/numeric.js").resolve()
+          modes = ["interpreter", "tier1", "tier2", "automatic"]
+          rng = random.Random(421)
+          records = []
+          with out.joinpath("samples.jsonl").open("w") as f:
+              for round in range(10):
+                  order = modes.copy()
+                  rng.shuffle(order)
+                  for mode in order:
+                      result = sim("spawn", udid, str(bin), "worker", "--mode", mode, "--script", str(js), timeout=30)
+                      row = {"round": round, "requested_mode": mode, "returncode": result.returncode,
+                             "stderr": result.stderr, "stdout": result.stdout}
+                      if result.returncode == 0:
+                          try:
+                              row["worker"] = json.loads(result.stdout)
+                          except ValueError:
+                              row["invalid_json"] = True
+                      records.append(row)
+                      f.write(json.dumps(row) + "\n")
+                      f.flush()
+          valid = [r["worker"] for r in records if "worker" in r]
+          controls = [r["worker"] for r in records if r["requested_mode"] == "interpreter" and "worker" in r]
+          checksums = {r.get("checksum") for r in valid}
+          baseline_ok = len(controls) == 10 and len(checksums) == 1 and bool(next(iter(checksums))) and all(r.get("native_entries") == 0 for r in controls)
+          print("checksum/control verified:", baseline_ok, checksums)
+          def timed(r, counter):
+              p = r.get("protocol") or {}
+              b, a = p.get("timed_metrics_before"), p.get("timed_metrics_after")
+              return a[counter] - b[counter] if a is not None and b is not None and counter in a and counter in b else None
+          report = []
+          for mode in modes:
+              subset = [r for r in records if r["requested_mode"] == mode]
+              rows = [r["worker"] for r in subset if "worker" in r]
+              native = sum((timed(r, "native_entries") or 0) > 0 for r in rows)
+              tier2 = sum((timed(r, "tier2_entries") or 0) > 0 for r in rows)
+              accepted = baseline_ok and len(rows) == 10 and (
+                  mode == "interpreter" or
+                  (mode == "tier1" and native == 10 and tier2 == 0) or
+                  (mode == "tier2" and tier2 == 10) or
+                  (mode == "automatic" and native == 10))
+              summary = {"mode": mode, "workers_ok": len(rows), "timed_native_samples": native,
+                         "timed_tier2_samples": tier2,
+                         "cumulative_native_entries": sum(r.get("native_entries", 0) for r in rows),
+                         "median_ns_per_10_calls": statistics.median(r["elapsed_ns"] for r in rows) if accepted else None,
+                         "errors": sorted({r["stderr"].strip() for r in subset if "worker" not in r})[:2]}
+              report.append(summary)
+              print(json.dumps(summary))
+          out.joinpath("summary.json").write_text(json.dumps(report, indent=2))
+          if not baseline_ok:
+              raise SystemExit("Interpreter control failed validation")
+          PY
+      - name: Preserve evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-simulator-quickjs-jit
+          path: evidence/
+          if-no-files-found: warn
