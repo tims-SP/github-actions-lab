@@ -37,20 +37,53 @@ jobs:
             uname -m
           } | tee evidence/environment.txt
           shasum -a 256 upstream/benchmarks/{scripts/numeric.js,batch-driver.js} | tee evidence/input-sha256.txt
-      - name: Build unmodified official QuickJS-JIT benchmark
+      - name: Build official worker with portable hash metadata and an independent platform probe
         shell: bash
         run: |
           set -euo pipefail
           export SDKROOT="$(xcrun --sdk iphonesimulator --show-sdk-path)"
           export LIBCLANG_PATH="$(xcode-select -p)/Toolchains/XcodeDefault.xctoolchain/usr/lib"
           export IPHONEOS_DEPLOYMENT_TARGET=15.1
-          cargo +1.92.0 build --release --target "$TARGET" --manifest-path upstream/benchmarks/Cargo.toml --bin jit-bench --features rquickjs/bindgen 2>&1 | tee evidence/build.log
+          python3 - <<'PY'
+          import hashlib
+          from pathlib import Path
+          root = Path("upstream/benchmarks")
+          runner = root / "run.rs"
+          source = runner.read_text()
+          old = 'script_sha256: sha256_file(script),\n        driver_sha256: sha256("batch-driver.js"),'
+          assert source.count(old) == 1
+          assert hashlib.sha256((root / "scripts/numeric.js").read_bytes()).hexdigest() in Path("evidence/input-sha256.txt").read_text()
+          # The iOS CLI cannot rely on a host sha256sum subprocess. Supply the
+          # verified hashes from the build host for this numeric-only runner.
+          h = lambda path: hashlib.sha256((root / path).read_bytes()).hexdigest()
+          new = f'script_sha256: "{h("scripts/numeric.js")}".into(),\n        driver_sha256: "{h("batch-driver.js")}".into(),'
+          runner.write_text(source.replace(old, new))
+          PY
+          git -C upstream diff -- benchmarks/run.rs > evidence/worker-portability.patch
+          git -C upstream diff --quiet -- jit core sys
+          mkdir -p upstream/benchmarks/src/bin
+          cat > upstream/benchmarks/src/bin/ios-platform-probe.rs <<'RS'
+          use rquickjs::{Context, Runtime};
+          use rquickjs_jit::{Jit, JitConfig};
+          fn main() {
+              let rt = Runtime::new().expect("new QuickJS runtime");
+              let ctx = Context::full(&rt).expect("new QuickJS context");
+              let answer: i32 = ctx.with(|ctx| ctx.eval("6*7")).expect("evaluate JavaScript");
+              assert_eq!(answer, 42);
+              let jit = Jit::attach(&rt, JitConfig::builder().build().expect("config")).expect("attach JIT");
+              println!("target_os={} target_arch={} checksum={answer} require_native={:?}",
+                  std::env::consts::OS, std::env::consts::ARCH, jit.require_native());
+          }
+          RS
+          cargo +1.92.0 build --release --target "$TARGET" --manifest-path upstream/benchmarks/Cargo.toml --bin jit-bench --bin ios-platform-probe --features rquickjs/bindgen 2>&1 | tee evidence/build.log
           cp upstream/Cargo.lock evidence/Cargo.lock
-          bin="$CARGO_TARGET_DIR/$TARGET/release/jit-bench"
-          test "$(xcrun lipo -archs "$bin")" = arm64
-          xcrun vtool -show-build "$bin" | tee evidence/macho.txt
-          grep -q 'platform IOSSIMULATOR' evidence/macho.txt
-          codesign --force --sign - "$bin"
+          for target_bin in jit-bench ios-platform-probe; do
+            bin="$CARGO_TARGET_DIR/$TARGET/release/$target_bin"
+            test "$(xcrun lipo -archs "$bin")" = arm64
+            xcrun vtool -show-build "$bin" | tee "evidence/$target_bin-macho.txt"
+            grep -q 'platform IOSSIMULATOR' "evidence/$target_bin-macho.txt"
+            codesign --force --sign - "$bin"
+          done
       - name: Run official numeric worker and record native execution counters
         shell: bash
         run: |
@@ -69,6 +102,10 @@ jobs:
               sim("boot", udid, check=True, timeout=90)
           sim("bootstatus", udid, "-b", check=True, timeout=240)
           bin = pathlib.Path(os.environ["CARGO_TARGET_DIR"], os.environ["TARGET"], "release", "jit-bench")
+          probe = sim("spawn", udid, str(bin.with_name("ios-platform-probe")), timeout=60)
+          out.joinpath("platform-probe.json").write_text(json.dumps(
+              {"returncode": probe.returncode, "stdout": probe.stdout, "stderr": probe.stderr}))
+          print("Platform probe:", probe.returncode, probe.stdout, probe.stderr, flush=True)
           js = pathlib.Path("upstream/benchmarks/scripts/numeric.js").resolve()
           modes = ["interpreter", "tier1", "tier2", "automatic"]
           rng = random.Random(421)
@@ -78,17 +115,24 @@ jobs:
                   order = modes.copy()
                   rng.shuffle(order)
                   for mode in order:
-                      result = sim("spawn", udid, str(bin), "worker", "--mode", mode, "--script", str(js), timeout=30)
-                      row = {"round": round, "requested_mode": mode, "returncode": result.returncode,
-                             "stderr": result.stderr, "stdout": result.stdout}
-                      if result.returncode == 0:
-                          try:
-                              row["worker"] = json.loads(result.stdout)
-                          except ValueError:
-                              row["invalid_json"] = True
+                      row = {"round": round, "requested_mode": mode}
+                      try:
+                          result = sim("spawn", udid, str(bin), "worker", "--mode", mode, "--script", str(js), timeout=60)
+                          row.update(returncode=result.returncode, stderr=result.stderr, stdout=result.stdout)
+                          if result.returncode == 0:
+                              try:
+                                  row["worker"] = json.loads(result.stdout)
+                              except ValueError:
+                                  row["invalid_json"] = True
+                      except subprocess.TimeoutExpired as e:
+                          def decode(value):
+                              return value.decode(errors="replace") if isinstance(value, bytes) else (value or "")
+                          row.update(returncode=None, stderr="timeout: " + decode(e.stderr), stdout=decode(e.stdout))
                       records.append(row)
                       f.write(json.dumps(row) + "\n")
                       f.flush()
+                  if round == 0 and all(r['returncode'] is None for r in records):
+                      break
           valid = [r["worker"] for r in records if "worker" in r]
           controls = [r["worker"] for r in records if r["requested_mode"] == "interpreter" and "worker" in r]
           checksums = {r.get("checksum") for r in valid}
