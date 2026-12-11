@@ -35,5 +35,13 @@ xcrun --sdk iphonesimulator clang++ -std=c++20 -O3 -target "$target" -isysroot "
 codesign --force --sign - out/qjs-bench
 codesign --force --sign - out/hermes-bench
 codesign --force --sign - out/hermes-sim/lib/hermesvm.framework
-xcrun vtool -show-build out/qjs-bench out/hermes-bench | tee out/binary-platform.txt
+{
+ for binary in out/qjs-bench out/hermes-bench out/hermes-sim/lib/hermesvm.framework/hermesvm; do
+  printf '\n%s\n' "$binary"
+  test "$(xcrun lipo -archs "$binary")" = "$arch"
+  evidence="$(xcrun vtool -show-build "$binary")"
+  printf '%s\n' "$evidence"
+  grep -q 'platform IOSSIMULATOR' <<<"$evidence"
+ done
+} | tee out/binary-platform.txt
 python3 run.py
