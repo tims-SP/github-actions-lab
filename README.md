@@ -1,2 +1,5 @@
-# ios-nojit-engine-bench
-Reproducible no-JIT Hermes and QuickJS-ng benchmark on the arm64 iOS Simulator.
+# iOS no-JIT engine comparison (demo)
+
+GitHub Actions → iOS no-JIT simulator benchmark → Run workflow. Standard arm64 macOS runner with iPhone Simulator (not physical iPhone performance). Uses pinned Hermes and QuickJS-ng source plus the original QuickJS-JIT numeric function. The benchmark driver adds 32 fixed invocations and checks the final sum. All four modes use the same program; both engines compare source and their own build-time bytecode. Hermes is configured with JIT disabled in both the build and the runtime. This is a smoke benchmark, not a comprehensive engine ranking.
+
+Ten interleaved, independent processes per mode. Reports file-reading, VM-initialization, evaluation and process RSS/peak; no App time-to-interactive or per-VM heap claim. The timed evaluation includes source compilation or bytecode decoding depending on format. The job exports simulator identity, platform markers, build logs, per-process samples and a summary CSV. No secrets, paid runners, or business source are required. Upstream workloads and dependencies retain their upstream licenses.
