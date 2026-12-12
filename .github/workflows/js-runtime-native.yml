@@ -1,0 +1,31 @@
+name: JS runtime benchmark v2 - Linux pilot
+on:
+  workflow_dispatch:
+  push:
+    branches: [bench/js-runtime-v2]
+    paths:
+      - '.github/workflows/js-runtime-native.yml'
+      - 'experiments/js-runtime-bench/**'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install prerequisites
+        run: sudo apt-get update && sudo apt-get install -y ninja-build cmake clang unzip
+      - name: Build and measure on one runner
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p results
+          python3 experiments/js-runtime-bench/native.py 2>&1 | tee results/run.log
+      - name: Upload all evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: js-runtime-native-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
