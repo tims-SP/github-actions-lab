@@ -1,0 +1,3 @@
+# V2.1 corrective run
+
+Run 48968583490 audit: all 45 full Octane timing records lack a complete score; one QJS compile failure. All hello median wait4 peak RSS identical (55116 KiB), invalid as process-specific RSS. Bun synthetic bundle can be optimized away. This revision uses a small native child launcher (30 /bin/true baseline, no subtracting), dynamic calls to all generated functions with independently computed check, and a portable seven-workload Octane subset. Subset is NOT an official full score. Resource profiles repeated three times. JITless flags still require independent instrumentation; throughput contrast is a diagnostic, not conclusive tier verification. Full Octane / JetStream / WASM and other gates remain outstanding.

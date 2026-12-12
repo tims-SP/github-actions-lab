@@ -41,6 +41,14 @@ def sizes(label,kind,path):
     else:
         files=[p for p in path.rglob("*") if p.is_file() and not p.is_symlink()]
         emit("sizes.jsonl",dict(label=label,kind=kind,path=str(path.relative_to(ROOT)),bytes=sum(p.stat().st_size for p in files),file_count=len(files),scope="sum regular file lengths; excludes symlinks and filesystem allocation"))
+launcher=WORK/"measure-child"
+if not setup("measure-child-build",["cc","-O2","-Wall",str(ROOT/"experiments/js-runtime-bench/measure.c"),"-o",str(launcher)]): raise SystemExit("measurement launcher build failed")
+baseline=[]
+for i in range(30):
+    stats=WORK/"baseline.json"; pidfile=WORK/"baseline.pid"
+    subprocess.run([str(launcher),str(stats),str(pidfile),"/bin/true"],check=True)
+    baseline.append(json.loads(stats.read_text()))
+write("launcher_baseline.json",baseline)
 versions={"node":"24.24.0","deno":"2.9.9","bun":"1.4.5","hermes":"563b73fc868409b3b59ca77278b9fad963e507aa","qjs":"d7215b0ad3fc2c562e8317fd9bca058fd4863804","octane":"570ad1ccfe86e3eecba0636c8f932ac08edec517"}
 write("manifest.json",versions)
 write("environment.json",dict(platform=platform.platform(),machine=platform.machine(),cpu_count=os.cpu_count(),affinity=sorted(os.sched_getaffinity(0)),github_run_id=os.environ.get("GITHUB_RUN_ID"),github_run_attempt=os.environ.get("GITHUB_RUN_ATTEMPT"),github_sha=os.environ.get("GITHUB_SHA"),cpuinfo=pathlib.Path("/proc/cpuinfo").read_text(),meminfo=pathlib.Path("/proc/meminfo").read_text(),runner_image=os.environ.get("ImageVersion"),affinity_mode="default multicore",clock="perf_counter_ns",warmup_workload="synthetic diagnostic, not standard suite"))
@@ -80,7 +88,10 @@ for n in [10,100,1024]:
     src=""; i=0
     while len(src)<n*1024:
         src+="function f"+str(i)+"(x){return (x+"+str(i)+")|0;}\n"; i+=1
-    startup["bundle_"+str(n)+"KiB"]=make("bundle_"+str(n)+"KiB",src+"print('CHECK:'+f0(42));\n")
+    refs=",".join("f"+str(k) for k in range(i))
+    expected=42*i+i*(i-1)//2
+    src+="var fs=["+refs+"];var sum=0;for(var k=0;k<fs.length;k++)sum+=fs[k](42);if(sum!=="+str(expected)+")throw Error('bundle checksum');print('CHECK:42');\n"
+    startup["bundle_"+str(n)+"KiB"]=make("bundle_"+str(n)+"KiB",src)
 # Fixed, deterministic work per operation. Every window includes time from prior end.
 warm=make("warmup",r"""
 function work(){var s=0;for(var j=0;j<2048;j++) s=(s+((j*13)^7))|0;return s}
@@ -98,11 +109,10 @@ warm_check=sum((j*13)^7 for j in range(2048))
 oct=None
 if octane:
     run=(octane/"run.js").read_text()
-    names=re.findall(r"load\(base_dir \+ '([^']+)'\);",run)
-    if len(names)>10:
-        # One concatenated script adapter for non-shell runtimes; original benchmark
-        # sources and score algorithm unchanged. Label as adapted, not official browser score.
-        oct=make("octane2_adapted","\n".join((octane/n).read_text() for n in names)+"\n"+re.sub(r"load\(base_dir \+ '[^']+'\);","",run))
+    # Portable, deliberately incomplete Octane 2 subset; never call this full Octane.
+    # Exclude legacy shell/browser-dependent workloads and strict-mode syntax failures.
+    names=["base.js","richards.js","deltablue.js","crypto.js","raytrace.js","regexp.js","splay.js","navier-stokes.js"]
+    oct=make("octane2_subset","\n".join((octane/n).read_text() for n in names)+"\n"+re.sub(r"load\(base_dir \+ '[^']+'\);","",run))
 variants={}
 for n,b in bins.items():
     b=str(b)
@@ -136,18 +146,17 @@ def measure(variant,case,rep,cmd,extra_env=None,kind="timing",timeout=240):
     if variant.startswith("deno") and "DENO_DIR" not in (extra_env or {}):
         env["DENO_DIR"]=str(WORK/"deno-sample-cache"/name)
     cmd=list(map(str,cmd))
-    pid=None; rc=-1; usage=None; samples=[]; stop=threading.Event()
+    rc=-1; usage=None; samples=[]; stop=threading.Event()
+    stats=WORK/(name+".stats"); pidfile=WORK/(name+".pid")
     begin=time.perf_counter_ns()
+    elapsed=None
     try:
         with stdout.open("wb") as out,stderr.open("wb") as err:
-            actions=[(os.POSIX_SPAWN_DUP2,out.fileno(),1),(os.POSIX_SPAWN_DUP2,err.fileno(),2)]
-            pid=os.posix_spawn(cmd[0],cmd,env,file_actions=actions,setpgroup=0)
-            def kill():
-                try: os.killpg(pid,signal.SIGKILL)
-                except ProcessLookupError: pass
+            proc=subprocess.Popen([str(launcher),str(stats),str(pidfile),*cmd],env=env,stdout=out,stderr=err,start_new_session=True)
             def sample():
                 while not stop.is_set():
                     try:
+                        pid=int(pidfile.read_text())
                         status=pathlib.Path(f"/proc/{pid}/status").read_text()
                         d={k:int(v) for k,v in re.findall(r"^(VmRSS|VmHWM|VmSize):\s+(\d+)",status,re.M)}
                         try:
@@ -156,33 +165,36 @@ def measure(variant,case,rep,cmd,extra_env=None,kind="timing",timeout=240):
                         except OSError: pass
                         stat=pathlib.Path(f"/proc/{pid}/stat").read_text().rsplit(")",1)[1].split()
                         d.update(user_ticks=int(stat[11]),system_ticks=int(stat[12]))
-                        samples.append(dict(elapsed_ms=(time.perf_counter_ns()-begin)/1e6,**d))
+                        if d.get("VmRSS",0)>0:samples.append(dict(elapsed_ms=(time.perf_counter_ns()-begin)/1e6,**d))
                     except (OSError,IndexError,ValueError): pass
                     stop.wait(.1)
             sampler=None
             if kind=="profile":
                 sampler=threading.Thread(target=sample,daemon=True); sampler.start()
-            timer=threading.Timer(timeout,kill); timer.daemon=True; timer.start()
             try:
-                _,status,usage=os.wait4(pid,0); rc=os.waitstatus_to_exitcode(status)
-                elapsed=(time.perf_counter_ns()-begin)/1e6
+                rc=proc.wait(timeout=timeout)
+            except subprocess.TimeoutExpired:
+                os.killpg(proc.pid,signal.SIGKILL); proc.wait(); rc=124
             finally:
-                timer.cancel(); stop.set()
+                stop.set()
                 if sampler: sampler.join(timeout=2)
+        if stats.exists():
+            usage=json.loads(stats.read_text());elapsed=usage["wall_ms"];rc=usage["exit_code"]
     except Exception as e:
-        elapsed=(time.perf_counter_ns()-begin)/1e6
         stderr.write_text(repr(e))
+    if elapsed is None:elapsed=(time.perf_counter_ns()-begin)/1e6
+    stats.unlink(missing_ok=True);pidfile.unlink(missing_ok=True)
     output=stdout.read_text(errors="replace") if stdout.exists() else ""
     check=None
     if kind=="compile": check=rc==0 and "CHECK:" not in output
     elif case.startswith("octane"):
-        check=rc==0 and bool(re.search(r"Score \(version [^)]+\):\s*[\d.]+",output))
+        check=rc==0 and bool(re.search(r"Score \(version [^)]+\):\s*[\d.]+",output)) and all(re.search(r"^"+re.escape(k)+r":\s*[\d.]+$",output,re.M) for k in ["Richards","DeltaBlue","Crypto","RayTrace","RegExp","Splay","SplayLatency","NavierStokes"])
     else:
         expected=warm_check if case=="warmup" else 42
         check=rc==0 and ("CHECK:"+str(expected)) in output.splitlines()
     row=dict(id=name,variant=variant,case=case,rep=rep,kind=kind,command=cmd,env=extra_env or {},wall_ms=elapsed,exit_code=rc,correct=check,stdout=str(stdout.relative_to(OUT)),stderr=str(stderr.relative_to(OUT)))
     if usage:
-        row.update(user_cpu_ms=usage.ru_utime*1000,system_cpu_ms=usage.ru_stime*1000,peak_rss_kib_wait4=usage.ru_maxrss,minor_faults=usage.ru_minflt,major_faults=usage.ru_majflt,voluntary_switches=usage.ru_nvcsw,involuntary_switches=usage.ru_nivcsw)
+        row.update(usage)
     if samples:
         for s in samples: emit("resources.jsonl",dict(id=name,variant=variant,case=case,**s))
         row["sampled_peak_rss_kib"]=max(s.get("VmHWM",0) for s in samples)
@@ -199,7 +211,7 @@ def measure(variant,case,rep,cmd,extra_env=None,kind="timing",timeout=240):
 # A practical first batch: isolated process startup (30 repeats); 10 independent
 # warmup curves; 3 complete Octane executions. No claims of P99 or hardware energy.
 allcases=dict(startup,warmup=warm)
-if oct: allcases["octane2_adapted"]=oct
+if oct: allcases["octane2_subset"]=oct
 for n,b in bins.items():
     for case,p in allcases.items():
         if n=="node":
@@ -245,7 +257,9 @@ for case,p in allcases.items():
             print(case,rep,name,flush=True)
             measure(name,case,rep,cmd,env,timeout=180 if case.startswith("octane") else 90)
     if case in ("warmup","bundle_1024KiB"):
-        for name,cmd,env in group: measure(name,case,1,cmd,env,kind="profile",timeout=90)
+        for rep in range(1,4):
+            rng.shuffle(group)
+            for name,cmd,env in group: measure(name,case,rep,cmd,env,kind="profile",timeout=90)
 rows=[json.loads(s) for s in (OUT/"samples.jsonl").read_text().splitlines()]
 fields=["id","variant","case","rep","kind","wall_ms","user_cpu_ms","system_cpu_ms","peak_rss_kib_wait4","sampled_peak_rss_kib","minor_faults","major_faults","voluntary_switches","involuntary_switches","exit_code","correct"]
 with (OUT/"samples.csv").open("w") as f:
@@ -262,7 +276,7 @@ for (variant,case),rs in sorted(groups.items()):
         if vals: d[k]=dict(median=statistics.median(vals),min=min(vals),max=max(vals),stdev=statistics.stdev(vals) if len(vals)>1 else None)
     summary.append(d)
 write("summary.json",summary)
-write("coverage.json",dict(requested=list(versions),available=list(bins),jitless="requested flags only; independent tier verification pending",octane="adapted shell; scores valid only with successful completion",disk_cache="not forced cold",resource_scope="direct process, not process tree; sampled profile separate",unsupported_or_failed=[r for r in rows if not r["correct"]],not_attempted=["JetStream 3","Test262","WASM runtimes","Deno persistent cache","Snapshot","PGO","native AOT","multi-instance","GC and JIT traces","physical energy","other platforms","independent runner replication","confidence intervals"]))
+write("coverage.json",dict(requested=list(versions),available=list(bins),jitless="requested flags only; independent tier verification pending",octane="portable subset only; never compare subset score with full Octane 2",disk_cache="not forced cold",resource_scope="small native launcher wait4; baseline recorded; direct process, not process tree; sampled profile separate",unsupported_or_failed=[r for r in rows if not r["correct"]],not_attempted=["JetStream 3","Test262","WASM runtimes","Deno persistent cache","Snapshot","PGO","native AOT","multi-instance","GC and JIT traces","physical energy","other platforms","independent runner replication","confidence intervals"]))
 print("Results:",len(rows),"records",sum(bool(r["correct"]) for r in rows),"valid")
 if not all(any(r["variant"]==n+"_source" and r["case"]=="hello" and r["correct"] for r in rows) for n in ("node","deno","bun","qjs","hermes")):
     raise SystemExit("At least one required native engine failed; see artifacts")
