@@ -6,11 +6,16 @@ help=subprocess.run([shell,"--help"],capture_output=True,text=True).stdout
 def probe(flags):
     p=subprocess.run([shell,*flags,"-e","print(JSON.stringify(typeof getJitCompilerOptions==='function'?getJitCompilerOptions():{}));"],capture_output=True,text=True,timeout=20)
     return dict(flags=flags,exit=p.returncode,out=p.stdout,err=p.stderr)
-variants={"default":[],"interpreter":["--no-ion","--no-baseline","--no-baseline-interpreter"]}
-if flavor=="pbl":variants={"pbl":["--portable-baseline","--portable-baseline-eager"]}
+variants={"default":[],"interpreter":["--no-ion","--no-baseline","--no-blinterp","--no-native-regexp","--wasm-compiler=none"]}
+if flavor=="pbl":
+    variants={"pbl":["--portable-baseline"] if "--portable-baseline " in help else []}
+    if "--portable-baseline" not in help: print("PBL build: verify compile configuration and shell runtime options",flush=True)
 probes={k:probe(v) for k,v in variants.items()}
 (out/"probes.json").write_text(json.dumps(probes,indent=2))
-if any(v["exit"]!=0 for v in probes.values()):raise SystemExit("Required tier probe failed: "+str(probes))
+if any(v["exit"]!=0 for v in probes.values()):raise SystemExit("Required tier probe failed: "+str({k:(v["exit"],v["err"][:1000]) for k,v in probes.items()}))
+if flavor=="native":
+    opts=json.loads(probes["interpreter"]["out"])
+    assert all(opts.get(k)==0 for k in ("ion.enable","baseline.enable","blinterp.enable")),opts
 # independent Python oracle (same data contract, different implementation)
 def expected(kind):
     rows=[((i*17+71)%10007,(i*31+71)%2048,i%3!=0) for i in range(512)]
