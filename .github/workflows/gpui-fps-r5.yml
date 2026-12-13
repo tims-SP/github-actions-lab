@@ -143,7 +143,7 @@ jobs:
           engine=$1;shift
           docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD:$PWD" -w "$PWD" -e HOME=/tmp -e XDG_RUNTIME_DIR=/tmp -e DISPLAY=:88 -e LD_LIBRARY_PATH="$PWD" -e PUB_CACHE="$PWD/pub-cache" -e R5_BRIDGE="$PWD/libr5bridge.so" -e R5_DIR="$PWD/evidence" -e R5_ENGINE="$engine" -e CI=true cavetto-r5-runtime bash -c '
           set -euo pipefail
-          Xvfb :88 -screen 0 1920x1080x24 -nolisten tcp -ac >/tmp/xvfb.log 2>&1 &
+          Xvfb :88 -screen 0 1920x1080x24 -nolisten tcp -ac -noreset >/tmp/xvfb.log 2>&1 &
           server=$!
           trap "kill $server || true" EXIT
           for i in $(seq 1 40); do if xdpyinfo >/tmp/xdpyinfo 2>/dev/null; then break; fi; sleep .1; done
@@ -151,9 +151,15 @@ jobs:
           "$@"' bash "$@"
           EOF
           chmod +x run-r5.sh
+          set +e
           ./run-r5.sh native "$PWD/fixture/target/release/gpui-fps-lab" 2>&1 | tee evidence/native-runtime.log
+          a=$?
           ./run-r5.sh flutter bash -c 'cd probe && ../flutter/bin/flutter --no-version-check test --enable-impeller --enable-flutter-gpu --no-pub --reporter expanded test/fps_test.dart' 2>&1 | tee evidence/flutter-runtime.log
+          b=$?
           ./run-r5.sh lvgl "$PWD/build/lvgl-fps" 2>&1 | tee evidence/lvgl-runtime.log
+          c=$?
+          echo "runtime exit codes: native=$a flutter=$b lvgl=$c"
+          test "$a" = 0 && test "$b" = 0 && test "$c" = 0
       - name: Validate every result and calculate P99 and dropped refresh slots
         run: |
           set -o pipefail

@@ -29,7 +29,7 @@ static void initfiles(void){if(frames)return;char p[4096];const char* dir=getenv
  snprintf(p,sizeof p,"%s/%s-cases.csv",dir,engine);cases=fopen(p,"w");assert(cases);
  fprintf(cases,"width,height,primitives,target,slots,ack_frames,missed_slots,deadline_misses,elapsed_ms,actual_fps,rss_kib,peak_rss_kib,layout_passes,verified_frames,window_buffer_bytes\n");}
 int r5_begin(int w,int h,int n,int fps,int slots){initfiles();W=w;H=h;N=n;FPS=fps;SLOTS=slots;armed=0;
- d=XOpenDisplay(NULL);if(!d)return -1;int sc=DefaultScreen(d);if(!XShmQueryExtension(d))return -2;
+ if(!d)d=XOpenDisplay(NULL);if(!d)return -1;int sc=DefaultScreen(d);if(!XShmQueryExtension(d))return -2;
  win=XCreateSimpleWindow(d,RootWindow(d,sc),0,0,W,H,0,0,0);XStoreName(d,win,"Cavetto R5 actual virtual presentation");gc=XCreateGC(d,win,0,NULL);XMapRaised(d,win);XSync(d,False);
  im=XShmCreateImage(d,DefaultVisual(d,sc),DefaultDepth(d,sc),ZPixmap,NULL,&sh,W,H);if(!im||im->bits_per_pixel!=32||im->bytes_per_line!=4*W||im->red_mask!=0xff0000||im->green_mask!=0xff00||im->blue_mask!=0xff)return -3;
  sh.shmid=shmget(IPC_PRIVATE,(size_t)im->bytes_per_line*H,IPC_CREAT|0600);if(sh.shmid<0)return -4;
@@ -56,4 +56,4 @@ void r5_present_bgra(int tick){copy_ms=0;copy_bytes=0;present(tick);}
 void r5_row(double record,double render,double readback,uint64_t upload,uint64_t extra_copy,int records){assert(armed);drawn++;int miss=FPS&&last_end>due+(int64_t)period;late+=miss;fprintf(frames,"%d,%d,%d,%d,%d,%lld,%lld,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%llu,%llu,%d,%d,%d\n",W,H,N,FPS,cur_tick,(long long)(begin_frame-origin),(long long)(last_end-origin),(last_end-begin_frame)/1e6,record,render,readback,copy_ms,present_ms,(unsigned long long)(copy_bytes+extra_copy),(unsigned long long)upload,records,miss,(cur_tick%16==0||cur_tick==SLOTS-1));}
 void r5_end(void){assert(drawn>0);int64_t end=last_end;if(FPS){int64_t scheduled=origin+(int64_t)(SLOTS*period);if(end<scheduled){sleep_until(scheduled);end=scheduled;}}
  struct rusage r;getrusage(RUSAGE_SELF,&r);double elapsed=(end-origin)/1e6;fprintf(cases,"%d,%d,%d,%d,%d,%d,%d,%d,%.6f,%.6f,%lu,%ld,1,%d,%llu\n",W,H,N,FPS,SLOTS,drawn,FPS?SLOTS-drawn:0,late,elapsed,1000.*drawn/elapsed,rss_kib(),r.ru_maxrss,verified,(unsigned long long)W*H*4);fflush(cases);fflush(frames);printf("R5 %dx%d n=%d target=%d ack=%d fps=%.2f missed=%d late=%d rss=%lu\n",W,H,N,FPS,drawn,1000.*drawn/elapsed,FPS?SLOTS-drawn:0,late,rss_kib());fflush(stdout);
- XShmDetach(d,&sh);XSync(d,False);im->data=NULL;XDestroyImage(im);shmdt(sh.shmaddr);XFreeGC(d,gc);XDestroyWindow(d,win);XCloseDisplay(d);free(rects);free(stage);stage=NULL;rects=NULL;d=NULL;im=NULL;}
+ XShmDetach(d,&sh);XSync(d,False);im->data=NULL;XDestroyImage(im);shmdt(sh.shmaddr);XFreeGC(d,gc);XDestroyWindow(d,win);XSync(d,False);free(rects);free(stage);stage=NULL;rects=NULL;im=NULL;}
