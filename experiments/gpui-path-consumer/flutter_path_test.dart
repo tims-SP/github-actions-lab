@@ -42,14 +42,18 @@ void main(){test('Direct GPUI dynamic PathTile GPU shader — no vector reconstr
    // not missing input. Match the native solid-white fast path before casting.
    final raw=record as List;
    final left=math.max(clip[0],(raw[3] as num).toDouble()),top=math.max(clip[1],(raw[4] as num).toDouble()),right=math.min(clip[2],(raw[5] as num).toDouble()),bottom=math.min(clip[3],(raw[6] as num).toDouble());if(left>=right||top>=bottom)continue;
+   // GPUI rasterizes tile quads by pixel-center coverage, with no second edge AA.
+   // The shader itself provides antialiasing of the actual curve.
+   final pixelRect=ui.Rect.fromLTRB((left-.5).ceilToDouble(),(top-.5).ceilToDouble(),(right-.5).ceilToDouble(),(bottom-.5).ceilToDouble());
+   if(pixelRect.isEmpty)continue;
    if(raw[1]==0 && raw.sublist(9,13).every((v)=>v==null)){
-    canvas.drawRect(ui.Rect.fromLTRB(left,top,right,bottom),ui.Paint()..color=const ui.Color(0xFFFFFFFF));continue;
+    canvas.drawRect(pixelRect,ui.Paint()..isAntiAlias=false..color=const ui.Color(0xFFFFFFFF));continue;
    }
    final t=raw.map((v)=>(v as num).toDouble()).toList();
    final s=program.fragmentShader();
    final v=[width.toDouble(),height.toDouble(),t[7],t[8],t[9],t[10],t[11],t[12],t[0],t[1],t[2],frame['even']==true?1.0:0.0];
    for(int j=0;j<v.length;j++)s.setFloat(j,v[j]);s.setImageSampler(0,atlas);shaders.add(s);
-   canvas.drawRect(ui.Rect.fromLTRB(left,top,right,bottom),ui.Paint()..shader=s);
+   canvas.drawRect(pixelRect,ui.Paint()..isAntiAlias=false..shader=s);
   }
   final picture=recorder.endRecording();final recordMs=ms(clock);clock.reset();final result=await picture.toImage(W,H);final rasterMs=ms(clock);clock.reset();
   final pixels=(await result.toByteData(format:ui.ImageByteFormat.rawRgba))!.buffer.asUint8List();final rb=ms(clock);var mae=0,union=0,inter=0,maxError=0;
