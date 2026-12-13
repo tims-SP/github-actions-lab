@@ -38,6 +38,10 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+      - name: Install cbindgen
+        run: |
+          cargo install cbindgen --locked
+          cbindgen --version
       - name: Build native PBL without JIT
         run: |
           set -euxo pipefail
@@ -48,12 +52,15 @@ jobs:
           sha256sum source.tar.xz > results/source.sha256
           tar -xJf source.tar.xz --strip-components=1 -C src
           cd obj
-          export CC=clang-19 CXX=clang++-19 LLVM_CONFIG=llvm-config-19
+          export CC=clang-19 CXX=clang++-19 LLVM_CONFIG=llvm-config-19 CBINDGEN="$HOME/.cargo/bin/cbindgen" LLVM_PROFDATA=llvm-profdata-19
+          unset PIP_CONSTRAINT PIP_BUILD_CONSTRAINT
           clang-19 --version | tee ../results/compiler.txt
-          ../src/js/src/configure --disable-jit --enable-portable-baseline-interp --disable-debug --enable-optimize --without-intl-api --disable-tests 2>&1 | tee ../results/configure.log
+          ../src/js/src/configure --disable-jit --enable-portable-baseline-interp --enable-portable-baseline-interp-force --disable-debug --enable-optimize --without-intl-api --disable-tests 2>&1 | tee ../results/configure.log
           grep -E 'PORTABLE_BASELINE|ENABLE_JIT|CODEGEN' config.status > ../results/tier-build-config.txt || true
+          cat ../results/tier-build-config.txt
           make -j2 2>&1 | tee ../results/build.log
           dist/bin/js --version | tee ../results/version.txt
+          dist/bin/js -e 'print(JSON.stringify(getBuildConfiguration()))' | tee ../results/build-configuration.json
       - name: Measure PBL
         run: python3 experiments/spidermonkey-warmup/run.py obj/dist/bin/js pbl results
       - uses: actions/upload-artifact@v4
