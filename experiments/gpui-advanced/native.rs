@@ -13,8 +13,8 @@ fn main()->Result<()>{
 let dir=PathBuf::from(std::env::args().nth(1).unwrap());let mut r=WgpuHeadlessRenderer::new()?;println!("ADAPTER {}",r.lab_adapter());
 let text=CosmicTextSystem::new_without_system_fonts("DejaVu Sans");text.add_fonts(vec![Cow::Owned(fs::read("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")?)])?;
 let fid=text.font_id(&font("DejaVu Sans"))?;let line=text.layout_line("A",px(24.),&[FontRun{len:1,font_id:fid}]);
-let params=RenderGlyphParams{font_id:line.runs[0].font_id,glyph_id:line.runs[0].glyphs[0].id,font_size:px(24.),subpixel_variant:point(0,0),scale_factor:1.,is_emoji:false,subpixel_rendering:false,dilation:0};
-let atlas=r.sprite_atlas();let mask=fs::read(dir.join("mask.a8"))?;let tile=atlas.get_or_insert_with(params.into(),&mut ||Ok(Some((size(DevicePixels(64),DevicePixels(64)),Cow::Owned(mask.clone())))))?.unwrap();
+let params=RenderGlyphParams{font_id:line.runs[0].font_id,glyph_id:line.runs[0].glyphs[0].id,font_size:px(24.),subpixel_variant:point(0,0),scale_factor:1.,is_emoji:true,subpixel_rendering:false,dilation:0};
+let atlas=r.sprite_atlas();let mask=fs::read(dir.join("mask.a8"))?;let rgba:Vec<u8>=mask.iter().flat_map(|&a|[255u8,255,255,a]).collect();let tile=atlas.get_or_insert_with(params.into(),&mut ||Ok(Some((size(DevicePixels(64),DevicePixels(64)),Cow::Owned(rgba.clone())))))?.unwrap();
 let mut csv=BufWriter::new(fs::File::create(dir.join("native.csv"))?);writeln!(csv,"case,frame,record_ms,render_ms,readback_ms,rss_kib,targets_created,targets_reused,pool_bytes,blur_passes,backdrop_captures,scene_child_builds")?;
 let mut images=BufWriter::new(fs::File::create(dir.join("native.rgba"))?);
 let input=fs::read_to_string(dir.join("frames.csv"))?;let mut prev=String::new();let mut child=Arc::new(Scene::default());let mut static_scene:Option<Scene>=None;
@@ -37,7 +37,7 @@ match name{
 "content_blur"=>{l.bounds=b(32.,32.,32.,48.);l.transformed_bounds=l.bounds;l.content_blur_radius=ScaledPixels(6.);s.insert_primitive(quad(3,96.,32.,16.,48.,white()));},
 "backdrop_blur"=>{s.insert_primitive(quad(0,0.,0.,64.,128.,red()));s.insert_primitive(quad(1,64.,0.,64.,128.,blue()));l.bounds=b(40.,32.,48.,64.);l.transformed_bounds=l.bounds;l.backdrop_blur_radius=ScaledPixels(10.);},
 "clip"=>{l.corner_radii=corners(20.);},
-"mask"=>{s.insert_primitive(MonochromeSprite{order:0,animation:SpriteAnimationId::NONE,tile:tile.clone(),bounds:b(32.,32.,64.,64.),content_mask:ContentMask{bounds:b(0.,0.,128.,128.)},color:white(),transformation:TransformationMatrix::unit()});},
+"mask"=>{s.insert_primitive(PolychromeSprite{order:0,pad:0,tile:tile.clone(),bounds:b(32.,32.,64.,64.),content_mask:ContentMask{bounds:b(0.,0.,128.,128.)},grayscale:false.into(),opacity:1.,corner_radii:Corners::default()});},
 "animation"=>{l.opacity=opacity;l.corner_radii=corners(12.);l.transform=TransformationMatrix::unit().translate(point(ScaledPixels(tx),ScaledPixels(ty))).rotate(Radians(angle)).scale(size(scale,scale));let z=l.transform.transform_bounds_pixels(Bounds{origin:point(px(16.),px(16.)),size:size(px(80.),px(80.))});l.transformed_bounds=b(f32::from(z.origin.x),f32::from(z.origin.y),f32::from(z.size.width),f32::from(z.size.height));},
 _=>panic!("unknown case")
 }
