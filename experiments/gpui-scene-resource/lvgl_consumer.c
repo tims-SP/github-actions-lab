@@ -1,4 +1,5 @@
 #include "lvgl.h"
+#include "src/draw/lv_image_decoder_private.h"
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
