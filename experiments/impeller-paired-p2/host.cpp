@@ -23,22 +23,33 @@
 #define VKCHECK(x) do{VkResult r=(x);if(r!=VK_SUCCESS){fprintf(stderr,"VK_FAIL %s=%d\n",#x,int(r));abort();}}while(0)
 #define FLCHECK(x) do{auto r=(x);if(r!=kSuccess){fprintf(stderr,"ENGINE_FAIL %s=%d\n",#x,int(r));abort();}}while(0)
 static std::mutex queue_mutex;
-static std::atomic<unsigned> engine_wait_idle{0},engine_submit_count{0};
+static std::atomic<unsigned> engine_wait_idle{0},engine_device_idle{0},engine_submit_count{0},instance_lookup_count{0},device_lookup_count{0};
 static PFN_vkQueueSubmit real_submit=nullptr;
+static PFN_vkQueueSubmit2 real_submit2=nullptr;
 static PFN_vkQueueWaitIdle real_wait_idle=nullptr;
+static PFN_vkDeviceWaitIdle real_device_idle=nullptr;
 static VKAPI_ATTR VkResult VKAPI_CALL LockedSubmit(VkQueue q,uint32_t n,const VkSubmitInfo* s,VkFence f){std::lock_guard<std::mutex> g(queue_mutex);engine_submit_count++;return real_submit(q,n,s,f);}
+static VKAPI_ATTR VkResult VKAPI_CALL LockedSubmit2(VkQueue q,uint32_t n,const VkSubmitInfo2* s,VkFence f){std::lock_guard<std::mutex> g(queue_mutex);engine_submit_count++;return real_submit2(q,n,s,f);}
 static VKAPI_ATTR VkResult VKAPI_CALL LockedWait(VkQueue q){std::lock_guard<std::mutex> g(queue_mutex);engine_wait_idle++;return real_wait_idle(q);}
+static VKAPI_ATTR VkResult VKAPI_CALL LockedDeviceWait(VkDevice d){std::lock_guard<std::mutex> g(queue_mutex);engine_device_idle++;return real_device_idle(d);}
+static PFN_vkVoidFunction Wrap(const char* name,PFN_vkVoidFunction fp){
+ if(!fp)return fp;
+ if(!strcmp(name,"vkQueueSubmit")){real_submit=reinterpret_cast<PFN_vkQueueSubmit>(fp);return reinterpret_cast<PFN_vkVoidFunction>(LockedSubmit);}
+ if(!strcmp(name,"vkQueueSubmit2")||!strcmp(name,"vkQueueSubmit2KHR")){real_submit2=reinterpret_cast<PFN_vkQueueSubmit2>(fp);return reinterpret_cast<PFN_vkVoidFunction>(LockedSubmit2);}
+ if(!strcmp(name,"vkQueueWaitIdle")){real_wait_idle=reinterpret_cast<PFN_vkQueueWaitIdle>(fp);return reinterpret_cast<PFN_vkVoidFunction>(LockedWait);}
+ if(!strcmp(name,"vkDeviceWaitIdle")){real_device_idle=reinterpret_cast<PFN_vkDeviceWaitIdle>(fp);return reinterpret_cast<PFN_vkVoidFunction>(LockedDeviceWait);}
+ return fp;
+}
 static VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL GetDevice(VkDevice dev,const char* name){
- if(!strcmp(name,"vkQueueSubmit")){real_submit=reinterpret_cast<PFN_vkQueueSubmit>(vkGetDeviceProcAddr(dev,name));return reinterpret_cast<PFN_vkVoidFunction>(LockedSubmit);}
- if(!strcmp(name,"vkQueueWaitIdle")){real_wait_idle=reinterpret_cast<PFN_vkQueueWaitIdle>(vkGetDeviceProcAddr(dev,name));return reinterpret_cast<PFN_vkVoidFunction>(LockedWait);}
- return vkGetDeviceProcAddr(dev,name);
+ device_lookup_count++;return Wrap(name,vkGetDeviceProcAddr(dev,name));
 }
 static VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL GetInstance(VkInstance inst,const char* name){
+ instance_lookup_count++;
  if(!strcmp(name,"vkGetDeviceProcAddr"))return reinterpret_cast<PFN_vkVoidFunction>(GetDevice);
- return vkGetInstanceProcAddr(inst,name);
+ if(!strcmp(name,"vkGetInstanceProcAddr"))return reinterpret_cast<PFN_vkVoidFunction>(GetInstance);
+ return Wrap(name,vkGetInstanceProcAddr(inst,name));
 }
 static void* Proc(void*,FlutterVulkanInstanceHandle i,const char* name){
- if(!strcmp(name,"vkGetInstanceProcAddr"))return reinterpret_cast<void*>(GetInstance);
  return reinterpret_cast<void*>(GetInstance(reinterpret_cast<VkInstance>(i),name));
 }
 struct Task { uint64_t at; FlutterTask task; bool operator<(const Task& o) const{return at>o.at;} };
@@ -76,11 +87,11 @@ struct Host {
  bool GLESCurrent(){return eglMakeCurrent(ed,es,es,ec)==EGL_TRUE;}
  bool GLESResource(){return eglMakeCurrent(ed,resource_es,resource_es,resource_ec)==EGL_TRUE;}
  bool GLESClear(){return eglMakeCurrent(ed,EGL_NO_SURFACE,EGL_NO_SURFACE,EGL_NO_CONTEXT)==EGL_TRUE;}
- bool GLESPresent(){auto t=FlutterEngineGetCurrentTime();if(!eglSwapBuffers(ed,es)){fprintf(stderr,"EGL_FAIL swap 0x%x\n",eglGetError());return false;} RecordPresent(t,0);return true;}
+ bool GLESPresent(){auto t=FlutterEngineGetCurrentTime();if(!eglSwapBuffers(ed,es)){fprintf(stderr,"EGL_FAIL swap 0x%x\n",eglGetError());return false;} RecordPresent(t,0,0,0,0,FlutterEngineGetCurrentTime()-t);return true;}
  void GLESDestroy(){eglMakeCurrent(ed,EGL_NO_SURFACE,EGL_NO_SURFACE,EGL_NO_CONTEXT);eglDestroySurface(ed,resource_es);eglDestroyContext(ed,resource_ec);eglDestroySurface(ed,es);eglDestroyContext(ed,ec);eglTerminate(ed);XDestroyWindow(d,window);XFreeColormap(d,cmap);XCloseDisplay(d);}
- std::vector<uint64_t> present_call_ns, acquire_wait_ns;
+ std::vector<uint64_t> present_call_ns, acquire_wait_ns, lock_wait_ns, transition_ns, submit_ns, native_present_ns;
  uint64_t last_acquire_wait=0;
- void RecordPresent(uint64_t start,uint64_t acq){presents++;uint64_t end=FlutterEngineGetCurrentTime();std::lock_guard<std::mutex> g(stats_mutex);present_times.push_back(end);present_call_ns.push_back(end-start);acquire_wait_ns.push_back(acq);}
+ void RecordPresent(uint64_t start,uint64_t acq,uint64_t lock,uint64_t transition,uint64_t submit,uint64_t native_present){presents++;uint64_t end=FlutterEngineGetCurrentTime();std::lock_guard<std::mutex> g(stats_mutex);present_times.push_back(end);present_call_ns.push_back(end-start);acquire_wait_ns.push_back(acq);lock_wait_ns.push_back(lock);transition_ns.push_back(transition);submit_ns.push_back(submit);native_present_ns.push_back(native_present);}
 
  void Init(){
   if(gles){InitGLES();return;}
@@ -115,12 +126,12 @@ struct Host {
  bool Present(const FlutterVulkanImage* img){
   if(img->image!=reinterpret_cast<uint64_t>(images[idx]))abort();
   // Per-image command buffer and semaphore; acquire fence protects previous presentation; no host queue idle in timed path.
-  auto start=FlutterEngineGetCurrentTime();std::lock_guard<std::mutex> guard(queue_mutex);auto cmd=cmds[idx];
+  auto start=FlutterEngineGetCurrentTime();std::lock_guard<std::mutex> guard(queue_mutex);auto after_lock=FlutterEngineGetCurrentTime();auto cmd=cmds[idx];
   VKCHECK(vkResetCommandBuffer(cmd,0));VkCommandBufferBeginInfo bi{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};bi.flags=VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;VKCHECK(vkBeginCommandBuffer(cmd,&bi));
   VkImageMemoryBarrier barrier{VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER};barrier.srcAccessMask=VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT;barrier.oldLayout=VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;barrier.newLayout=VK_IMAGE_LAYOUT_PRESENT_SRC_KHR;barrier.srcQueueFamilyIndex=VK_QUEUE_FAMILY_IGNORED;barrier.dstQueueFamilyIndex=VK_QUEUE_FAMILY_IGNORED;barrier.image=images[idx];barrier.subresourceRange={VK_IMAGE_ASPECT_COLOR_BIT,0,1,0,1};
-  vkCmdPipelineBarrier(cmd,VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT,VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT,0,0,nullptr,0,nullptr,1,&barrier);VKCHECK(vkEndCommandBuffer(cmd));
-  VkSubmitInfo sub{VK_STRUCTURE_TYPE_SUBMIT_INFO};sub.commandBufferCount=1;sub.pCommandBuffers=&cmd;sub.signalSemaphoreCount=1;sub.pSignalSemaphores=&render_done[idx];VKCHECK(vkResetFences(device,1,&cmd_fences[idx]));VKCHECK(vkQueueSubmit(queue,1,&sub,cmd_fences[idx]));
-  VkPresentInfoKHR p{VK_STRUCTURE_TYPE_PRESENT_INFO_KHR};p.waitSemaphoreCount=1;p.pWaitSemaphores=&render_done[idx];p.swapchainCount=1;p.pSwapchains=&swap;p.pImageIndices=&idx;VkResult r=vkQueuePresentKHR(queue,&p);if(r!=VK_SUCCESS&&r!=VK_SUBOPTIMAL_KHR){fprintf(stderr,"Present failed %d\n",int(r));return false;}RecordPresent(start,last_acquire_wait);return true;
+  vkCmdPipelineBarrier(cmd,VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT,VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT,0,0,nullptr,0,nullptr,1,&barrier);VKCHECK(vkEndCommandBuffer(cmd));auto after_transition=FlutterEngineGetCurrentTime();
+  VkSubmitInfo sub{VK_STRUCTURE_TYPE_SUBMIT_INFO};sub.commandBufferCount=1;sub.pCommandBuffers=&cmd;sub.signalSemaphoreCount=1;sub.pSignalSemaphores=&render_done[idx];VKCHECK(vkResetFences(device,1,&cmd_fences[idx]));VKCHECK(vkQueueSubmit(queue,1,&sub,cmd_fences[idx]));auto after_submit=FlutterEngineGetCurrentTime();
+  VkPresentInfoKHR p{VK_STRUCTURE_TYPE_PRESENT_INFO_KHR};p.waitSemaphoreCount=1;p.pWaitSemaphores=&render_done[idx];p.swapchainCount=1;p.pSwapchains=&swap;p.pImageIndices=&idx;VkResult r=vkQueuePresentKHR(queue,&p);if(r!=VK_SUCCESS&&r!=VK_SUBOPTIMAL_KHR){fprintf(stderr,"Present failed %d\n",int(r));return false;}auto after_present=FlutterEngineGetCurrentTime();RecordPresent(start,last_acquire_wait,after_lock-start,after_transition-after_lock,after_submit-after_transition,after_present-after_submit);return true;
  }
  void Destroy(){
   if(gles){GLESDestroy();return;}
@@ -143,5 +154,5 @@ int main(int argc,char**argv){
   if(have)FLCHECK(FlutterEngineRunTask(host.engine,&task));else std::this_thread::sleep_for(std::chrono::microseconds(250));
   if(std::chrono::steady_clock::now()-start>std::chrono::seconds(80)){fprintf(stderr,"P2_TIMEOUT presents=%u\n",host.presents.load());return 3;}
  }
- fprintf(stderr,"P2_ENGINE_QUEUE_IDLE_BEFORE_SHUTDOWN %u\n",engine_wait_idle.load());FLCHECK(FlutterEngineShutdown(host.engine));if(host.aot)FLCHECK(FlutterEngineCollectAOTData(host.aot));fprintf(stderr,"P2_PRESENTS %u\n",host.presents.load());std::ofstream f(dir+"/present-"+id+".csv");f<<"present_ns,present_call_ns,acquire_wait_ns\n";for(size_t i=0;i<host.present_times.size();i++)f<<host.present_times[i]<<","<<host.present_call_ns[i]<<","<<host.acquire_wait_ns[i]<<"\n";f.close();fprintf(stderr,"P2_HOST_QUEUE_IDLE_DURING_PRESENT 0 ENGINE_QUEUE_IDLE %u ENGINE_SUBMITS %u\n",engine_wait_idle.load(),engine_submit_count.load());host.Destroy();puts("P2_CLEAN_SHUTDOWN");return 0;
+ fprintf(stderr,"P2_ENGINE_QUEUE_IDLE_BEFORE_SHUTDOWN %u ENGINE_DEVICE_IDLE %u ENGINE_SUBMITS %u GIPA %u GDPA %u\n",engine_wait_idle.load(),engine_device_idle.load(),engine_submit_count.load(),instance_lookup_count.load(),device_lookup_count.load());if(!gles&&engine_submit_count.load()==0){fprintf(stderr,"P2_INSTRUMENTATION_INCOMPLETE no intercepted Vulkan engine submits\n");return 4;}FLCHECK(FlutterEngineShutdown(host.engine));if(host.aot)FLCHECK(FlutterEngineCollectAOTData(host.aot));fprintf(stderr,"P2_PRESENTS %u\n",host.presents.load());std::ofstream f(dir+"/present-"+id+".csv");f<<"present_ns,present_call_ns,acquire_wait_ns,lock_wait_ns,transition_ns,submit_ns,native_present_ns\n";for(size_t i=0;i<host.present_times.size();i++)f<<host.present_times[i]<<","<<host.present_call_ns[i]<<","<<host.acquire_wait_ns[i]<<","<<host.lock_wait_ns[i]<<","<<host.transition_ns[i]<<","<<host.submit_ns[i]<<","<<host.native_present_ns[i]<<"\n";f.close();fprintf(stderr,"P2_HOST_QUEUE_IDLE_DURING_PRESENT 0 ENGINE_QUEUE_IDLE %u ENGINE_SUBMITS %u\n",engine_wait_idle.load(),engine_submit_count.load());host.Destroy();puts("P2_CLEAN_SHUTDOWN");return 0;
 }

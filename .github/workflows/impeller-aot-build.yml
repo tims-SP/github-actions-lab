@@ -54,7 +54,7 @@ jobs:
           cd upstream/engine/src
           ./flutter/tools/gn --runtime-mode=release --enable-vulkan --no-rbe --no-goma --no-lto --no-build-embedder-examples 2>&1 | tee ../../../evidence/gn.log
           cp out/host_release/args.gn ../../../evidence/args.gn
-          ninja -C out/host_release -j 4 flutter/shell/platform/embedder:flutter_engine 2>&1 | tee ../../../evidence/build.log
+          /usr/bin/ninja -C out/host_release -j 4 flutter/shell/platform/embedder:flutter_engine 2>&1 | tee ../../../evidence/build.log
           df -h / | tee ../../../evidence/disk-after-build.txt
           test -s out/host_release/libflutter_engine.so
           test -s out/host_release/flutter_embedder.h
