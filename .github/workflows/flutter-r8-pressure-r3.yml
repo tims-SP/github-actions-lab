@@ -1,0 +1,54 @@
+name: Flutter GPU single-channel atlas pressure R3
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/flutter-r8-pressure-r3-20261213]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  gpu-upload:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: gpui-backend-pressure-r2
+          run-id: 49063925189
+          github-token: ${{ github.token }}
+          path: evidence
+      - name: Fetch verified stable Flutter
+        run: |
+          set -euxo pipefail
+          curl --fail --retry 3 -L https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json -o releases.json
+          python3 - <<'PY'
+          import json
+          d=json.load(open('releases.json'))
+          v=next(x for x in d['releases'] if x['version']=='3.50.3' and x['channel']=='stable' and x.get('dart_sdk_arch','x64')=='x64')
+          json.dump(v,open('evidence/flutter-release.json','w'));open('flutter-url','w').write(d['base_url']+'/'+v['archive']);open('flutter-sha','w').write(v['sha256'])
+          PY
+          curl --fail --retry 3 -L "$(cat flutter-url)" -o flutter.tar.xz
+          printf '%s  flutter.tar.xz\n' "$(cat flutter-sha)" | sha256sum --check
+          tar -xf flutter.tar.xz; rm flutter.tar.xz
+          export PUB_CACHE="$PWD/pub-cache"
+          flutter/bin/flutter --version | tee evidence/flutter-version.txt
+          flutter/bin/flutter precache --linux
+          flutter/bin/flutter create --platforms=linux --project-name gpu_upload_probe --no-pub probe
+          sed -i '/^dependencies:$/a\  flutter_gpu:\n    sdk: flutter' probe/pubspec.yaml
+          cp experiments/flutter-r8-pressure/gpu_pressure_test.dart probe/test/gpu_test.dart
+          (cd probe && ../flutter/bin/flutter pub get)
+          docker build -t flutter-gpu-runtime - <<'EOF'
+          FROM ubuntu:24.04
+          RUN apt-get update && apt-get install -y --no-install-recommends git curl unzip xz-utils ca-certificates libgtk-3-0t64 libgl1 libfontconfig1 fonts-dejavu-core libstdc++6 libnss3 libx11-6 libxext6 libvulkan1 mesa-vulkan-drivers vulkan-tools && rm -rf /var/lib/apt/lists/*
+          EOF
+      - name: Execute GPU texture test in isolated Impeller environment
+        run: |
+          set -euxo pipefail
+          docker run --rm --network none flutter-gpu-runtime vulkaninfo --summary 2>&1 | tee evidence/vulkan.txt
+          docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD:$PWD" -w "$PWD/probe" -e HOME=/tmp -e XDG_RUNTIME_DIR=/tmp -e PUB_CACHE="$PWD/pub-cache" -e GPUI_FIXTURE="$PWD/evidence" -e CI=true flutter-gpu-runtime "$PWD/flutter/bin/flutter" --no-version-check test --enable-impeller --enable-flutter-gpu --no-pub --reporter expanded test/gpu_test.dart 2>&1 | tee evidence/flutter-gpu.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: flutter-r8-pressure-r3
+          path: evidence/
