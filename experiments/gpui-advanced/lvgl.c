@@ -25,7 +25,7 @@ static void draw(lv_event_t*e){
  lv_layer_t*l=lv_event_get_layer(e);lv_draw_image_dsc_t d;lv_draw_image_dsc_init(&d);d.src=&image;d.opa=255;d.antialias=1;
  lv_area_t a={0,0,image_w-1,image_w-1};
  if(is("multiply")){rect(l,0,0,128,128,0xc86432);d.blend_mode=LV_BLEND_MODE_MULTIPLY;a=(lv_area_t){32,32,95,95};}
- if(is("mask")){d.bitmap_mask_src=&alpha;a=(lv_area_t){32,32,95,95};}
+ if(is("mask")){a=(lv_area_t){32,32,95,95};lv_layer_t *child=lv_draw_layer_create(l,LV_COLOR_FORMAT_ARGB8888,&a);assert(child);rect(child,32,32,64,64,0xffffff);d.src=child;d.bitmap_mask_src=&alpha;d.image_area=a;lv_draw_layer(l,&d,&a);return;}
  if(is("opacity"))d.opa=128;
  if(is("animation")){d.rotation=(int)lround(angle*1800/M_PI);if(d.rotation<0)d.rotation+=3600;d.scale_x=d.scale_y=(int)lround(scale*256);d.pivot=(lv_point_t){0,0};d.opa=(int)lround(opacity*255);int x=lround(tx),y=lround(ty);a=(lv_area_t){x,y,x+127,y+127};}
  lv_draw_image(l,&d,&a);
