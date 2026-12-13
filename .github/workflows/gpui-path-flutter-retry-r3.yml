@@ -1,0 +1,67 @@
+name: Flutter dynamic PathTile retry R3
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - codex/gpui-path-flutter-retry-r3-20261214
+    paths:
+      - '.github/workflows/gpui-path-flutter-retry-r3.yml'
+      - 'experiments/gpui-path-consumer/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  flutter:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: gpui-path-frames-r3
+          run-id: 49126960812
+          github-token: ${{ github.token }}
+          path: evidence
+      - name: Download pinned Flutter and assemble runtime shader
+        run: |
+          set -euxo pipefail
+          curl --fail --retry 3 -L https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json -o releases.json
+          python3 - <<'PY'
+          import json
+          d=json.load(open('releases.json'));v=next(x for x in d['releases'] if x['version']=='3.50.3' and x['channel']=='stable' and x.get('dart_sdk_arch','x64')=='x64')
+          json.dump(v,open('evidence/flutter-release.json','w'));open('flutter-url','w').write(d['base_url']+'/'+v['archive']);open('flutter-sha','w').write(v['sha256'])
+          PY
+          curl --fail --retry 3 -L "$(cat flutter-url)" -o flutter.tar.xz
+          printf '%s  flutter.tar.xz\n' "$(cat flutter-sha)"|sha256sum --check
+          tar -xf flutter.tar.xz;rm flutter.tar.xz
+          export PUB_CACHE="$PWD/pub-cache"
+          flutter/bin/flutter --version|tee evidence/flutter-version.txt
+          flutter/bin/flutter precache --linux
+          flutter/bin/flutter create --platforms=linux --project-name path_probe --no-pub probe
+          sed -i '/^dependencies:$/a\  flutter_gpu:\n    sdk: flutter' probe/pubspec.yaml
+          sed -i '/^flutter:$/a\  shaders:\n    - shaders/path.frag' probe/pubspec.yaml
+          mkdir -p probe/shaders
+          cp experiments/gpui-path-consumer/path.frag probe/shaders/path.frag
+          cp experiments/gpui-path-consumer/flutter_path_test.dart probe/test/path_test.dart
+          (cd probe && ../flutter/bin/flutter pub get)
+          docker build -t flutter-path-runtime - <<'EOF'
+          FROM ubuntu:24.04
+          RUN apt-get update && apt-get install -y --no-install-recommends git curl unzip xz-utils ca-certificates libgtk-3-0t64 libgl1 libfontconfig1 fonts-dejavu-core libstdc++6 libnss3 libx11-6 libxext6 libvulkan1 mesa-vulkan-drivers vulkan-tools && rm -rf /var/lib/apt/lists/*
+          EOF
+      - name: Execute actual Flutter GPU curve-data tile shader in isolated container
+        run: |
+          set -euxo pipefail
+          docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD:$PWD" -w "$PWD/probe" -e HOME=/tmp -e XDG_RUNTIME_DIR=/tmp -e PUB_CACHE="$PWD/pub-cache" -e GPUI_FIXTURE="$PWD/evidence" -e CI=true flutter-path-runtime "$PWD/flutter/bin/flutter" --no-version-check test --enable-impeller --enable-flutter-gpu --no-pub --reporter expanded test/path_test.dart 2>&1 | tee evidence/flutter-path.log
+          python3 - <<'PY'
+          import csv,statistics,json
+          rows=list(csv.DictReader(open('evidence/flutter-path.csv')))
+          for c in sorted(set(r['case'] for r in rows)):
+            a=[r for r in rows if r['case']==c];s={k:round(statistics.median(float(r[k]) for r in a),6) for k in ['prepare_input_ms','upload_ms','record_ms','raster_ms','upload_bytes']}
+            s['worst_iou']=min(float(r['iou']) for r in a);s['worst_mae']=max(float(r['mae']) for r in a)
+            print('FLUTTER_PATH_SUMMARY',c,json.dumps(s))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: flutter-path-retry-r3
+          path: evidence/
