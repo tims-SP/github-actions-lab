@@ -37,10 +37,14 @@ jobs:
           set -euxo pipefail
           export PATH="$PWD/depot_tools:$PATH" DEPOT_TOOLS_UPDATE=0
           cd upstream
-          cp engine/scripts/standard.gclient .gclient
-          cat >> .gclient <<'EOF'
-          solutions[0]["custom_vars"] = {"download_android_deps": False, "download_fuchsia_deps": False, "download_windows_deps": False, "download_emsdk": False, "use_rbe": False}
-          EOF
+          python3 - <<'PY'
+          import pathlib,ast
+          s=pathlib.Path('engine/scripts/standard.gclient').read_text()
+          assert s.count('"custom_deps": {},')==1
+          s=s.replace('"custom_deps": {},','"custom_deps": {},\n    "custom_vars": {"download_android_deps": False, "download_fuchsia_deps": False, "download_windows_deps": False, "download_emsdk": False, "use_rbe": False},')
+          ast.parse(s)
+          pathlib.Path('.gclient').write_text(s+'\n')
+          PY
           gclient sync -D --no-history --jobs=4 2>&1 | tee ../evidence/gclient.log
           df -h / | tee ../evidence/disk-after-sync.txt
       - name: Build upstream optimized Release raw Embedder with Vulkan support
