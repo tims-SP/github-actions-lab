@@ -1,0 +1,36 @@
+name: Probe AOT Flutter 3.50.3 GTK engine raw embedder exports
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - codex/gpui-advanced-r4-20261214
+    paths:
+      - '.github/workflows/impeller-aot-probe.yml'
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect exact official Linux release artifact without rebuilding
+        run: |
+          set -euxo pipefail
+          mkdir -p evidence release
+          curl -fL --retry 3 https://storage.googleapis.com/flutter_infra_release/flutter/c2f14115add05f48beb96e5b5fbd13086b6e8dd7/linux-x64-release/linux-x64-flutter-gtk.zip -o release.zip
+          sha256sum release.zip | tee evidence/release-sha.txt
+          unzip -l release.zip | tee evidence/release-files.txt
+          unzip -oq release.zip -d release
+          f=$(find release -name 'libflutter_linux_gtk.so' -print -quit)
+          test -n "$f"
+          file "$f" | tee evidence/file.txt
+          nm -D "$f" > evidence/dynsyms.txt
+          grep -E 'FlutterEngine(Run|Initialize|GetProcAddresses|CreateAOTData|SendWindowMetricsEvent|RunsAOTCompiledDartCode)' evidence/dynsyms.txt > evidence/embedder-exports.txt || true
+          cat evidence/embedder-exports.txt
+          strings "$f" | grep -m 10 -E 'Using the Impeller rendering backend \(Vulkan|This Flutter Engine does not support Vulkan|VulkanSDF' | tee evidence/vulkan-strings.txt || true
+          if grep -q FlutterEngineRun evidence/embedder-exports.txt; then echo 'AOT_EMBEDDER_EXPORT_EXISTS'; else echo 'AOT_EMBEDDER_RAW_EXPORT_ABSENT'; fi
+          if grep -q 'Using the Impeller rendering backend (Vulkan' evidence/vulkan-strings.txt; then echo 'AOT_VULKAN_IMPLEMENTATION_PRESENT'; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: impeller-aot-probe
+          path: evidence
