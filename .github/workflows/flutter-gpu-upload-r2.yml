@@ -46,7 +46,7 @@ jobs:
         run: |
           set -euxo pipefail
           docker run --rm --network none flutter-gpu-runtime vulkaninfo --summary 2>&1 | tee evidence/vulkan.txt
-          docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD:$PWD" -w "$PWD/probe" -e HOME=/tmp -e XDG_RUNTIME_DIR=/tmp -e PUB_CACHE="$PWD/pub-cache" -e GPUI_FIXTURE="$PWD/evidence" -e CI=true flutter-gpu-runtime "$PWD/flutter/bin/flutter" --no-version-check test --enable-impeller --no-pub --reporter expanded test/gpu_test.dart 2>&1 | tee evidence/flutter-gpu.log
+          docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD:$PWD" -w "$PWD/probe" -e HOME=/tmp -e XDG_RUNTIME_DIR=/tmp -e PUB_CACHE="$PWD/pub-cache" -e GPUI_FIXTURE="$PWD/evidence" -e CI=true flutter-gpu-runtime "$PWD/flutter/bin/flutter" --no-version-check test --enable-impeller --enable-flutter-gpu --no-pub --reporter expanded test/gpu_test.dart 2>&1 | tee evidence/flutter-gpu.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
