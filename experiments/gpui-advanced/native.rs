@@ -1,5 +1,5 @@
 use gpui::*;
-use gpui_wgpu::{WgpuHeadlessRenderer,CosmicTextSystem};
+use gpui_wgpu::WgpuHeadlessRenderer;
 use std::{sync::Arc,fs,io::{Write,BufWriter},path::PathBuf,time::Instant,borrow::Cow};
 const W:i32=128; const H:i32=128;
 fn b(x:f32,y:f32,w:f32,h:f32)->Bounds<ScaledPixels>{Bounds{origin:point(ScaledPixels(x),ScaledPixels(y)),size:size(ScaledPixels(w),ScaledPixels(h))}}
@@ -11,9 +11,7 @@ fn rss()->u64{fs::read_to_string("/proc/self/status").unwrap_or_default().lines(
 fn ms(t:Instant)->f64{t.elapsed().as_secs_f64()*1000.}
 fn main()->Result<()>{
 let dir=PathBuf::from(std::env::args().nth(1).unwrap());let mut r=WgpuHeadlessRenderer::new()?;println!("ADAPTER {}",r.lab_adapter());
-let text=CosmicTextSystem::new_without_system_fonts("DejaVu Sans");text.add_fonts(vec![Cow::Owned(fs::read("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")?)])?;
-let fid=text.font_id(&font("DejaVu Sans"))?;let line=text.layout_line("A",px(24.),&[FontRun{len:1,font_id:fid}]);
-let params=RenderGlyphParams{font_id:line.runs[0].font_id,glyph_id:line.runs[0].glyphs[0].id,font_size:px(24.),subpixel_variant:point(0,0),scale_factor:1.,is_emoji:true,subpixel_rendering:false,dilation:0};
+let params=RenderImageParams{image_id:ImageId(1),frame_index:0};
 let atlas=r.sprite_atlas();let mask=fs::read(dir.join("mask.a8"))?;let rgba:Vec<u8>=mask.iter().flat_map(|&a|[255u8,255,255,a]).collect();let tile=atlas.get_or_insert_with(params.into(),&mut ||Ok(Some((size(DevicePixels(64),DevicePixels(64)),Cow::Owned(rgba.clone())))))?.unwrap();
 let mut csv=BufWriter::new(fs::File::create(dir.join("native.csv"))?);writeln!(csv,"case,frame,record_ms,render_ms,readback_ms,rss_kib,targets_created,targets_reused,pool_bytes,blur_passes,backdrop_captures,scene_child_builds")?;
 let mut images=BufWriter::new(fs::File::create(dir.join("native.rgba"))?);
