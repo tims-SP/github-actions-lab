@@ -37,8 +37,15 @@ void main(){test('Direct GPUI dynamic PathTile GPU shader — no vector reconstr
   clock.reset();final recorder=ui.PictureRecorder(),canvas=ui.Canvas(recorder);canvas.drawRect(const ui.Rect.fromLTWH(0,0,128,128),black);
   final shaders=<ui.FragmentShader>[];
   for(final record in tiles){
-   final t=(record as List).map((v)=>(v as num).toDouble()).toList();
-   final left=math.max(clip[0],t[3]),top=math.max(clip[1],t[4]),right=math.min(clip[2],t[5]),bottom=math.min(clip[3],t[6]);if(left>=right||top>=bottom)continue;
+   // GPUI represents interior tiles with zero curves and infinite curve bounds.
+   // serde_json serializes non-finite bounds as null; these are full-fill tiles,
+   // not missing input. Match the native solid-white fast path before casting.
+   final raw=record as List;
+   final left=math.max(clip[0],(raw[3] as num).toDouble()),top=math.max(clip[1],(raw[4] as num).toDouble()),right=math.min(clip[2],(raw[5] as num).toDouble()),bottom=math.min(clip[3],(raw[6] as num).toDouble());if(left>=right||top>=bottom)continue;
+   if(raw[1]==0 && raw.sublist(9,13).every((v)=>v==null)){
+    canvas.drawRect(ui.Rect.fromLTRB(left,top,right,bottom),ui.Paint()..color=const ui.Color(0xFFFFFFFF));continue;
+   }
+   final t=raw.map((v)=>(v as num).toDouble()).toList();
    final s=program.fragmentShader();
    final v=[width.toDouble(),height.toDouble(),t[7],t[8],t[9],t[10],t[11],t[12],t[0],t[1],t[2],frame['even']==true?1.0:0.0];
    for(int j=0;j<v.length;j++)s.setFloat(j,v[j]);s.setImageSampler(0,atlas);shaders.add(s);
