@@ -1,4 +1,4 @@
-name: Flutter GPU custom RenderPass and Vulkan Embedder combined A benchmark
+name: Flutter GPU A+B bounded consumer-fenced textures
 on:
   workflow_dispatch:
   push:
@@ -32,14 +32,8 @@ jobs:
           curl -fL --retry 3 https://storage.googleapis.com/flutter_infra_release/flutter/c2f14115add05f48beb96e5b5fbd13086b6e8dd7/linux-x64/linux-x64-embedder.zip -o embedder.zip
           echo 'b1f0db6b26b323c03f906cccafd322364b77dd0d12dff1f511205ced0bff5953  embedder.zip' | sha256sum --check
           unzip -oq embedder.zip -d embedder
-          python3 - <<'PY'
-          from pathlib import Path
-          s=Path('experiments/impeller-paired-p2/host.cpp').read_text()
-          assert s.count('"--disable-vm-service"')==1
-          s=s.replace('"--disable-vm-service",nullptr','"--disable-vm-service","--enable-flutter-gpu",nullptr').replace('args.command_line_argc=4;','args.command_line_argc=5;')
-          Path('gpu-host.cpp').write_text(s)
-          PY
-          g++ -std=c++20 -O2 -pthread gpu-host.cpp -Iembedder -Lembedder -lflutter_engine -lvulkan -lEGL -lGLESv2 -lX11 -ldl -Wl,-rpath,'$ORIGIN/embedder' -o gpu-host
+          cp experiments/flutter-gpu-a/host-bounded.cpp gpu-host.cpp
+          g++ -std=c++20 -O2 -pthread -Wl,--export-dynamic gpu-host.cpp -Iembedder -Lembedder -lflutter_engine -lvulkan -lEGL -lGLESv2 -lX11 -ldl -Wl,-rpath,'$ORIGIN/embedder' -o gpu-host
           gcc -O3 experiments/flutter-direct-r5/verify.c -o verify-window -lX11 -lm
           ./gpu-host --mode | tee evidence/engine-mode.txt
           if grep -qx AOT evidence/engine-mode.txt; then echo release > evidence/build-mode.txt; else echo debug > evidence/build-mode.txt; fi
@@ -131,10 +125,15 @@ jobs:
             grep "P2_PRESENTS 210" "$log"
             if test "$api" = vulkan;then grep -E "Using the Impeller rendering backend \(VulkanSDF\)" "$log";else grep -E "Using the Impeller rendering backend \(OpenGLESSDF\)" "$log";fi
             if grep -Ei "Validation Error|VUID-[A-Za-z]|VK_FAIL|EGL_FAIL|ENGINE_FAIL|GPU completion gate failed" "$log";then return 3;fi
+            if [[ "$variant" == gpu_* ]];then
+              peak=$(grep -o "\"peak_rss\":[0-9]*" "$json" | cut -d: -f2)
+              if (( peak >= 805306368 )); then echo "GPU resource gate failed peak_rss=$peak"; return 4;fi
+            fi
           }
           for api in gles vulkan;do
             if test "$api" = vulkan;then export VK_INSTANCE_LAYERS=VK_LAYER_KHRONOS_validation;fi
             for variant in gpu_instance gpu_batch gpu_reuse gpu_live;do run_case "$api" "$variant" 800 480 64 smoke;done
+            run_case "$api" gpu_reuse 1920 1080 4096 smoke
             unset VK_INSTANCE_LAYERS
           done
           for dim in "800 480" "1280 720" "1920 1080";do

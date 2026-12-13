@@ -12,9 +12,13 @@ def row(api,mode,w,h,n,group):
   assert x['gpu_draw_calls_total']==210*(2 if mode=='gpu_reuse' else 1) and len(x['gpu_complete_us'])==180
   if mode=='gpu_instance':assert x['cpu_expanded_geometry_bytes']==0 and x['geometry_upload_bytes']==n*32+44 and x['live_uniform_upload_bytes_measured']==0
   if mode=='gpu_batch':assert x['geometry_upload_bytes']==n*144
-  if mode=='gpu_reuse':assert x['gpu_texture_aliases']==210
+  assert x['gpu_backing_textures_max']==4 and x['gpu_reuse_backing_textures_max']==(4 if mode=='gpu_reuse' else 0)
+  assert x['gpu_consumer_completed_serial']==210 and x['gpu_max_inflight']<=4
+  assert x['gpu_texture_budget_bytes']==w*h*4*(8 if mode=='gpu_reuse' else 4)
+  assert x['peak_rss']<768*2**20, ('unbounded RSS',x['peak_rss'],api,mode,w,h,n)
+  if mode=='gpu_reuse':assert x['gpu_texture_aliases']==4
   if mode=='gpu_live':assert x['live_uniform_upload_bytes_measured']==180*16
- a=a[30:];ps=[int(z['present_ns']) for z in a];interval=[(b-a)/1e6 for a,b in zip(ps,ps[1:])];fps=(len(ps)-1)*1e9/(ps[-1]-ps[0]);r={k:x[k] for k in ['geometry_upload_bytes','precomputed_animation_upload_bytes','cpu_expanded_geometry_bytes','live_uniform_upload_bytes_measured','gpu_backing_textures_max','gpu_reuse_backing_textures_max','gpu_texture_aliases','canvas_geometry_draw_calls_total','gpu_draw_calls_total','gpu_command_buffers_total']}
+ a=a[30:];ps=[int(z['present_ns']) for z in a];interval=[(b-a)/1e6 for a,b in zip(ps,ps[1:])];fps=(len(ps)-1)*1e9/(ps[-1]-ps[0]);r={k:x[k] for k in ['geometry_upload_bytes','precomputed_animation_upload_bytes','cpu_expanded_geometry_bytes','live_uniform_upload_bytes_measured','gpu_backing_textures_max','gpu_reuse_backing_textures_max','gpu_texture_aliases','gpu_texture_budget_bytes','gpu_backpressure_callbacks','gpu_consumer_completed_serial','gpu_max_inflight','canvas_geometry_draw_calls_total','gpu_draw_calls_total','gpu_command_buffers_total']}
  r.update(api=api,variant=mode,resolution=f'{w}x{h}',n=n,group=group,fps=fps,p99_present_interval_ms=q(interval,.99),record_p50_ms=statistics.median(x['record_us'])/1000,record_p99_ms=q(x['record_us'],.99)/1000,raster_p50_ms=statistics.median(z['raster_us'] for z in t)/1000,raster_p99_ms=q([z['raster_us'] for z in t],.99)/1000,total_span_p99_ms=q([z['total_us'] for z in t],.99)/1000,peak_mib=x['peak_rss']/2**20,gpu_encode_p50_ms=statistics.median(x['gpu_encode_ms']) if x['gpu_encode_ms'] else None,gpu_completion_p99_ms=q(x['gpu_complete_us'],.99)/1000 if x['gpu_complete_us'] else None,estimated_60hz_deficit_pct=max(0,100*(1-fps/60)))
  result.append(r);print('A_RESULT',json.dumps(r))
 for api in ('gles','vulkan'):
