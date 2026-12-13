@@ -2,7 +2,11 @@ name: Flutter GPU single-channel atlas pressure R3
 on:
   workflow_dispatch:
   push:
-    branches: [codex/flutter-r8-pressure-r3-20261213]
+    branches:
+      - codex/flutter-r8-pressure-r3-20261213
+    paths:
+      - '.github/workflows/flutter-r8-pressure-r3.yml'
+      - 'experiments/flutter-r8-pressure/**'
 permissions:
   contents: read
   actions: read
