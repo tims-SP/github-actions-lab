@@ -37,7 +37,7 @@ void correction(vec2 p,float step,vec2 center,inout vec2 w){
 }
 void main(){
  vec2 center=floor(FlutterFragCoord().xy)+vec2(0.5);
- if(any(lessThan(center,uCurveBox.xy))||any(greaterThan(center,uCurveBox.zw))){fragColor=vec4(1.0);return;}
+ if(any(lessThan(center,uCurveBox.xy))||any(greaterThan(center,uCurveBox.zw))){fragColor=vec4(1.0);}else{
  vec2 w=vec2(uBackdrop),weight=vec2(0.0);
  for(int i=0;i<4096;i++){
   if(float(i)>=uCurveCount)break;
@@ -52,4 +52,5 @@ void main(){
  float cov=max(abs(dot(w,weight))/max(weight.x+weight.y,1.0/65536.0),min(abs(w.x),abs(w.y)));
  cov=uEvenOdd>0.5?1.0-abs(1.0-fract(cov*0.5)*2.0):sat(cov);
  fragColor=vec4(cov);
+ }
 }
