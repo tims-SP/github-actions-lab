@@ -20,11 +20,12 @@ jobs:
           unzip -qo sm/shell.zip -d sm
           chmod +x sm/js
           sm/js --version | tee results/version.txt
+          ldd sm/js | tee results/ldd.txt
           lscpu > results/cpu.txt
       - name: Measure native tiers without network
         run: |
           docker pull ubuntu:24.04
-          docker run --name warmup-deps ubuntu:24.04 bash -c 'apt-get update && apt-get install -y python3 libstdc++6 libgcc-s1 libatomic1'
+          docker run --name warmup-deps -e DEBIAN_FRONTEND=noninteractive ubuntu:24.04 bash -c 'apt-get update && apt-get install -y python3 libstdc++6 libgcc-s1 libatomic1 libnspr4 libnss3'
           docker commit warmup-deps warmup-local
           docker run --rm --network none -v "$PWD:/work" -w /work warmup-local python3 experiments/spidermonkey-warmup/run.py sm/js native results
       - uses: actions/upload-artifact@v4
