@@ -1,0 +1,151 @@
+name: GPUI Flutter LVGL advanced graphics R4
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - codex/gpui-advanced-r4-20261214
+    paths:
+      - '.github/workflows/gpui-advanced-r4.yml'
+      - 'experiments/gpui-advanced/**'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate shared immutable scene input
+        run: |
+          mkdir -p evidence
+          python3 experiments/gpui-advanced/fixture.py generate evidence
+      - uses: actions/cache/restore@v4
+        id: cargo-cache
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            fixture/target
+          key: r4-advanced-610ea4-linux-1.98.1-v1
+          restore-keys: |
+            r3-path-gpui-release-610ea4-linux-1.98.1-v1
+      - name: Acquire actual pinned GPUI and build with readback instrumentation
+        continue-on-error: true
+        run: |
+          set -euxo pipefail
+          mkdir -p evidence fixture/src
+          lscpu > evidence/cpu.txt
+          sudo apt-get update
+          sudo apt-get install -y pkg-config clang libssl-dev libfontconfig1-dev libfreetype6-dev
+          git init zed;git -C zed remote add origin https://github.com/zed-industries/zed.git;git -C zed fetch --depth=1 origin 610ea4b8de1c6e887f03563f067278002f41256e;git -C zed checkout --detach FETCH_HEAD
+          git -C zed rev-parse HEAD | tee evidence/zed-pin.txt
+          python3 experiments/gpui-advanced/patch_zed_compositor.py zed
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('zed/crates/gpui_wgpu/src/wgpu_renderer.rs');s=p.read_text();needle='impl WgpuHeadlessRenderer {'
+          assert s.count(needle)==1
+          extra='''
+              pub fn lab_wait(&mut self) -> anyhow::Result<()> {
+                  self.context.device.poll(wgpu::PollType::Wait {submission_index: None, timeout: Some(std::time::Duration::from_secs(30))})?;
+                  self.check_gpu_errors()
+              }
+              pub fn lab_adapter(&self) -> String { format!("{:?}", self.context.adapter.get_info()) }
+              pub fn lab_read_image(&mut self) -> anyhow::Result<image::RgbaImage> { self.read_image() }
+          '''
+          p.write_text(s.replace(needle,needle+extra))
+          PY
+          git -C zed diff > evidence/lab-telemetry.patch
+          rustup toolchain install 1.98.1 --profile minimal
+          cp experiments/gpui-advanced/native.rs fixture/src/main.rs
+          cat > fixture/Cargo.toml <<'EOF'
+          [package]
+          name="gpui-advanced-lab"
+          version="0.1.0"
+          edition="2024"
+          [dependencies]
+          gpui={path="../zed/crates/gpui",default-features=false}
+          gpui_wgpu={path="../zed/crates/gpui_wgpu",default-features=false,features=["bench-support"]}
+          serde_json="1"
+          [profile.release]
+          opt-level=3
+          debug=0
+          EOF
+          (cd fixture && CARGO_NET_GIT_FETCH_WITH_CLI=true cargo +1.98.1 build --release -j 4 2>&1 | tee ../evidence/build.log)
+          cp fixture/Cargo.lock evidence/Cargo.lock
+      - uses: actions/cache/save@v4
+        if: steps.cargo-cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            fixture/target
+          key: r4-advanced-610ea4-linux-1.98.1-v1
+      - name: Native patched GPUI WGPU render and readback
+        continue-on-error: true
+        run: |
+          set -euxo pipefail
+          docker build -t gpui-advanced-runtime - <<'EOF'
+          FROM ubuntu:24.04
+          RUN apt-get update && apt-get install -y --no-install-recommends libvulkan1 mesa-vulkan-drivers libfontconfig1 libfreetype6 libssl3t64 fonts-dejavu-core && rm -rf /var/lib/apt/lists/*
+          EOF
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e XDG_RUNTIME_DIR=/tmp -v "$PWD/fixture/target/release/gpui-advanced-lab:/fixture:ro" -v "$PWD/evidence:/out" gpui-advanced-runtime /fixture /out | tee evidence/native.log
+      - name: Compile optimized LVGL and test dynamic masks
+        continue-on-error: true
+        run: |
+          set -euxo pipefail
+          git clone --depth 1 --branch v9.4.0 https://github.com/lvgl/lvgl.git lvgl
+          cp lvgl/lv_conf_template.h lv_conf.h;sed -i '0,/#if 0/s//#if 1/' lv_conf.h
+          sed -i 's/(64 \* 1024U)/(16 * 1024 * 1024U)/' lv_conf.h
+          cat > CMakeLists.txt <<'EOF'
+          cmake_minimum_required(VERSION 3.20)
+          project(gpui_lvgl_path C CXX)
+          set(LV_BUILD_CONF_PATH "lv_conf.h" CACHE PATH "" FORCE)
+          set(CONFIG_LV_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+          set(CONFIG_LV_BUILD_DEMOS OFF CACHE BOOL "" FORCE)
+          set(CONFIG_LV_USE_THORVG_INTERNAL OFF CACHE BOOL "" FORCE)
+          add_subdirectory(lvgl)
+          add_executable(lvgl-path experiments/gpui-advanced/lvgl.c)
+          target_compile_options(lvgl-path PRIVATE -UNDEBUG)
+          target_link_options(lvgl-path PRIVATE -Wl,--wrap=lv_image_decoder_open)
+          target_link_libraries(lvgl-path PRIVATE lvgl::lvgl m)
+          EOF
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release;cmake --build build --target lvgl-path -j 4 2>&1 | tee evidence/lvgl-build.log
+          docker pull ubuntu:24.04
+          docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD/build/lvgl-path:/consumer:ro" -v "$PWD/evidence:/out" ubuntu:24.04 /consumer /out | tee evidence/lvgl-path.log
+      - name: Download pinned Flutter and assemble runtime shader
+        continue-on-error: true
+        run: |
+          set -euxo pipefail
+          curl --fail --retry 3 -L https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json -o releases.json
+          python3 - <<'PY'
+          import json
+          d=json.load(open('releases.json'));v=next(x for x in d['releases'] if x['version']=='3.50.3' and x['channel']=='stable' and x.get('dart_sdk_arch','x64')=='x64')
+          json.dump(v,open('evidence/flutter-release.json','w'));open('flutter-url','w').write(d['base_url']+'/'+v['archive']);open('flutter-sha','w').write(v['sha256'])
+          PY
+          curl --fail --retry 3 -L "$(cat flutter-url)" -o flutter.tar.xz
+          printf '%s  flutter.tar.xz\n' "$(cat flutter-sha)"|sha256sum --check
+          tar -xf flutter.tar.xz;rm flutter.tar.xz
+          export PUB_CACHE="$PWD/pub-cache"
+          flutter/bin/flutter --version|tee evidence/flutter-version.txt
+          flutter/bin/flutter precache --linux
+          flutter/bin/flutter create --platforms=linux --project-name path_probe --no-pub probe
+          rm -f probe/test/widget_test.dart
+          cp experiments/gpui-advanced/flutter_test.dart probe/test/path_test.dart
+          (cd probe && ../flutter/bin/flutter pub get)
+          docker build -t flutter-path-runtime - <<'EOF'
+          FROM ubuntu:24.04
+          RUN apt-get update && apt-get install -y --no-install-recommends git curl unzip xz-utils ca-certificates libgtk-3-0t64 libgl1 libfontconfig1 fonts-dejavu-core libstdc++6 libnss3 libx11-6 libxext6 libvulkan1 mesa-vulkan-drivers vulkan-tools && rm -rf /var/lib/apt/lists/*
+          EOF
+      - name: Execute actual Flutter GPU curve-data tile shader in isolated container
+        continue-on-error: true
+        run: |
+          set -euxo pipefail
+          docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD:$PWD" -w "$PWD/probe" -e HOME=/tmp -e XDG_RUNTIME_DIR=/tmp -e PUB_CACHE="$PWD/pub-cache" -e GPUI_FIXTURE="$PWD/evidence" -e CI=true flutter-path-runtime "$PWD/flutter/bin/flutter" --no-version-check test --enable-impeller --enable-flutter-gpu --no-pub --reporter expanded test/path_test.dart 2>&1 | tee evidence/flutter-path.log
+      - name: Cross-backend all-frame result analysis
+        if: always()
+        run: python3 experiments/gpui-advanced/fixture.py validate evidence | tee evidence/summary.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: advanced-r4
+          path: evidence/
