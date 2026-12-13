@@ -1,0 +1,59 @@
+name: SpiderMonkey directed warmup
+on:
+  push:
+    branches: [bench/spidermonkey-directed-warmup]
+    paths: ['experiments/spidermonkey-warmup/**', '.github/workflows/spidermonkey-directed-warmup.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch pinned Mozilla shell
+        run: |
+          mkdir -p sm results
+          curl -fL --retry 3 https://releases.mozilla.org/pub/firefox/releases/162.0/jsshell/jsshell-linux-x86_64.zip -o sm/shell.zip
+          sha256sum sm/shell.zip > results/shell.sha256
+          unzip -qo sm/shell.zip -d sm
+          chmod +x sm/js
+          sm/js --version | tee results/version.txt
+          lscpu > results/cpu.txt
+      - name: Measure native tiers without network
+        run: |
+          docker pull ubuntu:24.04
+          docker run --name warmup-deps ubuntu:24.04 bash -c 'apt-get update && apt-get install -y python3 libstdc++6 libgcc-s1 libatomic1'
+          docker commit warmup-deps warmup-local
+          docker run --rm --network none -v "$PWD:/work" -w /work warmup-local python3 experiments/spidermonkey-warmup/run.py sm/js native results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-warmup
+          path: results
+  pbl-nojit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build native PBL without JIT
+        run: |
+          set -euxo pipefail
+          mkdir -p results src obj
+          sudo apt-get update
+          sudo apt-get install -y clang lld llvm pkg-config python3-dev python3-venv libicu-dev zlib1g-dev libffi-dev autoconf2.13 m4
+          curl -fL --retry 3 https://releases.mozilla.org/pub/firefox/releases/162.0/source/firefox-162.0.source.tar.xz -o source.tar.xz
+          sha256sum source.tar.xz > results/source.sha256
+          tar -xJf source.tar.xz --strip-components=1 -C src
+          cd obj
+          ../src/js/src/configure --disable-jit --enable-portable-baseline-interp --disable-debug --enable-optimize --without-intl-api --disable-tests 2>&1 | tee ../results/configure.log
+          make -j2 2>&1 | tee ../results/build.log
+          dist/bin/js --version | tee ../results/version.txt
+      - name: Measure PBL
+        run: python3 experiments/spidermonkey-warmup/run.py obj/dist/bin/js pbl results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pbl-nojit-warmup
+          path: results
