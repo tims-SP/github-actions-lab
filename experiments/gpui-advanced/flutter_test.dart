@@ -47,7 +47,7 @@ default:throw StateError(name);
 if(name=='animation'){dynamicPicture=render();}else{cached??=render();}
 }
 final record=ms(t);t.reset();final image=scene!=null?await scene.toImage(w,h):await (dynamicPicture??cached!).toImage(w,h);final render=ms(t);t.reset();final pixels=(await image.toByteData(format:ui.ImageByteFormat.rawRgba))!;final read=ms(t);out.add(pixels.buffer.asUint8List(pixels.offsetInBytes,pixels.lengthInBytes));
-if(f>=8)csv.writeln('$name,$f,$record,$render,$read,DART_RSS,$builds');
+csv.writeln('$name,$f,$record,$render,$read,${ProcessInfo.currentRss~/1024},$builds');
 image.dispose();scene?.dispose();dynamicPicture?.dispose();
 if(f==47)print('FLUTTER_ADVANCED $name rssKiB='+ (ProcessInfo.currentRss~/1024).toString());
 }cached?.dispose();child.dispose();base.dispose();mask.dispose();await csv.close();await out.close();

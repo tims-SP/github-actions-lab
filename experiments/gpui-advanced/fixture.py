@@ -42,7 +42,7 @@ for engine in ['native','flutter','lvgl']:
         if c=='animation' and len(set(imgs))<30:ok=0
         if ok!=48:failed.append(f'{engine}:{c}:{ok}/48')
         t=[float(x['record_ms'])+float(x['render_ms']) for x in a]
-        res={'pixel_pass':ok,'p50_ms':round(statistics.median(t),5),'p95_ms':round(quant(t,.95),5),'rss_kib':max(int(x['rss_kib']) for x in a),'readback_p50_ms':round(statistics.median(float(x['readback_ms']) for x in a),5),'unique_frames':len(set(imgs))}
+        res={'pixel_pass':ok,'p50_ms':round(statistics.median(t),5),'p95_ms':round(quant(t,.95),5),'rss_kib':max(int(x['rss_kib']) for x in a),'readback_p50_ms':round(statistics.median(float(x['readback_ms']) for x in a),5),'unique_frames':len(set(imgs)), 'serial_capture_fps':round(1000*len(a)/sum(float(x['record_ms'])+float(x['render_ms'])+float(x['readback_ms']) for x in a),1)}
         if ref and len(ref)==len(images):
             mae=[]; mx=[]
             for f in range(48):

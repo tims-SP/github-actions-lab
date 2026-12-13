@@ -143,7 +143,9 @@ jobs:
           docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD:$PWD" -w "$PWD/probe" -e HOME=/tmp -e XDG_RUNTIME_DIR=/tmp -e PUB_CACHE="$PWD/pub-cache" -e GPUI_FIXTURE="$PWD/evidence" -e CI=true flutter-path-runtime "$PWD/flutter/bin/flutter" --no-version-check test --enable-impeller --enable-flutter-gpu --no-pub --reporter expanded test/path_test.dart 2>&1 | tee evidence/flutter-path.log
       - name: Cross-backend all-frame result analysis
         if: always()
-        run: python3 experiments/gpui-advanced/fixture.py validate evidence | tee evidence/summary.log
+        run: |
+          set -o pipefail
+          python3 experiments/gpui-advanced/fixture.py validate evidence | tee evidence/summary.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -38,14 +38,14 @@ match name{
 "backdrop_blur"=>{s.insert_primitive(quad(0,0.,0.,64.,128.,red()));s.insert_primitive(quad(1,64.,0.,64.,128.,blue()));l.bounds=b(40.,32.,48.,64.);l.transformed_bounds=l.bounds;l.backdrop_blur_radius=ScaledPixels(10.);},
 "clip"=>{l.corner_radii=corners(20.);},
 "mask"=>{s.insert_primitive(MonochromeSprite{order:0,animation:SpriteAnimationId::NONE,tile:tile.clone(),bounds:b(32.,32.,64.,64.),content_mask:ContentMask{bounds:b(0.,0.,128.,128.)},color:white(),transformation:TransformationMatrix::unit()});},
-"animation"=>{l.opacity=opacity;l.corner_radii=corners(12.);l.transform=TransformationMatrix::unit().translate(point(ScaledPixels(tx),ScaledPixels(ty))).rotate(Radians(angle)).scale(size(scale,scale));let z=l.transform.transform_bounds_pixels(Bounds{origin:point(px(16.),px(16.)),size:size(px(80.),px(80.))});l.transformed_bounds=b(z.origin.x.0,z.origin.y.0,z.size.width.0,z.size.height.0);},
+"animation"=>{l.opacity=opacity;l.corner_radii=corners(12.);l.transform=TransformationMatrix::unit().translate(point(ScaledPixels(tx),ScaledPixels(ty))).rotate(Radians(angle)).scale(size(scale,scale));let z=l.transform.transform_bounds_pixels(Bounds{origin:point(px(16.),px(16.)),size:size(px(80.),px(80.))});l.transformed_bounds=b(f32::from(z.origin.x),f32::from(z.origin.y),f32::from(z.size.width),f32::from(z.size.height));},
 _=>panic!("unknown case")
 }
 if name!="mask"{s.insert_primitive(l);}s.finish();static_scene=Some(s);static_scene.as_ref().unwrap()
 };let record=ms(t);let before=r.compositor_stats();
 let t=Instant::now();r.render_scene(scene,size(DevicePixels(W),DevicePixels(H)))?;r.lab_wait()?;let render=ms(t);
 let after=r.compositor_stats();let t=Instant::now();let image=r.lab_read_image()?;let read=ms(t);images.write_all(image.as_raw())?;
-if f>=8{writeln!(csv,"{name},{f},{record:.6},{render:.6},{read:.6},{},{},{},{},{},{},{builds}",rss(),after.targets_created-before.targets_created,after.targets_reused-before.targets_reused,after.active_pool_bytes,after.blur_passes_executed-before.blur_passes_executed,after.backdrop_captures_executed-before.backdrop_captures_executed)?;}
+{writeln!(csv,"{name},{f},{record:.6},{render:.6},{read:.6},{},{},{},{},{},{},{builds}",rss(),after.targets_created-before.targets_created,after.targets_reused-before.targets_reused,after.active_pool_bytes,after.blur_passes_executed-before.blur_passes_executed,after.backdrop_captures_executed-before.backdrop_captures_executed)?;}
 if f==47{println!("NATIVE {} pool={} captures={} passes={}",name,after.active_pool_bytes,after.backdrop_captures_executed,after.blur_passes_executed);}
 }Ok(())
 }
