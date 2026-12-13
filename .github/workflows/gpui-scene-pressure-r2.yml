@@ -1,0 +1,123 @@
+name: GPUI backend pressure comparison R2
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/gpui-scene-pressure-r2-20261213]
+    paths:
+      - '.github/workflows/gpui-scene-pressure-r2.yml'
+      - 'experiments/gpui-scene-pressure/**'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Acquire pinned GPUI and compile native headless renderer
+        run: |
+          set -euxo pipefail
+          mkdir -p evidence fixture/src
+          lscpu > evidence/cpu.txt
+          free -h > evidence/memory.txt
+          sudo apt-get update
+          sudo apt-get install -y pkg-config clang libssl-dev libfontconfig1-dev libfreetype6-dev
+          git init zed
+          git -C zed remote add origin https://github.com/zed-industries/zed.git
+          git -C zed fetch --depth=1 origin 610ea4b8de1c6e887f03563f067278002f41256e
+          git -C zed checkout --detach FETCH_HEAD
+          git -C zed rev-parse HEAD | tee evidence/zed-pin.txt
+          python3 experiments/gpui-scene-pressure/patch_telemetry.py zed
+          git -C zed diff --stat | tee evidence/telemetry-diff.txt
+          git -C zed diff > evidence/telemetry.patch
+          rustup toolchain install 1.98.1 --profile minimal
+          cp experiments/gpui-scene-pressure/native_bench.rs fixture/src/main.rs
+          cat > fixture/Cargo.toml <<'EOF'
+          [package]
+          name = "gpui-pressure"
+          version = "0.1.0"
+          edition = "2024"
+          [dependencies]
+          gpui = { path = "../zed/crates/gpui", default-features = false }
+          gpui_wgpu = { path = "../zed/crates/gpui_wgpu", default-features = false, features = ["bench-support"] }
+          taffy = { version = "=0.15.0", features = ["std","taffy_tree","flexbox","grid","block_layout","float_layout","content_size"] }
+          [profile.release]
+          opt-level = 3
+          debug = 0
+          EOF
+          cd fixture
+          CARGO_NET_GIT_FETCH_WITH_CLI=true cargo +1.98.1 build --release -j 4 2>&1 | tee ../evidence/native-build.log
+          cp Cargo.lock ../evidence/Cargo.lock
+      - name: Download LVGL and compile optimized consumer
+        run: |
+          set -euxo pipefail
+          git clone --depth 1 --branch v9.4.0 https://github.com/lvgl/lvgl.git lvgl
+          git -C lvgl rev-parse HEAD | tee evidence/lvgl-pin.txt
+          cp lvgl/lv_conf_template.h lv_conf.h
+          sed -i '0,/#if 0/s//#if 1/' lv_conf.h
+          sed -i 's/(64 \* 1024U)/(16 * 1024 * 1024U)/' lv_conf.h
+          cat > CMakeLists.txt <<'EOF'
+          cmake_minimum_required(VERSION 3.20)
+          project(gpui_lvgl_pressure C CXX)
+          set(LV_BUILD_CONF_PATH "lv_conf.h" CACHE PATH "" FORCE)
+          set(CONFIG_LV_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+          set(CONFIG_LV_BUILD_DEMOS OFF CACHE BOOL "" FORCE)
+          set(CONFIG_LV_USE_THORVG_INTERNAL OFF CACHE BOOL "" FORCE)
+          add_subdirectory(lvgl)
+          add_executable(lvgl-pressure experiments/gpui-scene-pressure/lvgl_bench.c)
+          target_compile_options(lvgl-pressure PRIVATE -UNDEBUG)
+          target_link_options(lvgl-pressure PRIVATE -Wl,--wrap=lv_image_decoder_open -Wl,--wrap=lv_draw_buf_copy -Wl,--wrap=lv_draw_buf_dup_ex)
+          target_link_libraries(lvgl-pressure PRIVATE lvgl::lvgl m)
+          EOF
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --target lvgl-pressure -j 4 2>&1 | tee evidence/lvgl-build.log
+      - name: Download exact Flutter 3.50.3 SDK
+        run: |
+          set -euxo pipefail
+          curl --fail --retry 3 -L https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json -o releases.json
+          python3 - <<'PY'
+          import json
+          d=json.load(open('releases.json'))
+          v=next(x for x in d['releases'] if x['version']=='3.50.3' and x['channel']=='stable' and x.get('dart_sdk_arch','x64')=='x64')
+          json.dump(v,open('evidence/flutter-release.json','w'));open('flutter-url','w').write(d['base_url']+'/'+v['archive']);open('flutter-sha','w').write(v['sha256'])
+          PY
+          curl --fail --retry 3 -L "$(cat flutter-url)" -o flutter.tar.xz
+          printf '%s  flutter.tar.xz\n' "$(cat flutter-sha)" | sha256sum --check
+          tar -xf flutter.tar.xz
+          rm flutter.tar.xz
+          export PUB_CACHE="$PWD/pub-cache"
+          flutter/bin/flutter --version | tee evidence/flutter-version.txt
+          flutter/bin/flutter precache --linux
+          flutter/bin/flutter create --platforms=linux --project-name gpui_pressure --no-pub flutter-probe
+          cp experiments/gpui-scene-pressure/flutter_bench_test.dart flutter-probe/test/resource_test.dart
+          (cd flutter-probe && ../flutter/bin/flutter pub get)
+      - name: Prepare shared isolated runtime
+        run: |
+          set -euxo pipefail
+          docker build -t gpui-pressure-runtime - <<'EOF'
+          FROM ubuntu:24.04
+          RUN apt-get update && apt-get install -y --no-install-recommends fonts-dejavu-core libfontconfig1 libfreetype6 libssl3t64 libvulkan1 mesa-vulkan-drivers vulkan-tools git curl unzip xz-utils ca-certificates libgtk-3-0t64 libgl1 libstdc++6 libnss3 libx11-6 libxext6 python3 && rm -rf /var/lib/apt/lists/*
+          EOF
+          docker run --rm --network none gpui-pressure-runtime vulkaninfo --summary 2>&1 | tee evidence/vulkan.txt
+      - name: Native GPUI — actual WGPU completion and resource counters
+        run: |
+          set -euxo pipefail
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e XDG_RUNTIME_DIR=/tmp -v "$PWD/fixture/target/release/gpui-pressure:/fixture:ro" -v "$PWD/evidence:/out" gpui-pressure-runtime /fixture /out 2>&1 | tee evidence/native-runtime.log
+          sha256sum evidence/*.a8 evidence/frames.bin | tee evidence/fixtures-sha256.txt
+      - name: LVGL — actual framebuffer and source copy counters
+        run: |
+          set -euxo pipefail
+          docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD/build/lvgl-pressure:/consumer:ro" -v "$PWD/evidence:/out" gpui-pressure-runtime /consumer /out 2>&1 | tee evidence/lvgl-runtime.log
+      - name: Flutter — actual dart:ui rendering completion
+        run: |
+          set -euxo pipefail
+          docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD:$PWD" -w "$PWD/flutter-probe" -e HOME=/tmp -e PUB_CACHE="$PWD/pub-cache" -e GPUI_FIXTURE="$PWD/evidence" -e CI=true gpui-pressure-runtime "$PWD/flutter/bin/flutter" --no-version-check test --no-pub --reporter expanded test/resource_test.dart 2>&1 | tee evidence/flutter-runtime.log
+      - name: Verify identical workload and report distribution
+        run: |
+          set -euxo pipefail
+          docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD/evidence:/out" -v "$PWD/experiments/gpui-scene-pressure:/tests:ro" gpui-pressure-runtime python3 /tests/summarize.py /out | tee evidence/summary.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gpui-backend-pressure-r2
+          path: evidence/
