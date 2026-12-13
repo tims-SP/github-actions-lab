@@ -1,0 +1,102 @@
+name: Flutter direct native window Scene R5 correction
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - codex/gpui-advanced-r4-20261214
+    paths:
+      - '.github/workflows/flutter-direct-r5.yml'
+      - 'experiments/flutter-direct-r5/**'
+jobs:
+  direct:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download exact Flutter SDK and build real Linux release executable
+        run: |
+          set -euxo pipefail
+          mkdir -p evidence
+          lscpu > evidence/cpu.txt
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libx11-dev
+          curl --fail --retry 3 -L https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json -o releases.json
+          python3 - <<'PY'
+          import json
+          d=json.load(open('releases.json'));v=next(x for x in d['releases'] if x['version']=='3.50.3' and x['channel']=='stable' and x.get('dart_sdk_arch','x64')=='x64')
+          json.dump(v,open('evidence/flutter-release.json','w'));open('flutter-url','w').write(d['base_url']+'/'+v['archive']);open('flutter-sha','w').write(v['sha256'])
+          PY
+          curl --fail --retry 3 -L "$(cat flutter-url)" -o flutter.tar.xz
+          printf '%s  flutter.tar.xz\n' "$(cat flutter-sha)"|sha256sum --check
+          tar -xf flutter.tar.xz;rm flutter.tar.xz
+          export PUB_CACHE="$PWD/pub-cache"
+          flutter/bin/flutter --version | tee evidence/flutter-version.txt
+          flutter/bin/flutter precache --linux
+          flutter/bin/flutter create --platforms=linux --project-name cavetto_direct --no-pub probe
+          cp experiments/flutter-direct-r5/main.dart probe/lib/main.dart
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('probe/linux/runner/my_application.cc');s=p.read_text()
+          a='gtk_window_set_default_size(window, 1280, 720);'
+          assert s.count(a)==1
+          s=s.replace(a,'''gtk_window_set_default_size(window,
+              (int)g_ascii_strtoll(g_getenv("DIRECT_WIDTH"), nullptr, 10),
+              (int)g_ascii_strtoll(g_getenv("DIRECT_HEIGHT"), nullptr, 10));
+          gtk_window_set_decorated(window, FALSE);
+          gtk_window_move(window, 0, 0);''')
+          s=s.replace('gtk_window_set_title(window, "cavetto_direct");','gtk_window_set_title(window, "cavetto-direct");')
+          a='g_autoptr(FlDartProject) project = fl_dart_project_new();'
+          assert s.count(a)==1
+          s=s.replace(a,a+'\n  fl_dart_project_set_enable_impeller(project, TRUE);')
+          p.write_text(s)
+          PY
+          ! grep -E 'toImage\(|toByteData\(|runApp\(|package:flutter/' probe/lib/main.dart
+          (cd probe && ../flutter/bin/flutter pub get && ../flutter/bin/flutter build linux --release --no-pub 2>&1 | tee ../evidence/build.log)
+          gcc -O3 experiments/flutter-direct-r5/verify.c -o verify-window -lX11 -lm
+          cp probe/lib/main.dart evidence/actual-main.dart
+          cp probe/linux/runner/my_application.cc evidence/actual-runner.cc
+      - name: Build isolated runtime environment
+        run: |
+          set -euxo pipefail
+          docker build -t cavetto-flutter-direct - <<'EOF'
+          FROM ubuntu:24.04
+          RUN apt-get update && apt-get install -y --no-install-recommends xvfb x11-utils xauth libx11-6 libxext6 libvulkan1 mesa-vulkan-drivers vulkan-tools libfontconfig1 libfreetype6 fonts-dejavu-core libgtk-3-0t64 libgl1 libegl1 libegl-mesa0 libgl1-mesa-dri libstdc++6 libnss3 libepoxy0 liblzma5 && rm -rf /var/lib/apt/lists/*
+          EOF
+          docker run --rm --network none cavetto-flutter-direct vulkaninfo --summary 2>&1 | tee evidence/vulkan.txt
+      - name: Run direct FlutterView native-window matrix and externally verify all primitive centers
+        run: |
+          set -euxo pipefail
+          docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD:$PWD" -w "$PWD" -e HOME=/tmp -e XDG_RUNTIME_DIR=/tmp -e DISPLAY=:88 -e GDK_SCALE=1 -e GDK_DPI_SCALE=1 -e DIRECT_OUT="$PWD/evidence" cavetto-flutter-direct bash -c '
+          set -euo pipefail
+          Xvfb :88 -screen 0 1920x1080x24 -nolisten tcp -ac -noreset >/tmp/xvfb.log 2>&1 & server=$!
+          app=""
+          trap "kill $server 2>/dev/null || true" EXIT
+          for i in $(seq 1 50); do if xdpyinfo >/tmp/xdpyinfo 2>/dev/null; then break; fi; sleep .1; done
+          xdpyinfo > evidence/display.txt
+          for dim in "800 480" "1280 720" "1920 1080"; do
+            read -r w h <<< "$dim"
+            for n in 64 512 4096; do
+              export DIRECT_WIDTH=$w DIRECT_HEIGHT=$h DIRECT_COUNT=$n
+              log="evidence/direct-$w-$h-$n.log"; json="evidence/direct-$w-$h-$n.json"
+              ./probe/build/linux/x64/release/bundle/cavetto_direct > "$log" 2>&1 & app=$!
+              for i in $(seq 1 750); do
+                if test -s "$json"; then break; fi
+                if ! kill -0 "$app" 2>/dev/null; then cat "$log"; exit 1; fi
+                sleep .1
+              done
+              test -s "$json" || { cat "$log"; exit 2; }
+              ./verify-window "$w" "$h" "$n" | tee "evidence/pixels-$w-$h-$n.log"
+              touch "evidence/ack-$w-$h-$n"
+              wait "$app"; app=""
+              cat "$log"
+            done
+          done' 2>&1 | tee evidence/runtime.log
+      - name: Validate zero readback, complete native frame timing and window checks
+        run: |
+          set -o pipefail
+          python3 experiments/flutter-direct-r5/analyze.py evidence | tee evidence/results.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: flutter-direct-r5
+          path: evidence/
