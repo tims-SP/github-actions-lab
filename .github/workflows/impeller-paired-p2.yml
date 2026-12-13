@@ -1,0 +1,105 @@
+name: P2 Impeller GLES Vulkan same host same engine pair
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - codex/gpui-advanced-r4-20261214
+    paths:
+      - '.github/workflows/impeller-paired-p2.yml'
+      - 'experiments/impeller-paired-p2/**'
+jobs:
+  pair:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Acquire verified official raw engine and build paired GLES Vulkan host
+        run: |
+          set -euxo pipefail
+          mkdir -p evidence embedder
+          lscpu > evidence/cpu.txt
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libx11-dev libvulkan-dev libegl-dev libgles-dev
+          curl -fL --retry 3 https://storage.googleapis.com/flutter_infra_release/flutter/c2f14115add05f48beb96e5b5fbd13086b6e8dd7/linux-x64/linux-x64-embedder.zip -o embedder.zip
+          echo 'b1f0db6b26b323c03f906cccafd322364b77dd0d12dff1f511205ced0bff5953  embedder.zip' | sha256sum --check
+          unzip -oq embedder.zip -d embedder
+          g++ -std=c++20 -O2 -pthread experiments/impeller-paired-p2/host.cpp -Iembedder -Lembedder -lflutter_engine -lvulkan -lEGL -lGLESv2 -lX11 -ldl -Wl,-rpath,'$ORIGIN/embedder' -o p2-host
+          gcc -O3 experiments/flutter-direct-r5/verify.c -o verify-window -lX11 -lm
+          ./p2-host --mode | tee evidence/engine-mode.txt
+          if grep -qx AOT evidence/engine-mode.txt; then echo release > evidence/build-mode.txt; else echo debug > evidence/build-mode.txt; fi
+      - name: Compile identical Dart workload in matching engine mode
+        run: |
+          set -euxo pipefail
+          curl --fail --retry 3 -L https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json -o releases.json
+          python3 - <<'PY'
+          import json
+          d=json.load(open('releases.json'));v=next(x for x in d['releases'] if x['version']=='3.50.3' and x['channel']=='stable' and x.get('dart_sdk_arch','x64')=='x64')
+          json.dump(v,open('evidence/flutter-release.json','w'));open('flutter-url','w').write(d['base_url']+'/'+v['archive']);open('flutter-sha','w').write(v['sha256'])
+          PY
+          curl --fail --retry 3 -L "$(cat flutter-url)" -o flutter.tar.xz
+          printf '%s  flutter.tar.xz\n' "$(cat flutter-sha)"|sha256sum --check
+          tar -xf flutter.tar.xz;rm flutter.tar.xz
+          export PUB_CACHE="$PWD/pub-cache"
+          flutter/bin/flutter --version | tee evidence/flutter-version.txt
+          flutter/bin/flutter precache --linux
+          flutter/bin/flutter create --platforms=linux --project-name impeller_pair_probe --no-pub probe
+          cp experiments/impeller-vulkan-p1/main.dart probe/lib/main.dart
+          mode=$(cat evidence/build-mode.txt)
+          if grep -E 'toImage\(|toByteData\(|runApp\(|package:flutter/' probe/lib/main.dart; then exit 1; fi
+          (cd probe && ../flutter/bin/flutter pub get && ../flutter/bin/flutter build linux --"$mode" --no-pub 2>&1 | tee ../evidence/build.log)
+      - name: Paired real native presentations in isolated container
+        run: |
+          set -euxo pipefail
+          docker build -t cavetto-impeller-p2 - <<'EOF'
+          FROM ubuntu:24.04
+          RUN apt-get update && apt-get install -y --no-install-recommends xvfb x11-utils xauth libx11-6 libxext6 libvulkan1 mesa-vulkan-drivers vulkan-validationlayers vulkan-tools libfontconfig1 libfreetype6 fonts-dejavu-core libgl1 libegl1 libegl-mesa0 libgles2 libglx-mesa0 libgl1-mesa-dri libstdc++6 && rm -rf /var/lib/apt/lists/*
+          EOF
+          docker run --rm --network none cavetto-impeller-p2 vulkaninfo --summary 2>&1 | tee evidence/vulkan.txt
+          docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD:$PWD" -w "$PWD" -e HOME=/tmp -e XDG_RUNTIME_DIR=/tmp -e DISPLAY=:88 -e LIBGL_ALWAYS_SOFTWARE=1 cavetto-impeller-p2 bash -c '
+          set -euo pipefail
+          Xvfb :88 -screen 0 1920x1080x24 -nolisten tcp -ac -noreset >/tmp/xvfb.log 2>&1 & server=$!
+          trap "kill $server 2>/dev/null || true" EXIT
+          for i in $(seq 1 60); do if xdpyinfo >/dev/null 2>&1; then break; fi; sleep .1; done
+          xdpyinfo > evidence/display.txt
+          mode=$(cat evidence/build-mode.txt); bundle="$PWD/probe/build/linux/x64/$mode/bundle"
+          run_case() {
+            api=$1;w=$2;h=$3;n=$4;group=$5
+            export HOST_API=$api DIRECT_WIDTH=$w DIRECT_HEIGHT=$h DIRECT_COUNT=$n
+            export DIRECT_OUT="$PWD/evidence/$group/$api"
+            mkdir -p "$DIRECT_OUT"
+            log="$DIRECT_OUT/$w-$h-$n.log"; json="$DIRECT_OUT/direct-$w-$h-$n.json"
+            ./p2-host "$bundle/data/flutter_assets" "$bundle/data/icudtl.dat" "$bundle/lib/libapp.so" > "$log" 2>&1 & app=$!
+            for i in $(seq 1 800); do
+              if test -s "$json"; then break; fi
+              if ! kill -0 "$app" 2>/dev/null; then cat "$log"; return 1; fi
+              sleep .1
+            done
+            test -s "$json" || { cat "$log"; return 2; }
+            ./verify-window "$w" "$h" "$n" | tee "$DIRECT_OUT/pixels-$w-$h-$n.log"
+            touch "$DIRECT_OUT/ack-$w-$h-$n"
+            wait "$app"; cat "$log"
+            grep P2_CLEAN_SHUTDOWN "$log"
+            grep "P2_PRESENTS 210" "$log"
+            if test "$api" = vulkan; then grep -E "Using the Impeller rendering backend \(Vulkan(SDF)?\)" "$log"; else grep -E "Using the Impeller rendering backend \(OpenGLES(SDF)?\)" "$log"; fi
+            if grep -Ei "Validation Error|VUID-[A-Za-z]|VK_FAIL|EGL_FAIL|ENGINE_FAIL" "$log"; then return 3; fi
+          }
+          export VK_INSTANCE_LAYERS=VK_LAYER_KHRONOS_validation
+          run_case vulkan 1920 1080 4096 validation
+          unset VK_INSTANCE_LAYERS
+          for dim in "800 480" "1280 720" "1920 1080"; do
+            read -r w h <<< "$dim"
+            for n in 64 512 4096; do
+              # Alternate order over counts to avoid systematic warm/cold bias.
+              if test "$n" = 512; then order="vulkan gles"; else order="gles vulkan"; fi
+              for api in $order; do run_case "$api" "$w" "$h" "$n" perf; done
+            done
+          done' 2>&1 | tee evidence/runtime.log
+      - name: Strict matrix acceptance and comparative statistics
+        run: |
+          set -o pipefail
+          python3 experiments/impeller-paired-p2/analyze.py evidence | tee evidence/summary.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: impeller-paired-p2
+          path: evidence/
