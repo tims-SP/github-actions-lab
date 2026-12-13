@@ -1,0 +1,62 @@
+name: Impeller raw Vulkan embedder artifact feasibility
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - codex/gpui-advanced-r4-20261214
+    paths:
+      - '.github/workflows/impeller-embedder-preflight.yml'
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe official engine artifacts for exact Flutter 3.50.3 build
+        run: |
+          set -euxo pipefail
+          mkdir -p evidence downloads
+          python3 - <<'PY'
+          import urllib.request,urllib.error,json,concurrent.futures
+          hashes=['c2f14115add05f48beb96e5b5fbd13086b6e8dd7','95122026668d749d712dbdb069255e7385e5029f']
+          paths=['linux-x64/linux-x64-embedder','linux-x64/linux-x64-embedder.zip','linux-x64-release/linux-x64-embedder','linux-x64-release/linux-x64-embedder.zip','linux-x64-release/artifacts.zip','linux-x64/artifacts.zip']
+          urls=[f'https://storage.googleapis.com/{bucket}/flutter/{h}/{p}' for bucket in ['flutter_infra_release','flutter_infra'] for h in hashes for p in paths]
+          def probe(url):
+            try:
+              with urllib.request.urlopen(urllib.request.Request(url,method='HEAD'),timeout=15) as r:
+                return {'url':url,'status':r.status,'size':r.headers.get('Content-Length'),'type':r.headers.get('Content-Type')}
+            except urllib.error.HTTPError as e:return {'url':url,'status':e.code}
+            except Exception as e:return {'url':url,'error':str(e)}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:r=list(ex.map(probe,urls))
+          json.dump(r,open('evidence/urls.json','w'),indent=2)
+          for x in r:print('ARTIFACT',json.dumps(x))
+          found=[x for x in r if x.get('status')==200 and 'embedder' in x['url']]
+          # Prefer content-hash release artifacts, and inspect at most two candidates.
+          found.sort(key=lambda x:('release/' not in x['url'],'c2f14115' not in x['url'],x['url']))
+          out=[]
+          for i,x in enumerate(found[:2]):
+            print('DOWNLOAD',x['url'],flush=True)
+            f=f'downloads/engine-{i}'
+            urllib.request.urlretrieve(x['url'],f)
+            out.append({'url':x['url'],'path':f})
+          json.dump(out,open('evidence/downloaded.json','w'),indent=2)
+          PY
+          for a in downloads/engine-*; do
+            test -f "$a" || continue
+            file "$a" | tee -a evidence/file.txt
+            sha256sum "$a" | tee -a evidence/checksums.txt
+            unzip -l "$a" >> evidence/archive-contents.txt 2>/dev/null || true
+            if file "$a" | grep -q 'Zip archive'; then mkdir -p "$a.dir"; unzip -oq "$a" -d "$a.dir"; else cp "$a" "$a.so"; fi
+          done
+          find downloads -type f \( -name '*.so' -o -name 'libflutter_engine*' \) -print | while read -r f; do
+            echo "BINARY $f" | tee -a evidence/symbols.txt
+            nm -D "$f" 2>/dev/null | grep -E 'FlutterEngine(Run|Initialize|GetProcAddresses|CreateAOTData|SendWindowMetricsEvent)' | tee -a evidence/symbols.txt || true
+            strings "$f" | grep -m 5 -E 'Using the Impeller rendering backend \(Vulkan|This Flutter Engine does not support Vulkan|VulkanSDF' | tee -a evidence/symbols.txt || true
+            ldd "$f" | tee -a evidence/symbols.txt || true
+          done
+          cat evidence/downloaded.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: impeller-embedder-preflight
+          path: evidence/
