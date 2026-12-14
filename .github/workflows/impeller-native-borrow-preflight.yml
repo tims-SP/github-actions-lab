@@ -1,15 +1,6 @@
 name: GPUI raw Scene in Flutter AOT preflight without engine modifications
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - codex/gpui-advanced-r4-20261214
-    paths:
-      - '.github/workflows/impeller-native-borrow-preflight.yml'
-      - 'experiments/impeller-native-borrow/*.dart'
-      - 'experiments/impeller-native-borrow/*.cpp'
-      - 'experiments/impeller-native-borrow/producer.rs'
-      - 'experiments/impeller-native-borrow/*.vert'
 permissions:
   contents: read
   actions: read

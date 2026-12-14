@@ -45,6 +45,14 @@ static PFN_vkCmdCopyBuffer real_copy_buffer=nullptr;
 static PFN_vkCmdCopyImage real_copy_image=nullptr;
 static PFN_vkCmdBlitImage real_blit=nullptr;
 static PFN_vkCmdCopyBufferToImage real_copy_buffer_image=nullptr;
+static PFN_vkCmdCopyBuffer2 real_copy_buffer2=nullptr;
+static PFN_vkCmdCopyImage2 real_copy_image2=nullptr;
+static PFN_vkCmdBlitImage2 real_blit2=nullptr;
+static PFN_vkCmdCopyBufferToImage2 real_copy_buffer_image2=nullptr;
+static PFN_vkCmdCopyImageToBuffer real_copy_image_buffer=nullptr;
+static PFN_vkCmdCopyImageToBuffer2 real_copy_image_buffer2=nullptr;
+static PFN_vkCmdUpdateBuffer real_update_buffer=nullptr;
+static std::atomic<uint64_t> gpu_readback_calls{0},gpu_update_calls{0};
 static VKAPI_ATTR void VKAPI_CALL TraceBind(VkCommandBuffer c,uint32_t first,uint32_t count,const VkBuffer*b,const VkDeviceSize*o){for(uint32_t i=0;i<count;i++)if(producer_buffer&&b[i]==producer_buffer)borrowed_binds++;real_bind_vertex(c,first,count,b,o);}
 static VKAPI_ATTR VkResult VKAPI_CALL TraceView(VkDevice d,const VkImageViewCreateInfo*i,const VkAllocationCallbacks*a,VkImageView*v){auto r=real_create_view(d,i,a,v);if(r==VK_SUCCESS){std::lock_guard<std::mutex>g(trace_mutex);imageviews[*v]=i->image;}return r;}
 static VKAPI_ATTR void VKAPI_CALL TraceDestroyView(VkDevice d,VkImageView v,const VkAllocationCallbacks*a){{std::lock_guard<std::mutex>g(trace_mutex);imageviews.erase(v);}real_destroy_view(d,v,a);}
@@ -55,6 +63,13 @@ static VKAPI_ATTR void VKAPI_CALL TraceCopyBuffer(VkCommandBuffer c,VkBuffer s,V
 static VKAPI_ATTR void VKAPI_CALL TraceCopyImage(VkCommandBuffer c,VkImage s,VkImageLayout sl,VkImage d,VkImageLayout dl,uint32_t n,const VkImageCopy*r){gpu_copy_images++;real_copy_image(c,s,sl,d,dl,n,r);}
 static VKAPI_ATTR void VKAPI_CALL TraceBlit(VkCommandBuffer c,VkImage s,VkImageLayout sl,VkImage d,VkImageLayout dl,uint32_t n,const VkImageBlit*r,VkFilter f){gpu_blits++;real_blit(c,s,sl,d,dl,n,r,f);}
 static VKAPI_ATTR void VKAPI_CALL TraceCopyBufferImage(VkCommandBuffer c,VkBuffer s,VkImage d,VkImageLayout dl,uint32_t n,const VkBufferImageCopy*r){gpu_copy_buffer_images++;real_copy_buffer_image(c,s,d,dl,n,r);}
+static VKAPI_ATTR void VKAPI_CALL TraceCopyBuffer2(VkCommandBuffer c,const VkCopyBufferInfo2*i){gpu_copy_buffers++;real_copy_buffer2(c,i);}
+static VKAPI_ATTR void VKAPI_CALL TraceCopyImage2(VkCommandBuffer c,const VkCopyImageInfo2*i){gpu_copy_images++;real_copy_image2(c,i);}
+static VKAPI_ATTR void VKAPI_CALL TraceBlit2(VkCommandBuffer c,const VkBlitImageInfo2*i){gpu_blits++;real_blit2(c,i);}
+static VKAPI_ATTR void VKAPI_CALL TraceCopyBufferImage2(VkCommandBuffer c,const VkCopyBufferToImageInfo2*i){gpu_copy_buffer_images++;real_copy_buffer_image2(c,i);}
+static VKAPI_ATTR void VKAPI_CALL TraceReadback(VkCommandBuffer c,VkImage s,VkImageLayout sl,VkBuffer d,uint32_t n,const VkBufferImageCopy*r){gpu_readback_calls++;real_copy_image_buffer(c,s,sl,d,n,r);}
+static VKAPI_ATTR void VKAPI_CALL TraceReadback2(VkCommandBuffer c,const VkCopyImageToBufferInfo2*i){gpu_readback_calls++;real_copy_image_buffer2(c,i);}
+static VKAPI_ATTR void VKAPI_CALL TraceUpdate(VkCommandBuffer c,VkBuffer b,VkDeviceSize o,VkDeviceSize n,const void*p){gpu_update_calls++;real_update_buffer(c,b,o,n,p);}
 #define VKCHECK(x) do{VkResult r=(x);if(r!=VK_SUCCESS){fprintf(stderr,"VK_FAIL %s=%d\n",#x,int(r));abort();}}while(0)
 #define FLCHECK(x) do{auto r=(x);if(r!=kSuccess){fprintf(stderr,"ENGINE_FAIL %s=%d\n",#x,int(r));abort();}}while(0)
 static std::mutex queue_mutex;
@@ -80,6 +95,18 @@ static PFN_vkVoidFunction Wrap(const char* name,PFN_vkVoidFunction fp){
  TRACE(vkCmdCopyImage,real_copy_image,TraceCopyImage)
  TRACE(vkCmdBlitImage,real_blit,TraceBlit)
  TRACE(vkCmdCopyBufferToImage,real_copy_buffer_image,TraceCopyBufferImage)
+ TRACE(vkCmdCopyBuffer2,real_copy_buffer2,TraceCopyBuffer2)
+ TRACE(vkCmdCopyImage2,real_copy_image2,TraceCopyImage2)
+ TRACE(vkCmdBlitImage2,real_blit2,TraceBlit2)
+ TRACE(vkCmdCopyBufferToImage2,real_copy_buffer_image2,TraceCopyBufferImage2)
+ TRACE(vkCmdCopyImageToBuffer,real_copy_image_buffer,TraceReadback)
+ TRACE(vkCmdCopyImageToBuffer2,real_copy_image_buffer2,TraceReadback2)
+ TRACE(vkCmdUpdateBuffer,real_update_buffer,TraceUpdate)
+ TRACE(vkCmdCopyBuffer2KHR,real_copy_buffer2,TraceCopyBuffer2)
+ TRACE(vkCmdCopyImage2KHR,real_copy_image2,TraceCopyImage2)
+ TRACE(vkCmdBlitImage2KHR,real_blit2,TraceBlit2)
+ TRACE(vkCmdCopyBufferToImage2KHR,real_copy_buffer_image2,TraceCopyBufferImage2)
+ TRACE(vkCmdCopyImageToBuffer2KHR,real_copy_image_buffer2,TraceReadback2)
  #undef TRACE
  if(!strcmp(name,"vkQueueSubmit")){real_submit=reinterpret_cast<PFN_vkQueueSubmit>(fp);return reinterpret_cast<PFN_vkVoidFunction>(LockedSubmit);}
  if(!strcmp(name,"vkQueueSubmit2")||!strcmp(name,"vkQueueSubmit2KHR")){real_submit2=reinterpret_cast<PFN_vkQueueSubmit2>(fp);return reinterpret_cast<PFN_vkVoidFunction>(LockedSubmit2);}
@@ -202,8 +229,8 @@ extern "C" __attribute__((visibility("default"))) uint64_t cavetto_producer_uplo
 extern "C" __attribute__((visibility("default"))) int cavetto_swapchain_format(){return gpu_host->format;}
 extern "C" __attribute__((visibility("default"))) uint64_t cavetto_direct_acquire(){if(!direct_mode)abort();FlutterFrameInfo f{};f.struct_size=sizeof(f);f.size.width=gpu_host->w;f.size.height=gpu_host->h;auto i=gpu_host->Acquire(&f);direct_acquires++;return i.image;}
 extern "C" __attribute__((visibility("default"))) int cavetto_direct_present(uint64_t image,int layout){if(!direct_mode||layout!=VK_IMAGE_LAYOUT_GENERAL)abort();FlutterVulkanImage i{};i.struct_size=sizeof(i);i.image=image;i.format=gpu_host->format;direct_presents++;return gpu_host->Present(&i,true)?1:0;}
-extern "C" __attribute__((visibility("default"))) void cavetto_reset_trace(){borrowed_binds=0;swapchain_passes=0;offscreen_passes=0;gpu_copy_buffers=0;gpu_copy_images=0;gpu_blits=0;gpu_copy_buffer_images=0;}
-extern "C" __attribute__((visibility("default"))) uint64_t cavetto_trace(int field){switch(field){case 0:return borrowed_binds;case 1:return swapchain_passes;case 2:return offscreen_passes;case 3:return gpu_copy_buffers;case 4:return gpu_copy_images;case 5:return gpu_blits;case 6:return gpu_copy_buffer_images;case 7:return direct_acquires;case 8:return direct_presents;default:abort();}}
+extern "C" __attribute__((visibility("default"))) void cavetto_reset_trace(){borrowed_binds=0;swapchain_passes=0;offscreen_passes=0;gpu_copy_buffers=0;gpu_copy_images=0;gpu_blits=0;gpu_copy_buffer_images=0;gpu_readback_calls=0;gpu_update_calls=0;}
+extern "C" __attribute__((visibility("default"))) uint64_t cavetto_trace(int field){switch(field){case 0:return borrowed_binds;case 1:return swapchain_passes;case 2:return offscreen_passes;case 3:return gpu_copy_buffers;case 4:return gpu_copy_images;case 5:return gpu_blits;case 6:return gpu_copy_buffer_images;case 7:return direct_acquires;case 8:return direct_presents;case 9:return gpu_readback_calls;case 10:return gpu_update_calls;default:abort();}}
 extern "C" __attribute__((visibility("default"))) uint64_t cavetto_gpu_completed_present(){return gpu_host?gpu_host->CompletedPresent():0;}
 int main(int argc,char**argv){
  bool aot=FlutterEngineRunsAOTCompiledDartCode();if(argc==2&&!strcmp(argv[1],"--mode")){printf("%s\n",aot?"AOT":"JIT");return 0;}
