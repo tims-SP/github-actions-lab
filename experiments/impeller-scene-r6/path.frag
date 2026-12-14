@@ -2,6 +2,9 @@
 // GPUI WGPU winding/coverage port; Slug coverage algorithm Copyright 2017 Eric Lengyel, MIT.
 layout(location=0) flat in uvec4 v_header;layout(location=1) flat in vec2 v_reference;layout(location=2) flat in vec4 v_box;
 layout(location=0) out vec4 frag_color;
+// This lab only executes Vulkan. Non-Vulkan branches are intentionally unsupported
+// and render diagnostic magenta; no compatibility claim is made for them.
+#if defined(IMPELLER_TARGET_VULKAN)
 uniform sampler2D paint_data;uniform sampler2D curve_data;
 uint unpack_bytes(vec4 c){uvec4 v=uvec4(round(c*255.0));return v.r|(v.g<<8u)|(v.b<<16u)|(v.a<<24u);}
 uint paint_word(uint n){return unpack_bytes(texelFetch(paint_data,ivec2(int(n)%1024,int(n)/1024),0));}
@@ -34,3 +37,6 @@ void main(){
  coverage=paint_word(p+26u)!=0u?1.0-abs(1.0-fract(coverage*.5)*2.0):sat(coverage);}
  float alpha=clipped?0.0:color.a*coverage;frag_color=vec4(color.rgb*alpha,alpha);
 }
+#else
+void main(){frag_color=vec4(1,0,1,1);}
+#endif

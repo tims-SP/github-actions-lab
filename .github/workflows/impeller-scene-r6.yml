@@ -55,6 +55,8 @@ jobs:
           s=s.replace('\nflutter:\n','\nflutter:\n  assets:\n    - assets/quad.shaderbundle\n');p.write_text(s)
           PY
           compiler="$PWD/flutter/bin/cache/artifacts/engine/linux-x64/impellerc"
+          echo "COMPILE_TARGET_VULKAN PathFragment"
+          (cd probe && "$compiler" --vulkan --define=IMPELLER_TARGET_VULKAN --input=shaders/path.frag --sl=/tmp/path-vulkan.sl --spirv=/tmp/path-vulkan.spv)
           for spec in "RawVertex vertex raw.vert" "ColorFragment fragment color.frag" "PathVertex vertex path.vert" "PathFragment fragment path.frag" "MonoVertex vertex mono.vert" "MonoFragment fragment mono.frag" "PolyVertex vertex poly.vert" "PolyFragment fragment poly.frag";do
             read -r name type file <<< "$spec"
             echo "COMPILE_SHADER $name"
