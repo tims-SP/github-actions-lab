@@ -56,12 +56,11 @@ Future<void> main()async{
  final sampler=gpu.SamplerOptions(minFilter:gpu.MinMagFilter.linear,magFilter:gpu.MinMagFilter.linear);
  int drawCalls=0,wrappers=0,copyCalls=0,atlasClears=0,pathBytes=0,atlasBytes=0;
  void initialAtlas(){
-  final cb=ctx.createCommandBuffer();
   for(int i=0;i<2;i++){
+   final cb=ctx.createCommandBuffer();
    final t=ctx.createTexture(gpu.StorageMode.devicePrivate,1024,1024,format:i==0?gpu.PixelFormat.r8UNormInt:gpu.PixelFormat.b8g8r8a8UNormInt);
-   textures[10+i]=t;keepTextures.add(t);cb.createRenderPass(gpu.RenderTarget.singleColor(gpu.ColorAttachment(texture:t,clearValue:vm.Vector4.zero())));atlasClears++;
+   textures[10+i]=t;keepTextures.add(t);cb.createRenderPass(gpu.RenderTarget.singleColor(gpu.ColorAttachment(texture:t,clearValue:vm.Vector4.zero())));atlasClears++;cb.submit();
   }
-  cb.submit();
  }
  void revision(int phase){
   prepare(phase);buffers.clear();
@@ -69,11 +68,11 @@ Future<void> main()async{
   if(kind=='text'&&phase==0)initialAtlas();
   final cb=ctx.createCommandBuffer();int phasePath=0,phaseGlyph=0,phaseCopies=0;
   for(final k in [2,3]){
-   final len=size(k);if(len==0)continue;if(len%4!=0)throw StateError('non-word resource');
-   const width=1024;final words=len~/4,rows=words~/width,rest=words%width;
-   final t=ctx.createTexture(gpu.StorageMode.devicePrivate,width,rows+(rest==0?0:1),enableRenderTargetUsage:false);textures[k]=t;keepTextures.add(t);
-   if(rows>0){cb.copyBufferToTexture(view(buffers[k]!,0,rows*width*4),gpu.TextureRegion(t,width:width,height:rows));phaseCopies++;}
-   if(rest>0){cb.copyBufferToTexture(view(buffers[k]!,rows*width*4,rest*4),gpu.TextureRegion(t,x:0,y:rows,width:rest,height:1));phaseCopies++;}
+   final len=size(k);if(len==0)continue;if(len%16!=0)throw StateError('non-vec4 resource');
+   const width=1024;final words=len~/16,rows=words~/width,rest=words%width;
+   final t=ctx.createTexture(gpu.StorageMode.devicePrivate,width,rows+(rest==0?0:1),format:gpu.PixelFormat.r32g32b32a32Float,enableRenderTargetUsage:false);textures[k]=t;keepTextures.add(t);
+   if(rows>0){cb.copyBufferToTexture(view(buffers[k]!,0,rows*width*16),gpu.TextureRegion(t,width:width,height:rows));phaseCopies++;}
+   if(rest>0){cb.copyBufferToTexture(view(buffers[k]!,rows*width*16,rest*16),gpu.TextureRegion(t,x:0,y:rows,width:rest,height:1));phaseCopies++;}
    phasePath+=len;
   }
   final words=metadataSize()~/4;
@@ -110,7 +109,7 @@ Future<void> main()async{
    final len=size(k);if(len%strides[i]!=0)throw StateError('bad record stride');
    pass.bindPipeline(pipelines[i]);pass.setCullMode(gpu.CullMode.none);pass.setPrimitiveType(gpu.PrimitiveType.triangle);pass.setColorBlendEnable(i!=0);if(i!=0)pass.setColorBlendEquation(gpu.ColorBlendEquation());
    pass.bindUniform(vs[i].getUniformSlot('FrameInfo'),view(uniforms,seq==total-1?stride:0,16));
-   if(i==1){pass.bindTexture(fs[i].getUniformSlot('paint_data'),textures[3]!);pass.bindTexture(fs[i].getUniformSlot('curve_data'),textures[2]!);}
+   if(i==1){pass.bindTexture(vs[i].getUniformSlot('paint_data'),textures[3]!);pass.bindTexture(fs[i].getUniformSlot('curve_data'),textures[2]!);}
    if(i==2){pass.bindTexture(fs[i].getUniformSlot('glyph_atlas'),textures[10]!,sampler:sampler);pass.bindUniform(fs[i].getUniformSlot('GammaInfo'),view(gammaBuffer));}
    if(i==3)pass.bindTexture(fs[i].getUniformSlot('glyph_atlas'),textures[11]!,sampler:sampler);
    pass.bindVertexBuffer(view(unit),slot:0);pass.bindVertexBuffer(view(b,0,len),slot:1);pass.bindIndexBuffer(view(index),gpu.IndexType.int16);pass.drawIndexed(6,instanceCount:len~/strides[i]);drawCalls++;

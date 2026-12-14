@@ -37,7 +37,7 @@ for group in groups:
    assert cc[:2]==ac[:2] and cc[3:]==ac[3:],(cc,ac)
    if kind=='path':
     assert cc[1]==cc[2]==rev*n and a['native_path_packs']==210*n
-    assert b['path_table_gpu_upload_bytes']==sum(b['native_cpu_copy_by_resource'][2:4])>0 and b['atlas_gpu_upload_bytes']==0
+    assert 0<sum(b['native_cpu_copy_by_resource'][2:4])<=b['path_table_gpu_upload_bytes']<=sum(b['native_cpu_copy_by_resource'][2:4])+15*2*rev and b['atlas_gpu_upload_bytes']==0
    else:
     assert cc[3]==4+(rev-1) and cc[5]>0 and cc[7]>0 and cc[8]>0 and cc[9]>0
     assert b['atlas_gpu_upload_bytes']==cc[6]==a['native_atlas_gpu_upload_bytes']>0 and b['path_table_gpu_upload_bytes']==0

@@ -11,12 +11,12 @@ static Resource current[7];
 static uint64_t resource_native_bytes[7]{};
 static uint64_t resource_live=0,resource_peak=0;
 static int resource_phase=-1;
-static Resource UploadResource(Host& h,const uint8_t* ptr,uint64_t len){
- Resource res;res.size=len;if(!len)return res;VkBufferCreateInfo bi{VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO};bi.size=len;bi.usage=VK_BUFFER_USAGE_VERTEX_BUFFER_BIT|VK_BUFFER_USAGE_TRANSFER_SRC_BIT|VK_BUFFER_USAGE_STORAGE_BUFFER_BIT;bi.sharingMode=VK_SHARING_MODE_EXCLUSIVE;VKCHECK(vkCreateBuffer(h.device,&bi,nullptr,&res.buffer));
+static Resource UploadResource(Host& h,const uint8_t* ptr,uint64_t len,uint64_t padded){
+ Resource res;res.size=padded;if(!len)return res;VkBufferCreateInfo bi{VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO};bi.size=padded;bi.usage=VK_BUFFER_USAGE_VERTEX_BUFFER_BIT|VK_BUFFER_USAGE_TRANSFER_SRC_BIT|VK_BUFFER_USAGE_STORAGE_BUFFER_BIT;bi.sharingMode=VK_SHARING_MODE_EXCLUSIVE;VKCHECK(vkCreateBuffer(h.device,&bi,nullptr,&res.buffer));
  VkMemoryRequirements req{};vkGetBufferMemoryRequirements(h.device,res.buffer,&req);VkPhysicalDeviceMemoryProperties props{};vkGetPhysicalDeviceMemoryProperties(h.phys,&props);uint32_t type=UINT32_MAX;
  for(uint32_t j=0;j<props.memoryTypeCount;j++)if((req.memoryTypeBits&(1u<<j))&&(props.memoryTypes[j].propertyFlags&VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT)){type=j;if(props.memoryTypes[j].propertyFlags&VK_MEMORY_PROPERTY_HOST_COHERENT_BIT)break;}
  if(type==UINT32_MAX)abort();VkMemoryAllocateInfo ai{VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO};ai.allocationSize=req.size;ai.memoryTypeIndex=type;VKCHECK(vkAllocateMemory(h.device,&ai,nullptr,&res.memory));VKCHECK(vkBindBufferMemory(h.device,res.buffer,res.memory,0));
- void*mapped=nullptr;VKCHECK(vkMapMemory(h.device,res.memory,0,VK_WHOLE_SIZE,0,&mapped));memcpy(mapped,ptr,len);
+ void*mapped=nullptr;VKCHECK(vkMapMemory(h.device,res.memory,0,VK_WHOLE_SIZE,0,&mapped));memcpy(mapped,ptr,len);if(padded>len)memset(static_cast<uint8_t*>(mapped)+len,0,padded-len);
  if(!(props.memoryTypes[type].propertyFlags&VK_MEMORY_PROPERTY_HOST_COHERENT_BIT)){VkMappedMemoryRange fr{VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE};fr.memory=res.memory;fr.offset=0;fr.size=VK_WHOLE_SIZE;VKCHECK(vkFlushMappedMemoryRanges(h.device,1,&fr));}vkUnmapMemory(h.device,res.memory);
  res.allocation=req.size;resource_live+=req.size;resource_peak=std::max(resource_peak,resource_live);resources.push_back(res);return res;
 }
@@ -28,7 +28,7 @@ extern "C" __attribute__((visibility("default"))) void cavetto_resource_prepare(
  if(phase!=resource_phase+1||phase>1){fprintf(stderr,"R6_FAIL revision\n");abort();}
  resource_phase=phase;cavetto_fixture_prepare(scene_owner,phase);std::lock_guard<std::mutex> guard(scene_buffer_mutex);active_scene_buffers.clear();
  for(uint32_t k=0;k<7;k++){
-  auto bytes=cavetto_fixture_bytes(scene_owner,k);current[k]=UploadResource(*gpu_host,cavetto_fixture_data(scene_owner,k),bytes);resource_native_bytes[k]+=bytes;
+  auto bytes=cavetto_fixture_bytes(scene_owner,k);auto padded=(k==2||k==3)?((bytes+15)&~uint64_t(15)):bytes;current[k]=UploadResource(*gpu_host,cavetto_fixture_data(scene_owner,k),bytes,padded);resource_native_bytes[k]+=bytes;
   if(bytes&&(k==0||k==1||k==4||k==5))active_scene_buffers.push_back(current[k].buffer);
  }
  fprintf(stderr,"R6_RESOURCE_REVISION phase=%d scene_bytes=%llu curves=%llu paints=%llu atlas_staging=%llu\n",phase,(unsigned long long)(current[0].size+current[1].size+current[4].size+current[5].size),(unsigned long long)current[2].size,(unsigned long long)current[3].size,(unsigned long long)current[6].size);
