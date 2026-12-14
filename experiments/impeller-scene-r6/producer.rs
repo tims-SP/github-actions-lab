@@ -5,7 +5,7 @@ use gpui_wgpu::CosmicTextSystem;
 use std::{borrow::Cow,cell::RefCell,collections::HashMap,ffi::c_void,mem::{size_of,offset_of},rc::Rc};
 pub const PAGE:i32=1024;
 #[derive(Default,Clone,Debug)]
-pub struct Counts{pub builds:u64,pub path_bins:u64,pub path_packs:u64,pub shapes:u64,pub raster_bounds:u64,pub glyph_rasters:u64,pub glyph_bytes:u64,pub atlas_hits:u64}
+pub struct Counts{pub builds:u64,pub path_bins:u64,pub path_packs:u64,pub shapes:u64,pub raster_bounds:u64,pub glyph_rasters:u64,pub glyph_bytes:u64,pub atlas_hits:u64,pub path_cache_hits:u64,pub path_concat_bytes:u64,pub path_rebase_tiles:u64}
 #[repr(C)]
 #[derive(Clone,Copy)]
 pub struct Upload{pub offset:u32,pub x:u32,pub y:u32,pub w:u32,pub h:u32,pub kind:u32,pub len:u32}
@@ -41,33 +41,44 @@ fn marker(phase:usize)->Quad{
  Quad{order:0,border_style:BorderStyle::Solid,bounds,content_mask:ContentMask{bounds},background:c.into(),border_color:c,corner_radii:Corners::default(),border_widths:Edges::default()}
 }
 fn pt(x:f32,y:f32)->Point<Pixels>{point(px(x),px(y))}
+struct LocalPacked{_keep:PaintedPath,paints:Vec<PathPaint>,curves:Vec<PathCurve>,tiles:Vec<PathTile>}
 pub struct Fixture{
  pub scene:Scene,pub counters:Counts,
  w:i32,h:i32,n:i32,kind:String,profile:String,
- text:Option<CosmicTextSystem>,fonts:HashMap<String,FontId>,layouts:HashMap<(String,String),Rc<LineLayout>>,bounds:HashMap<RenderGlyphParams,Bounds<DevicePixels>>,
+ text:Option<CosmicTextSystem>,fonts:HashMap<String,FontId>,layouts:HashMap<(String,String,u32),Rc<LineLayout>>,bounds:HashMap<RenderGlyphParams,Bounds<DevicePixels>>,
  pub paints:Vec<PathPaint>,pub curves:Vec<PathCurve>,pub tiles:Vec<PathTile>,
+ path_cache:Vec<Option<PaintedPath>>,pack_cache:HashMap<usize,LocalPacked>,
 }
 impl Fixture{
  pub fn new(w:i32,h:i32,n:i32,kind:String,profile:String)->Self{
   assert_eq!(size_of::<Quad>(),160);assert_eq!(size_of::<PathCurve>(),40);assert_eq!(size_of::<PathPaint>(),112);assert_eq!(size_of::<PathTile>(),56);
   assert_eq!(size_of::<MonochromeSprite>(),112);assert_eq!(offset_of!(MonochromeSprite,tile),8);assert_eq!(offset_of!(MonochromeSprite,bounds),40);assert_eq!(offset_of!(MonochromeSprite,transformation),88);assert_eq!(size_of::<PolychromeSprite>(),96);
   let text=if kind=="text"{Some(CosmicTextSystem::new("DejaVu Sans"))}else{None};
-  Self{scene:Scene::default(),counters:Counts::default(),w,h,n,kind,profile,text,fonts:HashMap::new(),layouts:HashMap::new(),bounds:HashMap::new(),paints:vec![],curves:vec![],tiles:vec![]}
+  Self{scene:Scene::default(),counters:Counts::default(),w,h,n,kind,profile,text,fonts:HashMap::new(),layouts:HashMap::new(),bounds:HashMap::new(),paints:vec![],curves:vec![],tiles:vec![],path_cache:vec![None;n as usize],pack_cache:HashMap::new()}
  }
  pub fn changed(&self)->bool{self.profile=="changed"}
+ pub fn phase_at(&self,tick:usize)->Option<usize>{match self.profile.as_str(){"changed"=>match tick{0=>Some(0),105=>Some(1),_=>None},"continuous"|"sparse"|"scroll"|"zoom"=>Some(tick),_=>if tick==0{Some(0)}else{None}}}
  pub fn prepare(&mut self,phase:usize,atlas:Option<&dyn PlatformAtlas>,export:bool){
   self.scene=Scene::default();self.counters.builds+=1;
-  let changed=phase==1&&self.changed();
-  self.scene.insert_primitive(marker(if self.changed(){phase}else{1}));
+  let changing=matches!(self.profile.as_str(),"changed"|"continuous"|"sparse"|"scroll"|"zoom");
+  self.scene.insert_primitive(marker(if changing{phase}else{1}));
   if self.kind=="path"{
-   self.paths(if changed{1}else{0});
+   self.paths(phase);
    self.scene.finish();
    if export{
     self.paints.clear();self.curves.clear();self.tiles.clear();
-    for path in &self.scene.paths{path.append_to(&mut self.paints,&mut self.curves,&mut self.tiles);self.counters.path_packs+=1;}
+    let mut active=std::collections::HashSet::new();
+    for path in &self.scene.paths{
+     let id=path.lab_tiles_identity();active.insert(id);
+     let loc=match self.pack_cache.entry(id){std::collections::hash_map::Entry::Occupied(o)=>{self.counters.path_cache_hits+=1;o.into_mut()},std::collections::hash_map::Entry::Vacant(v)=>{let mut p=LocalPacked{_keep:path.clone(),paints:vec![],curves:vec![],tiles:vec![]};path.append_to(&mut p.paints,&mut p.curves,&mut p.tiles);self.counters.path_packs+=1;v.insert(p)}};
+     let paint=self.paints.len()as u32;let curve=self.curves.len()as u32;self.paints.extend_from_slice(&loc.paints);self.curves.extend_from_slice(&loc.curves);
+     self.tiles.extend(loc.tiles.iter().map(|t|PathTile{paint:paint+t.paint,curve_start:curve+t.curve_start,..*t}));
+     self.counters.path_rebase_tiles+=loc.tiles.len()as u64;self.counters.path_concat_bytes+=(loc.paints.len()*size_of::<PathPaint>()+loc.curves.len()*size_of::<PathCurve>()+loc.tiles.len()*size_of::<PathTile>())as u64;
+    }
+    self.pack_cache.retain(|id,_|active.contains(id));
    }
   }else{
-   self.text_scene(if changed{1}else{0},atlas.expect("text atlas"));
+   self.text_scene(phase,atlas.expect("text atlas"));
    self.scene.finish();
   }
  }
@@ -76,9 +87,11 @@ impl Fixture{
   let rows=(self.n+cols-1)/cols;
   let cellw=(self.w-18)as f32/cols as f32;let cellh=(self.h-18)as f32/rows as f32;
   for k in 0..self.n{
+   let idx=k as usize;let dirty=self.path_cache[idx].is_none()||self.profile=="continuous"||self.profile=="changed"||(self.profile=="sparse"&&phase>0&&(phase-1)%self.n as usize==idx);
+   if !dirty{self.scene.insert_primitive(self.path_cache[idx].as_ref().unwrap().clone());continue;}
    let x=9.+(k%cols)as f32*cellw;let y=9.+(k/cols)as f32*cellh;let w=cellw-4.;let h=cellh-4.;
    let p=|a:f32,b:f32|pt(x+a*w,y+b*h);
-   let phase=phase as f32;let bend=0.10+phase*0.16;
+   let phase=if matches!(self.profile.as_str(),"continuous"|"sparse"){((phase*7+phase/self.n as usize)%16)as f32/15.}else{phase as f32};let bend=0.10+phase*0.16;
    let mut b=if k%8==7{PathBuilder::stroke(px(2.5+phase)).dash_array(&[px(8.),px(4.)])}else if k%4==3{PathBuilder::stroke(px(2.5+phase))}else if k%4==1{PathBuilder::fill().with_style(PathStyle::Fill(FillOptions{fill_rule:FillRule::NonZero}))}else{PathBuilder::fill()};
    match k%4{
     0=>{ // Cubic/quad curves + even-odd hole.
@@ -97,7 +110,7 @@ impl Fixture{
    }
    let clip=if k%7==0{ContentMask{bounds:Bounds{origin:pt(x+w*0.15,y+h*0.12),size:size(px(w*0.72),px(h*0.76))}}}else{mask(self.w,self.h)};
    let color=rgb([0xf03050,0x30e0a0,0x20a0ff,0xf0c020][(k%4)as usize]);let path=b.build().expect("GPUI path build");
-   self.scene.insert_primitive(PaintedPath::new(path,1.,clip,color.into()));self.counters.path_bins+=1;
+   let path=PaintedPath::new(path,1.,clip,color.into());self.path_cache[idx]=Some(path.clone());self.scene.insert_primitive(path);self.counters.path_bins+=1;
   }
  }
  fn text_scene(&mut self,phase:usize,atlas:&dyn PlatformAtlas){
@@ -105,14 +118,14 @@ impl Fixture{
   let updated=("DejaVu Serif","Cavetto Qz Ω β naïve");
   let cols=((self.n*32+self.h-1)/self.h).max(1);
   let rows=(self.n+cols-1)/cols;let colw=self.w as f32/cols as f32;let lineh=(self.h-16)as f32/rows as f32;
-  let font_size=px(20.);
+  let scroll=self.profile=="scroll";let zoom=self.profile=="zoom";let font_size=px(if zoom{16.+(phase%5)as f32*4.}else{20.});
   for k in 0..self.n{
-   let ix=(k%4)as usize;let (family,string)=if phase==1&&ix==0{updated}else{templates[ix]};
+   let ix=(k%4)as usize;let (family,base)=if phase==1&&ix==0{updated}else{templates[ix]};let owned=if scroll{base.repeat(4)}else{base.to_owned()};let string=owned.as_str();
    let ts=self.text.as_ref().unwrap();
    let font_id=*self.fonts.entry(family.to_string()).or_insert_with(||ts.font_id(&font(family)).unwrap_or_else(|e|panic!("font {family}: {e}")));
-   let key=(family.to_string(),string.to_string());
+   let key=(family.to_string(),string.to_string(),font_size.as_f32().to_bits());
    let layout=self.layouts.entry(key).or_insert_with(||{self.counters.shapes+=1;Rc::new(ts.layout_line(string,font_size,&[FontRun{len:string.len(),font_id}]))}).clone();
-   let ox=(k%cols)as f32*colw+10.;let oy=8.+(k/cols)as f32*lineh+22.;
+   let ox=(k%cols)as f32*colw+10.-if scroll{(phase%16)as f32*0.75}else{0.};let oy=8.+(k/cols)as f32*lineh+22.-if scroll{(phase%30)as f32*0.5}else{0.};
    let clip=ContentMask{bounds:Bounds{origin:pt(ox-1.,0.),size:size(px(colw-10.),px(self.h as f32))}}.scale(1.);
    for run in &layout.runs{for glyph in &run.glyphs{
     if glyph.id.0==0{panic!("missing glyph in {family}: {string}")}
@@ -156,6 +169,7 @@ pub unsafe extern "C" fn cavetto_fixture_data(p:*const c_void,k:u32)->*const u8{
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn cavetto_fixture_bytes(p:*const c_void,k:u32)->usize{unsafe{(&*p.cast::<Producer>()).resource(k).1}}
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn cavetto_fixture_count(p:*const c_void,k:u32)->u64{unsafe{(&*p.cast::<Producer>()).fixture.counts()[k as usize]}}
+pub unsafe extern "C" fn cavetto_fixture_count(p:*const c_void,k:u32)->u64{unsafe{let p=&*p.cast::<Producer>();match k{0..=9=>p.fixture.counts()[k as usize],10=>p.fixture.counters.path_cache_hits,11=>p.fixture.counters.path_concat_bytes,12=>p.fixture.counters.path_rebase_tiles,_=>panic!("counter")}}}
 #[unsafe(no_mangle)]
 pub extern "C" fn cavetto_fixture_gamma(k:u32)->f32{get_gamma_correction_ratios(1.8)[k as usize]}
+

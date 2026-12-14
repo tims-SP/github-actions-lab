@@ -59,7 +59,7 @@ fn main()->gpui::Result<()>{
  let mut failed=0;
  for tick in 0..210 {
   let now=Instant::now();if next>now{std::thread::sleep(next-now);}
-  let begin=Instant::now();if tick==0||(tick==105&&fixture.changed()){fixture.prepare(if tick==0{0}else{1},Some(atlas.as_ref()),false);}let updated=Instant::now();
+  let begin=Instant::now();if let Some(phase)=fixture.phase_at(tick){fixture.prepare(phase,Some(atlas.as_ref()),false);}let updated=Instant::now();
   let previous=renderer.lab_native_upload();
   while !renderer.draw(&fixture.scene){failed+=1;assert!(failed<6,"native present repeatedly failed");std::thread::sleep(Duration::from_millis(2));}
   per_upload.push(renderer.lab_native_upload()-previous);per_records.push(fixture.scene.quads.len());
@@ -83,3 +83,4 @@ fn main()->gpui::Result<()>{
  drop(atlas);drop(renderer);drop(device);drop(context);unsafe{XDestroyWindow(d,win);XCloseDisplay(d);}
  eprintln!("GPUI_NATIVE_CLEAN_SHUTDOWN");Ok(())
 }
+

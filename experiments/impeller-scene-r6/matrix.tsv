@@ -1,0 +1,12 @@
+smoke path static 800 480 16 gpui_native,flutter_resource,flutter_ubo
+smoke path changed 1920 1080 96 gpui_native,flutter_resource,flutter_ubo
+smoke path continuous 800 480 16 gpui_native,flutter_ubo
+smoke path sparse 1920 1080 96 gpui_native,flutter_ubo
+smoke text static 800 480 12 gpui_native,flutter_resource
+smoke text changed 1920 1080 48 gpui_native,flutter_resource
+smoke text scroll 800 480 12 gpui_native,flutter_resource
+smoke text zoom 800 480 12 gpui_native,flutter_resource
+perf path continuous 1920 1080 96 gpui_native,flutter_ubo
+perf path sparse 1920 1080 96 gpui_native,flutter_ubo
+perf text scroll 1920 1080 48 gpui_native,flutter_resource
+perf text zoom 1920 1080 48 gpui_native,flutter_resource
