@@ -1,0 +1,124 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:ffi' as ffi;
+import 'dart:io';
+import 'dart:math' as math;
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+import 'package:flutter_gpu/gpu.dart' as gpu;
+import 'package:vector_math/vector_math.dart' as vm;
+const warm=30,total=210,quadStride=160;
+final host=ffi.DynamicLibrary.process();
+typedef U64Native=ffi.Uint64 Function();
+typedef U64Dart=int Function();
+final complete=host.lookupFunction<U64Native,U64Dart>('cavetto_gpu_completed_present');
+final nativeDevice=host.lookupFunction<U64Native,U64Dart>('cavetto_native_device');
+final acquire=host.lookupFunction<U64Native,U64Dart>('cavetto_direct_acquire');
+final present=host.lookupFunction<ffi.Int Function(ffi.Uint64,ffi.Int),int Function(int,int)>('cavetto_direct_present');
+final vkFormat=host.lookupFunction<ffi.Int Function(),int Function()>('cavetto_swapchain_format');
+final resetTrace=host.lookupFunction<ffi.Void Function(),void Function()>('cavetto_reset_trace');
+final trace=host.lookupFunction<ffi.Uint64 Function(ffi.Int),int Function(int)>('cavetto_trace');
+final prepare=host.lookupFunction<ffi.Void Function(ffi.Int),void Function(int)>('cavetto_resource_prepare');
+int Function(int) number(String name)=>host.lookupFunction<ffi.Uint64 Function(ffi.Int),int Function(int)>(name);
+final handle=number('cavetto_resource_handle'),size=number('cavetto_resource_size'),bytesTotal=number('cavetto_resource_total'),count=number('cavetto_resource_count');
+final metadataSize=host.lookupFunction<U64Native,U64Dart>('cavetto_resource_metadata_size');
+final metadata=host.lookupFunction<ffi.Pointer<ffi.Uint32> Function(),ffi.Pointer<ffi.Uint32> Function()>('cavetto_resource_metadata');
+final gamma=host.lookupFunction<ffi.Float Function(ffi.Int),double Function(int)>('cavetto_resource_gamma');
+gpu.BufferView view(gpu.DeviceBuffer b,[int offset=0,int? length])=>gpu.BufferView(b,offsetInBytes:offset,lengthInBytes:length??b.sizeInBytes);
+Future<void> main()async{
+ final env=Platform.environment,w=int.parse(env['DIRECT_WIDTH']!),h=int.parse(env['DIRECT_HEIGHT']!),n=int.parse(env['DIRECT_COUNT']!);
+ final mode=env['DRAW_MODE']!,profile=env['RESOURCE_PROFILE']!,kind=env['RESOURCE_KIND']!,dir=env['DIRECT_OUT']!;
+ final ctx=gpu.gpuContext,lib=(await gpu.ShaderLibrary.fromAsset('assets/quad.shaderbundle'))!;
+ final unit=ctx.createDeviceBufferWithCopy(ByteData.sublistView(Float32List.fromList([0,0,1,0,1,1,0,1])));
+ final index=ctx.createDeviceBufferWithCopy(ByteData.sublistView(Uint16List.fromList([0,1,2,0,2,3])));
+ final gammaBuffer=ctx.createDeviceBufferWithCopy(ByteData.sublistView(Float32List.fromList([for(int i=0;i<4;i++)gamma(i)])));
+ const f4=gpu.VertexFormat.float32x4,f2=gpu.VertexFormat.float32x2,i4=gpu.VertexFormat.sint32x4,u4=gpu.VertexFormat.uint32x4;
+ gpu.VertexAttribute attr(String name,gpu.VertexFormat format,int off)=>gpu.VertexAttribute(name:name,format:format,offsetInBytes:off);
+ final vs=[lib['RawVertex']!,lib['PathVertex']!,lib['MonoVertex']!,lib['PolyVertex']!],fs=[lib['ColorFragment']!,lib['PathFragment']!,lib['MonoFragment']!,lib['PolyFragment']!];
+ final strides=[160,56,112,96],keys=[0,1,4,5];
+ final attrs=[
+ [attr('quad_bounds',f4,8),attr('quad_hsla',f4,48)],
+ [attr('tile_header',u4,0),attr('tile_bounds',f4,16),attr('tile_reference',f2,32),attr('tile_box',f4,40)],
+ [attr('tile_rect',i4,24),attr('glyph_bounds',f4,40),attr('clip_bounds',f4,56),attr('glyph_hsla',f4,72)],
+ [attr('tile_rect',i4,24),attr('opacity',gpu.VertexFormat.float32,44),attr('glyph_bounds',f4,48),attr('clip_bounds',f4,64)]
+ ];
+ final pipelines=[for(int i=0;i<4;i++)ctx.createRenderPipeline(vs[i],fs[i],vertexLayout:gpu.VertexLayout(buffers:[
+   gpu.VertexBuffer(strideInBytes:8,attributes:[attr('unit_pos',f2,0)]),
+   gpu.VertexBuffer(strideInBytes:strides[i],stepMode:gpu.VertexStepMode.instance,attributes:attrs[i])
+ ]))];
+ final int alignment=math.max(1,ctx.minimumUniformByteAlignment).toInt(),stride=((16+alignment-1)~/alignment)*alignment;
+ final table=ByteData(stride*2);
+ for(int p=0;p<2;p++){table.setFloat32(p*stride,p==1?-w.toDouble():w.toDouble(),Endian.host);table.setFloat32(p*stride+4,h.toDouble(),Endian.host);}
+ final uniforms=ctx.createDeviceBufferWithCopy(table);
+ final borrowedTargets=<int,gpu.Texture>{},buffers=<int,gpu.DeviceBuffer>{},textures=<int,gpu.Texture>{};
+ final keepBuffers=<gpu.DeviceBuffer>[],keepTextures=<gpu.Texture>[];
+ final phaseUploads=<Map<String,int>>[];
+ final sampler=gpu.SamplerOptions(minFilter:gpu.MinMagFilter.linear,magFilter:gpu.MinMagFilter.linear);
+ int drawCalls=0,wrappers=0,copyCalls=0,atlasClears=0,pathBytes=0,atlasBytes=0;
+ void initialAtlas(){
+  final cb=ctx.createCommandBuffer();
+  for(int i=0;i<2;i++){
+   final t=ctx.createTexture(gpu.StorageMode.devicePrivate,1024,1024,format:i==0?gpu.PixelFormat.r8UNormInt:gpu.PixelFormat.b8g8r8a8UNormInt);
+   textures[10+i]=t;keepTextures.add(t);cb.createRenderPass(gpu.RenderTarget.singleColor(gpu.ColorAttachment(texture:t,clearValue:vm.Vector4.zero())));atlasClears++;
+  }
+  cb.submit();
+ }
+ void revision(int phase){
+  prepare(phase);buffers.clear();
+  for(int k=0;k<7;k++){final len=size(k);if(len==0)continue;final b=gpu.DeviceBuffer.borrowVulkan(ctx,handle(k),nativeDevice(),len);buffers[k]=b;keepBuffers.add(b);wrappers++;}
+  if(kind=='text'&&phase==0)initialAtlas();
+  final cb=ctx.createCommandBuffer();int phasePath=0,phaseGlyph=0,phaseCopies=0;
+  for(final k in [2,3]){
+   final len=size(k);if(len==0)continue;if(len%4!=0)throw StateError('non-word resource');
+   const width=1024;final words=len~/4,rows=words~/width,rest=words%width;
+   final t=ctx.createTexture(gpu.StorageMode.devicePrivate,width,rows+(rest==0?0:1),enableRenderTargetUsage:false);textures[k]=t;keepTextures.add(t);
+   if(rows>0){cb.copyBufferToTexture(view(buffers[k]!,0,rows*width*4),gpu.TextureRegion(t,width:width,height:rows));phaseCopies++;}
+   if(rest>0){cb.copyBufferToTexture(view(buffers[k]!,rows*width*4,rest*4),gpu.TextureRegion(t,x:0,y:rows,width:rest,height:1));phaseCopies++;}
+   phasePath+=len;
+  }
+  final words=metadataSize()~/4;
+  if(words%7!=0)throw StateError('invalid atlas metadata length');
+  if(words>0){final m=metadata().asTypedList(words);
+   for(int i=0;i<words;i+=7){final len=m[i+6];
+    cb.copyBufferToTexture(view(buffers[6]!,m[i],len),gpu.TextureRegion(textures[10+m[i+5]]!,x:m[i+1],y:m[i+2],width:m[i+3],height:m[i+4]));phaseCopies++;phaseGlyph+=len;}
+  }
+  if(phaseCopies>0)cb.submit();
+  pathBytes+=phasePath;atlasBytes+=phaseGlyph;copyCalls+=phaseCopies;
+  phaseUploads.add({'phase':phase,'path_bytes':phasePath,'atlas_bytes':phaseGlyph,'copies':phaseCopies,'staging_bytes':size(6),'native_bytes':[for(int k=0;k<7;k++)size(k)].fold(0,(a,b)=>a+b)});
+ }
+ final dispatcher=ui.PlatformDispatcher.instance,clock=Stopwatch()..start(),rss=<int>[],times=<int>[],encodes=<int>[],submits=<int>[],completions=<int,int>{},presentUs=<int>[];
+ int seq=0;bool wrote=false;
+ final watchdog=Timer(const Duration(seconds:105),(){stderr.writeln('WATCHDOG seq=$seq completed=${complete()} callbacks=${completions.length}');exit(9);});
+ void finish(){
+  if(wrote||seq<total)return;if(complete()<total||completions.length!=total){Timer(const Duration(milliseconds:50),finish);return;}if(complete()!=total)throw StateError('unexpected presents');
+  wrote=true;
+  final data={'mode':mode,'profile':profile,'kind':kind,'w':w,'h':h,'n':n,'producer_counts':[for(int i=0;i<10;i++)count(i)],'native_cpu_copy_by_resource':[for(int i=0;i<7;i++)bytesTotal(i)],'peak_mapped_gpu_bytes':count(10),'native_buffer_allocations':count(11),'wrappers':wrappers,'phase_uploads':phaseUploads,'path_table_gpu_upload_bytes':pathBytes,'atlas_gpu_upload_bytes':atlasBytes,'gpu_copy_regions':copyCalls,'atlas_initial_clear_passes':atlasClears,'static_uniform_unit_index_upload':table.lengthInBytes+60,'dart_scene_cpu_copy_bytes':0,'dart_text_shaping_calls':0,'dart_path_binning_calls':0,'canvas_compositions':0,'draws':drawCalls,'submits':seq,'gpu_completed':completions.length,'consumer_completed':complete(),'swapchain_wrappers':borrowedTargets.length,'peak_rss':ProcessInfo.maxRss,'rss':rss,'frame_us':times.skip(warm).toList(),'present_us':presentUs,'encode_us':encodes.skip(warm).toList(),'submit_us':submits.skip(warm).toList(),'gpu_complete_us':[for(int f=warm;f<total;f++)completions[f]!],'same_native_buffer_binds':trace(0),'swapchain_renderpasses':trace(1),'offscreen_renderpasses':trace(2),'gpu_copy_buffer_calls':trace(3),'gpu_copy_image_calls':trace(4),'gpu_blit_calls':trace(5),'gpu_copy_buffer_image_calls':trace(6),'direct_acquires':trace(7),'direct_presents':trace(8),'gpu_readback_calls':trace(9),'gpu_update_calls':trace(10)};
+  File('$dir/direct-$w-$h-$n.json').writeAsStringSync(jsonEncode(data));
+  print('RESOURCE_READY $kind $profile actual=$seq binds=${trace(0)} copies=$copyCalls');watchdog.cancel();
+ }
+ dispatcher.onMetricsChanged=(){if(seq<total)dispatcher.scheduleFrame();};resetTrace();
+ dispatcher.onDrawFrame=(){
+  if(seq>=total)return;final v=dispatcher.implicitView??(dispatcher.views.isEmpty?null:dispatcher.views.first);
+  if(v==null||v.physicalSize.width.round()!=w||v.physicalSize.height.round()!=h){dispatcher.scheduleFrame();return;}
+  final started=clock.elapsedMicroseconds;
+  if(seq==0)revision(0);if(seq==105&&profile=='changed')revision(1);
+  final imageHandle=acquire();if(imageHandle==0)throw StateError('acquire returned null');
+  final target=borrowedTargets.putIfAbsent(imageHandle,()=>gpu.Texture.borrowSwapchain(ctx,imageHandle,nativeDevice(),vkFormat()==44?gpu.PixelFormat.b8g8r8a8UNormInt:gpu.PixelFormat.r8g8b8a8UNormInt,w,h));
+  if(!target.discardBorrowedSwapchain())throw StateError('discard layout rejected');
+  final cmd=ctx.createCommandBuffer(),pass=cmd.createRenderPass(gpu.RenderTarget.singleColor(gpu.ColorAttachment(texture:target,clearValue:vm.Vector4(0,0,0,1))));
+  for(int i=0;i<4;i++){final k=keys[i],b=buffers[k];if(b==null)continue;
+   final len=size(k);if(len%strides[i]!=0)throw StateError('bad record stride');
+   pass.bindPipeline(pipelines[i]);pass.setCullMode(gpu.CullMode.none);pass.setPrimitiveType(gpu.PrimitiveType.triangle);pass.setColorBlendEnable(i!=0);if(i!=0)pass.setColorBlendEquation(gpu.ColorBlendEquation());
+   pass.bindUniform(vs[i].getUniformSlot('FrameInfo'),view(uniforms,seq==total-1?stride:0,16));
+   if(i==1){pass.bindTexture(fs[i].getUniformSlot('paint_data'),textures[3]!);pass.bindTexture(fs[i].getUniformSlot('curve_data'),textures[2]!);}
+   if(i==2){pass.bindTexture(fs[i].getUniformSlot('glyph_atlas'),textures[10]!,sampler:sampler);pass.bindUniform(fs[i].getUniformSlot('GammaInfo'),view(gammaBuffer));}
+   if(i==3)pass.bindTexture(fs[i].getUniformSlot('glyph_atlas'),textures[11]!,sampler:sampler);
+   pass.bindVertexBuffer(view(unit),slot:0);pass.bindVertexBuffer(view(b,0,len),slot:1);pass.bindIndexBuffer(view(index),gpu.IndexType.int16);pass.drawIndexed(6,instanceCount:len~/strides[i]);drawCalls++;
+  }
+  final enc=clock.elapsedMicroseconds,tick=seq;cmd.submit(completionCallback:(ok){if(!ok)throw StateError('GPU failed at $tick');completions[tick]=clock.elapsedMicroseconds-started;});
+  final sub=clock.elapsedMicroseconds;if(present(imageHandle,target.borrowedSwapchainLayout())!=1)throw StateError('native present failed');
+  final done=clock.elapsedMicroseconds;encodes.add(enc-started);submits.add(sub-enc);times.add(done-started);presentUs.add(done);
+  if(seq%15==0||seq==total-1)rss.add(ProcessInfo.currentRss);
+  seq++;if(seq<total)dispatcher.scheduleFrame();else Timer(const Duration(milliseconds:100),finish);
+ };dispatcher.scheduleFrame();
+}
