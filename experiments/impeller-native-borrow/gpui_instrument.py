@@ -1,4 +1,4 @@
-import pathlib,sys
+import pathlib,sys,re
 root=pathlib.Path(sys.argv[1])
 p=root/'crates/gpui_wgpu/src/wgpu_renderer.rs';s=p.read_text()
 needle='impl WgpuRenderer {'
@@ -10,9 +10,9 @@ s=s.replace(needle,needle+'''
 needle='        if !data.is_empty() {\n            match &resources.instance_data {'
 assert s.count(needle)==1
 s=s.replace(needle,'        if !data.is_empty() {\n            LAB_NATIVE_UPLOAD.fetch_add(data.len() as u64,std::sync::atomic::Ordering::Relaxed);\n            match &resources.instance_data {')
-needle='            let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {'
-assert s.count(needle)==1
-s=s.replace(needle,'            LAB_NATIVE_PASSES.fetch_add(1,std::sync::atomic::Ordering::Relaxed);\n'+needle)
+s,count=re.subn(r'(?m)^([ \t]*)let mut pass = encoder\.begin_render_pass\(',lambda m:m.group(1)+'LAB_NATIVE_PASSES.fetch_add(1,std::sync::atomic::Ordering::Relaxed);\n'+m.group(0),s)
+assert count>=1, count
+print('INSTRUMENTED_RENDERPASS_SITES',count)
 s+='\nstatic LAB_NATIVE_UPLOAD: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);\nstatic LAB_NATIVE_PASSES: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);\n'
 p.write_text(s)
 # Select the same graphics API rather than silently comparing WGPU GL with Vulkan.
