@@ -101,7 +101,7 @@ impl Fixture{
   }
  }
  fn text_scene(&mut self,phase:usize,atlas:&dyn PlatformAtlas){
-  let templates=[("DejaVu Serif","office ffi affine cafe\u{301}"),("Noto Sans CJK SC","中文字体 图形渲染 日本語"),("Noto Sans Arabic","مرحبا بالعالم العربية"),("Noto Color Emoji","😀 🚀 🎵 ⭐")];
+  let templates=[("DejaVu Serif","office ffi affine cafe\u{301}"),("Noto Sans CJK SC","中文字体 图形渲染 日本語"),("DejaVu Sans","مرحبا بالعالم العربية"),("DejaVu Serif","🚀 🦄 🧠 🫠")];
   let updated=("DejaVu Serif","Cavetto Qz Ω β naïve");
   let cols=((self.n*32+self.h-1)/self.h).max(1);
   let rows=(self.n+cols-1)/cols;let colw=self.w as f32/cols as f32;let lineh=(self.h-16)as f32/rows as f32;
@@ -118,7 +118,7 @@ impl Fixture{
     if glyph.id.0==0{panic!("missing glyph in {family}: {string}")}
     let gx=(ox+glyph.position.x.as_f32())*4.;let gy=oy+glyph.position.y.as_f32();
     let qx=if gx.fract()<=0.5{gx.floor()}else{gx.ceil()};let qx=qx/4.;let qy=if gy.fract()<=0.5{gy.floor()}else{gy.ceil()};
-    let emoji=glyph.is_emoji||family=="Noto Color Emoji";
+    let emoji=glyph.is_emoji;
     let params=RenderGlyphParams{font_id:run.font_id,glyph_id:glyph.id,font_size,subpixel_variant:point(if emoji{0}else{(qx.fract()*4.)as u8},0),scale_factor:1.,is_emoji:emoji,subpixel_rendering:false,dilation:0};
     let b=*self.bounds.entry(params.clone()).or_insert_with(||{self.counters.raster_bounds+=1;ts.glyph_raster_bounds(&params).expect("glyph raster bounds")});
     if b.size.width.0==0||b.size.height.0==0{continue;}
