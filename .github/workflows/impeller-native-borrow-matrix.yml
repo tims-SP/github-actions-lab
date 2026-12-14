@@ -165,7 +165,7 @@ jobs:
           export VK_INSTANCE_LAYERS=VK_LAYER_KHRONOS_validation VK_LAYER_ENABLES=VK_VALIDATION_FEATURE_ENABLE_SYNCHRONIZATION_VALIDATION_EXT
           for spec in "800 480 64" "1920 1080 4096";do
             read -r w h n <<< "$spec"
-            for variant in raw_borrow raw_direct gpui_native;do run_case vulkan "$variant" "$w" "$h" "$n" smoke;done
+            for variant in raw_direct raw_borrow gpui_native;do run_case vulkan "$variant" "$w" "$h" "$n" smoke;done
           done
           python3 experiments/impeller-native-borrow/analyze.py evidence smoke
           unset VK_INSTANCE_LAYERS VK_LAYER_ENABLES

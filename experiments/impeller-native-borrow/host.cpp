@@ -52,6 +52,8 @@ static PFN_vkCmdCopyBufferToImage2 real_copy_buffer_image2=nullptr;
 static PFN_vkCmdCopyImageToBuffer real_copy_image_buffer=nullptr;
 static PFN_vkCmdCopyImageToBuffer2 real_copy_image_buffer2=nullptr;
 static PFN_vkCmdUpdateBuffer real_update_buffer=nullptr;
+static PFN_vkCreateRenderPass real_create_pass=nullptr;
+static std::atomic<uint64_t> repaired_depth_dependencies{0};
 static std::atomic<uint64_t> gpu_readback_calls{0},gpu_update_calls{0};
 static VKAPI_ATTR void VKAPI_CALL TraceBind(VkCommandBuffer c,uint32_t first,uint32_t count,const VkBuffer*b,const VkDeviceSize*o){for(uint32_t i=0;i<count;i++)if(producer_buffer&&b[i]==producer_buffer)borrowed_binds++;real_bind_vertex(c,first,count,b,o);}
 static VKAPI_ATTR VkResult VKAPI_CALL TraceView(VkDevice d,const VkImageViewCreateInfo*i,const VkAllocationCallbacks*a,VkImageView*v){auto r=real_create_view(d,i,a,v);if(r==VK_SUCCESS){std::lock_guard<std::mutex>g(trace_mutex);imageviews[*v]=i->image;}return r;}
@@ -70,6 +72,20 @@ static VKAPI_ATTR void VKAPI_CALL TraceCopyBufferImage2(VkCommandBuffer c,const 
 static VKAPI_ATTR void VKAPI_CALL TraceReadback(VkCommandBuffer c,VkImage s,VkImageLayout sl,VkBuffer d,uint32_t n,const VkBufferImageCopy*r){gpu_readback_calls++;real_copy_image_buffer(c,s,sl,d,n,r);}
 static VKAPI_ATTR void VKAPI_CALL TraceReadback2(VkCommandBuffer c,const VkCopyImageToBufferInfo2*i){gpu_readback_calls++;real_copy_image_buffer2(c,i);}
 static VKAPI_ATTR void VKAPI_CALL TraceUpdate(VkCommandBuffer c,VkBuffer b,VkDeviceSize o,VkDeviceSize n,const void*p){gpu_update_calls++;real_update_buffer(c,b,o,n,p);}
+// Impeller 3.50.3 RenderPassBuilderVK supplies color-only incoming/outgoing
+// external dependencies even for depth/stencil attachments. Extend the actual
+// Vulkan dependencies, not the validator, for the experimental Canvas controls.
+static VKAPI_ATTR VkResult VKAPI_CALL RepairCreateRenderPass(VkDevice d,const VkRenderPassCreateInfo*i,const VkAllocationCallbacks*a,VkRenderPass*r){
+ if(i->subpassCount!=1 || !i->pSubpasses[0].pDepthStencilAttachment || i->pSubpasses[0].pDepthStencilAttachment->attachment==VK_ATTACHMENT_UNUSED)return real_create_pass(d,i,a,r);
+ std::vector<VkSubpassDependency> deps(i->pDependencies,i->pDependencies+i->dependencyCount);
+ constexpr VkPipelineStageFlags depth_stages=VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT|VK_PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT;
+ constexpr VkAccessFlags depth_access=VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT|VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT;
+ bool incoming=false,outgoing=false;
+ for(auto &dep:deps){if(dep.srcSubpass==VK_SUBPASS_EXTERNAL&&dep.dstSubpass==0){dep.srcStageMask|=depth_stages;dep.srcAccessMask|=depth_access;dep.dstStageMask|=depth_stages;dep.dstAccessMask|=depth_access;incoming=true;}if(dep.srcSubpass==0&&dep.dstSubpass==VK_SUBPASS_EXTERNAL){dep.srcStageMask|=depth_stages;dep.srcAccessMask|=depth_access;dep.dstStageMask|=depth_stages;dep.dstAccessMask|=depth_access;outgoing=true;}}
+ if(!incoming||!outgoing){fprintf(stderr,"TRACE_FAIL unexpected single-subpass dependency layout\n");abort();}
+ VkRenderPassCreateInfo fixed=*i;fixed.dependencyCount=deps.size();fixed.pDependencies=deps.data();repaired_depth_dependencies++;
+ return real_create_pass(d,&fixed,a,r);
+}
 #define VKCHECK(x) do{VkResult r=(x);if(r!=VK_SUCCESS){fprintf(stderr,"VK_FAIL %s=%d\n",#x,int(r));abort();}}while(0)
 #define FLCHECK(x) do{auto r=(x);if(r!=kSuccess){fprintf(stderr,"ENGINE_FAIL %s=%d\n",#x,int(r));abort();}}while(0)
 static std::mutex queue_mutex;
@@ -102,6 +118,7 @@ static PFN_vkVoidFunction Wrap(const char* name,PFN_vkVoidFunction fp){
  TRACE(vkCmdCopyImageToBuffer,real_copy_image_buffer,TraceReadback)
  TRACE(vkCmdCopyImageToBuffer2,real_copy_image_buffer2,TraceReadback2)
  TRACE(vkCmdUpdateBuffer,real_update_buffer,TraceUpdate)
+ TRACE(vkCreateRenderPass,real_create_pass,RepairCreateRenderPass)
  TRACE(vkCmdCopyBuffer2KHR,real_copy_buffer2,TraceCopyBuffer2)
  TRACE(vkCmdCopyImage2KHR,real_copy_image2,TraceCopyImage2)
  TRACE(vkCmdBlitImage2KHR,real_blit2,TraceBlit2)
@@ -230,7 +247,7 @@ extern "C" __attribute__((visibility("default"))) int cavetto_swapchain_format()
 extern "C" __attribute__((visibility("default"))) uint64_t cavetto_direct_acquire(){if(!direct_mode)abort();FlutterFrameInfo f{};f.struct_size=sizeof(f);f.size.width=gpu_host->w;f.size.height=gpu_host->h;auto i=gpu_host->Acquire(&f);direct_acquires++;return i.image;}
 extern "C" __attribute__((visibility("default"))) int cavetto_direct_present(uint64_t image,int layout){if(!direct_mode||layout!=VK_IMAGE_LAYOUT_GENERAL)abort();FlutterVulkanImage i{};i.struct_size=sizeof(i);i.image=image;i.format=gpu_host->format;direct_presents++;return gpu_host->Present(&i,true)?1:0;}
 extern "C" __attribute__((visibility("default"))) void cavetto_reset_trace(){borrowed_binds=0;swapchain_passes=0;offscreen_passes=0;gpu_copy_buffers=0;gpu_copy_images=0;gpu_blits=0;gpu_copy_buffer_images=0;gpu_readback_calls=0;gpu_update_calls=0;}
-extern "C" __attribute__((visibility("default"))) uint64_t cavetto_trace(int field){switch(field){case 0:return borrowed_binds;case 1:return swapchain_passes;case 2:return offscreen_passes;case 3:return gpu_copy_buffers;case 4:return gpu_copy_images;case 5:return gpu_blits;case 6:return gpu_copy_buffer_images;case 7:return direct_acquires;case 8:return direct_presents;case 9:return gpu_readback_calls;case 10:return gpu_update_calls;default:abort();}}
+extern "C" __attribute__((visibility("default"))) uint64_t cavetto_trace(int field){switch(field){case 0:return borrowed_binds;case 1:return swapchain_passes;case 2:return offscreen_passes;case 3:return gpu_copy_buffers;case 4:return gpu_copy_images;case 5:return gpu_blits;case 6:return gpu_copy_buffer_images;case 7:return direct_acquires;case 8:return direct_presents;case 9:return gpu_readback_calls;case 10:return gpu_update_calls;case 11:return repaired_depth_dependencies;default:abort();}}
 extern "C" __attribute__((visibility("default"))) uint64_t cavetto_gpu_completed_present(){return gpu_host?gpu_host->CompletedPresent():0;}
 int main(int argc,char**argv){
  bool aot=FlutterEngineRunsAOTCompiledDartCode();if(argc==2&&!strcmp(argv[1],"--mode")){printf("%s\n",aot?"AOT":"JIT");return 0;}

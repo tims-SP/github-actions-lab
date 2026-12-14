@@ -20,6 +20,7 @@ for w,h,n in cases:
     assert x['same_native_buffer_binds']==210 and x['cpu_repacked_bytes']==0 and x['geom_upload_by_flutter']==0 and x['geom_upload_by_native_producer']==x['scene_bytes'],(mode,i,x)
   if mode=='raw_direct':
     assert x['direct_acquires']==210 and x['direct_presents']==210 and x['canvas_compositions']==0 and x['offscreen_textures']==0 and x['offscreen_renderpasses']==0 and x['swapchain_renderpasses']==210 and 1<=x['swapchain_wrappers']<=8,(mode,i,x)
+    assert x.get('depth_dependency_repairs',0)==0,(mode,i,x)
     assert not any(x.get(k,0) for k in ('gpu_copy_buffer_calls','gpu_copy_image_calls','gpu_blit_calls','gpu_copy_buffer_image_calls','gpu_readback_calls','gpu_update_calls')),(mode,i,x)
   else:
     assert x['direct_acquires']==0 and x['direct_presents']==0 and x['canvas_compositions']==210 and x['offscreen_textures']==4 and x['offscreen_renderpasses']>=210 and x['swapchain_renderpasses']>=210 and x['reported']>=210,(mode,i,x)
