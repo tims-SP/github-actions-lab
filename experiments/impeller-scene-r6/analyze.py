@@ -37,19 +37,24 @@ for line in pathlib.Path(__file__).with_name('matrix.tsv').read_text().splitline
     assert (b['gpu_copy_buffer_image_calls']==b['gpu_copy_regions']==0) if variant=='flutter_ubo' else (0<b['gpu_copy_buffer_image_calls']<=b['gpu_copy_regions'])
     assert b['same_native_buffer_binds']>=b['draws']
     assert b['dart_scene_cpu_copy_bytes']==b['dart_text_shaping_calls']==b['dart_path_binning_calls']==0
-    cc=b['producer_counts'];ac=a['producer_counts'];rev=210 if profile in ('continuous','sparse','scroll','zoom') else 2 if profile=='changed' else 1
+    cc=b['producer_counts'];ac=a['producer_counts'];rev=210 if profile in ('continuous','sparse','scroll','zoom') else 3 if profile=='evict' else 2 if profile=='changed' else 1
     assert cc[0]==ac[0]==rev
     assert cc[:2]==ac[:2] and cc[3:10]==ac[3:],(cc,ac)
     if kind=='path':
      expected=n+209 if profile=='sparse' else rev*n
      assert cc[1]==cc[2]==expected and a['native_path_packs']==210*n
      assert cc[10]==rev*n-expected
-     if profile=='sparse':assert b['native_buffer_reuses']>0 and sum(b['native_cpu_copy_by_resource'])<cc[11]
+     if profile=='sparse':assert b['native_buffer_reuses']>0 and sum(b['native_cpu_copy_by_resource'])<a['native_upload_bytes_total']*.4 and cc[11]<a['native_upload_bytes_total']*.2
      assert b['atlas_gpu_upload_bytes']==0
      if variant=='flutter_ubo':assert b['path_table_gpu_upload_bytes']==0 and b['path_batch_metadata_upload']>0
      else:assert b['path_table_gpu_upload_bytes']>0
     else:
-     assert cc[3]<rev*max(n,4) and cc[5]>0 and cc[7]>0 and cc[8]>0 and cc[9]>0
+     assert cc[3]<=rev*max(n,4) and cc[5]>0
+     assert cc[13]==a['subpixel_count'] and cc[14]==a['evicted_keys']
+     if profile=='multipage':assert cc[8]>0 and cc[9]==0 and b['atlas_peak_pages']>=2 and cc[15]>=2
+     elif profile=='subpixel':assert cc[13]>0 and cc[9]>0
+     else:assert cc[7]>0 and cc[8]>0 and cc[9]>0
+     if profile=='evict':assert cc[14]>0 and cc[16]>0 and b['atlas_pages_retired']==cc[16] and cc[17]==cc[15]-cc[16]
      assert b['atlas_gpu_upload_bytes']==cc[6]==a['native_atlas_gpu_upload_bytes']>0 and b['path_table_gpu_upload_bytes']==0
      assert b['phase_uploads'][0]['atlas_bytes']>0
      if rev==2:assert 0<b['phase_uploads'][1]['atlas_bytes']<b['phase_uploads'][0]['atlas_bytes']

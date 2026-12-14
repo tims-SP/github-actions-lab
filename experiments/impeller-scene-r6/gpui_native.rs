@@ -48,6 +48,7 @@ fn main()->gpui::Result<()>{
  let window=XWindow{display:d as usize,screen,window:win};
  let context:GpuContext=Rc::new(RefCell::new(None));
  let mut renderer=WgpuRenderer::new(context.clone(),&window,WgpuSurfaceConfig{size:Size{width:DevicePixels(w),height:DevicePixels(h)},transparent:false,preferred_present_mode:Some(wgpu::PresentMode::Fifo)},None)?;
+ if profile=="subpixel"{assert!(renderer.supports_dual_source_blending(),"native device does not support LCD dual-source");renderer.set_subpixel_layout(false);}
  let adapter=context.borrow().as_ref().unwrap().adapter.get_info();
  eprintln!("GPUI_NATIVE_ADAPTER {:?}",adapter);
  assert_eq!(adapter.backend,wgpu::Backend::Vulkan);
@@ -76,7 +77,7 @@ fn main()->gpui::Result<()>{
  writeln!(csv,"present_ns,scene_update_ns,draw_present_ns,records,upload_bytes")?;
  for i in 0..210{writeln!(csv,"{},{},{},{},{}",present_times[i],update_times[i],draw_times[i],per_records[i],per_upload[i])?;}csv.flush()?;
  let peak=rss("VmHWM:");
- let data=serde_json::json!({"mode":"gpui_native","profile":profile,"kind":kind,"w":w,"h":h,"n":n,"submits":210,"producer_counts":fixture.counts(),"native_path_packs":renderer.lab_path_packs()-path_start,"native_atlas_gpu_upload_bytes":atlas.lab_atlas_bytes()-atlas_start,"native_atlas_gpu_upload_calls":atlas.lab_atlas_calls()-atlas_calls,"native_upload_bytes_total":upload,"native_upload_bytes_measured":per_upload[30..].iter().sum::<u64>(),"renderpasses":passes,"failed_draws":failed,"peak_rss":peak,"rss":rss_samples,"update_ns":update_times,"draw_present_ns":draw_times,"present_ns":present_times,"adapter":format!("{:?}",adapter),"explicit_frame_readback_bytes":0});
+ let data=serde_json::json!({"mode":"gpui_native","profile":profile,"kind":kind,"w":w,"h":h,"n":n,"submits":210,"producer_counts":fixture.counts(),"subpixel_count":fixture.scene.subpixel_sprites.len(),"evicted_keys":fixture.evicted,"native_path_packs":renderer.lab_path_packs()-path_start,"native_atlas_gpu_upload_bytes":atlas.lab_atlas_bytes()-atlas_start,"native_atlas_gpu_upload_calls":atlas.lab_atlas_calls()-atlas_calls,"native_upload_bytes_total":upload,"native_upload_bytes_measured":per_upload[30..].iter().sum::<u64>(),"renderpasses":passes,"failed_draws":failed,"peak_rss":peak,"rss":rss_samples,"update_ns":update_times,"draw_present_ns":draw_times,"present_ns":present_times,"adapter":format!("{:?}",adapter),"explicit_frame_readback_bytes":0});
  std::fs::write(dir.join(format!("direct-{id}.json")),serde_json::to_string(&data)?)?;
  eprintln!("GPUI_NATIVE_READY presents=210 upload={upload} passes={passes} failed={failed}");
  let t=Instant::now();while !dir.join(format!("ack-{id}")).exists(){assert!(t.elapsed()<Duration::from_secs(20));std::thread::sleep(Duration::from_millis(50));}

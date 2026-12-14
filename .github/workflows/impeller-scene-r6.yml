@@ -106,7 +106,7 @@ jobs:
           flutter/bin/flutter create --platforms=linux --project-name impeller_gpu_probe --no-pub probe
           cp experiments/impeller-scene-r6/main.dart probe/lib/main.dart
           mkdir -p probe/assets probe/shaders
-          cp experiments/impeller-native-borrow/raw.vert experiments/flutter-gpu-a/color.frag experiments/impeller-scene-r6/*.vert experiments/impeller-scene-r6/*.frag probe/shaders/
+          cp experiments/flutter-gpu-a/color.frag experiments/impeller-scene-r6/*.vert experiments/impeller-scene-r6/*.frag probe/shaders/
           python3 - <<'PY'
           from pathlib import Path
           p=Path('probe/pubspec.yaml');s=p.read_text();assert s.count('\ndependencies:\n')==1
@@ -116,13 +116,13 @@ jobs:
           compiler="$PWD/flutter/bin/cache/artifacts/engine/linux-x64/impellerc"
           echo "COMPILE_TARGET_VULKAN PathFragment"
           (cd probe && "$compiler" --vulkan --define=IMPELLER_TARGET_VULKAN --input=shaders/path.frag --sl=/tmp/path-vulkan.sl --spirv=/tmp/path-vulkan.spv)
-          for spec in "RawVertex vertex raw.vert" "ColorFragment fragment color.frag" "PathVertex vertex path.vert" "PathFragment fragment path.frag" "MonoVertex vertex mono.vert" "MonoFragment fragment mono.frag" "PolyVertex vertex poly.vert" "PolyFragment fragment poly.frag" "PathUboVertex vertex ubo.vert" "PathUboFragment fragment ubo.frag";do
+          for spec in "RawVertex vertex raw.vert" "ColorFragment fragment color.frag" "PathVertex vertex path.vert" "PathFragment fragment path.frag" "MonoVertex vertex mono.vert" "MonoFragment fragment mono.frag" "PolyVertex vertex poly.vert" "PolyFragment fragment poly.frag" "PathUboVertex vertex ubo.vert" "PathUboFragment fragment ubo.frag" "SubpixelMask fragment subpixel_mask.frag" "SubpixelColor fragment subpixel_color.frag";do
             read -r name type file <<< "$spec"
             echo "COMPILE_SHADER $name"
             manifest=$(printf '{"%s":{"type":"%s","file":"shaders/%s"}}' "$name" "$type" "$file")
             (cd probe && "$compiler" --shader-bundle="$manifest" --sl="/tmp/$name.shaderbundle")
           done
-          (cd probe && "$compiler" --shader-bundle='{"RawVertex":{"type":"vertex","file":"shaders/raw.vert"},"ColorFragment":{"type":"fragment","file":"shaders/color.frag"},"PathVertex":{"type":"vertex","file":"shaders/path.vert"},"PathFragment":{"type":"fragment","file":"shaders/path.frag"},"PathUboVertex":{"type":"vertex","file":"shaders/ubo.vert"},"PathUboFragment":{"type":"fragment","file":"shaders/ubo.frag"},"MonoVertex":{"type":"vertex","file":"shaders/mono.vert"},"MonoFragment":{"type":"fragment","file":"shaders/mono.frag"},"PolyVertex":{"type":"vertex","file":"shaders/poly.vert"},"PolyFragment":{"type":"fragment","file":"shaders/poly.frag"}}' --sl=assets/quad.shaderbundle 2>&1 | tee ../evidence/shader-build.log)
+          (cd probe && "$compiler" --shader-bundle='{"RawVertex":{"type":"vertex","file":"shaders/raw.vert"},"ColorFragment":{"type":"fragment","file":"shaders/color.frag"},"SubpixelMask":{"type":"fragment","file":"shaders/subpixel_mask.frag"},"SubpixelColor":{"type":"fragment","file":"shaders/subpixel_color.frag"},"PathVertex":{"type":"vertex","file":"shaders/path.vert"},"PathFragment":{"type":"fragment","file":"shaders/path.frag"},"PathUboVertex":{"type":"vertex","file":"shaders/ubo.vert"},"PathUboFragment":{"type":"fragment","file":"shaders/ubo.frag"},"MonoVertex":{"type":"vertex","file":"shaders/mono.vert"},"MonoFragment":{"type":"fragment","file":"shaders/mono.frag"},"PolyVertex":{"type":"vertex","file":"shaders/poly.vert"},"PolyFragment":{"type":"fragment","file":"shaders/poly.frag"}}' --sl=assets/quad.shaderbundle 2>&1 | tee ../evidence/shader-build.log)
           test -s probe/assets/quad.shaderbundle
           sha256sum probe/assets/quad.shaderbundle > evidence/shader-sha.txt
           mode=$(cat evidence/build-mode.txt)

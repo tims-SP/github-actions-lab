@@ -10,3 +10,12 @@ perf path continuous 1920 1080 96 gpui_native,flutter_ubo
 perf path sparse 1920 1080 96 gpui_native,flutter_ubo
 perf text scroll 1920 1080 48 gpui_native,flutter_resource
 perf text zoom 1920 1080 48 gpui_native,flutter_resource
+smoke text text_color 800 480 12 gpui_native,flutter_resource
+smoke text subpixel 800 480 12 gpui_native,flutter_resource
+smoke text multipage 1920 1080 20 gpui_native,flutter_resource
+smoke text evict 800 480 12 gpui_native,flutter_resource
+perf text multipage 1920 1080 20 gpui_native,flutter_resource
+perf text subpixel 1920 1080 48 gpui_native,flutter_resource
+perf text evict 1920 1080 48 gpui_native,flutter_resource
+smoke path features 800 480 16 gpui_native,flutter_resource,flutter_ubo
+perf path features 1920 1080 96 gpui_native,flutter_resource,flutter_ubo
