@@ -1,0 +1,193 @@
+name: Cavetto R6.1 dynamic GPUI Scene buffer updates and actual presentation
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - codex/gpui-advanced-r4-20261214
+    paths:
+      - '.github/workflows/impeller-dynamic-r6.yml'
+      - 'experiments/impeller-dynamic-r6/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: impeller-native-borrow-aot
+          run-id: 49182286663
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: embedder
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            fixture/target
+          key: r5-fps-gpui-release-610ea4-linux-1.98.1-v1
+          restore-keys: |
+            r4-advanced-610ea4-linux-1.98.1-v1
+      - name: Build actual GPUI Scene packed fixture and native paired host
+        run: |
+          set -euxo pipefail
+          mkdir -p evidence embedder fixture/src fixtures
+          lscpu > evidence/cpu.txt
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libx11-dev libvulkan-dev libegl-dev libgles-dev libssl-dev libfontconfig1-dev libfreetype6-dev
+          (cd embedder && sed 's|../../../evidence/||g' checksums.txt | sha256sum --check)
+          test -s embedder/borrow-symbols.txt
+          cp embedder/borrow-symbols.txt embedder/engine-patch.diff evidence/
+          cp embedder/engine-revision.txt embedder/flutter-revision.txt embedder/args.gn embedder/checksums.txt evidence/
+          python3 experiments/impeller-dynamic-r6/make_host.py experiments/impeller-native-borrow/host.cpp experiments/impeller-dynamic-r6/dynamic_host.inc gpu-host.cpp
+          git init zed;git -C zed remote add origin https://github.com/zed-industries/zed.git;git -C zed fetch --depth=1 origin 610ea4b8de1c6e887f03563f067278002f41256e;git -C zed checkout --detach FETCH_HEAD
+          git -C zed rev-parse HEAD > evidence/zed-pin.txt
+          python3 experiments/gpui-advanced/patch_zed_compositor.py zed
+          python3 experiments/impeller-native-borrow/gpui_instrument.py zed
+          git -C zed diff > evidence/gpui-patch.diff
+          rustup toolchain install 1.98.1 --profile minimal
+          cp experiments/impeller-dynamic-r6/producer.rs fixture/src/lib.rs
+          cp experiments/impeller-dynamic-r6/producer.rs fixture/src/producer.rs
+          cp experiments/impeller-dynamic-r6/gpui_native.rs fixture/src/main.rs
+          cat > fixture/Cargo.toml <<'EOF'
+          [package]
+          name="gpui-scene-producer"
+          version="0.1.0"
+          edition="2024"
+          [lib]
+          crate-type=["cdylib"]
+          [[bin]]
+          name="gpui-native-window"
+          path="src/main.rs"
+          [dependencies]
+          gpui={path="../zed/crates/gpui",default-features=false}
+          gpui_wgpu={path="../zed/crates/gpui_wgpu",default-features=false}
+          raw-window-handle="0.6"
+          serde_json="1"
+          [profile.release]
+          opt-level=3
+          debug=0
+          EOF
+          (cd fixture && CARGO_NET_GIT_FETCH_WITH_CLI=true cargo +1.98.1 build --release -j 4 2>&1 | tee ../evidence/gpui-export-build.log)
+          cp fixture/target/release/libgpui_scene_producer.so embedder/
+          g++ -std=c++20 -O2 -pthread -Wl,--export-dynamic gpu-host.cpp -Iembedder -Lembedder -lgpui_scene_producer -lflutter_engine -lvulkan -lEGL -lGLESv2 -lX11 -ldl -Wl,-rpath,'$ORIGIN/embedder' -o gpu-host
+          gcc -O3 experiments/impeller-dynamic-r6/verify.c -o verify-window -lX11 -lm
+          ./gpu-host --mode | tee evidence/engine-mode.txt
+          grep -qx AOT evidence/engine-mode.txt
+          echo release > evidence/build-mode.txt
+      - name: Compile matching GPU Dart workload and native shader bundle
+        run: |
+          set -euxo pipefail
+          curl --fail --retry 3 -L https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json -o releases.json
+          python3 - <<'PY'
+          import json
+          d=json.load(open('releases.json'));v=next(x for x in d['releases'] if x['version']=='3.50.3' and x['channel']=='stable' and x.get('dart_sdk_arch','x64')=='x64')
+          json.dump(v,open('evidence/flutter-release.json','w'));open('flutter-url','w').write(d['base_url']+'/'+v['archive']);open('flutter-sha','w').write(v['sha256'])
+          PY
+          curl --fail --retry 3 -L "$(cat flutter-url)" -o flutter.tar.xz
+          printf '%s  flutter.tar.xz\n' "$(cat flutter-sha)"|sha256sum --check
+          tar -xf flutter.tar.xz;rm flutter.tar.xz
+          export PUB_CACHE="$PWD/pub-cache"
+          flutter/bin/flutter --version | tee evidence/flutter-version.txt
+          flutter/bin/flutter precache --linux
+          flutter/bin/flutter create --platforms=linux --project-name impeller_gpu_probe --no-pub probe
+          cp experiments/impeller-dynamic-r6/main.dart probe/lib/main.dart
+          mkdir -p probe/assets probe/shaders
+          cp experiments/impeller-native-borrow/*.vert experiments/flutter-gpu-a/color.frag probe/shaders/
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('probe/pubspec.yaml');s=p.read_text();assert s.count('\ndependencies:\n')==1
+          s=s.replace('\ndependencies:\n','\ndependencies:\n  flutter_gpu:\n    sdk: flutter\n  vector_math: any\n');assert s.count('\nflutter:\n')==1
+          s=s.replace('\nflutter:\n','\nflutter:\n  assets:\n    - assets/quad.shaderbundle\n');p.write_text(s)
+          PY
+          compiler="$PWD/flutter/bin/cache/artifacts/engine/linux-x64/impellerc"
+          (cd probe && "$compiler" --shader-bundle='{"RawVertex":{"type":"vertex","file":"shaders/raw.vert"},"ColorFragment":{"type":"fragment","file":"shaders/color.frag"}}' --sl=assets/quad.shaderbundle 2>&1 | tee ../evidence/shader-build.log)
+          test -s probe/assets/quad.shaderbundle
+          sha256sum probe/assets/quad.shaderbundle > evidence/shader-sha.txt
+          mode=$(cat evidence/build-mode.txt)
+          if grep -E 'toImage\(|toByteData\(|runApp\(|package:flutter/|ui\.Canvas|\.render\(' probe/lib/main.dart;then exit 1;fi
+          (cd probe && ../flutter/bin/flutter pub get)
+          python3 - <<'PY'
+          import json,pathlib,urllib.parse
+          p=pathlib.Path('probe/.dart_tool/package_config.json').resolve()
+          info=next(x for x in json.loads(p.read_text())['packages'] if x['name']=='flutter_gpu')
+          uri=urllib.parse.urljoin(p.as_uri(),info['rootUri'])
+          actual=pathlib.Path(urllib.parse.unquote(urllib.parse.urlparse(uri).path))
+          assert (actual/'lib/src/buffer.dart').is_file(),actual
+          dst=pathlib.Path('dart-patch-root/packages/flutter_gpu');dst.parent.mkdir(parents=True,exist_ok=True);dst.symlink_to(actual,target_is_directory=True)
+          PY
+          python3 experiments/impeller-native-borrow/patch.py dart-patch-root dart
+          (cd probe && ../flutter/bin/flutter build linux --"$mode" --no-pub 2>&1 | tee ../evidence/build.log)
+      - name: Preserve compiled workload for incremental host diagnostics
+        run: |
+          set -euxo pipefail
+          tar -czf compiled-r6-dynamic.tgz gpu-host verify-window embedder/libflutter_engine.so embedder/flutter_embedder.h embedder/libgpui_scene_producer.so probe/build/linux/x64/release/bundle fixture/target/release/gpui-native-window evidence/engine-mode.txt evidence/build-mode.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compiled-r6-dynamic
+          path: compiled-r6-dynamic.tgz
+          retention-days: 7
+      - name: Build isolated GPU runtime
+        run: |
+          set -euxo pipefail
+          docker build -t cavetto-flutter-gpu-a - <<'EOF'
+          FROM ubuntu:24.04
+          RUN apt-get update && apt-get install -y --no-install-recommends xvfb x11-utils xauth libx11-6 libxext6 libvulkan1 mesa-vulkan-drivers vulkan-validationlayers vulkan-tools libfontconfig1 libfreetype6 fonts-dejavu-core libgl1 libegl1 libegl-mesa0 libgles2 libglx-mesa0 libgl1-mesa-dri libstdc++6 libssl3t64 python3 && rm -rf /var/lib/apt/lists/*
+          EOF
+          docker run --rm --network none cavetto-flutter-gpu-a vulkaninfo --summary 2>&1 | tee evidence/vulkan.txt
+      - name: Synchronization and full RGB smoke gates then paired dynamic matrix
+        run: |
+          set -euxo pipefail
+          docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD:$PWD" -w "$PWD" -e HOME=/tmp -e XDG_RUNTIME_DIR=/tmp -e DISPLAY=:88 -e LIBGL_ALWAYS_SOFTWARE=1 -e FIXTURE_DIR="$PWD/fixtures" cavetto-flutter-gpu-a bash -c '
+          set -euo pipefail
+          Xvfb :88 -screen 0 1920x1080x24 -nolisten tcp -ac -noreset >/tmp/xvfb.log 2>&1 & server=$!
+          trap "kill $server 2>/dev/null || true" EXIT
+          for i in $(seq 1 60); do if xdpyinfo >/dev/null 2>&1; then break; fi; sleep .1; done
+          xdpyinfo > evidence/display.txt
+          mode=$(cat evidence/build-mode.txt); bundle="$PWD/probe/build/linux/x64/$mode/bundle"
+          run_case() {
+            api=$1;variant=$2;w=$3;h=$4;n=$5;group=$6;profile=$7;validation=$8
+            export HOST_API=$api DRAW_MODE=$variant DIRECT_WIDTH=$w DIRECT_HEIGHT=$h DIRECT_COUNT=$n DYNAMIC_PROFILE=$profile DYNAMIC_VALIDATE=$validation
+            export DIRECT_OUT="$PWD/evidence/$group/$profile/$variant";mkdir -p "$DIRECT_OUT"
+            log="$DIRECT_OUT/$w-$h-$n.log"; json="$DIRECT_OUT/direct-$w-$h-$n.json"
+            if [[ "$variant" == gpui_native ]];then fixture/target/release/gpui-native-window > "$log" 2>&1 & app=$!
+            else ./gpu-host "$bundle/data/flutter_assets" "$bundle/data/icudtl.dat" "$bundle/lib/libapp.so" > "$log" 2>&1 & app=$!;fi
+            for i in $(seq 1 1150); do
+              if test -s "$json";then break;fi
+              if ! kill -0 "$app" 2>/dev/null;then cat "$log";return 1;fi
+              sleep .1
+            done
+            test -s "$json" || { cat "$log"; kill "$app" || true; return 2; }
+            ./verify-window "$w" "$h" "$DIRECT_OUT/expected-$w-$h-$n.rgb" | tee "$DIRECT_OUT/pixels-$w-$h-$n.log"
+            touch "$DIRECT_OUT/ack-$w-$h-$n"
+            wait "$app";cat "$log"
+            if [[ "$variant" == gpui_native ]];then grep GPUI_NATIVE_CLEAN_SHUTDOWN "$log";grep GPUI_NATIVE_READY "$log"
+            else grep P2_CLEAN_SHUTDOWN "$log";grep "P2_PRESENTS 210" "$log";grep -E "Using the Impeller rendering backend \(VulkanSDF\)" "$log";fi
+            if grep -Ei "Validation Error|VUID-[A-Za-z]|VK_FAIL|EGL_FAIL|ENGINE_FAIL|TRACE_FAIL|DYN_FAIL|WATCHDOG|GPU completion gate failed" "$log";then return 3;fi
+          }
+          export VK_INSTANCE_LAYERS=VK_LAYER_KHRONOS_validation VK_LAYER_ENABLES=VK_VALIDATION_FEATURE_ENABLE_SYNCHRONIZATION_VALIDATION_EXT
+          for spec in "800 480 512 scatter5" "1920 1080 4096 structural";do
+            read -r w h n profile <<< "$spec"
+            for variant in dyn_dirty dyn_adaptive dyn_full gpui_native;do run_case vulkan "$variant" "$w" "$h" "$n" smoke "$profile" 1;done
+          done
+          python3 experiments/impeller-dynamic-r6/analyze.py evidence smoke
+          unset VK_INSTANCE_LAYERS VK_LAYER_ENABLES
+          for spec in "800 480 512" "1920 1080 4096";do
+            read -r w h n <<< "$spec"
+            for profile in sparse1 contig5 scatter5 contig25 all100 structural;do
+              if [[ "$profile" == scatter5 || "$profile" == structural ]];then order="gpui_native dyn_adaptive dyn_dirty dyn_full";else order="dyn_full dyn_dirty dyn_adaptive gpui_native";fi
+              for variant in $order;do run_case vulkan "$variant" "$w" "$h" "$n" perf "$profile" 0;done
+            done
+          done' 2>&1 | tee evidence/runtime.log
+      - name: Strict primitive correctness and resource accounting
+        run: |
+          set -o pipefail
+          python3 experiments/impeller-dynamic-r6/analyze.py evidence full | tee evidence/summary.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: impeller-dynamic-r6-evidence
+          path: evidence/
