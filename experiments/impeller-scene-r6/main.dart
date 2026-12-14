@@ -24,6 +24,7 @@ final handle=number('cavetto_resource_handle'),size=number('cavetto_resource_siz
 final pathBatchPtr=host.lookupFunction<ffi.Pointer<ffi.Uint32> Function(ffi.Uint32),ffi.Pointer<ffi.Uint32> Function(int)>('cavetto_path_batches');
 final pathBatchCount=host.lookupFunction<U64Native,U64Dart>('cavetto_path_batch_count');
 final payload=number('cavetto_resource_payload');
+final waitReaders=host.lookupFunction<ffi.Void Function(),void Function()>('cavetto_wait_resource_readers');
 final metadataSize=host.lookupFunction<U64Native,U64Dart>('cavetto_resource_metadata_size');
 final metadata=host.lookupFunction<ffi.Pointer<ffi.Uint32> Function(),ffi.Pointer<ffi.Uint32> Function()>('cavetto_resource_metadata');
 final gamma=host.lookupFunction<ffi.Float Function(ffi.Int),double Function(int)>('cavetto_resource_gamma');
@@ -59,7 +60,7 @@ Future<void> main()async{
  final phaseUploads=<Map<String,int>>[];
  List<List<int>> batches=[];gpu.DeviceBuffer? pathOffsets;int pathBatchMetadataBytes=0;
  final sampler=gpu.SamplerOptions(minFilter:gpu.MinMagFilter.linear,magFilter:gpu.MinMagFilter.linear);
- int drawCalls=0,wrappers=0,copyCalls=0,atlasClears=0,pathBytes=0,atlasBytes=0;
+ int drawCalls=0,wrappers=0,copyCalls=0,atlasClears=0,pathBytes=0,atlasBytes=0,readerWaits=0,readerWaitUs=0;
  void initialAtlas(){
   for(int i=0;i<2;i++){
    final cb=ctx.createCommandBuffer();
@@ -89,7 +90,7 @@ Future<void> main()async{
   }
   final words=metadataSize()~/4;
   if(words%7!=0)throw StateError('invalid atlas metadata length');
-  if(words>0){final m=metadata().asTypedList(words);
+  if(words>0){if(phase>0){final t=Stopwatch()..start();waitReaders();readerWaits++;readerWaitUs+=t.elapsedMicroseconds;}final m=metadata().asTypedList(words);
    for(int i=0;i<words;i+=7){final len=m[i+6];
     cb.copyBufferToTexture(view(buffers[6]!,m[i],len),gpu.TextureRegion(textures[10+m[i+5]]!,x:m[i+1],y:m[i+2],width:m[i+3],height:m[i+4]));phaseCopies++;phaseGlyph+=len;}
   }
@@ -103,7 +104,7 @@ Future<void> main()async{
  void finish(){
   if(wrote||seq<total)return;if(complete()<total||completions.length!=total){Timer(const Duration(milliseconds:50),finish);return;}if(complete()!=total)throw StateError('unexpected presents');
   wrote=true;
-  final data={'mode':mode,'profile':profile,'kind':kind,'w':w,'h':h,'n':n,'producer_counts':[for(int i=0;i<10;i++)count(i)],'native_cpu_copy_by_resource':[for(int i=0;i<7;i++)bytesTotal(i)],'peak_mapped_gpu_bytes':count(10),'native_buffer_allocations':count(11),'wrappers':wrappers,'phase_uploads':phaseUploads,'path_table_gpu_upload_bytes':pathBytes,'atlas_gpu_upload_bytes':atlasBytes,'path_format':ubo?'ubo6k':'rgba32f','path_batch_metadata_upload':pathBatchMetadataBytes,'gpu_copy_regions':copyCalls,'atlas_initial_clear_passes':atlasClears,'static_uniform_unit_index_upload':table.lengthInBytes+60,'dart_scene_cpu_copy_bytes':0,'dart_text_shaping_calls':0,'dart_path_binning_calls':0,'canvas_compositions':0,'draws':drawCalls,'submits':seq,'gpu_completed':completions.length,'consumer_completed':complete(),'swapchain_wrappers':borrowedTargets.length,'peak_rss':ProcessInfo.maxRss,'rss':rss,'frame_us':times.skip(warm).toList(),'present_us':presentUs,'encode_us':encodes.skip(warm).toList(),'submit_us':submits.skip(warm).toList(),'gpu_complete_us':[for(int f=warm;f<total;f++)completions[f]!],'same_native_buffer_binds':trace(0),'swapchain_renderpasses':trace(1),'offscreen_renderpasses':trace(2),'gpu_copy_buffer_calls':trace(3),'gpu_copy_image_calls':trace(4),'gpu_blit_calls':trace(5),'gpu_copy_buffer_image_calls':trace(6),'direct_acquires':trace(7),'direct_presents':trace(8),'gpu_readback_calls':trace(9),'gpu_update_calls':trace(10)};
+  final data={'mode':mode,'profile':profile,'kind':kind,'w':w,'h':h,'n':n,'producer_counts':[for(int i=0;i<10;i++)count(i)],'native_cpu_copy_by_resource':[for(int i=0;i<7;i++)bytesTotal(i)],'peak_mapped_gpu_bytes':count(10),'native_buffer_allocations':count(11),'wrappers':wrappers,'phase_uploads':phaseUploads,'path_table_gpu_upload_bytes':pathBytes,'atlas_gpu_upload_bytes':atlasBytes,'path_format':ubo?'ubo6k':'rgba32f','path_batch_metadata_upload':pathBatchMetadataBytes,'gpu_copy_regions':copyCalls,'atlas_initial_clear_passes':atlasClears,'reader_wait_count':readerWaits,'reader_wait_us':readerWaitUs,'static_uniform_unit_index_upload':table.lengthInBytes+60,'dart_scene_cpu_copy_bytes':0,'dart_text_shaping_calls':0,'dart_path_binning_calls':0,'canvas_compositions':0,'draws':drawCalls,'submits':seq,'gpu_completed':completions.length,'consumer_completed':complete(),'swapchain_wrappers':borrowedTargets.length,'peak_rss':ProcessInfo.maxRss,'rss':rss,'frame_us':times.skip(warm).toList(),'present_us':presentUs,'encode_us':encodes.skip(warm).toList(),'submit_us':submits.skip(warm).toList(),'gpu_complete_us':[for(int f=warm;f<total;f++)completions[f]!],'same_native_buffer_binds':trace(0),'swapchain_renderpasses':trace(1),'offscreen_renderpasses':trace(2),'gpu_copy_buffer_calls':trace(3),'gpu_copy_image_calls':trace(4),'gpu_blit_calls':trace(5),'gpu_copy_buffer_image_calls':trace(6),'direct_acquires':trace(7),'direct_presents':trace(8),'gpu_readback_calls':trace(9),'gpu_update_calls':trace(10)};
   File('$dir/direct-$w-$h-$n.json').writeAsStringSync(jsonEncode(data));
   print('RESOURCE_READY $kind $profile actual=$seq binds=${trace(0)} copies=$copyCalls');watchdog.cancel();
  }

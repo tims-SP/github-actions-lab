@@ -64,3 +64,14 @@ extern "C" __attribute__((visibility("default"))) const uint32_t* cavetto_path_b
  append();return reinterpret_cast<const uint32_t*>(path_batches.data());
 }
 extern "C" __attribute__((visibility("default"))) uint64_t cavetto_path_batch_count(){return path_batches.size();}
+
+// Fence for the last submitted consumer frame. Required before public GPU
+// regional copy transitions an atlas already sampled by a previous frame.
+extern "C" __attribute__((visibility("default"))) void cavetto_wait_resource_readers(){
+ Host& h=*gpu_host;uint64_t serial=h.presents.load();if(!serial)return;
+ std::lock_guard<std::mutex> guard(h.consumer_mutex);
+ for(size_t i=0;i<h.fence_serial.size();i++)if(h.fence_serial[i]==serial){
+  VKCHECK(vkWaitForFences(h.device,1,&h.cmd_fences[i],VK_TRUE,30000000000ull));h.MarkComplete(serial);return;
+ }
+ if(h.completed_serial<serial){fprintf(stderr,"R6_FAIL missing consumer fence\n");abort();}
+}
