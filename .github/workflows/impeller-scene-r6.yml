@@ -80,6 +80,14 @@ jobs:
           ./gpu-host --mode | tee evidence/engine-mode.txt
           grep -qx AOT evidence/engine-mode.txt
           echo release > evidence/build-mode.txt
+      - name: Preserve native compiled fixture
+        run: |
+          tar -czf native-r6-scene.tgz gpu-host verify-window embedder fixture/target/release/gpui-native-window evidence
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-r6-scene
+          path: native-r6-scene.tgz
+          retention-days: 7
       - name: Compile matching GPU Dart workload and native shader bundle
         run: |
           set -euxo pipefail

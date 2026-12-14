@@ -12,13 +12,13 @@ static uint64_t resource_native_bytes[7]{};
 static uint64_t resource_live=0,resource_peak=0;
 static int resource_phase=-1;
 static Resource UploadResource(Host& h,const uint8_t* ptr,uint64_t len){
- Resource r;r.size=len;if(!len)return r;VkBufferCreateInfo bi{VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO};bi.size=len;bi.usage=VK_BUFFER_USAGE_VERTEX_BUFFER_BIT|VK_BUFFER_USAGE_TRANSFER_SRC_BIT|VK_BUFFER_USAGE_STORAGE_BUFFER_BIT;bi.sharingMode=VK_SHARING_MODE_EXCLUSIVE;VKCHECK(vkCreateBuffer(h.device,&bi,nullptr,&r.buffer));
- VkMemoryRequirements req{};vkGetBufferMemoryRequirements(h.device,r.buffer,&req);VkPhysicalDeviceMemoryProperties props{};vkGetPhysicalDeviceMemoryProperties(h.phys,&props);uint32_t type=UINT32_MAX;
+ Resource res;res.size=len;if(!len)return res;VkBufferCreateInfo bi{VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO};bi.size=len;bi.usage=VK_BUFFER_USAGE_VERTEX_BUFFER_BIT|VK_BUFFER_USAGE_TRANSFER_SRC_BIT|VK_BUFFER_USAGE_STORAGE_BUFFER_BIT;bi.sharingMode=VK_SHARING_MODE_EXCLUSIVE;VKCHECK(vkCreateBuffer(h.device,&bi,nullptr,&res.buffer));
+ VkMemoryRequirements req{};vkGetBufferMemoryRequirements(h.device,res.buffer,&req);VkPhysicalDeviceMemoryProperties props{};vkGetPhysicalDeviceMemoryProperties(h.phys,&props);uint32_t type=UINT32_MAX;
  for(uint32_t j=0;j<props.memoryTypeCount;j++)if((req.memoryTypeBits&(1u<<j))&&(props.memoryTypes[j].propertyFlags&VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT)){type=j;if(props.memoryTypes[j].propertyFlags&VK_MEMORY_PROPERTY_HOST_COHERENT_BIT)break;}
- if(type==UINT32_MAX)abort();VkMemoryAllocateInfo ai{VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO};ai.allocationSize=req.size;ai.memoryTypeIndex=type;VKCHECK(vkAllocateMemory(h.device,&ai,nullptr,&r.memory));VKCHECK(vkBindBufferMemory(h.device,r.buffer,r.memory,0));
- void*mapped=nullptr;VKCHECK(vkMapMemory(h.device,r.memory,0,VK_WHOLE_SIZE,0,&mapped));memcpy(mapped,ptr,len);
- if(!(props.memoryTypes[type].propertyFlags&VK_MEMORY_PROPERTY_HOST_COHERENT_BIT)){VkMappedMemoryRange fr{VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE};fr.memory=r.memory;fr.offset=0;fr.size=VK_WHOLE_SIZE;VKCHECK(vkFlushMappedMemoryRanges(h.device,1,&fr));}vkUnmapMemory(h.device,r.memory);
- r.allocation=req.size;resource_live+=req.size;resource_peak=std::max(resource_peak,resource_live);resources.push_back(r);return r;
+ if(type==UINT32_MAX)abort();VkMemoryAllocateInfo ai{VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO};ai.allocationSize=req.size;ai.memoryTypeIndex=type;VKCHECK(vkAllocateMemory(h.device,&ai,nullptr,&res.memory));VKCHECK(vkBindBufferMemory(h.device,res.buffer,res.memory,0));
+ void*mapped=nullptr;VKCHECK(vkMapMemory(h.device,res.memory,0,VK_WHOLE_SIZE,0,&mapped));memcpy(mapped,ptr,len);
+ if(!(props.memoryTypes[type].propertyFlags&VK_MEMORY_PROPERTY_HOST_COHERENT_BIT)){VkMappedMemoryRange fr{VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE};fr.memory=res.memory;fr.offset=0;fr.size=VK_WHOLE_SIZE;VKCHECK(vkFlushMappedMemoryRanges(h.device,1,&fr));}vkUnmapMemory(h.device,res.memory);
+ res.allocation=req.size;resource_live+=req.size;resource_peak=std::max(resource_peak,resource_live);resources.push_back(res);return res;
 }
 static void DestroyResources(VkDevice device){
  const size_t count=resources.size();for(auto r:resources){vkDestroyBuffer(device,r.buffer,nullptr);vkFreeMemory(device,r.memory,nullptr);resource_live-=r.allocation;}
