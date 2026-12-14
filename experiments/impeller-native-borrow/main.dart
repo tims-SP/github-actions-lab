@@ -53,7 +53,7 @@ Future<void> main()async{
    packed?const gpu.VertexBuffer(strideInBytes:32,stepMode:gpu.VertexStepMode.instance,attributes:[gpu.VertexAttribute(name:'instance_rect',format:gpu.VertexFormat.float32x4),gpu.VertexAttribute(name:'instance_color',format:gpu.VertexFormat.float32x4,offsetInBytes:16)]):
    const gpu.VertexBuffer(strideInBytes:quadStride,stepMode:gpu.VertexStepMode.instance,attributes:[gpu.VertexAttribute(name:'quad_bounds',format:gpu.VertexFormat.float32x4,offsetInBytes:8),gpu.VertexAttribute(name:'quad_hsla',format:gpu.VertexFormat.float32x4,offsetInBytes:48)])
  ]));
- final alignment=math.max(1,ctx.minimumUniformByteAlignment),stride=((16+math.max(1,ctx.minimumUniformByteAlignment)-1)~/math.max(1,ctx.minimumUniformByteAlignment))*math.max(1,ctx.minimumUniformByteAlignment);
+ final int alignment=math.max(1,ctx.minimumUniformByteAlignment).toInt();final int stride=((16+alignment-1)~/alignment)*alignment;
  final table=ByteData(stride*total);
  for(int tick=0;tick<total;tick++){final off=tick*stride;table.setFloat32(off,tick==total-1?-w.toDouble():w.toDouble(),Endian.host);table.setFloat32(off+4,h.toDouble(),Endian.host);table.setFloat32(off+8,(tick%9-4).toDouble(),Endian.host);table.setFloat32(off+12,(tick%7-3).toDouble(),Endian.host);}
  final uniforms=ctx.createDeviceBufferWithCopy(table);

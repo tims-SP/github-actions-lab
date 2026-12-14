@@ -8,7 +8,7 @@ on:
       - '.github/workflows/impeller-native-borrow-preflight.yml'
       - 'experiments/impeller-native-borrow/*.dart'
       - 'experiments/impeller-native-borrow/*.cpp'
-      - 'experiments/impeller-native-borrow/*.rs'
+      - 'experiments/impeller-native-borrow/producer.rs'
       - 'experiments/impeller-native-borrow/*.vert'
 permissions:
   contents: read
