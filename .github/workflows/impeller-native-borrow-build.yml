@@ -1,0 +1,89 @@
+name: Build experimental Impeller same-device borrowed resources
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - codex/gpui-advanced-r4-20261214
+    paths:
+      - '.github/workflows/impeller-native-borrow-build.yml'
+      - 'experiments/impeller-native-borrow/patch.py'
+jobs:
+  aot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare disposable runner for official engine source build
+        run: |
+          set -euxo pipefail
+          mkdir -p evidence
+          df -h / | tee evidence/disk-before.txt
+          # GitHub-hosted disposable runner: reclaim unused preinstalled mobile and compiler SDKs.
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android/sdk /usr/share/swift
+          df -h / | tee evidence/disk-after.txt
+          lscpu > evidence/cpu.txt
+          free -h > evidence/memory.txt
+          sudo apt-get update
+          sudo apt-get install -y git curl unzip python3 pkg-config clang ninja-build cmake libgtk-3-dev liblzma-dev libx11-dev libvulkan-dev libegl-dev libgles-dev libxrandr-dev libxkbcommon-dev libxfixes-dev libpcre2-dev
+          git clone --depth 1 https://chromium.googlesource.com/chromium/tools/depot_tools.git "$PWD/depot_tools"
+          git -C depot_tools rev-parse HEAD > evidence/depot-tools-revision.txt
+          git init upstream
+          git -C upstream remote add origin https://github.com/flutter/flutter.git
+          git -C upstream fetch --depth=1 origin 493b58a7f990b9f69491a0116208c713946ece77
+          git -C upstream checkout --detach FETCH_HEAD
+          git -C upstream rev-parse HEAD | tee evidence/flutter-revision.txt
+          cat upstream/bin/internal/engine.version | tee evidence/engine-revision.txt
+      - name: Shallow sync Linux-only official upstream dependencies
+        run: |
+          set -euxo pipefail
+          export PATH="$PWD/depot_tools:$PATH" DEPOT_TOOLS_UPDATE=0
+          cd upstream
+          python3 - <<'PY'
+          import pathlib,ast
+          s=pathlib.Path('engine/scripts/standard.gclient').read_text()
+          assert s.count('"custom_deps": {},')==1
+          s=s.replace('"custom_deps": {},','"custom_deps": {},\n    "custom_vars": {"download_android_deps": False, "download_fuchsia_deps": False, "download_windows_deps": False, "download_emsdk": False, "use_rbe": False},')
+          ast.parse(s)
+          pathlib.Path('.gclient').write_text(s+'\n')
+          PY
+          gclient sync -D --no-history --jobs=4 2>&1 | tee ../evidence/gclient.log
+          df -h / | tee ../evidence/disk-after-sync.txt
+      - name: Apply minimal experimental borrowed-buffer and swapchain hooks
+        run: |
+          python3 experiments/impeller-native-borrow/patch.py upstream engine
+          git -C upstream diff --stat | tee evidence/patch-stat.txt
+          git -C upstream diff > evidence/engine-patch.diff
+      - name: Build upstream optimized Release raw Embedder with Vulkan support
+        run: |
+          set -euxo pipefail
+          export PATH="$PWD/depot_tools:$PATH" DEPOT_TOOLS_UPDATE=0
+          cd upstream/engine/src
+          ./flutter/tools/gn --runtime-mode=release --enable-vulkan --no-rbe --no-goma --no-lto --no-build-embedder-examples 2>&1 | tee ../../../evidence/gn.log
+          cp out/host_release/args.gn ../../../evidence/args.gn
+          /usr/bin/ninja -C out/host_release -j 4 flutter/shell/platform/embedder:flutter_engine 2>&1 | tee ../../../evidence/build.log
+          df -h / | tee ../../../evidence/disk-after-build.txt
+          test -s out/host_release/libflutter_engine.so
+          test -s out/host_release/flutter_embedder.h
+          cp out/host_release/libflutter_engine.so out/host_release/flutter_embedder.h ../../../evidence/
+          sha256sum ../../../evidence/libflutter_engine.so ../../../evidence/flutter_embedder.h | tee ../../../evidence/checksums.txt
+      - name: Verify AOT runtime and required direct renderer APIs
+        run: |
+          set -euxo pipefail
+          nm -D evidence/libflutter_engine.so | grep -E 'FlutterEngine(Run|CreateAOTData|RunsAOTCompiledDartCode|Initialize|GetProcAddresses)' | tee evidence/exported-symbols.txt
+          cat > mode.cpp <<'EOF'
+          #include <flutter_embedder.h>
+          #include <stdio.h>
+          int main(){bool a=FlutterEngineRunsAOTCompiledDartCode();puts(a?"AOT":"JIT");return a?0:1;}
+          EOF
+          g++ mode.cpp -Ievidence -Levidence -lflutter_engine -Wl,-rpath,'$ORIGIN/evidence' -o mode
+          ./mode | tee evidence/engine-mode.txt
+          grep -qx AOT evidence/engine-mode.txt
+          nm -D evidence/libflutter_engine.so | grep -E 'InternalFlutterGpu_(DeviceBuffer_BorrowVulkan|Texture_BorrowSwapchain|Texture_DiscardBorrowedSwapchain|Texture_BorrowedSwapchainLayout)' | tee evidence/borrow-symbols.txt
+          test $(wc -l < evidence/borrow-symbols.txt) = 4
+          strings evidence/libflutter_engine.so | grep -m 2 'Using the Impeller rendering backend (Vulkan' | tee evidence/vulkan-strings.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: impeller-native-borrow-aot
+          path: evidence/
+          retention-days: 14
