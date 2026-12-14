@@ -124,6 +124,15 @@ jobs:
           PY
           python3 experiments/impeller-native-borrow/patch.py dart-patch-root dart
           (cd probe && ../flutter/bin/flutter build linux --"$mode" --no-pub 2>&1 | tee ../evidence/build.log)
+      - name: Preserve compiled workload for incremental host diagnostics
+        run: |
+          set -euxo pipefail
+          tar -czf compiled-native-borrow.tgz gpu-host verify-window embedder/libflutter_engine.so embedder/flutter_embedder.h embedder/libgpui_scene_producer.so probe/build/linux/x64/release/bundle fixture/target/release/gpui-native-window evidence/engine-mode.txt evidence/build-mode.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compiled-native-borrow
+          path: compiled-native-borrow.tgz
+          retention-days: 7
       - name: Build isolated GPU runtime
         run: |
           set -euxo pipefail
