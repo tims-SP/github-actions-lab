@@ -26,7 +26,7 @@ static void DestroyResources(VkDevice device){
 }
 extern "C" __attribute__((visibility("default"))) void cavetto_resource_prepare(int phase){
  if(phase!=resource_phase+1||phase>1){fprintf(stderr,"R6_FAIL revision\n");abort();}
- resource_phase=phase;cavetto_fixture_prepare(scene_owner,phase);active_scene_buffers.clear();
+ resource_phase=phase;cavetto_fixture_prepare(scene_owner,phase);std::lock_guard<std::mutex> guard(scene_buffer_mutex);active_scene_buffers.clear();
  for(uint32_t k=0;k<7;k++){
   auto bytes=cavetto_fixture_bytes(scene_owner,k);current[k]=UploadResource(*gpu_host,cavetto_fixture_data(scene_owner,k),bytes);resource_native_bytes[k]+=bytes;
   if(bytes&&(k==0||k==1||k==4||k==5))active_scene_buffers.push_back(current[k].buffer);

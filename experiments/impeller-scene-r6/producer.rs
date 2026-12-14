@@ -79,7 +79,7 @@ impl Fixture{
    let x=9.+(k%cols)as f32*cellw;let y=9.+(k/cols)as f32*cellh;let w=cellw-4.;let h=cellh-4.;
    let p=|a:f32,b:f32|pt(x+a*w,y+b*h);
    let phase=phase as f32;let bend=0.10+phase*0.16;
-   let mut b=if k%4==3{PathBuilder::stroke(px(2.5+phase))}else if k%4==1{PathBuilder::fill().with_style(PathStyle::Fill(FillOptions{fill_rule:FillRule::NonZero}))}else{PathBuilder::fill()};
+   let mut b=if k%8==7{PathBuilder::stroke(px(2.5+phase)).dash_array(&[px(8.),px(4.)])}else if k%4==3{PathBuilder::stroke(px(2.5+phase))}else if k%4==1{PathBuilder::fill().with_style(PathStyle::Fill(FillOptions{fill_rule:FillRule::NonZero}))}else{PathBuilder::fill()};
    match k%4{
     0=>{ // Cubic/quad curves + even-odd hole.
      b.move_to(p(0.06,0.50));b.cubic_bezier_to(p(0.50,0.06),p(0.06,bend),p(0.23,0.02));b.cubic_bezier_to(p(0.94,0.50),p(0.77,0.02),p(0.94,bend));b.cubic_bezier_to(p(0.50,0.94),p(0.94,0.90),p(0.77,0.94));b.cubic_bezier_to(p(0.06,0.50),p(0.23,0.94),p(0.06,0.90));b.close();
@@ -116,7 +116,7 @@ impl Fixture{
    let clip=ContentMask{bounds:Bounds{origin:pt(ox-1.,0.),size:size(px(colw-10.),px(self.h as f32))}}.scale(1.);
    for run in &layout.runs{for glyph in &run.glyphs{
     if glyph.id.0==0{panic!("missing glyph in {family}: {string}")}
-    let gx=(ox+glyph.position.x.0)*4.;let gy=oy+glyph.position.y.0;
+    let gx=(ox+glyph.position.x.as_f32())*4.;let gy=oy+glyph.position.y.as_f32();
     let qx=if gx.fract()<=0.5{gx.floor()}else{gx.ceil()};let qx=qx/4.;let qy=if gy.fract()<=0.5{gy.floor()}else{gy.ceil()};
     let emoji=glyph.is_emoji||family=="Noto Color Emoji";
     let params=RenderGlyphParams{font_id:run.font_id,glyph_id:glyph.id,font_size,subpixel_variant:point(if emoji{0}else{(qx.fract()*4.)as u8},0),scale_factor:1.,is_emoji:emoji,subpixel_rendering:false,dilation:0};
