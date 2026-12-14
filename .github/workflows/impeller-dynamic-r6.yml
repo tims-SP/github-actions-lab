@@ -6,7 +6,10 @@ on:
       - codex/gpui-advanced-r4-20261214
     paths:
       - '.github/workflows/impeller-dynamic-r6.yml'
-      - 'experiments/impeller-dynamic-r6/**'
+      - 'experiments/impeller-dynamic-r6/producer.rs'
+      - 'experiments/impeller-dynamic-r6/main.dart'
+      - 'experiments/impeller-dynamic-r6/gpui_native.rs'
+      - 'experiments/impeller-dynamic-r6/verify.c'
 permissions:
   contents: read
   actions: read

@@ -52,20 +52,22 @@ extern "C" __attribute__((visibility("default"))) uint64_t cavetto_dynamic_prepa
  auto &slot=dyn_slots[h.idx];auto before=Now();
  if(slot.last>=0){if(h.fence_serial[h.idx]!=uint64_t(slot.last+1)||vkGetFenceStatus(h.device,h.cmd_fences[h.idx])!=VK_SUCCESS){fprintf(stderr,"DYN_FAIL unsafe slot reuse\n");abort();}f.fence_checked=1;}
  cavetto_scene_step(scene_owner,tick);const uint8_t* src=cavetto_scene_data(scene_owner);uint64_t required=cavetto_scene_bytes(scene_owner);if(required==0||required%160)abort();f.records=required/160;
- auto ptr=cavetto_scene_spans(scene_owner);size_t count=cavetto_scene_span_count(scene_owner);std::vector<DirtySpan> spans(ptr,ptr+count);
- for(auto x:spans){if(!x.count||uint64_t(x.first+x.count)*160>required)abort();f.logical+=uint64_t(x.count)*160;}
- dyn_journal.push_back({int(tick),std::move(spans)});while(dyn_journal.size()>32)dyn_journal.pop_front();auto after_mut=Now();f.mutate_ns=after_mut-before;
+ auto ptr=cavetto_scene_spans(scene_owner);size_t count=cavetto_scene_span_count(scene_owner);
+ for(size_t i=0;i<count;i++){auto x=ptr[i];if(!x.count||uint64_t(x.first+x.count)*160>required)abort();f.logical+=uint64_t(x.count)*160;}
+ // Full-upload baseline must not pay the cost of a dirty journal it never uses.
+ if(dyn_mode!="dyn_full"){std::vector<DirtySpan> spans(ptr,ptr+count);dyn_journal.push_back({int(tick),std::move(spans)});while(dyn_journal.size()>32)dyn_journal.pop_front();}
+ auto after_mut=Now();f.mutate_ns=after_mut-before;
  bool reallocate=slot.capacity<required || slot.capacity>required*4;
  if(reallocate){DestroySlot(h.device,slot);InitSlot(h,slot,Rounded(required));f.full_reason=1;}
  auto after_alloc=Now();f.allocate_ns=after_alloc-after_mut;
  std::vector<ByteRange> plan;
+ if(!f.full_reason && dyn_mode=="dyn_full")f.full_reason=3;
  if(!f.full_reason && (slot.last<0||dyn_journal.front().tick>slot.last+1))f.full_reason=2;
  if(!f.full_reason){
   for(const auto &rev:dyn_journal)if(rev.tick>slot.last)for(auto sp:rev.spans)plan.emplace_back(uint64_t(sp.first)*160,uint64_t(sp.first+sp.count)*160);
   plan=Merge(std::move(plan),required);
   for(auto r:plan)f.united+=r.second-r.first;
-  if(dyn_mode=="dyn_full")f.full_reason=3;
-  else if(dyn_mode=="dyn_adaptive"&&(plan.size()>128||f.united*100>=required*55))f.full_reason=4;
+  if(dyn_mode=="dyn_adaptive"&&(plan.size()>128||f.united*100>=required*55))f.full_reason=4;
   else if(dyn_mode!="dyn_dirty"&&dyn_mode!="dyn_adaptive")abort();
  }
  if(f.full_reason)plan={{0,required}};
