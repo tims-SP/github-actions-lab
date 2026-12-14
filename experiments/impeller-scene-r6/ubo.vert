@@ -14,7 +14,7 @@ layout(location=4) flat out uint v_even_odd;
 uniform FrameInfo { vec4 viewport_offset; } frame_info;
 vec4 clip_pos(vec2 p){return vec4(p.x/abs(frame_info.viewport_offset.x)*2.0-1.0,1.0-p.y/frame_info.viewport_offset.y*2.0,0.0,1.0);}
 #if defined(IMPELLER_TARGET_VULKAN)
-layout(std140) uniform PaintData { vec4 words[1024]; } paint_data;
+layout(std140) uniform PaintData { vec4 words[384]; } paint_data;
 layout(std140) uniform PathOffsets { uvec4 bases; } path_offsets;
 vec4 paint(uint n){return paint_data.words[n-path_offsets.bases.x];}
 vec4 rgba(vec4 hsl){float h=hsl.x*6.0,c=(1.0-abs(2.0*hsl.z-1.0))*hsl.y,x=c*(1.0-abs(mod(h,2.0)-1.0)),m=hsl.z-c*.5;vec3 r;

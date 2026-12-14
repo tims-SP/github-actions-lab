@@ -7,7 +7,7 @@ layout(location=3) flat in vec4 v_color;
 layout(location=4) flat in uint v_even_odd;
 layout(location=0) out vec4 frag_color;
 #if defined(IMPELLER_TARGET_VULKAN)
-layout(std140) uniform CurveData { vec4 words[1024]; } curve_data;
+layout(std140) uniform CurveData { vec4 words[384]; } curve_data;
 layout(std140) uniform PathOffsets { uvec4 bases; } path_offsets;
 vec4 curve(uint n){return curve_data.words[n-path_offsets.bases.y];}
 float sat(float x){return clamp(x,0.0,1.0);}

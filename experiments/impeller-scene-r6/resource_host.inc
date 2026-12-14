@@ -11,7 +11,7 @@ static Resource current[7];
 static uint64_t resource_native_bytes[7]{};
 static uint64_t resource_live=0,resource_peak=0;
 static int resource_phase=-1;
-static constexpr uint64_t UBO_RANGE=16384;
+static constexpr uint64_t UBO_RANGE=6144;
 struct PathBatch{uint32_t first,count,paint_offset,curve_offset;};
 static std::vector<PathBatch> path_batches;
 static Resource UploadResource(Host& h,const uint8_t* ptr,uint64_t len,uint64_t padded){
