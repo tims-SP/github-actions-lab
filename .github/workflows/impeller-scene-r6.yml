@@ -18,76 +18,17 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: impeller-native-borrow-aot
-          run-id: 49182286663
+          name: native-r6-scene
+          run-id: 49199006997
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: embedder
-      - uses: actions/cache/restore@v4
-        with:
-          path: |
-            ~/.cargo/registry
-            ~/.cargo/git
-            fixture/target
-          key: r5-fps-gpui-release-610ea4-linux-1.98.1-v1
-          restore-keys: |
-            r4-advanced-610ea4-linux-1.98.1-v1
-      - name: Build actual GPUI Scene packed fixture and native paired host
+          path: native-fixture
+      - name: Reuse verified native fixture
         run: |
-          set -euxo pipefail
-          mkdir -p evidence embedder fixture/src fixtures
-          lscpu > evidence/cpu.txt
+          tar -xzf native-fixture/native-r6-scene.tgz
           sudo apt-get update
           sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libx11-dev libvulkan-dev libegl-dev libgles-dev libssl-dev libfontconfig1-dev libfreetype6-dev
-          (cd embedder && sed 's|../../../evidence/||g' checksums.txt | sha256sum --check)
-          test -s embedder/borrow-symbols.txt
-          cp embedder/borrow-symbols.txt embedder/engine-patch.diff evidence/
-          cp embedder/engine-revision.txt embedder/flutter-revision.txt embedder/args.gn embedder/checksums.txt evidence/
-          python3 experiments/impeller-scene-r6/make_host.py experiments/impeller-native-borrow/host.cpp experiments/impeller-scene-r6/resource_host.inc gpu-host.cpp
-          git init zed;git -C zed remote add origin https://github.com/zed-industries/zed.git;git -C zed fetch --depth=1 origin 610ea4b8de1c6e887f03563f067278002f41256e;git -C zed checkout --detach FETCH_HEAD
-          git -C zed rev-parse HEAD > evidence/zed-pin.txt
-          python3 experiments/gpui-advanced/patch_zed_compositor.py zed
-          python3 experiments/impeller-native-borrow/gpui_instrument.py zed
-          python3 experiments/impeller-scene-r6/instrument.py zed
-          git -C zed diff > evidence/gpui-patch.diff
-          rustup toolchain install 1.98.1 --profile minimal
-          cp experiments/impeller-scene-r6/producer.rs fixture/src/lib.rs
-          cp experiments/impeller-scene-r6/producer.rs fixture/src/producer.rs
-          cp experiments/impeller-scene-r6/gpui_native.rs fixture/src/main.rs
-          cat > fixture/Cargo.toml <<'EOF'
-          [package]
-          name="gpui-scene-producer"
-          version="0.1.0"
-          edition="2024"
-          [lib]
-          crate-type=["cdylib"]
-          [[bin]]
-          name="gpui-native-window"
-          path="src/main.rs"
-          [dependencies]
-          gpui={path="../zed/crates/gpui",default-features=false}
-          gpui_wgpu={path="../zed/crates/gpui_wgpu",default-features=false}
-          raw-window-handle="0.6"
-          serde_json="1"
-          etagere="0.2"
-          [profile.release]
-          opt-level=3
-          debug=0
-          EOF
-          (cd fixture && CARGO_NET_GIT_FETCH_WITH_CLI=true cargo +1.98.1 build --release -j 4 2>&1 | tee ../evidence/gpui-export-build.log)
-          cp fixture/target/release/libgpui_scene_producer.so embedder/
-          g++ -std=c++20 -O2 -pthread -Wl,--export-dynamic gpu-host.cpp -Iembedder -Lembedder -lgpui_scene_producer -lflutter_engine -lvulkan -lEGL -lGLESv2 -lX11 -ldl -Wl,-rpath,'$ORIGIN/embedder' -o gpu-host
-          gcc -O3 experiments/impeller-scene-r6/verify.c -o verify-window -lX11 -lm
           ./gpu-host --mode | tee evidence/engine-mode.txt
           grep -qx AOT evidence/engine-mode.txt
-          echo release > evidence/build-mode.txt
-      - name: Preserve native compiled fixture
-        run: |
-          tar -czf native-r6-scene.tgz gpu-host verify-window embedder fixture/target/release/gpui-native-window evidence
-      - uses: actions/upload-artifact@v4
-        with:
-          name: native-r6-scene
-          path: native-r6-scene.tgz
-          retention-days: 7
       - name: Compile matching GPU Dart workload and native shader bundle
         run: |
           set -euxo pipefail
@@ -114,6 +55,12 @@ jobs:
           s=s.replace('\nflutter:\n','\nflutter:\n  assets:\n    - assets/quad.shaderbundle\n');p.write_text(s)
           PY
           compiler="$PWD/flutter/bin/cache/artifacts/engine/linux-x64/impellerc"
+          for spec in "RawVertex vertex raw.vert" "ColorFragment fragment color.frag" "PathVertex vertex path.vert" "PathFragment fragment path.frag" "MonoVertex vertex mono.vert" "MonoFragment fragment mono.frag" "PolyVertex vertex poly.vert" "PolyFragment fragment poly.frag";do
+            read -r name type file <<< "$spec"
+            echo "COMPILE_SHADER $name"
+            manifest=$(printf '{"%s":{"type":"%s","file":"shaders/%s"}}' "$name" "$type" "$file")
+            (cd probe && "$compiler" --shader-bundle="$manifest" --sl="/tmp/$name.shaderbundle")
+          done
           (cd probe && "$compiler" --shader-bundle='{"RawVertex":{"type":"vertex","file":"shaders/raw.vert"},"ColorFragment":{"type":"fragment","file":"shaders/color.frag"},"PathVertex":{"type":"vertex","file":"shaders/path.vert"},"PathFragment":{"type":"fragment","file":"shaders/path.frag"},"MonoVertex":{"type":"vertex","file":"shaders/mono.vert"},"MonoFragment":{"type":"fragment","file":"shaders/mono.frag"},"PolyVertex":{"type":"vertex","file":"shaders/poly.vert"},"PolyFragment":{"type":"fragment","file":"shaders/poly.frag"}}' --sl=assets/quad.shaderbundle 2>&1 | tee ../evidence/shader-build.log)
           test -s probe/assets/quad.shaderbundle
           sha256sum probe/assets/quad.shaderbundle > evidence/shader-sha.txt
