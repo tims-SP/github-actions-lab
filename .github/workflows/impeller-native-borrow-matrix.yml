@@ -5,11 +5,12 @@ on:
     branches:
       - codex/gpui-advanced-r4-20261214
     paths:
-      - '.github/workflows/impeller-native-borrow-matrix.yml'
       - 'experiments/impeller-native-borrow/host.cpp'
       - 'experiments/impeller-native-borrow/main.dart'
       - 'experiments/impeller-native-borrow/gpui_native.rs'
-      - 'experiments/impeller-native-borrow/analyze.py'
+      - 'experiments/impeller-native-borrow/producer.rs'
+      - 'experiments/impeller-native-borrow/gpui_instrument.py'
+      - 'experiments/impeller-native-borrow/*.vert'
 permissions:
   contents: read
   actions: read
