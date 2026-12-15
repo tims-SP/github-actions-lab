@@ -191,7 +191,10 @@ impl Fixture{
     if !multi&&!scroll{
      let gcount:usize=l.runs.iter().map(|r|r.glyphs.len()).sum();
      if ix==0&&phase==0{assert!(gcount<string.chars().count(),"expected ligature/combining reduction: glyphs={gcount} chars={}",string.chars().count());}
-     if ix==2{assert!(l.runs.len()>=2,"expected mixed bidi runs, got {}",l.runs.len());}
+     if ix==2{
+      let glyphs:Vec<&ShapedGlyph>=l.runs.iter().flat_map(|r|r.glyphs.iter()).collect();
+      assert!(glyphs.windows(2).any(|w|w[0].index>w[1].index),"expected bidi reordering in mixed LTR/RTL text, runs={} glyphs={}",l.runs.len(),glyphs.len());
+     }
     }
     l
    }).clone();

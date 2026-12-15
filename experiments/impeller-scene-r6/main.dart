@@ -144,12 +144,13 @@ Future<void> main()async{
   final target=borrowedTargets.putIfAbsent(imageHandle,()=>gpu.Texture.borrowSwapchain(ctx,imageHandle,nativeDevice(),vkFormat()==44?gpu.PixelFormat.b8g8r8a8UNormInt:gpu.PixelFormat.r8g8b8a8UNormInt,w,h));
   if(!target.discardBorrowedSwapchain())throw StateError('discard layout rejected');
   final cmd=ctx.createCommandBuffer(),pass=cmd.createRenderPass(gpu.RenderTarget.singleColor(gpu.ColorAttachment(texture:target,clearValue:vm.Vector4(0,0,0,1))));
+  final showMarker=seq==total-1||(midCapture&&seq==105);
   if(kind=='text'){
    void drawText(int i,int res,int first,int num,int atlasKind,int page){
     final b=buffers[res];if(b==null||num<=0)throw StateError('bad text batch');final len=num*strides[i];if(first*strides[i]+len>size(res))throw StateError('text batch outside native span');
     pass.clearBindings();pass.bindPipeline(pipelines[i]);pass.setCullMode(gpu.CullMode.none);pass.setPrimitiveType(gpu.PrimitiveType.triangle);
     pass.setColorBlendEnable(i!=0);if(i!=0)pass.setColorBlendEquation(i==4?subMaskBlend:i==5?subColorBlend:normalBlend);
-    pass.bindUniform(vs[i].getUniformSlot('FrameInfo'),view(uniforms,seq==total-1?stride:0,16));
+    pass.bindUniform(vs[i].getUniformSlot('FrameInfo'),view(uniforms,showMarker?stride:0,16));
     if(i!=0){pass.bindTexture(fs[i].getUniformSlot('glyph_atlas'),textures[atlasKey(atlasKind,page)]!,sampler:sampler);if(i!=3)pass.bindUniform(fs[i].getUniformSlot('GammaInfo'),view(gammaBuffer));}
     pass.bindVertexBuffer(view(unit),slot:0);pass.bindVertexBuffer(view(b,first*strides[i],len),slot:1);pass.bindIndexBuffer(view(index),gpu.IndexType.int16);pass.drawIndexed(6,instanceCount:num);drawCalls++;
    }
@@ -161,7 +162,7 @@ Future<void> main()async{
   for(int i=0;i<2;i++){final k=keys[i],b=buffers[k];if(b==null)continue;
    final len=size(k);if(len%strides[i]!=0)throw StateError('bad record stride');
    pass.clearBindings();pass.bindPipeline(pipelines[i]);pass.setCullMode(gpu.CullMode.none);pass.setPrimitiveType(gpu.PrimitiveType.triangle);pass.setColorBlendEnable(i!=0);if(i!=0)pass.setColorBlendEquation(normalBlend);
-   pass.bindUniform(vs[i].getUniformSlot('FrameInfo'),view(uniforms,seq==total-1?stride:0,16));
+   pass.bindUniform(vs[i].getUniformSlot('FrameInfo'),view(uniforms,showMarker?stride:0,16));
    if(i==1&&ubo){
     pass.bindVertexBuffer(view(unit),slot:0);pass.bindIndexBuffer(view(index),gpu.IndexType.int16);
     for(int j=0;j<batches.length~/4;j++){
