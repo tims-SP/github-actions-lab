@@ -101,7 +101,7 @@ extern "C" __attribute__((visibility("default"))) const uint32_t* cavetto_path_b
  const uint64_t stride=alignment;std::vector<uint8_t> packed(stride*path_batches.size());
  for(size_t i=0;i<path_batches.size();i++){uint32_t offset[2]={path_batches[i].paint_offset/16,path_batches[i].curve_offset/16};memcpy(packed.data()+i*stride,offset,sizeof(offset));}
  batch_metadata_staging+=packed.size();
- auto serial=gpu_host->presents.load(),done=gpu_host->CompletedPresent();
+ const uint64_t serial=gpu_host->presents.load();const uint64_t done=gpu_host->CompletedPresent();
  current[8]=UpdateResource(*gpu_host,8,packed.data(),packed.size(),packed.size(),serial,done);
  return reinterpret_cast<const uint32_t*>(path_batches.data());
 }

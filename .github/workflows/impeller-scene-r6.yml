@@ -1,6 +1,21 @@
 name: Cavetto R6.2-R6.3 GPUI paths and glyph atlas on Flutter GPU
 on:
   workflow_dispatch:
+    inputs:
+      groups:
+        description: "Matrix groups to run (all, smoke, perf)"
+        type: choice
+        required: false
+        default: all
+        options:
+          - all
+          - smoke
+          - perf
+      case_filter:
+        description: "Optional ERE filter on matrix.tsv rows (e.g. 'path (continuous|sparse)')"
+        type: string
+        required: false
+        default: ''
   push:
     branches:
       - codex/gpui-advanced-r4-20261214
@@ -157,9 +172,12 @@ jobs:
           EOF
           docker run --rm --network none cavetto-flutter-gpu-a vulkaninfo --summary 2>&1 | tee evidence/vulkan.txt
       - name: Synchronization and full RGB smoke gates then paired dynamic matrix
+        env:
+          GROUP_FILTER: ${{ inputs.groups || 'all' }}
+          CASE_FILTER: ${{ inputs.case_filter || '' }}
         run: |
           set -euxo pipefail
-          docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD:$PWD" -w "$PWD" -e HOME=/tmp -e XDG_RUNTIME_DIR=/tmp -e DISPLAY=:88 -e LIBGL_ALWAYS_SOFTWARE=1 -e FIXTURE_DIR="$PWD/fixtures" cavetto-flutter-gpu-a bash -c '
+          docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD:$PWD" -w "$PWD" -e HOME=/tmp -e XDG_RUNTIME_DIR=/tmp -e DISPLAY=:88 -e LIBGL_ALWAYS_SOFTWARE=1 -e FIXTURE_DIR="$PWD/fixtures" -e GROUP_FILTER -e CASE_FILTER cavetto-flutter-gpu-a bash -c '
           set -euo pipefail
           Xvfb :88 -screen 0 1920x1080x24 -nolisten tcp -ac -noreset >/tmp/xvfb.log 2>&1 & server=$!
           trap "kill $server 2>/dev/null || true" EXIT
@@ -169,16 +187,21 @@ jobs:
           run_case() { bash experiments/impeller-scene-r6/run_case.sh "$@"; }
           failed=0
           for group in smoke perf;do
+            if [[ "$GROUP_FILTER" != "all" && "$GROUP_FILTER" != "$group" ]];then continue;fi
             if [[ "$group" == smoke ]];then export VK_INSTANCE_LAYERS=VK_LAYER_KHRONOS_validation VK_LAYER_ENABLES=VK_VALIDATION_FEATURE_ENABLE_SYNCHRONIZATION_VALIDATION_EXT;validation=1
             else unset VK_INSTANCE_LAYERS VK_LAYER_ENABLES;validation=0;fi
             while read -r g kind profile w h n variants;do
               if [[ "$g" != "$group" ]];then continue;fi
+              if [[ -n "$CASE_FILTER" ]] && ! grep -Eq "$CASE_FILTER" <<<"$g $kind $profile $w $h $n";then continue;fi
               for variant in ${variants//,/ };do run_case vulkan "$variant" "$w" "$h" "$n" "$group" "$kind" "$profile" "$validation" || failed=1;done
             done < experiments/impeller-scene-r6/matrix.tsv
-            python3 experiments/impeller-scene-r6/analyze.py evidence "$group" || failed=1
+            if [[ -z "$CASE_FILTER" ]];then
+              python3 experiments/impeller-scene-r6/analyze.py evidence "$group" || failed=1
+            fi
           done
           test "$failed" = 0' 2>&1 | tee evidence/runtime.log
       - name: Strict primitive correctness and resource accounting
+        if: ${{ !inputs.case_filter && (!inputs.groups || inputs.groups == 'all') }}
         run: |
           set -o pipefail
           python3 experiments/impeller-scene-r6/analyze.py evidence full | tee evidence/summary.log
