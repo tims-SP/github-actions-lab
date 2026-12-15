@@ -29,6 +29,7 @@ vec3 srgb_to_linear(vec3 c){return mix(pow(max((c+.055)/1.055,vec3(0)),vec3(2.4)
 vec4 linear_to_oklab(vec4 c){float l=dot(c.rgb,vec3(.4122214708,.5363325363,.0514459929)),m=dot(c.rgb,vec3(.2119034982,.6806995451,.1073969566)),s=dot(c.rgb,vec3(.0883024619,.2817188376,.6299787005));vec3 p=pow(max(vec3(l,m,s),vec3(0)),vec3(1./3.));return vec4(dot(p,vec3(.2104542553,.7936177850,-.0040720468)),dot(p,vec3(1.9779984951,-2.4285922050,.4505937099)),dot(p,vec3(.0259040371,.7827717662,-.8086757660)),c.a);}
 vec4 oklab_to_linear(vec4 c){vec3 p=vec3(c.x+.3963377774*c.y+.2158037573*c.z,c.x-.1055613458*c.y-.0638541728*c.z,c.x-.0894841775*c.y-1.2914855480*c.z);p=p*p*p;return vec4(dot(p,vec3(4.0767416621,-3.3077115913,.2309699292)),dot(p,vec3(-1.2684380046,2.6097574011,-.3413193965)),dot(p,vec3(-.0041960863,-.7034186147,1.7076147010)),c.a);}
 
+float fmod(float a,float b){return a-b*trunc(a/b);}
 float dither(vec2 p){uvec2 c=uvec2(p)&uvec2(3u);uint z=c.x^c.y;uint t=((z&1u)<<3u)|((c.y&1u)<<2u)|(z&2u)|((c.y&2u)>>1u);return (float(t)+.5)*.125-1.;}
 vec4 background_color(vec2 position){
  vec4 color=v_color;
@@ -46,9 +47,9 @@ vec4 background_color(vec2 position){
  }else if(v_tag==2u){
   float e=v_fill_info.x,pw=(e/65535.)/255.,pi=mod(e,65535.)/255.,ph=pw+pi;
   float ang=3.1415926/4.,period=ph*sin(ang),threshold=period*(pw/ph)*.5;
-  float pat=mod(dot(position-v_bounds.xy,vec2(cos(ang),sin(ang))),period);
+  float pat=fmod(dot(position-v_bounds.xy,vec2(cos(ang),sin(ang))),period);
   color.a*=sat(.5-(min(pat,period-pat)-threshold));
- }else if(v_tag==3u){vec2 p=floor((position-v_bounds.xy)/v_fill_info.x);color.a*=sat(mod(p.x+p.y,2.));}
+ }else if(v_tag==3u){vec2 p=floor((position-v_bounds.xy)/v_fill_info.x);color.a*=sat(fmod(p.x+p.y,2.));}
  return color;
 }
 
