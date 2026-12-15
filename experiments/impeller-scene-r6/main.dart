@@ -118,8 +118,15 @@ Future<void> main()async{
   phaseUploads.add({'phase':phase,'path_bytes':phasePath,'atlas_bytes':phaseGlyph,'copies':phaseCopies,'staging_bytes':size(6),'native_bytes':[for(int k=0;k<8;k++)payload(k)].fold(0,(a,b)=>a+b)});
  }
  final dispatcher=ui.PlatformDispatcher.instance,clock=Stopwatch()..start(),rss=<int>[],times=<int>[],encodes=<int>[],submits=<int>[],completions=<int,int>{},presentUs=<int>[];
+ final midCapture=env['CAPTURE_MID']=='1';
  int seq=0;bool wrote=false;
  final watchdog=Timer(const Duration(seconds:105),(){stderr.writeln('WATCHDOG seq=$seq completed=${complete()} callbacks=${completions.length}');exit(9);});
+ void waitMid(){
+  if(complete()<106||completions.length<106){Timer(const Duration(milliseconds:20),waitMid);return;}
+  File('$dir/mid-$w-$h-$n.json').writeAsStringSync('mid\n');
+  void waitAck(){if(File('$dir/ack-mid-$w-$h-$n').existsSync())dispatcher.scheduleFrame();else Timer(const Duration(milliseconds:20),waitAck);}
+  waitAck();
+ }
  void finish(){
   if(wrote||seq<total)return;if(complete()<total||completions.length!=total){Timer(const Duration(milliseconds:50),finish);return;}if(complete()!=total)throw StateError('unexpected presents');
   wrote=true;
@@ -173,7 +180,7 @@ Future<void> main()async{
   final sub=clock.elapsedMicroseconds;if(present(imageHandle,target.borrowedSwapchainLayout())!=1)throw StateError('native present failed');
   final done=clock.elapsedMicroseconds;encodes.add(enc-started);submits.add(sub-enc);times.add(done-started);presentUs.add(done);
   if(seq%15==0||seq==total-1)rss.add(ProcessInfo.currentRss);
-  seq++;if(seq<total)dispatcher.scheduleFrame();else Timer(const Duration(milliseconds:100),finish);
+  seq++;if(seq<total){if(midCapture&&tick==105)Timer(const Duration(milliseconds:20),waitMid);else dispatcher.scheduleFrame();}else Timer(const Duration(milliseconds:100),finish);
  };dispatcher.scheduleFrame();
 }
 

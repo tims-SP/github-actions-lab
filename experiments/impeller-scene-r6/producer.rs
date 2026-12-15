@@ -175,8 +175,8 @@ impl Fixture{
   }
  }
  fn text_scene(&mut self,phase:usize,atlas:&dyn PlatformAtlas){
-  let templates=[("DejaVu Serif","office ffi affine cafe\u{301}"),("Noto Sans CJK SC","中文字体 图形渲染 日本語"),("DejaVu Sans","مرحبا بالعالم العربية"),("DejaVu Serif","🚀 🦄 🧠 🫠")];
-  let updated=("DejaVu Serif","Cavetto Qz Ω β naïve");
+  let templates=[("DejaVu Serif","office ffi affine cafe\u{301}"),("Noto Sans CJK SC","中文字体 图形渲染 日本語"),("DejaVu Sans","Cavetto 2026 مرحبا بالعالم 123-RTL (عربي)!"),("DejaVu Serif","🚀 🦄 🧠 🫠")];
+  let updated=("Noto Sans CJK SC","Cavetto Qz Ω β مرحبا 🚀");
   let multi=self.profile=="multipage";let subpixel=self.profile=="subpixel";let cols=if multi{1}else{((self.n*32+self.h-1)/self.h).max(1)};
   let rows=(self.n+cols-1)/cols;let colw=self.w as f32/cols as f32;let lineh=(self.h-16)as f32/rows as f32;
   let scroll=self.profile=="scroll";let zoom=self.profile=="zoom";let font_size=px(if multi{44.}else if zoom{16.+(phase%5)as f32*4.}else{20.});
@@ -185,7 +185,16 @@ impl Fixture{
    let ts=self.text.as_ref().unwrap();
    let font_id=*self.fonts.entry(family.to_string()).or_insert_with(||ts.font_id(&font(family)).unwrap_or_else(|e|panic!("font {family}: {e}")));
    let key=(family.to_string(),string.to_string(),font_size.as_f32().to_bits());
-   let layout=self.layouts.entry(key).or_insert_with(||{self.counters.shapes+=1;Rc::new(ts.layout_line(string,font_size,&[FontRun{len:string.len(),font_id}]))}).clone();
+   let layout=self.layouts.entry(key).or_insert_with(||{
+    self.counters.shapes+=1;
+    let l=Rc::new(ts.layout_line(string,font_size,&[FontRun{len:string.len(),font_id}]));
+    if !multi&&!scroll{
+     let gcount:usize=l.runs.iter().map(|r|r.glyphs.len()).sum();
+     if ix==0&&phase==0{assert!(gcount<string.chars().count(),"expected ligature/combining reduction: glyphs={gcount} chars={}",string.chars().count());}
+     if ix==2{assert!(l.runs.len()>=2,"expected mixed bidi runs, got {}",l.runs.len());}
+    }
+    l
+   }).clone();
    let ox=(k%cols)as f32*colw+10.-if scroll{(phase%16)as f32*0.75}else{0.};let oy=8.+(k/cols)as f32*lineh+if multi{40.}else{22.}-if scroll{(phase%30)as f32*0.5}else{0.};
    let clip=ContentMask{bounds:Bounds{origin:pt(ox-1.,0.),size:size(px(colw-10.),px(self.h as f32))}}.scale(1.);
    for run in &layout.runs{for glyph in &run.glyphs{

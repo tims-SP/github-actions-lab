@@ -57,6 +57,8 @@ fn main()->gpui::Result<()>{
  let start=Instant::now();let period=Duration::from_nanos(16_666_667);let mut next=start;
  let mut present_times=Vec::new();let mut update_times=Vec::new();let mut draw_times=Vec::new();let mut rss_samples=Vec::new();let mut per_upload=Vec::new();let mut per_records=Vec::new();
  let begin_upload=renderer.lab_native_upload();let begin_pass=renderer.lab_native_passes();
+ let id=format!("{w}-{h}-{n}");
+ let mid_capture=std::env::var("CAPTURE_MID").ok().as_deref()==Some("1");
  let mut failed=0;
  for tick in 0..210 {
   let now=Instant::now();if next>now{std::thread::sleep(next-now);}
@@ -67,12 +69,16 @@ fn main()->gpui::Result<()>{
   let done=Instant::now();present_times.push(done.duration_since(start).as_nanos() as u64);
   update_times.push(updated.duration_since(begin).as_nanos() as u64);draw_times.push(done.duration_since(updated).as_nanos() as u64);
   if tick%15==0||tick==209{rss_samples.push(rss("VmRSS:"));}
+  if mid_capture&&tick==105{
+   device.poll(wgpu::PollType::Wait{submission_index:None,timeout:Some(Duration::from_secs(30))})?;
+   std::fs::write(dir.join(format!("mid-{id}.json")),b"mid\n")?;
+   let mt=Instant::now();while !dir.join(format!("ack-mid-{id}")).exists(){assert!(mt.elapsed()<Duration::from_secs(20));std::thread::sleep(Duration::from_millis(50));}
+  }
   next=begin+period;
  }
  device.poll(wgpu::PollType::Wait{submission_index:None,timeout:Some(Duration::from_secs(30))})?;
  assert!(!renderer.device_lost());
  let upload=renderer.lab_native_upload()-begin_upload;let passes=renderer.lab_native_passes()-begin_pass;
- let id=format!("{w}-{h}-{n}");
  let mut csv=std::fs::File::create(dir.join(format!("present-{id}.csv")))?;
  writeln!(csv,"present_ns,scene_update_ns,draw_present_ns,records,upload_bytes")?;
  for i in 0..210{writeln!(csv,"{},{},{},{},{}",present_times[i],update_times[i],draw_times[i],per_records[i],per_upload[i])?;}csv.flush()?;

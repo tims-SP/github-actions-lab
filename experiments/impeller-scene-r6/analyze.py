@@ -65,10 +65,16 @@ for line in pathlib.Path(__file__).with_name('matrix.tsv').read_text().splitline
    except AssertionError as e:failures.append(f'{group} {kind} {profile} {identifier} {variant} accounting: {e}')
    rgb=pixel(p.parent/f'actual-{identifier}.rgb',q.parent/f'actual-{identifier}.rgb',w,h)
    if rgb['bad_pixels']:failures.append(f'{group} {kind} {profile} {identifier} {variant} RGB: {rgb}')
+   mid_a=p.parent/f'mid-{identifier}.rgb'; mid_b=q.parent/f'mid-{identifier}.rgb'; mid_rgb=None
+   if group=='smoke' and profile in ('continuous','sparse','scroll','zoom'):
+    if not mid_a.exists() or not mid_b.exists():failures.append(f'missing midframe {group} {kind} {profile} {identifier} {variant}')
+    else:
+     mid_rgb=pixel(mid_a,mid_b,w,h)
+     if mid_rgb['bad_pixels']:failures.append(f'{group} {kind} {profile} {identifier} {variant} MID_RGB: {mid_rgb}')
    na=present_metrics(p.parent/f'present-{identifier}.csv');fl=present_metrics(q.parent/f'present-{identifier}.csv')
    na.update({'p99_work_ms':pct([(a['update_ns'][i]+a['draw_present_ns'][i])/1e6 for i in range(30,210)],.99),'rss_mib':a['peak_rss']/2**20,'instance_upload':a['native_upload_bytes_total'],'atlas_upload':a['native_atlas_gpu_upload_bytes'],'path_packs':a['native_path_packs']})
    fl.update({'p99_work_ms':pct([x/1000 for x in b['frame_us']],.99),'rss_mib':b['peak_rss']/2**20,'native_buffer_copy':sum(b['native_cpu_copy_by_resource']),'cpu_glyph_staging_copy':b['atlas_gpu_upload_bytes'],'path_table_upload':b['path_table_gpu_upload_bytes'],'atlas_upload':b['atlas_gpu_upload_bytes'],'phase_uploads':b['phase_uploads'],'path_packs':b['producer_counts'][2],'compared_bytes':sum(b['native_compare_by_resource']),'zeroed_bytes':sum(b['native_zeroed_by_resource']),'allocations':b['native_buffer_allocations'],'retirements':b['native_buffer_retirements'],'reuses':b['native_buffer_reuses'],'peak_mapped':b['peak_mapped_gpu_bytes']})
-   row={'variant':variant,'group':group,'kind':kind,'profile':profile,'size':identifier,'pixel':rgb,'native':na,'flutter':fl,'producer_counts':b['producer_counts']}
+   row={'variant':variant,'group':group,'kind':kind,'profile':profile,'size':identifier,'pixel':rgb,'mid_pixel':mid_rgb,'native':na,'flutter':fl,'producer_counts':b['producer_counts']}
    results.append(row);print('R6_PAIR',json.dumps(row,separators=(',',':')),flush=True)
 (root/f'summary-{stage}.json').write_text(json.dumps({'results':results,'failures':failures},indent=2))
 for f in failures:print('FAIL',f)
