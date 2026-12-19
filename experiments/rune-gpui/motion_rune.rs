@@ -29,8 +29,15 @@ fn main(){
  for f in 0..=hz*2{
   let goal=target(f,hz,mode);
   let t=Instant::now();
-  if goal!=last{rt.update(|s,_|s.target=goal);last=goal;}
-  rt.frame(if f==0{0.}else{1.0/hz as f64});
+  let dt=if f==0{0.}else{1.0/hz as f64};
+  if goal!=last{
+   // The input event happens at t=f/hz, not at the preceding sample.
+   // Advance the old target first, then commit the new target at the same time.
+   // Use documented frame/update APIs only; the event frame costs two passes.
+   if dt>0.{rt.frame(dt);}
+   rt.update(|s,_|s.target=goal);last=goal;
+   rt.frame(0.);
+  }else{rt.frame(dt);}
   let ms=t.elapsed().as_secs_f64()*1000.;
   let width=check(&rt);
   println!("{{\"frame\":{f},\"width\":{width},\"frame_ms\":{ms},\"target\":{goal}}}");
