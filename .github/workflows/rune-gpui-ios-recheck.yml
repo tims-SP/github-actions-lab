@@ -1,0 +1,95 @@
+name: GPUI iOS simulator pinned-toolchain recheck
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rune-gpui-ios-recheck.yml'
+permissions:
+  contents: read
+concurrency:
+  group: rune-gpui-ios-recheck
+  cancel-in-progress: false
+jobs:
+  paired:
+    runs-on: macos-15
+    timeout-minutes: 75
+    env:
+      CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+      CARGO_INCREMENTAL: '0'
+      RUSTUP_TOOLCHAIN: '1.99.1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Assert simulator target exists in selected toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+          rustup target add --toolchain "$RUSTUP_TOOLCHAIN" aarch64-apple-ios-sim aarch64-apple-ios
+          {
+            rustc -Vv
+            cargo -V
+            rustup show active-toolchain
+            rustup target list --installed
+            xcodebuild -version
+            xcrun simctl list devices available
+            libdir=$(rustc --print target-libdir --target aarch64-apple-ios-sim)
+            ls "$libdir"/libcore-*.rlib
+          } > evidence/toolchain.txt 2>&1
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: gpui-ios-recheck-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('experiments/rune-gpui/pins.json') }}
+      - name: Build install launch and capture official GPUI iOS example
+        run: python experiments/rune-gpui/verify.py gpui ios
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-recheck-gpui
+          path: evidence/
+          if-no-files-found: warn
+  persist:
+    needs: paired
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ios-recheck-*
+          path: incoming
+      - name: Append independently with optimistic retry
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.paired.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          mkdir -p incoming
+          printf '{"run_id":"%s","attempt":"%s","lab_sha":"%s","job_result":"%s"}\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$RESULT" > incoming/run.json
+          branch=bench/rune-gpui-results
+          git clone --depth 1 --branch "$branch" "https://github.com/$GITHUB_REPOSITORY.git" history
+          cd history
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          dest="runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for i in 1 2 3 4 5; do
+            git fetch --depth=1 origin "$branch"
+            git reset --hard FETCH_HEAD
+            test ! -e "$dest"
+            mkdir -p "$dest"
+            cp -a "$GITHUB_WORKSPACE/incoming/." "$dest/"
+            git add "$dest"
+            git commit -m "bench: archive iOS recheck $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
