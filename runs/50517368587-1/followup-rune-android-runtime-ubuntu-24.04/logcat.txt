@@ -1,0 +1,1027 @@
+--------- beginning of system
+12-19 17:33:01.679   567   567 D BatterySaverPolicy: accessibility changed to true, updating policy.
+--------- beginning of main
+12-19 17:33:01.680  4293  4305 V UiAutomation: Init UiAutomation@b619724[id=14, displayId=0, flags=0]
+12-19 17:33:01.684  1569  1838 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-19 17:33:01.684  1569  1838 I A       : (REDACTED) Nga state changed to %s
+12-19 17:33:01.684  1569  1838 I A       : (REDACTED) isTngActive=%s
+12-19 17:33:01.694  1507  1856 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 17:33:01.694  1507  1856 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 17:33:01.694  1507  1856 I A       : Unsubscribed to apa or classic variant change.
+12-19 17:33:01.698  1443  4069 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 17:33:01.698  1443  1618 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 17:33:01.699  1443  1618 I AiAiEcho: EchoTargets: 
+12-19 17:33:01.699  1443  1618 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 17:33:01.699  1443  1618 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 17:33:01.699  1443  1618 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 17:33:01.699  1443  1618 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 17:33:01.699  1443  1618 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 17:33:01.699   567  2295 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-19 17:33:01.700  1443  1618 I AiAiEcho: EchoTargets: 
+12-19 17:33:01.700  1443  1618 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 17:33:01.700  1443  1618 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 17:33:01.700  1443  1618 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 17:33:01.700  1443  1618 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 17:33:01.700  1443  1618 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 17:33:01.700  1443  1618 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 17:33:01.701   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:01.701   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:01.701   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:01.701   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:01.701   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:01.701   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:01.708  1189  1189 D SsBaseTemplateCard: No text view can be set up
+12-19 17:33:01.708  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-19 17:33:01.708  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-19 17:33:01.708  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-19 17:33:01.708  1189  1189 I SsBaseTemplateCard: Secondary card pane is null
+12-19 17:33:01.709   911   911 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 17:33:01.709  1443  2428 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 17:33:01.710  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563314
+12-19 17:33:01.712   912  1172 D AccessibilitySourceService: enabled a11y services count 0
+12-19 17:33:01.712   912  1172 D AccessibilitySourceService: a11y source sending 0 issue to sc
+12-19 17:33:01.712   567   583 D SafetySourceDataValidat: No cert check requested for package com.google.android.permissioncontroller
+12-19 17:33:01.713  1443  1618 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 17:33:01.713  1443  1618 I AiAiEcho: EchoTargets: 
+12-19 17:33:01.713  1443  1618 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 17:33:01.713  1443  1618 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 17:33:01.713  1443  1618 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 17:33:01.713  1443  1618 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 17:33:01.713  1443  1618 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 17:33:01.713  1443  1618 I AiAiEcho: EchoTargets: 
+12-19 17:33:01.713  1443  1618 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 17:33:01.713  1443  1618 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 17:33:01.713  1443  1618 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 17:33:01.713  1443  1618 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 17:33:01.713  1443  1618 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 17:33:01.713  1443  1618 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 17:33:01.715   911   911 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 17:33:01.719  1189  1189 D SsBaseTemplateCard: No text view can be set up
+12-19 17:33:01.719  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-19 17:33:01.719  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-19 17:33:01.719  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-19 17:33:01.719  1189  1189 I SsBaseTemplateCard: Secondary card pane is null
+12-19 17:33:01.722  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563315
+12-19 17:33:01.723  3419  3544 D dasx    : Starting download: https://c.tenor.com/BHVA6djJ-9UAAAAk/tenor.gif
+12-19 17:33:01.723  3419  3544 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/BHVA6djJ-9UAAAAk/tenor.gif)
+12-19 17:33:01.735  3419  3626 D dasx    : Starting download: https://c.tenor.com/o6WBP4HyX3sAAAAk/tenor.gif
+12-19 17:33:01.735  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/o6WBP4HyX3sAAAAk/tenor.gif)
+12-19 17:33:01.741  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563316
+12-19 17:33:01.747  3419  3556 D dasx    : Starting download: https://c.tenor.com/Hlhf22g5kVQAAAAk/tenor.gif
+12-19 17:33:01.747  3419  3556 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/Hlhf22g5kVQAAAAk/tenor.gif)
+12-19 17:33:01.749  1189  1648 D EGL_emulation: app_time_stats: avg=1002.46ms min=318.39ms max=1686.52ms count=2
+12-19 17:33:01.764  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563317
+12-19 17:33:01.765  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563318
+12-19 17:33:01.779  3419  3626 D dasx    : Starting download: https://c.tenor.com/2IhazvhZwNoAAAAk/tenor.gif
+12-19 17:33:01.780  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/2IhazvhZwNoAAAAk/tenor.gif)
+12-19 17:33:01.781  3419  3544 D dasx    : Starting download: https://c.tenor.com/VrQkhmORX8wAAAAk/tenor.gif
+12-19 17:33:01.781  3419  3544 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/VrQkhmORX8wAAAAk/tenor.gif)
+12-19 17:33:01.791  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563320
+12-19 17:33:01.806  3419  3556 D dasx    : Starting download: https://c.tenor.com/HZX6g7HdSpAAAAAk/tenor.gif
+12-19 17:33:01.806  3419  3556 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/HZX6g7HdSpAAAAAk/tenor.gif)
+12-19 17:33:01.809  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563319
+12-19 17:33:01.810  3419  3626 D dasx    : Starting download: https://c.tenor.com/agVwCzVTPfoAAAAk/tenor.gif
+12-19 17:33:01.810  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/agVwCzVTPfoAAAAk/tenor.gif)
+12-19 17:33:01.836  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563321
+12-19 17:33:01.845  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563322
+12-19 17:33:01.848  3419  3544 D dasx    : Starting download: https://c.tenor.com/x6hzgNgYk9kAAAAk/%E6%81%90%E9%BE%99-%E5%9C%A3%E8%AF%9E%E8%80%81%E4%BA%BA.gif
+12-19 17:33:01.849  3419  3544 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/x6hzgNgYk9kAAAAk/%E6%81%90%E9%BE%99-%E5%9C%A3%E8%AF%9E%E8%80%81%E4%BA%BA.gif)
+12-19 17:33:01.858  3419  3556 D dasx    : Starting download: https://c.tenor.com/O5Xaksg5W8QAAAAk/sun-sunshine.gif
+12-19 17:33:01.858  3419  3556 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/O5Xaksg5W8QAAAAk/sun-sunshine.gif)
+12-19 17:33:02.063  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563323
+12-19 17:33:02.063  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563324
+12-19 17:33:02.064   368   436 I netd    : tetherGetStats() -> {[]} <1.53ms>
+12-19 17:33:02.065  3419  3626 D dasx    : Starting download: https://c.tenor.com/9rSVIzift0UAAAAk/koala-food.gif
+12-19 17:33:02.065  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/9rSVIzift0UAAAAk/koala-food.gif)
+12-19 17:33:02.067  3419  3544 D dasx    : Starting download: https://c.tenor.com/k73nvVeKsysAAAAk/smooch-kiss.gif
+12-19 17:33:02.067  3419  3544 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/k73nvVeKsysAAAAk/smooch-kiss.gif)
+12-19 17:33:02.068   368   436 I netd    : bandwidthSetGlobalAlert(2097152) <0.11ms>
+12-19 17:33:02.070   368   436 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.55ms>
+12-19 17:33:02.071   368   436 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.35ms>
+12-19 17:33:02.078  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563325
+12-19 17:33:02.079  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563326
+12-19 17:33:02.080  3419  3556 D dasx    : Starting download: https://c.tenor.com/CJ3KdbbsPSoAAAAk/spinning-heart-love.gif
+12-19 17:33:02.080  3419  3556 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/CJ3KdbbsPSoAAAAk/spinning-heart-love.gif)
+12-19 17:33:02.080  3419  3626 D dasx    : Starting download: https://c.tenor.com/r-w47JuhZuQAAAAk/cute-hi.gif
+12-19 17:33:02.080  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/r-w47JuhZuQAAAAk/cute-hi.gif)
+12-19 17:33:02.094  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563328
+12-19 17:33:02.096  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563327
+12-19 17:33:02.098  3419  3544 D dasx    : Starting download: https://c.tenor.com/xHv3NBAOV1IAAAAk/cute-hey.gif
+12-19 17:33:02.100  3419  3544 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/xHv3NBAOV1IAAAAk/cute-hey.gif)
+12-19 17:33:02.101  3419  3626 D dasx    : Starting download: https://c.tenor.com/kVWoYlv1kPYAAAAk/lethargic-bliss-tired.gif
+12-19 17:33:02.101  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/kVWoYlv1kPYAAAAk/lethargic-bliss-tired.gif)
+12-19 17:33:02.110  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563329
+12-19 17:33:02.110  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563330
+12-19 17:33:02.111  3419  3556 D dasx    : Starting download: https://c.tenor.com/7tI0p2Uo11cAAAAk/funder-the-sea-octopus.gif
+12-19 17:33:02.111  3419  3556 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/7tI0p2Uo11cAAAAk/funder-the-sea-octopus.gif)
+12-19 17:33:02.111  3419  3544 D dasx    : Starting download: https://c.tenor.com/ZeC0V4k9eucAAAAk/funder-the-sea-octopus.gif
+12-19 17:33:02.111  3419  3544 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/ZeC0V4k9eucAAAAk/funder-the-sea-octopus.gif)
+12-19 17:33:02.121  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563331
+12-19 17:33:02.123  3419  3626 D dasx    : Starting download: https://c.tenor.com/aP7j56oroaQAAAAk/long-livethe-blob-upset.gif
+12-19 17:33:02.123  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/aP7j56oroaQAAAAk/long-livethe-blob-upset.gif)
+12-19 17:33:02.130  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563332
+12-19 17:33:02.133  3419  3556 D dasx    : Starting download: https://c.tenor.com/IGc3S86eosAAAAAk/long-livethe-blob-hearts.gif
+12-19 17:33:02.133  3419  3556 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/IGc3S86eosAAAAAk/long-livethe-blob-hearts.gif)
+12-19 17:33:02.154  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563333
+12-19 17:33:02.154  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563334
+12-19 17:33:02.155  3419  3544 D dasx    : Starting download: https://c.tenor.com/t5avTE3f1r8AAAAk/toofiothe-cat-yawning.gif
+12-19 17:33:02.155  3419  3544 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/t5avTE3f1r8AAAAk/toofiothe-cat-yawning.gif)
+12-19 17:33:02.156  3419  3556 D dasx    : Starting download: https://c.tenor.com/Ve3I2L0RNVAAAAAk/caffeine-rush-tea.gif
+12-19 17:33:02.156  3419  3556 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/Ve3I2L0RNVAAAAAk/caffeine-rush-tea.gif)
+12-19 17:33:02.162  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563335
+12-19 17:33:02.164  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563336
+12-19 17:33:02.165  3419  3626 D dasx    : Starting download: https://c.tenor.com/3NOpdxGv84YAAAAk/caffeine-rush-going-to-work.gif
+12-19 17:33:02.165  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/3NOpdxGv84YAAAAk/caffeine-rush-going-to-work.gif)
+12-19 17:33:02.167  3419  3544 D dasx    : Starting download: https://c.tenor.com/YBFUWZWkyDcAAAAk/caffeine-rush-cup.gif
+12-19 17:33:02.167  3419  3544 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/YBFUWZWkyDcAAAAk/caffeine-rush-cup.gif)
+12-19 17:33:02.170  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563337
+12-19 17:33:02.171  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563338
+12-19 17:33:02.173  3419  3556 D dasx    : Starting download: https://c.tenor.com/K4wSmZcDw5gAAAAk/caffeine-rush-blowing-kisses.gif
+12-19 17:33:02.173  3419  3556 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/K4wSmZcDw5gAAAAk/caffeine-rush-blowing-kisses.gif)
+12-19 17:33:02.176  3419  3626 D dasx    : Starting download: https://c.tenor.com/CkABLmkTTRUAAAAk/caffeine-rush-coffee.gif
+12-19 17:33:02.176  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/CkABLmkTTRUAAAAk/caffeine-rush-coffee.gif)
+12-19 17:33:02.392  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563340
+12-19 17:33:02.395  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563339
+12-19 17:33:02.400  3419  3544 D dasx    : Starting download: https://c.tenor.com/07i0UR0NHLsAAAAk/because-baby-animals-cute.gif
+12-19 17:33:02.400  3419  3544 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/07i0UR0NHLsAAAAk/because-baby-animals-cute.gif)
+12-19 17:33:02.401  3419  3556 D dasx    : Starting download: https://c.tenor.com/8c-uPnUtmrYAAAAk/buniboo-and-bearuloo-hearts.gif
+12-19 17:33:02.401  3419  3556 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/8c-uPnUtmrYAAAAk/buniboo-and-bearuloo-hearts.gif)
+12-19 17:33:02.611  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563342
+12-19 17:33:02.615  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563341
+12-19 17:33:02.616  3419  3626 D dasx    : Starting download: https://c.tenor.com/iHinE-JIzQgAAAAk/imy-i-miss-you.gif
+12-19 17:33:02.616  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/iHinE-JIzQgAAAAk/imy-i-miss-you.gif)
+12-19 17:33:02.617  3419  3556 D dasx    : Starting download: https://c.tenor.com/2SJy0kWsL4wAAAAk/heart-love.gif
+12-19 17:33:02.617  3419  3556 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/2SJy0kWsL4wAAAAk/heart-love.gif)
+12-19 17:33:02.622  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563343
+12-19 17:33:02.623  3419  3544 D dasx    : Starting download: https://c.tenor.com/R5e-lMOrczcAAAAk/kstr-kochstrasse.gif
+12-19 17:33:02.623  3419  3544 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/R5e-lMOrczcAAAAk/kstr-kochstrasse.gif)
+12-19 17:33:02.624  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563344
+12-19 17:33:02.626  3419  3626 D dasx    : Starting download: https://c.tenor.com/KsZWbm9FPFAAAAAk/cat-meowed.gif
+12-19 17:33:02.626  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/KsZWbm9FPFAAAAAk/cat-meowed.gif)
+12-19 17:33:02.702  4293  4293 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2ab94; boundsInParent: Rect(0, 0 - 1252, 0); boundsInScreen: Rect(111, 496 - 1329, 496); boundsInWindow: Rect(111, 496 - 1329, 496); packageName: com.google.android.apps.nexuslauncher; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.google.android.apps.nexuslauncher:id/smartspace_subtitle_group; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-19 17:33:02.703  4293  4293 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-19 17:33:02.704   567  2578 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-19 17:33:02.704   567  2578 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-19 17:33:02.705   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:02.705   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:02.705   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:02.705   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:02.705   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:02.705   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:02.706  4293  4293 D AndroidRuntime: Shutting down VM
+12-19 17:33:02.707   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:02.707   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:02.707   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:02.707   567   567 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-19 17:33:02.707  1443  2428 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 17:33:02.708  1443  1618 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 17:33:02.708  1443  1618 I AiAiEcho: EchoTargets: 
+12-19 17:33:02.708  1443  1618 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 17:33:02.708  1443  1618 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 17:33:02.708  1443  1618 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 17:33:02.708  1443  1618 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 17:33:02.709  1443  1618 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 17:33:02.709  1443  1618 I AiAiEcho: EchoTargets: 
+12-19 17:33:02.709  1443  1618 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 17:33:02.709  1443  1618 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 17:33:02.709  1443  1618 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 17:33:02.709  1443  1618 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 17:33:02.709  1443  1618 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 17:33:02.709  1443  1618 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 17:33:02.709   911   911 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 17:33:02.709  1189  1189 D SsBaseTemplateCard: No text view can be set up
+12-19 17:33:02.709  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-19 17:33:02.710  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-19 17:33:02.710  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-19 17:33:02.710  1189  1189 I SsBaseTemplateCard: Secondary card pane is null
+12-19 17:33:02.711  1569  1836 I A       : NGA enabled in interactor.
+12-19 17:33:02.711  1569  1836 I A       : (REDACTED) Nga state changed to %s
+12-19 17:33:02.711  1569  1836 I A       : (REDACTED) isTngActive=%s
+12-19 17:33:02.713  1507  3919 I A       : Initializing all components
+12-19 17:33:02.713  1507  1870 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 17:33:02.713  1507  1870 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 17:33:02.716  1507  1856 I A       : (REDACTED) onIsEnabledChanged, isEnabled: %s
+12-19 17:33:02.716  1507  1856 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:02.716  1507  1856 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:02.717  1507  1856 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:02.717  1507  1856 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:02.717  1507  1856 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:02.717  1507  1856 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:02.717  1507  1856 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:02.717  1507  1856 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:02.717  1507  1856 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:02.717  1507  1856 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:02.717  1507  1856 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:02.717  1507  1856 I A       : (REDACTED) Setting session to type: %s
+12-19 17:33:02.717  1507  1856 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:02.717  1507  1856 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:02.717  1507  1856 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:02.717  1507  1856 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:02.717  1507  1856 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:02.717  1507  1856 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:02.717  1507  1856 I A       : (REDACTED) setNavBarVisible: %s
+12-19 17:33:02.717  1507  1856 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:02.717  1507  1856 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:02.717  1507  1856 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:02.717  1507  1856 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:02.717  1507  1856 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:02.717  1507  1856 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:02.717  1507  1856 I A       : (REDACTED) on opa visibility changed %s
+12-19 17:33:02.717  1507  1856 I A       : (REDACTED) on opa visibility changed %s
+12-19 17:33:02.717  1507  1856 I A       : (REDACTED) stopListening(%s, %s)
+12-19 17:33:02.718  1507  1870 I A       : Initialize
+12-19 17:33:02.719  1507  1856 I A       : (REDACTED) State changed: %s => %s by %s and %s with %s
+12-19 17:33:02.719  1507  1856 I A       : (REDACTED) Recognizer choice: (recognizer_type: %s, recognizer_mode: %s, choice_reason: %s)
+12-19 17:33:02.719  1507  1856 I A       : (REDACTED) onActiveStateChangeEvent: %s => %s
+12-19 17:33:02.719  1507  1856 I A       : (REDACTED) #onActiveStateChangeEvent, newState: %s, previousState: %s.
+12-19 17:33:02.720  1507  1856 I NgaEntryPointEventSendr: setupConnection
+12-19 17:33:02.722  1507  1856 I NgaEntryPointEventSendr: (REDACTED) State changed: %s => %s
+12-19 17:33:02.722  1507  1856 I NgaEntryPointEventSendr: onServiceConnected
+12-19 17:33:02.722  1569  1589 I A       : Calling beginBinderSession().
+12-19 17:33:02.723  1507  1870 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 17:33:02.723  1569  1589 I A       : beginBinderSession(): calling binder
+12-19 17:33:02.724  1507  1856 I NgaEntryPointEventSendr: (REDACTED) State changed: %s => %s
+12-19 17:33:02.725  1507  1856 I A       : Successfully initialized all components
+12-19 17:33:02.727  1507  1856 I INV.SystemUI: showGestureNav
+12-19 17:33:02.727  1507  1856 I INV.SystemUI: (REDACTED) setUiHints(hints = %s)
+12-19 17:33:02.728  1507  1870 I A       : Ignoring as prefetch was recently called
+12-19 17:33:02.728   567  2295 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+12-19 17:33:02.733  1507  3919 V ClearcutMetricXmitter: Transmission is done.
+12-19 17:33:02.737  1507  1870 I INV.SystemUI: setUiHints: finished successfully
+12-19 17:33:02.741  1569  2187 W A       : (REDACTED) %s task was not run. Callback from Service received after client was disposed.
+12-19 17:33:02.741  1569  2187 W A       : (REDACTED) %s task was not run. Callback from Service received after client was disposed.
+12-19 17:33:02.742  1569  2187 W A       : (REDACTED) %s task was not run. Callback from Service received after client was disposed.
+12-19 17:33:02.746  1507  1870 I NgaEntryPointEventSendr: (REDACTED) State changed: %s => %s (%s)
+12-19 17:33:02.747  1569  1833 I PBSessionCacheImpl: (REDACTED) Deleted sessionId[%d] from persistence.
+12-19 17:33:02.747  1569  2187 W SearchServiceCore: Abort, client detached.
+12-19 17:33:02.839  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563346
+12-19 17:33:02.839  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563345
+12-19 17:33:02.840  3419  3556 D dasx    : Starting download: https://c.tenor.com/m-bLuGd1pwwAAAAk/tonton-friends-tonton.gif
+12-19 17:33:02.840  3419  3556 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/m-bLuGd1pwwAAAAk/tonton-friends-tonton.gif)
+12-19 17:33:02.841  3419  3544 D dasx    : Starting download: https://c.tenor.com/Ez5hrhPD7dwAAAAk/happy-love.gif
+12-19 17:33:02.841  3419  3544 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/Ez5hrhPD7dwAAAAk/happy-love.gif)
+12-19 17:33:02.934   567   598 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:02.934   567   598 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:03.053  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563348
+12-19 17:33:03.054  3419  3626 D dasx    : Starting download: https://c.tenor.com/0ycIhWK7ZxYAAAAk/love-love-you.gif
+12-19 17:33:03.054  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/0ycIhWK7ZxYAAAAk/love-love-you.gif)
+12-19 17:33:03.086  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563347
+12-19 17:33:03.088  3419  3544 D dasx    : Starting download: https://c.tenor.com/2woIrmsWTMcAAAAk/heart-hearts.gif
+12-19 17:33:03.088  3419  3544 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/2woIrmsWTMcAAAAk/heart-hearts.gif)
+12-19 17:33:03.090  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563349
+12-19 17:33:03.092  3419  3556 D dasx    : Starting download: https://c.tenor.com/O3M7eh2ZLX0AAAAk/lobster-studio-winter.gif
+12-19 17:33:03.092  3419  3556 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/O3M7eh2ZLX0AAAAk/lobster-studio-winter.gif)
+12-19 17:33:03.094  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563350
+12-19 17:33:03.094  3419  3626 D dasx    : Starting download: https://c.tenor.com/xw-0keKZc8sAAAAk/heart-in-love.gif
+12-19 17:33:03.094  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/xw-0keKZc8sAAAAk/heart-in-love.gif)
+12-19 17:33:03.097  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563351
+12-19 17:33:03.099  3419  3544 D dasx    : Starting download: https://c.tenor.com/ja6y9r51cHAAAAAk/tegan-teganiversen.gif
+12-19 17:33:03.099  3419  3544 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/ja6y9r51cHAAAAAk/tegan-teganiversen.gif)
+12-19 17:33:03.101  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563352
+12-19 17:33:03.101  3419  3556 D dasx    : Starting download: https://c.tenor.com/3h6aJe0ZgcEAAAAk/full-big-stomach.gif
+12-19 17:33:03.101  3419  3556 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/3h6aJe0ZgcEAAAAk/full-big-stomach.gif)
+12-19 17:33:03.103  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563353
+12-19 17:33:03.104  3419  3626 D dasx    : Starting download: https://c.tenor.com/7Vzmnv2UZWcAAAAk/love-lovely.gif
+12-19 17:33:03.104  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/7Vzmnv2UZWcAAAAk/love-lovely.gif)
+12-19 17:33:03.320  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563355
+12-19 17:33:03.321  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563354
+12-19 17:33:03.323  3419  3544 D dasx    : Starting download: https://c.tenor.com/JcOoy6xtsxwAAAAk/puglie-puglie-pug.gif
+12-19 17:33:03.323  3419  3544 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/JcOoy6xtsxwAAAAk/puglie-puglie-pug.gif)
+12-19 17:33:03.323  3419  3556 D dasx    : Starting download: https://c.tenor.com/bQbtTfHAbkoAAAAk/kstr-kochstrasse.gif
+12-19 17:33:03.323  3419  3556 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/bQbtTfHAbkoAAAAk/kstr-kochstrasse.gif)
+12-19 17:33:03.328  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563356
+12-19 17:33:03.329  3419  3626 D dasx    : Starting download: https://c.tenor.com/AFf0sKHqXmoAAAAk/tasty-yummy.gif
+12-19 17:33:03.329  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/AFf0sKHqXmoAAAAk/tasty-yummy.gif)
+12-19 17:33:03.329  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563357
+12-19 17:33:03.330  3419  3544 D dasx    : Starting download: https://c.tenor.com/ognz8SNu__QAAAAk/piffle-pumpkin-pie.gif
+12-19 17:33:03.330  3419  3544 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/ognz8SNu__QAAAAk/piffle-pumpkin-pie.gif)
+12-19 17:33:03.552  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563358
+12-19 17:33:03.552  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563359
+12-19 17:33:03.553  3419  3556 D dasx    : Starting download: https://c.tenor.com/Muy5iqWr9lYAAAAk/santa-claus-santa.gif
+12-19 17:33:03.553  3419  3556 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/Muy5iqWr9lYAAAAk/santa-claus-santa.gif)
+12-19 17:33:03.554  3419  3544 D dasx    : Starting download: https://c.tenor.com/a1VADuLpJLQAAAAk/%E3%81%8A%E3%82%81%E3%81%A7%E3%81%A8%E3%81%86-%E3%81%8A%E7%A5%9D%E3%81%84.gif
+12-19 17:33:03.554  3419  3544 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/a1VADuLpJLQAAAAk/%E3%81%8A%E3%82%81%E3%81%A7%E3%81%A8%E3%81%86-%E3%81%8A%E7%A5%9D%E3%81%84.gif)
+12-19 17:33:03.719  1170  1170 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.pseudonymous.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-19 17:33:03.744  3419  3419 W JobService: onNetworkChanged() not implemented in androidx.work.impl.background.systemjob.SystemJobService. Must override in a subclass.
+12-19 17:33:03.746  3648  3699 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=62 ]
+12-19 17:33:03.747  1085  3960 V WifiPickerTracker: onWifiEntriesChanged: reason=0
+12-19 17:33:03.747  1085  3960 V WifiPickerTracker: Entry 1/1: [StandardWifiEntry][AndroidWifi][Connected][Level:4][Connected][Internet][Default][Primary][Saved]
+12-19 17:33:03.747  1085  3960 V WifiPickerTracker: MergedCarrierEntry: [MergedCarrierEntry][][][Level:-1][SubId:1]
+12-19 17:33:03.747  1170  1503 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-19 17:33:03.747  1170  1503 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-19 17:33:03.748  3648  3762 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[ec48e123-7ab4]>Handler" thread_id=70 ]
+12-19 17:33:03.750  3648  3762 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=70 ]
+12-19 17:33:03.771  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563360
+12-19 17:33:03.773  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563361
+12-19 17:33:03.775  3419  3626 D dasx    : Starting download: https://c.tenor.com/bSS9RT1taOoAAAAk/pies-pie-time.gif
+12-19 17:33:03.775  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/bSS9RT1taOoAAAAk/pies-pie-time.gif)
+12-19 17:33:03.775  3419  4103 D dasx    : Starting download: https://c.tenor.com/01dmrbKZwnoAAAAk/angkukuehgirl-angkukueh-girl-and-friends.gif
+12-19 17:33:03.775  3419  4103 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/01dmrbKZwnoAAAAk/angkukuehgirl-angkukueh-girl-and-friends.gif)
+12-19 17:33:03.783  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563362
+12-19 17:33:03.786  3419  3556 D dasx    : Starting download: https://c.tenor.com/6CuZBvb9jV8AAAAk/happy-cocoa-day-hot-cocoa.gif
+12-19 17:33:03.786  3419  3556 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/6CuZBvb9jV8AAAAk/happy-cocoa-day-hot-cocoa.gif)
+12-19 17:33:03.788  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563363
+12-19 17:33:03.790  3419  3626 D dasx    : Starting download: https://c.tenor.com/WNp649LKQOcAAAAk/xmas-christmas.gif
+12-19 17:33:03.791  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/WNp649LKQOcAAAAk/xmas-christmas.gif)
+12-19 17:33:03.795  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563364
+12-19 17:33:03.797  3419  4103 D dasx    : Starting download: https://c.tenor.com/MuTg3bOCAk8AAAAk/rafsdesign-rafs84.gif
+12-19 17:33:03.797  3419  4103 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/MuTg3bOCAk8AAAAk/rafsdesign-rafs84.gif)
+12-19 17:33:03.799  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563365
+12-19 17:33:03.804  3419  3556 D dasx    : Starting download: https://c.tenor.com/Qg7wcK_PJqIAAAAk/puglie-puglie-pug.gif
+12-19 17:33:03.804  3419  3556 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/Qg7wcK_PJqIAAAAk/puglie-puglie-pug.gif)
+12-19 17:33:03.807  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563366
+12-19 17:33:03.808  3419  3626 D dasx    : Starting download: https://c.tenor.com/bj5T0D2ctVwAAAAk/animation-cat.gif
+12-19 17:33:03.808  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/bj5T0D2ctVwAAAAk/animation-cat.gif)
+12-19 17:33:03.812  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563367
+12-19 17:33:03.813  3419  4103 D dasx    : Starting download: https://c.tenor.com/xJeX4JTwKc0AAAAk/christmas-snow.gif
+12-19 17:33:03.813  3419  4103 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/xJeX4JTwKc0AAAAk/christmas-snow.gif)
+12-19 17:33:03.814  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563368
+12-19 17:33:03.817  3419  3556 D dasx    : Starting download: https://c.tenor.com/dLjU23NeMnkAAAAk/coffee-dancing-mug.gif
+12-19 17:33:03.818  3419  3556 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/dLjU23NeMnkAAAAk/coffee-dancing-mug.gif)
+12-19 17:33:03.819  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563369
+12-19 17:33:03.825  3419  3626 D dasx    : Starting download: https://c.tenor.com/pzciJVwhnJkAAAAk/funny-happy.gif
+12-19 17:33:03.825  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/pzciJVwhnJkAAAAk/funny-happy.gif)
+12-19 17:33:03.829  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563370
+12-19 17:33:03.833  3419  4103 D dasx    : Starting download: https://c.tenor.com/_UiJbxHvSikAAAAk/love-amor.gif
+12-19 17:33:03.833  3419  4103 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/_UiJbxHvSikAAAAk/love-amor.gif)
+12-19 17:33:03.838  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563371
+12-19 17:33:03.841  3419  3556 D dasx    : Starting download: https://c.tenor.com/-Jw-bc85bggAAAAk/world-sleep-day-sleeping.gif
+12-19 17:33:03.841  3419  3556 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/-Jw-bc85bggAAAAk/world-sleep-day-sleeping.gif)
+12-19 17:33:03.843  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563372
+12-19 17:33:03.843  3419  3626 D dasx    : Starting download: https://c.tenor.com/DUrT6vaLHuYAAAAk/sad-crying.gif
+12-19 17:33:03.843  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/DUrT6vaLHuYAAAAk/sad-crying.gif)
+12-19 17:33:03.847  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563373
+12-19 17:33:03.851  3419  4103 D dasx    : Starting download: https://c.tenor.com/j51eWQxcvYgAAAAk/kiss-muah.gif
+12-19 17:33:03.851  3419  4103 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/j51eWQxcvYgAAAAk/kiss-muah.gif)
+12-19 17:33:03.852  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563374
+12-19 17:33:03.852  3419  3556 D dasx    : Starting download: https://c.tenor.com/wmCNSigPu0oAAAAk/crying-sobbing.gif
+12-19 17:33:03.853  3419  3556 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/wmCNSigPu0oAAAAk/crying-sobbing.gif)
+12-19 17:33:03.954   567   662 D ActivityManager: freezing 3421 com.google.android.apps.safetyhub
+12-19 17:33:03.955   567   835 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 17:33:03.955   567   835 D InetDiagMessage: Destroyed 1 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 17:33:03.955   567   835 D InetDiagMessage: Destroyed live tcp sockets for uids={10129} in 1ms
+12-19 17:33:03.967  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563376
+12-19 17:33:03.967  3419  3626 D dasx    : Starting download: https://c.tenor.com/aV6WH87Q80AAAAAk/grim-sad.gif
+12-19 17:33:03.968  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/aV6WH87Q80AAAAAk/grim-sad.gif)
+12-19 17:33:03.968  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563375
+12-19 17:33:03.971  3419  3556 D dasx    : Starting download: https://c.tenor.com/9bXcn-vZ28UAAAAk/happy-party.gif
+12-19 17:33:03.971  3419  3556 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/9bXcn-vZ28UAAAAk/happy-party.gif)
+12-19 17:33:03.980  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563378
+12-19 17:33:03.981  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563377
+12-19 17:33:03.982  3419  3556 D dasx    : Starting download: https://c.tenor.com/gwSzzjV-lkYAAAAk/%E0%A4%B8%E0%A5%8B%E0%A4%AF%E0%A4%BE%E0%A4%B9%E0%A5%81%E0%A4%86-%E0%A4%B8%E0%A5%8B%E0%A4%A8%E0%A5%87%E0%A4%95%E0%A4%BE%E0%A4%B8%E0%A4%AE%E0%A4%AF.gif
+12-19 17:33:03.982  3419  3556 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/gwSzzjV-lkYAAAAk/%E0%A4%B8%E0%A5%8B%E0%A4%AF%E0%A4%BE%E0%A4%B9%E0%A5%81%E0%A4%86-%E0%A4%B8%E0%A5%8B%E0%A4%A8%E0%A5%87%E0%A4%95%E0%A4%BE%E0%A4%B8%E0%A4%AE%E0%A4%AF.gif)
+12-19 17:33:03.983  3419  4103 D dasx    : Starting download: https://c.tenor.com/NMeS27y8gQIAAAAk/lauilustra-cuchi.gif
+12-19 17:33:03.983  3419  4103 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/NMeS27y8gQIAAAAk/lauilustra-cuchi.gif)
+12-19 17:33:03.989  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563380
+12-19 17:33:03.993  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563379
+12-19 17:33:03.994  3419  3626 D dasx    : Starting download: https://c.tenor.com/zS4jcQ90picAAAAk/roses-heart-heart.gif
+12-19 17:33:03.994  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/zS4jcQ90picAAAAk/roses-heart-heart.gif)
+12-19 17:33:03.995  3419  4103 D dasx    : Starting download: https://c.tenor.com/j1bSL89nmtQAAAAk/heart-outline-heart.gif
+12-19 17:33:03.995  3419  4103 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/j1bSL89nmtQAAAAk/heart-outline-heart.gif)
+12-19 17:33:04.001  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563381
+12-19 17:33:04.002  3419  3556 D dasx    : Starting download: https://c.tenor.com/6PGRP_LBimEAAAAk/heart-made-of-hearts-heart.gif
+12-19 17:33:04.003  3419  3556 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/6PGRP_LBimEAAAAk/heart-made-of-hearts-heart.gif)
+12-19 17:33:04.003  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563382
+12-19 17:33:04.003  3419  3626 D dasx    : Starting download: https://c.tenor.com/40JrkApuxQcAAAAk/sad-moneky-monkey.gif
+12-19 17:33:04.003  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/40JrkApuxQcAAAAk/sad-moneky-monkey.gif)
+12-19 17:33:04.011  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563383
+12-19 17:33:04.012  3419  4103 D dasx    : Starting download: https://c.tenor.com/WZJgc1yrDv0AAAAk/zzzz-smiley-guy.gif
+12-19 17:33:04.012  3419  4103 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/WZJgc1yrDv0AAAAk/zzzz-smiley-guy.gif)
+12-19 17:33:04.014  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563384
+12-19 17:33:04.015  3419  3556 D dasx    : Starting download: https://c.tenor.com/kL--4XNSQboAAAAk/good-morning-smiley-guy.gif
+12-19 17:33:04.015  3419  3556 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/kL--4XNSQboAAAAk/good-morning-smiley-guy.gif)
+12-19 17:33:04.018  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563385
+12-19 17:33:04.019  3419  3626 D dasx    : Starting download: https://c.tenor.com/We-LJKpRRuQAAAAk/sweet-dream-sweet-n-sassy.gif
+12-19 17:33:04.019  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/We-LJKpRRuQAAAAk/sweet-dream-sweet-n-sassy.gif)
+12-19 17:33:04.025  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563386
+12-19 17:33:04.026  3419  4103 D dasx    : Starting download: https://c.tenor.com/zF0I0F08nL0AAAAk/miss-you-unicorn-life.gif
+12-19 17:33:04.026  3419  4103 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/zF0I0F08nL0AAAAk/miss-you-unicorn-life.gif)
+12-19 17:33:04.034  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563387
+12-19 17:33:04.035  3419  3556 D dasx    : Starting download: https://c.tenor.com/S5d_GAEzYf4AAAAk/need-coffee-unicorn-life.gif
+12-19 17:33:04.035  3419  3556 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/S5d_GAEzYf4AAAAk/need-coffee-unicorn-life.gif)
+12-19 17:33:04.038  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563388
+12-19 17:33:04.039  3419  3626 D dasx    : Starting download: https://c.tenor.com/6ur0xxTwWhQAAAAk/winter-joy-joypixels.gif
+12-19 17:33:04.039  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/6ur0xxTwWhQAAAAk/winter-joy-joypixels.gif)
+12-19 17:33:04.042  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563389
+12-19 17:33:04.043  3419  4103 D dasx    : Starting download: https://c.tenor.com/W4NDYUEF33YAAAAk/so-cold-winter-joy.gif
+12-19 17:33:04.043  3419  4103 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/W4NDYUEF33YAAAAk/so-cold-winter-joy.gif)
+12-19 17:33:04.049  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563390
+12-19 17:33:04.051  3419  3556 D dasx    : Starting download: https://c.tenor.com/BU6Id0dkth0AAAAk/plate-of-cookies-winter-joy.gif
+12-19 17:33:04.051  3419  3556 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/BU6Id0dkth0AAAAk/plate-of-cookies-winter-joy.gif)
+12-19 17:33:04.054  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563391
+12-19 17:33:04.055  3419  3626 D dasx    : Starting download: https://c.tenor.com/swimboPmdCwAAAAk/pine-tree-winter-joy.gif
+12-19 17:33:04.055  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/swimboPmdCwAAAAk/pine-tree-winter-joy.gif)
+12-19 17:33:04.061  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563392
+12-19 17:33:04.061  3419  4103 D dasx    : Starting download: https://c.tenor.com/yDVW5CG7J4wAAAAk/snowflakes-winter-joy.gif
+12-19 17:33:04.061  3419  4103 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/yDVW5CG7J4wAAAAk/snowflakes-winter-joy.gif)
+12-19 17:33:04.065  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563393
+12-19 17:33:04.065  3419  3556 D dasx    : Starting download: https://c.tenor.com/WQE-dtf0wYMAAAAk/snowman-winter-joy.gif
+12-19 17:33:04.065  3419  3556 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/WQE-dtf0wYMAAAAk/snowman-winter-joy.gif)
+12-19 17:33:04.068  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563394
+12-19 17:33:04.069  3419  3626 D dasx    : Starting download: https://c.tenor.com/z31du6dLEKAAAAAk/happy-holidays-winter-joy.gif
+12-19 17:33:04.069  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/z31du6dLEKAAAAAk/happy-holidays-winter-joy.gif)
+12-19 17:33:04.072  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563395
+12-19 17:33:04.073  3419  4103 D dasx    : Starting download: https://c.tenor.com/ejNjGg6pPOUAAAAk/hit-the-slopes-winter-joy.gif
+12-19 17:33:04.073  3419  4103 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/ejNjGg6pPOUAAAAk/hit-the-slopes-winter-joy.gif)
+12-19 17:33:04.076  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563396
+12-19 17:33:04.077  3419  3556 D dasx    : Starting download: https://c.tenor.com/w4uWwZ9iX2wAAAAk/gift-winter-joy.gif
+12-19 17:33:04.077  3419  3556 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/w4uWwZ9iX2wAAAAk/gift-winter-joy.gif)
+12-19 17:33:04.081  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563397
+12-19 17:33:04.082  3419  3626 D dasx    : Starting download: https://c.tenor.com/m22-T3y9dfAAAAAk/happy-new-year-winter-joy.gif
+12-19 17:33:04.082  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/m22-T3y9dfAAAAAk/happy-new-year-winter-joy.gif)
+12-19 17:33:04.085  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563398
+12-19 17:33:04.086  3419  4103 D dasx    : Starting download: https://c.tenor.com/OS4Huujkfe4AAAAk/skiing-activity.gif
+12-19 17:33:04.086  3419  4103 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/OS4Huujkfe4AAAAk/skiing-activity.gif)
+12-19 17:33:04.089  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563399
+12-19 17:33:04.089  3419  3556 D dasx    : Starting download: https://c.tenor.com/nxVJkH5xu50AAAAk/snowman-mattjoyceillustrator.gif
+12-19 17:33:04.089  3419  3556 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/nxVJkH5xu50AAAAk/snowman-mattjoyceillustrator.gif)
+12-19 17:33:04.092  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563400
+12-19 17:33:04.093  3419  3626 D dasx    : Starting download: https://c.tenor.com/DVE1UIx6yCsAAAAk/snowboarder-joypixels.gif
+12-19 17:33:04.093  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/DVE1UIx6yCsAAAAk/snowboarder-joypixels.gif)
+12-19 17:33:04.096  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563401
+12-19 17:33:04.101  3419  4103 D dasx    : Starting download: https://c.tenor.com/W79Cr0btM78AAAAk/poultry-leg-food.gif
+12-19 17:33:04.101  3419  4103 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/W79Cr0btM78AAAAk/poultry-leg-food.gif)
+12-19 17:33:04.101  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563402
+12-19 17:33:04.102  3419  3556 D dasx    : Starting download: https://c.tenor.com/yOLHzyXqVJEAAAAk/pie-food.gif
+12-19 17:33:04.102  3419  3556 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/yOLHzyXqVJEAAAAk/pie-food.gif)
+12-19 17:33:04.103  3419  3428 W .apps.messaging: Missing inline cache for com.google.common.util.concurrent.ListenableFuture cxto.a(java.lang.Object)
+12-19 17:33:04.197   567  2295 W ActivityManager: stopServiceToken startId 981 is last, but have 2 remaining args
+12-19 17:33:04.315  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563404
+12-19 17:33:04.315  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563403
+12-19 17:33:04.316  3419  3626 D dasx    : Starting download: https://c.tenor.com/DxCC30FfRJsAAAAk/turkey-nature.gif
+12-19 17:33:04.316  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/DxCC30FfRJsAAAAk/turkey-nature.gif)
+12-19 17:33:04.317  3419  3544 D dasx    : Starting download: https://c.tenor.com/EY4ovS3SJ44AAAAk/crying-face-people.gif
+12-19 17:33:04.317  3419  3544 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/EY4ovS3SJ44AAAAk/crying-face-people.gif)
+12-19 17:33:04.324  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563406
+12-19 17:33:04.325  3419  4103 D dasx    : Starting download: https://c.tenor.com/R5zMKrraD7sAAAAk/sleeping-face-people.gif
+12-19 17:33:04.325  3419  4103 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/R5zMKrraD7sAAAAk/sleeping-face-people.gif)
+12-19 17:33:04.327  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563405
+12-19 17:33:04.328  3419  3544 D dasx    : Starting download: https://c.tenor.com/GX5FqVE4-YQAAAAk/miss-you-i-miss-you-so-much.gif
+12-19 17:33:04.328  3419  3544 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/GX5FqVE4-YQAAAAk/miss-you-i-miss-you-so-much.gif)
+12-19 17:33:04.329  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563407
+12-19 17:33:04.330  3419  3626 D dasx    : Starting download: https://c.tenor.com/3ZzzUmZFXxkAAAAk/cold-face-joypixels.gif
+12-19 17:33:04.330  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/3ZzzUmZFXxkAAAAk/cold-face-joypixels.gif)
+12-19 17:33:04.334  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563408
+12-19 17:33:04.335  3419  4103 D dasx    : Starting download: https://c.tenor.com/K4Z_wFK-R9cAAAAk/christmas-tree-joypixels.gif
+12-19 17:33:04.335  3419  4103 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/K4Z_wFK-R9cAAAAk/christmas-tree-joypixels.gif)
+12-19 17:33:04.336  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563409
+12-19 17:33:04.340  3419  3544 D dasx    : Starting download: https://c.tenor.com/VgCDirag6VcAAAAk/party-popper-joypixels.gif
+12-19 17:33:04.340  3419  3544 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/VgCDirag6VcAAAAk/party-popper-joypixels.gif)
+12-19 17:33:04.341  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563410
+12-19 17:33:04.342  3419  3626 D dasx    : Starting download: https://c.tenor.com/E5IKLPPHqG8AAAAk/partying-face-joypixels.gif
+12-19 17:33:04.342  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/E5IKLPPHqG8AAAAk/partying-face-joypixels.gif)
+12-19 17:33:04.346  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563411
+12-19 17:33:04.348  3419  4103 D dasx    : Starting download: https://c.tenor.com/KUV-lrktMvcAAAAk/snowman-joypixels.gif
+12-19 17:33:04.348  3419  4103 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/KUV-lrktMvcAAAAk/snowman-joypixels.gif)
+12-19 17:33:04.354  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563412
+12-19 17:33:04.360  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563413
+12-19 17:33:04.362  3419  3544 D dasx    : Starting download: https://c.tenor.com/Xi3spI3b5JYAAAAk/good-night.gif
+12-19 17:33:04.362  3419  3544 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/Xi3spI3b5JYAAAAk/good-night.gif)
+12-19 17:33:04.366  3419  3626 D dasx    : Starting download: https://c.tenor.com/sZqx1Zp7zr0AAAAk/good-night.gif
+12-19 17:33:04.367  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/sZqx1Zp7zr0AAAAk/good-night.gif)
+12-19 17:33:04.368  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563414
+12-19 17:33:04.371  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563415
+12-19 17:33:04.371  3419  4103 D dasx    : Starting download: https://c.tenor.com/NTOANzmVRsMAAAAk/hello-hi.gif
+12-19 17:33:04.371  3419  4103 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/NTOANzmVRsMAAAAk/hello-hi.gif)
+12-19 17:33:04.373  3419  3544 D dasx    : Starting download: https://c.tenor.com/MJRm596V0iYAAAAk/hello-hi.gif
+12-19 17:33:04.373  3419  3544 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/MJRm596V0iYAAAAk/hello-hi.gif)
+12-19 17:33:04.377  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563416
+12-19 17:33:04.380  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563417
+12-19 17:33:04.381  3419  3626 D dasx    : Starting download: https://c.tenor.com/6lqu7MQzVsUAAAAk/hello-hi.gif
+12-19 17:33:04.381  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/6lqu7MQzVsUAAAAk/hello-hi.gif)
+12-19 17:33:04.383  3419  4103 D dasx    : Starting download: https://c.tenor.com/t_zIg_K72JgAAAAk/happy-smile.gif
+12-19 17:33:04.383  3419  4103 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/t_zIg_K72JgAAAAk/happy-smile.gif)
+12-19 17:33:04.388  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563418
+12-19 17:33:04.390  3419  3544 D dasx    : Starting download: https://c.tenor.com/ZG6-t5u8DDgAAAAk/hey-hello.gif
+12-19 17:33:04.390  3419  3544 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/ZG6-t5u8DDgAAAAk/hey-hello.gif)
+12-19 17:33:04.390  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563419
+12-19 17:33:04.392  3419  3626 D dasx    : Starting download: https://c.tenor.com/Zz5yHlMacSAAAAAk/hey-hello.gif
+12-19 17:33:04.393  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/Zz5yHlMacSAAAAAk/hey-hello.gif)
+12-19 17:33:04.396  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563420
+12-19 17:33:04.397  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563421
+12-19 17:33:04.397  3419  4103 D dasx    : Starting download: https://c.tenor.com/3jT6INWMG9IAAAAk/sweet-dreams-goodnight.gif
+12-19 17:33:04.397  3419  4103 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/3jT6INWMG9IAAAAk/sweet-dreams-goodnight.gif)
+12-19 17:33:04.400  3419  3544 D dasx    : Starting download: https://c.tenor.com/4_JoGgHyajMAAAAk/sweet-dreams-goodnight.gif
+12-19 17:33:04.400  3419  3544 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/4_JoGgHyajMAAAAk/sweet-dreams-goodnight.gif)
+12-19 17:33:04.402  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563422
+12-19 17:33:04.403  3419  3626 D dasx    : Starting download: https://c.tenor.com/uP5K0bDKVmQAAAAk/night-night-goodnight.gif
+12-19 17:33:04.403  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/uP5K0bDKVmQAAAAk/night-night-goodnight.gif)
+12-19 17:33:04.404  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563423
+12-19 17:33:04.405  3419  4103 D dasx    : Starting download: https://c.tenor.com/TNJpGq2142QAAAAk/snow-globe-travel.gif
+12-19 17:33:04.405  3419  4103 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/TNJpGq2142QAAAAk/snow-globe-travel.gif)
+12-19 17:33:04.408  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563424
+12-19 17:33:04.410  3419  3544 D dasx    : Starting download: https://c.tenor.com/_rP7fvDOV2AAAAAk/the-sims-the-sims4.gif
+12-19 17:33:04.410  3419  3544 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/_rP7fvDOV2AAAAAk/the-sims-the-sims4.gif)
+12-19 17:33:04.410  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563425
+12-19 17:33:04.411  3419  3626 D dasx    : Starting download: https://c.tenor.com/OLs6cg5675cAAAAk/im-thankful-for-happy-thanksgiving.gif
+12-19 17:33:04.411  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/OLs6cg5675cAAAAk/im-thankful-for-happy-thanksgiving.gif)
+12-19 17:33:04.415  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563426
+12-19 17:33:04.421  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563427
+12-19 17:33:04.422  3419  4103 D dasx    : Starting download: https://c.tenor.com/QPjF0-82sgQAAAAk/happy-hanukkah-menorah.gif
+12-19 17:33:04.422  3419  4103 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/QPjF0-82sgQAAAAk/happy-hanukkah-menorah.gif)
+12-19 17:33:04.424  3419  3544 D dasx    : Starting download: https://c.tenor.com/o8Fg8s-74XUAAAAk/cheers-merry-christmas-eve.gif
+12-19 17:33:04.424  3419  3544 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/o8Fg8s-74XUAAAAk/cheers-merry-christmas-eve.gif)
+12-19 17:33:04.578   567   598 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:04.580  4310  4310 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 17:33:04.582  4310  4310 I AndroidRuntime: Using default boot image
+12-19 17:33:04.582  4310  4310 I AndroidRuntime: Leaving lock profiling enabled
+12-19 17:33:04.584  4310  4310 I app_process: Core platform API reporting enabled, enforcing=false
+12-19 17:33:04.584  4310  4310 I app_process: Using CollectorTypeCMC GC.
+12-19 17:33:04.622  4310  4310 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-19 17:33:04.628  4310  4310 D nativeloader: Load libicu_jni.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-19 17:33:04.628  4310  4310 D app_process: u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/8/icu") succeeded. 
+12-19 17:33:04.628  4310  4310 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt75l.dat
+12-19 17:33:04.628  4310  4310 D nativeloader: Load libjavacore.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-19 17:33:04.629  4310  4310 D nativeloader: Load libopenjdk.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-19 17:33:04.630  4310  4310 W app_process: Unexpected CPU variant for x86: x86_64.
+12-19 17:33:04.630  4310  4310 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-19 17:33:04.631  4310  4310 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*724373495]#PCL[/system/framework/android.test.mock.jar*1452759902]} | PCL[])
+12-19 17:33:04.631  4310  4310 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*2496447986]#PCL[/system/framework/android.test.base.jar*724373495]} | PCL[/system/framework/android.test.runner.jar*2496447986])
+12-19 17:33:04.637  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563429
+12-19 17:33:04.637  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563428
+12-19 17:33:04.644  3419  3626 D dasx    : Starting download: https://c.tenor.com/pLKpB7goR7wAAAAk/merry-christmas-dancing.gif
+12-19 17:33:04.644  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/pLKpB7goR7wAAAAk/merry-christmas-dancing.gif)
+12-19 17:33:04.644  3419  4103 D dasx    : Starting download: https://c.tenor.com/Z_ddd7u8q0cAAAAk/merry-christmas-dancing.gif
+12-19 17:33:04.644  3419  4103 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/Z_ddd7u8q0cAAAAk/merry-christmas-dancing.gif)
+12-19 17:33:04.648  4310  4310 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-19 17:33:04.649  4310  4310 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 17:33:04.649  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563431
+12-19 17:33:04.651  3419  3544 D dasx    : Starting download: https://c.tenor.com/t784Fy203h4AAAAk/merry-christmas-snow.gif
+12-19 17:33:04.651  3419  3544 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/t784Fy203h4AAAAk/merry-christmas-snow.gif)
+12-19 17:33:04.653  4310  4310 D UiAutomationConnection: Created on user UserHandle{0}
+12-19 17:33:04.653  4310  4310 I UiAutomation: Initialized for user 0 on display 0
+12-19 17:33:04.653  4310  4310 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-19 17:33:04.654  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563430
+12-19 17:33:04.655   567   644 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-19 17:33:04.655   567   644 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation, flags=0x0) when called by user 0
+12-19 17:33:04.656   567   644 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-19 17:33:04.656  1443  2428 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 17:33:04.657  3419  4103 D dasx    : Starting download: https://c.tenor.com/BqjGdBESSY0AAAAk/happy-thanksgiving-thanksgiving.gif
+12-19 17:33:04.657  3419  4103 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/BqjGdBESSY0AAAAk/happy-thanksgiving-thanksgiving.gif)
+12-19 17:33:04.657  1443  1618 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 17:33:04.658  1443  1618 I AiAiEcho: EchoTargets: 
+12-19 17:33:04.658  1443  1618 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 17:33:04.658  1443  1618 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 17:33:04.658  1443  1618 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 17:33:04.658  1443  1618 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 17:33:04.658  1443  1618 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 17:33:04.658  1443  1618 I AiAiEcho: EchoTargets: 
+12-19 17:33:04.658  1443  1618 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 17:33:04.658  1443  1618 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 17:33:04.658  1443  1618 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 17:33:04.658   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:04.658   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:04.658  1443  1618 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 17:33:04.658  1443  1618 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 17:33:04.658  1443  1618 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 17:33:04.659   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:04.659  4310  4322 V UiAutomation: Init UiAutomation@8469c3f[id=15, displayId=0, flags=0]
+12-19 17:33:04.659   911   911 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 17:33:04.659  1189  1189 D SsBaseTemplateCard: No text view can be set up
+12-19 17:33:04.659   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:04.659   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:04.659  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-19 17:33:04.659  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-19 17:33:04.659  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-19 17:33:04.659  1189  1189 I SsBaseTemplateCard: Secondary card pane is null
+12-19 17:33:04.660   567   582 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-19 17:33:04.661   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:04.661   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:04.661   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:04.662  1443  2428 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 17:33:04.662  1443  1618 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 17:33:04.662  1443  1618 I AiAiEcho: EchoTargets: 
+12-19 17:33:04.662  1443  1618 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 17:33:04.662  1443  1618 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 17:33:04.662  1443  1618 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 17:33:04.662  1443  1618 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 17:33:04.663   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:04.669  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563432
+12-19 17:33:04.670  3419  3626 D dasx    : Starting download: https://c.tenor.com/1Kqhr0EyU2cAAAAk/thanksgiving-happy-thanksgiving.gif
+12-19 17:33:04.670  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/1Kqhr0EyU2cAAAAk/thanksgiving-happy-thanksgiving.gif)
+12-19 17:33:04.670  1443  1618 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 17:33:04.671  1443  1618 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 17:33:04.671  1443  1618 I AiAiEcho: EchoTargets: 
+12-19 17:33:04.671  1443  1618 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 17:33:04.671  1443  1618 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 17:33:04.671  1443  1618 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 17:33:04.671  1443  1618 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 17:33:04.671  1443  1618 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 17:33:04.686   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:04.686   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:04.686   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:04.687   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:04.687   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:04.687   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:04.687   567   567 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-19 17:33:04.688  1189  1189 D SsBaseTemplateCard: No text view can be set up
+12-19 17:33:04.698  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-19 17:33:04.698  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-19 17:33:04.698  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-19 17:33:04.698  1189  1189 I SsBaseTemplateCard: Secondary card pane is null
+12-19 17:33:04.707   911   911 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 17:33:04.709  1170  1170 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-19 17:33:04.717  1189  1648 D EGL_emulation: app_time_stats: avg=986.63ms min=38.20ms max=1993.44ms count=3
+12-19 17:33:04.767  1443  1454 I ogle.android.as: Background concurrent mark compact GC freed 7452KB AllocSpace bytes, 10(240KB) LOS objects, 49% free, 7912KB/15MB, paused 368us,811us total 104.118ms
+12-19 17:33:04.767  1569  1837 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-19 17:33:04.767  1569  1837 I A       : (REDACTED) Nga state changed to %s
+12-19 17:33:04.767  1569  1837 I A       : (REDACTED) isTngActive=%s
+12-19 17:33:04.708   912  1172 D AccessibilitySourceService: enabled a11y services count 0
+12-19 17:33:04.770   912  1172 D AccessibilitySourceService: a11y source sending 0 issue to sc
+12-19 17:33:04.770   567   583 D SafetySourceDataValidat: No cert check requested for package com.google.android.permissioncontroller
+12-19 17:33:04.772  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563433
+12-19 17:33:04.778  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563434
+12-19 17:33:04.779  3419  3544 D dasx    : Starting download: https://c.tenor.com/2cqZUvCW_HIAAAAk/happy-thankgiving-thanksgiving-dinner.gif
+12-19 17:33:04.780  3419  3544 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/2cqZUvCW_HIAAAAk/happy-thankgiving-thanksgiving-dinner.gif)
+12-19 17:33:04.788  1396  3771 I ChimeraPrvdrProxy: Shutting down chimera ContentProvider com.google.android.gms.reminders.provider.RemindersChimeraProvider
+12-19 17:33:04.801   567   598 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:04.801   567   598 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:04.801   567   598 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:04.801  1507  1856 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 17:33:04.801  1507  1856 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 17:33:04.802  1507  1856 I A       : Unsubscribed to apa or classic variant change.
+12-19 17:33:04.809  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563435
+12-19 17:33:04.810  3419  4103 D dasx    : Starting download: https://c.tenor.com/dX8a-NhL_48AAAAk/food-coma-youtube.gif
+12-19 17:33:04.810  3419  4103 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/dX8a-NhL_48AAAAk/food-coma-youtube.gif)
+12-19 17:33:04.818  3419  3626 D dasx    : Starting download: https://c.tenor.com/-cyCXLhWsLMAAAAk/dance-dancing.gif
+12-19 17:33:04.818  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/-cyCXLhWsLMAAAAk/dance-dancing.gif)
+12-19 17:33:04.838   567   835 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 17:33:04.839   567   835 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 17:33:04.839   567   835 D InetDiagMessage: Destroyed live tcp sockets for uids={10199} in 2ms
+12-19 17:33:04.839   567   835 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 17:33:04.839   567   835 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 17:33:04.839   567   835 D InetDiagMessage: Destroyed live tcp sockets for uids={20199} in 0ms
+12-19 17:33:05.027  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563437
+12-19 17:33:05.028  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563436
+12-19 17:33:05.029  3419  3544 D dasx    : Starting download: https://c.tenor.com/uO7brRaIL1sAAAAk/happy-holidays-ho-ho-ho.gif
+12-19 17:33:05.029  3419  3544 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/uO7brRaIL1sAAAAk/happy-holidays-ho-ho-ho.gif)
+12-19 17:33:05.033  3419  3626 D dasx    : Starting download: https://c.tenor.com/-bogOnQa-HgAAAAk/hanukkah-happy-hanukkah.gif
+12-19 17:33:05.033  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/-bogOnQa-HgAAAAk/hanukkah-happy-hanukkah.gif)
+12-19 17:33:05.034  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563438
+12-19 17:33:05.037  3419  4103 D dasx    : Starting download: https://c.tenor.com/onl8zh2_RVQAAAAk/hanukkah-happy-hanukkah.gif
+12-19 17:33:05.037  3419  4103 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/onl8zh2_RVQAAAAk/hanukkah-happy-hanukkah.gif)
+12-19 17:33:05.038   567   598 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:05.039  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563439
+12-19 17:33:05.040  3419  3544 D dasx    : Starting download: https://c.tenor.com/LlGR2YC8B58AAAAk/happy-holidays-ho-ho-ho.gif
+12-19 17:33:05.040  3419  3544 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/LlGR2YC8B58AAAAk/happy-holidays-ho-ho-ho.gif)
+12-19 17:33:05.044  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563440
+12-19 17:33:05.045  3419  3626 D dasx    : Starting download: https://c.tenor.com/qBBLYAzWTEoAAAAk/hanukkah-chanukah.gif
+12-19 17:33:05.045  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/qBBLYAzWTEoAAAAk/hanukkah-chanukah.gif)
+12-19 17:33:05.051  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563441
+12-19 17:33:05.052  3419  4103 D dasx    : Starting download: https://c.tenor.com/pw9VD9_S748AAAAk/hanukkah-chanukah.gif
+12-19 17:33:05.052  3419  4103 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/pw9VD9_S748AAAAk/hanukkah-chanukah.gif)
+12-19 17:33:05.055  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563442
+12-19 17:33:05.057  3419  3544 D dasx    : Starting download: https://c.tenor.com/LFQAwoWiLJ8AAAAk/merry-xmas-xmas.gif
+12-19 17:33:05.057  3419  3544 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/LFQAwoWiLJ8AAAAk/merry-xmas-xmas.gif)
+12-19 17:33:05.059  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563443
+12-19 17:33:05.060  3419  3626 D dasx    : Starting download: https://c.tenor.com/T1c0HuuixLYAAAAk/hohoho-santa.gif
+12-19 17:33:05.060  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/T1c0HuuixLYAAAAk/hohoho-santa.gif)
+12-19 17:33:05.065  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563444
+12-19 17:33:05.067  3419  4103 D dasx    : Starting download: https://c.tenor.com/p_Fc6sCPEn4AAAAk/waving-molang.gif
+12-19 17:33:05.067  3419  4103 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/p_Fc6sCPEn4AAAAk/waving-molang.gif)
+12-19 17:33:05.068  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563445
+12-19 17:33:05.075  3419  3544 D dasx    : Starting download: https://c.tenor.com/TvBQajdvdtoAAAAk/animals-decorating-molang.gif
+12-19 17:33:05.075  3419  3544 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/TvBQajdvdtoAAAAk/animals-decorating-molang.gif)
+12-19 17:33:05.075  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563446
+12-19 17:33:05.078  3419  3626 D dasx    : Starting download: https://c.tenor.com/8-GZs9c2eNoAAAAk/merry-christmas-molang.gif
+12-19 17:33:05.078  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/8-GZs9c2eNoAAAAk/merry-christmas-molang.gif)
+12-19 17:33:05.080  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563447
+12-19 17:33:05.085  3419  4103 D dasx    : Starting download: https://c.tenor.com/fwRmoC3PbKgAAAAk/angkukuehgirl-angkukuehgirlandfriends.gif
+12-19 17:33:05.085  3419  4103 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/fwRmoC3PbKgAAAAk/angkukuehgirl-angkukuehgirlandfriends.gif)
+12-19 17:33:05.085  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563448
+12-19 17:33:05.086  3419  3544 D dasx    : Starting download: https://c.tenor.com/bhXlfP1FsGcAAAAk/new-years-eve-happy-new-year.gif
+12-19 17:33:05.086  3419  3544 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/bhXlfP1FsGcAAAAk/new-years-eve-happy-new-year.gif)
+12-19 17:33:05.091  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563450
+12-19 17:33:05.093  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563449
+12-19 17:33:05.100  3419  3626 D dasx    : Starting download: https://c.tenor.com/X2Gu15rbDjQAAAAk/minidino-hotchocolate.gif
+12-19 17:33:05.100  3419  3626 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/X2Gu15rbDjQAAAAk/minidino-hotchocolate.gif)
+12-19 17:33:05.100  3419  3544 D dasx    : Starting download: https://c.tenor.com/fRjOETVKCfEAAAAk/bento-box-savoring-food.gif
+12-19 17:33:05.100  3419  3544 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/fRjOETVKCfEAAAAk/bento-box-savoring-food.gif)
+12-19 17:33:05.312  3419  3626 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563451
+12-19 17:33:05.313  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563452
+12-19 17:33:05.313  3419  4103 D dasx    : Starting download: https://c.tenor.com/kRtFzkoU9R4AAAAk/snowboarder-snowboard-lovers.gif
+12-19 17:33:05.313  3419  4103 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/kRtFzkoU9R4AAAAk/snowboarder-snowboard-lovers.gif)
+12-19 17:33:05.314  3419  3556 D dasx    : Starting download: https://c.tenor.com/JhTc0KeSZ5QAAAAk/snowboards-snowboard-lovers.gif
+12-19 17:33:05.314  3419  3556 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/JhTc0KeSZ5QAAAAk/snowboards-snowboard-lovers.gif)
+12-19 17:33:05.319  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563454
+12-19 17:33:05.320  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563453
+12-19 17:33:05.321  3419  3544 D dasx    : Starting download: https://c.tenor.com/PUFHgVq1fjcAAAAk/im-cold-yellow-shivering-line-effects-around-im-cold-in-blue-letters.gif
+12-19 17:33:05.321  3419  3544 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/PUFHgVq1fjcAAAAk/im-cold-yellow-shivering-line-effects-around-im-cold-in-blue-letters.gif)
+12-19 17:33:05.321  3419  3556 D dasx    : Starting download: https://c.tenor.com/21JuXCU7lacAAAAk/christmas-stockings-christmas.gif
+12-19 17:33:05.321  3419  3556 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/21JuXCU7lacAAAAk/christmas-stockings-christmas.gif)
+12-19 17:33:05.410   368   436 I netd    : tetherGetStats() -> {[]} <0.26ms>
+12-19 17:33:05.438   368   436 I netd    : tetherGetStats() -> {[]} <0.22ms>
+12-19 17:33:05.439   368   436 I netd    : bandwidthSetGlobalAlert(2097152) <0.06ms>
+12-19 17:33:05.512   567   598 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:05.532  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563456
+12-19 17:33:05.535  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563455
+12-19 17:33:05.537  3419  4103 D dasx    : Starting download: https://c.tenor.com/ukjNMGQXpZQAAAAk/full-ate-too-much.gif
+12-19 17:33:05.537  3419  4103 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/ukjNMGQXpZQAAAAk/full-ate-too-much.gif)
+12-19 17:33:05.539  3419  3544 D dasx    : Starting download: https://c.tenor.com/wnwBAWc3AeEAAAAk/rolling-snow-snoopy.gif
+12-19 17:33:05.539  3419  3544 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/wnwBAWc3AeEAAAAk/rolling-snow-snoopy.gif)
+12-19 17:33:05.547  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563457
+12-19 17:33:05.548  3419  3556 D dasx    : Starting download: https://c.tenor.com/eU6_2iB4wpIAAAAk/thanksgiving-canada.gif
+12-19 17:33:05.548  3419  3556 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/eU6_2iB4wpIAAAAk/thanksgiving-canada.gif)
+12-19 17:33:05.549  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563458
+12-19 17:33:05.552  3419  4103 D dasx    : Starting download: https://c.tenor.com/j9Nm0LhcZwEAAAAk/thanksgiving-canada.gif
+12-19 17:33:05.552  3419  4103 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/j9Nm0LhcZwEAAAAk/thanksgiving-canada.gif)
+12-19 17:33:05.555  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563459
+12-19 17:33:05.560  3419  3544 D dasx    : Starting download: https://media.tenor.com/8yuNf9wYjdwAAAAk/brunch-cartoon.gif
+12-19 17:33:05.560  3419  3544 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/8yuNf9wYjdwAAAAk/brunch-cartoon.gif)
+12-19 17:33:05.560  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563460
+12-19 17:33:05.561   368  4324 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10136 0}
+12-19 17:33:05.561   368  4325 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-19 17:33:05.561   368  4326 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-19 17:33:05.566  3419  3556 D dasx    : Starting download: https://media.tenor.com/eKF_xIa1bUcAAAAk/dessert-eat.gif
+12-19 17:33:05.566  3419  3556 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/eKF_xIa1bUcAAAAk/dessert-eat.gif)
+12-19 17:33:05.566   368  4327 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10136 0}
+12-19 17:33:05.567   368  4328 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-19 17:33:05.567   368  4328 I resolv  : resolv_cache_lookup: Waiting for previous request
+12-19 17:33:05.567   368  4329 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-19 17:33:05.567   368  4329 I resolv  : resolv_cache_lookup: Waiting for previous request
+12-19 17:33:05.646   368  4326 I resolv  : res_nsend: used send_dg 192 terrno: 0
+12-19 17:33:05.646   368  4329 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7073b660cb90
+12-19 17:33:05.646   368  4329 I resolv  : doQuery: rcode=0, ancount=9, return value=192
+12-19 17:33:05.647   368  4326 I resolv  : doQuery: rcode=0, ancount=9, return value=192
+12-19 17:33:05.654   368  4325 I resolv  : res_nsend: used send_dg 288 terrno: 0
+12-19 17:33:05.654   368  4325 I resolv  : doQuery: rcode=0, ancount=9, return value=288
+12-19 17:33:05.654   368  4328 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7072d660b150
+12-19 17:33:05.654   368  4328 I resolv  : doQuery: rcode=0, ancount=9, return value=288
+12-19 17:33:05.655  3419  4264 D TrafficStats: tagSocket(161) with statsTag=0xffffffff, statsUid=-1
+12-19 17:33:05.656  3419  4104 D TrafficStats: tagSocket(164) with statsTag=0xffffffff, statsUid=-1
+12-19 17:33:05.685  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563462
+12-19 17:33:05.688  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563461
+12-19 17:33:05.691  3419  4103 D dasx    : Starting download: https://media.tenor.com/H1dJQhNZtI8AAAAk/feed-me-om-nom.gif
+12-19 17:33:05.691  3419  4103 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/H1dJQhNZtI8AAAAk/feed-me-om-nom.gif)
+12-19 17:33:05.692  3419  3544 D dasx    : Starting download: https://media.tenor.com/wqOj61NglK4AAAAk/%E3%81%8A%E8%85%B9%E7%A9%BA%E3%81%84%E3%81%9F-%E6%97%A9%E3%81%8F.gif
+12-19 17:33:05.692  3419  3544 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/wqOj61NglK4AAAAk/%E3%81%8A%E8%85%B9%E7%A9%BA%E3%81%84%E3%81%9F-%E6%97%A9%E3%81%8F.gif)
+12-19 17:33:05.697  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563464
+12-19 17:33:05.700  3419  3556 D dasx    : Starting download: https://media.tenor.com/F75I2eQRtsgAAAAk/hungry-mmm.gif
+12-19 17:33:05.700  3419  3556 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/F75I2eQRtsgAAAAk/hungry-mmm.gif)
+12-19 17:33:05.702  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563463
+12-19 17:33:05.706  3419  3544 D dasx    : Starting download: https://media.tenor.com/NyS3bV41OIsAAAAk/danger-hangry-peach-life.gif
+12-19 17:33:05.706  3419  3544 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/NyS3bV41OIsAAAAk/danger-hangry-peach-life.gif)
+12-19 17:33:05.708  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563465
+12-19 17:33:05.711  3419  4103 D dasx    : Starting download: https://media.tenor.com/vXPFFhsy-D4AAAAk/kstr-kochstrasse.gif
+12-19 17:33:05.711  3419  4103 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/vXPFFhsy-D4AAAAk/kstr-kochstrasse.gif)
+12-19 17:33:05.712  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563466
+12-19 17:33:05.716  4310  4310 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2ab9d; boundsInParent: Rect(0, 0 - 1252, 0); boundsInScreen: Rect(111, 496 - 1329, 496); boundsInWindow: Rect(111, 496 - 1329, 496); packageName: com.google.android.apps.nexuslauncher; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.google.android.apps.nexuslauncher:id/smartspace_subtitle_group; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-19 17:33:05.717  3419  3556 D dasx    : Starting download: https://media.tenor.com/6h-mSv5CbPEAAAAk/tonton-tonton-friends.gif
+12-19 17:33:05.717  3419  3556 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/6h-mSv5CbPEAAAAk/tonton-tonton-friends.gif)
+12-19 17:33:05.718  4310  4310 W AccessibilityNodeInfoDumper: Fetch time: 4ms
+12-19 17:33:05.719   567   644 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-19 17:33:05.719   567   644 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-19 17:33:05.719   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:05.719   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:05.719  1443  4069 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 17:33:05.719   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:05.720  1443  1618 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 17:33:05.720  4310  4310 D AndroidRuntime: Shutting down VM
+12-19 17:33:05.721   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:05.721   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:05.721   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:05.721   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:05.721   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:05.722   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:05.722   567   567 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-19 17:33:05.722  1443  1618 I AiAiEcho: EchoTargets: 
+12-19 17:33:05.722  1443  1618 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 17:33:05.722  1443  1618 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 17:33:05.722  1443  1618 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 17:33:05.723  1443  1618 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 17:33:05.723  1443  1618 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 17:33:05.723  1443  1618 I AiAiEcho: EchoTargets: 
+12-19 17:33:05.723  1443  1618 I AiAiEcho: Filtered by AiAi flag check: 
+12-19 17:33:05.723  1443  1618 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 17:33:05.723  1443  1618 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 17:33:05.723  1443  1618 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 17:33:05.723  1443  1618 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 17:33:05.723  1443  1618 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 17:33:05.723   911   911 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 17:33:05.724  1189  1189 D SsBaseTemplateCard: No text view can be set up
+12-19 17:33:05.724  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-19 17:33:05.724  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-19 17:33:05.724  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-19 17:33:05.724  1189  1189 I SsBaseTemplateCard: Secondary card pane is null
+12-19 17:33:05.726  1569  1836 I A       : NGA enabled in interactor.
+12-19 17:33:05.726  1569  1836 I A       : (REDACTED) Nga state changed to %s
+12-19 17:33:05.726  1569  1836 I A       : (REDACTED) isTngActive=%s
+12-19 17:33:05.727  1507  1732 I A       : Initializing all components
+12-19 17:33:05.728  1507  1870 I A       : (REDACTED) onIsEnabledChanged, isEnabled: %s
+12-19 17:33:05.728  1507  1870 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:05.728  1507  1870 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:05.728  1507  1870 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:05.728  1507  1870 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:05.728  1507  1870 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:05.728  1507  1870 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:05.728  1507  1870 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:05.728  1507  1870 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:05.728  1507  1870 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:05.728  1507  1870 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:05.728  1507  1870 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:05.728  1507  1870 I A       : (REDACTED) Setting session to type: %s
+12-19 17:33:05.728  1507  1870 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:05.728  1507  1870 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:05.728  1507  1870 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:05.728  1507  1870 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:05.728  1507  1870 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:05.728  1507  1870 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:05.728  1507  1870 I A       : (REDACTED) setNavBarVisible: %s
+12-19 17:33:05.728  1507  1870 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:05.728  1507  1870 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:05.728  1507  1870 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:05.728  1507  1870 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:05.728  1507  1870 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:05.728  1507  1870 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-19 17:33:05.729  1507  1870 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 17:33:05.729  1507  1870 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 17:33:05.729  1507  1856 I A       : (REDACTED) State changed: %s => %s by %s and %s with %s
+12-19 17:33:05.729  1507  1856 I A       : (REDACTED) Recognizer choice: (recognizer_type: %s, recognizer_mode: %s, choice_reason: %s)
+12-19 17:33:05.731  1507  1870 I A       : Initialize
+12-19 17:33:05.731  1507  1856 I A       : (REDACTED) onActiveStateChangeEvent: %s => %s
+12-19 17:33:05.731  1507  1870 I NgaEntryPointEventSendr: setupConnection
+12-19 17:33:05.733  1507  1870 I NgaEntryPointEventSendr: (REDACTED) State changed: %s => %s
+12-19 17:33:05.733  1507  1870 I NgaEntryPointEventSendr: onServiceConnected
+12-19 17:33:05.733  1569  2491 I A       : Calling beginBinderSession().
+12-19 17:33:05.733  1569  2491 I A       : beginBinderSession(): calling binder
+12-19 17:33:05.733  1507  1870 I NgaEntryPointEventSendr: (REDACTED) State changed: %s => %s
+12-19 17:33:05.733  1507  1870 I A       : (REDACTED) stopListening(%s, %s)
+12-19 17:33:05.734  1507  1856 I A       : (REDACTED) #onActiveStateChangeEvent, newState: %s, previousState: %s.
+12-19 17:33:05.739  1507  1856 I INV.SystemUI: showGestureNav
+12-19 17:33:05.740  1189  1648 D EGL_emulation: app_time_stats: avg=511.81ms min=80.26ms max=943.35ms count=2
+12-19 17:33:05.741  1507  1870 I A       : Successfully initialized all components
+12-19 17:33:05.741  1507  1870 I A       : (REDACTED) on opa visibility changed %s
+12-19 17:33:05.741  1507  1870 I A       : (REDACTED) on opa visibility changed %s
+12-19 17:33:05.741  1507  1856 I INV.SystemUI: (REDACTED) setUiHints(hints = %s)
+12-19 17:33:05.743   567   644 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+12-19 17:33:05.743  1507  1870 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-19 17:33:05.744  1507  1870 I INV.SystemUI: setUiHints: finished successfully
+12-19 17:33:05.752  1569  2187 W A       : (REDACTED) %s task was not run. Callback from Service received after client was disposed.
+12-19 17:33:05.764  1569  2202 I PBSessionCacheImpl: (REDACTED) Deleted sessionId[%d] from persistence.
+12-19 17:33:05.765  1507  1856 I NgaEntryPointEventSendr: (REDACTED) State changed: %s => %s (%s)
+12-19 17:33:05.768  1569  2187 W SearchServiceCore: Abort, client detached.
+12-19 17:33:05.924  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563467
+12-19 17:33:05.925  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563468
+12-19 17:33:05.926  3419  3544 D dasx    : Starting download: https://media.tenor.com/fMBMEN6dHt0AAAAk/yum-yummers.gif
+12-19 17:33:05.926  3419  3544 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/fMBMEN6dHt0AAAAk/yum-yummers.gif)
+12-19 17:33:05.929  3419  4103 D dasx    : Starting download: https://media.tenor.com/g6Qs3CZC7gkAAAAk/eat-the-pet-collective.gif
+12-19 17:33:05.929  3419  4103 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/g6Qs3CZC7gkAAAAk/eat-the-pet-collective.gif)
+12-19 17:33:06.105   567   598 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:06.139  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563470
+12-19 17:33:06.140  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563469
+12-19 17:33:06.142  3419  3556 D dasx    : Starting download: https://media.tenor.com/EQ2_Y8LKgKEAAAAk/pancake-joypixels.gif
+12-19 17:33:06.142  3419  3556 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/EQ2_Y8LKgKEAAAAk/pancake-joypixels.gif)
+12-19 17:33:06.146  3419  3544 D dasx    : Starting download: https://media.tenor.com/YZXxTDUIH9AAAAAk/decorating-cake-kimjoy.gif
+12-19 17:33:06.146  3419  3544 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/YZXxTDUIH9AAAAAk/decorating-cake-kimjoy.gif)
+12-19 17:33:06.151  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563472
+12-19 17:33:06.154  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563471
+12-19 17:33:06.158  3419  4103 D dasx    : Starting download: https://media.tenor.com/WoXYIyTOceYAAAAk/piffle-cat.gif
+12-19 17:33:06.158  3419  4103 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/WoXYIyTOceYAAAAk/piffle-cat.gif)
+12-19 17:33:06.159  3419  3556 D dasx    : Starting download: https://media.tenor.com/di1fAyCBPeMAAAAk/pizza-pizza-time.gif
+12-19 17:33:06.159  3419  3556 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/di1fAyCBPeMAAAAk/pizza-pizza-time.gif)
+12-19 17:33:06.210   567  1120 I DeviceLockControllerConnectorImpl: Unbinding DeviceLockControllerService
+12-19 17:33:06.259   567   598 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:06.259   567   598 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:06.259   567   598 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:06.372  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563474
+12-19 17:33:06.372  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563473
+12-19 17:33:06.374  3419  3544 D dasx    : Starting download: https://media.tenor.com/k11wXOCj6HkAAAAk/%E3%82%AA%E3%83%A0%E3%83%A9%E3%82%A4%E3%82%B9-%E3%81%84%E3%81%9F%E3%81%A0%E3%81%8D%E3%81%BE%E3%81%99.gif
+12-19 17:33:06.374  3419  3544 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/k11wXOCj6HkAAAAk/%E3%82%AA%E3%83%A0%E3%83%A9%E3%82%A4%E3%82%B9-%E3%81%84%E3%81%9F%E3%81%A0%E3%81%8D%E3%81%BE%E3%81%99.gif)
+12-19 17:33:06.376  3419  3556 D dasx    : Starting download: https://media.tenor.com/HALGiFUMzT8AAAAk/dinner-is-served-om-nom.gif
+12-19 17:33:06.376  3419  3556 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/HALGiFUMzT8AAAAk/dinner-is-served-om-nom.gif)
+12-19 17:33:06.381  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563475
+12-19 17:33:06.383  3419  4103 D dasx    : Starting download: https://media.tenor.com/sqBO7Yvu4SkAAAAk/siamese-cat.gif
+12-19 17:33:06.383  3419  4103 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/sqBO7Yvu4SkAAAAk/siamese-cat.gif)
+12-19 17:33:06.386  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563476
+12-19 17:33:06.387  3419  3544 D dasx    : Starting download: https://media.tenor.com/6a_4Q6DHoWcAAAAk/chef-cooking.gif
+12-19 17:33:06.388  3419  3544 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/6a_4Q6DHoWcAAAAk/chef-cooking.gif)
+12-19 17:33:06.389  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563477
+12-19 17:33:06.390  3419  3556 D dasx    : Starting download: https://media.tenor.com/-0nrZ8IubicAAAAk/raf-rafs.gif
+12-19 17:33:06.390  3419  3556 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/-0nrZ8IubicAAAAk/raf-rafs.gif)
+12-19 17:33:06.395  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563478
+12-19 17:33:06.396  3419  4103 D dasx    : Starting download: https://media.tenor.com/ViBJL3aU4uoAAAAk/cooking-molang.gif
+12-19 17:33:06.396  3419  4103 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/ViBJL3aU4uoAAAAk/cooking-molang.gif)
+12-19 17:33:06.399  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563479
+12-19 17:33:06.400  3419  3544 D dasx    : Starting download: https://media.tenor.com/G32yCkHMUSQAAAAk/%E3%83%91%E3%83%B3-%E3%81%8A%E3%82%84%E3%81%99%E3%81%BF.gif
+12-19 17:33:06.400  3419  3544 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/G32yCkHMUSQAAAAk/%E3%83%91%E3%83%B3-%E3%81%8A%E3%82%84%E3%81%99%E3%81%BF.gif)
+12-19 17:33:06.404  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563480
+12-19 17:33:06.405  3419  3556 D dasx    : Starting download: https://media.tenor.com/uxnyAewyRoQAAAAk/shourimajo-bubble-kittea.gif
+12-19 17:33:06.405  3419  3556 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/uxnyAewyRoQAAAAk/shourimajo-bubble-kittea.gif)
+12-19 17:33:06.408  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563481
+12-19 17:33:06.410  3419  4103 D dasx    : Starting download: https://media.tenor.com/b0hb7xUg4aMAAAAk/pumpkin-pumpkin-spice.gif
+12-19 17:33:06.410  3419  4103 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/b0hb7xUg4aMAAAAk/pumpkin-pumpkin-spice.gif)
+12-19 17:33:06.412  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563482
+12-19 17:33:06.412  3419  3544 D dasx    : Starting download: https://media.tenor.com/gkh0rTd7dGMAAAAk/smile-kopi.gif
+12-19 17:33:06.412  3419  3544 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/gkh0rTd7dGMAAAAk/smile-kopi.gif)
+12-19 17:33:06.416  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563483
+12-19 17:33:06.418  3419  3556 D dasx    : Starting download: https://media.tenor.com/rLsTS3eQiyoAAAAk/tonton-friends-tobi.gif
+12-19 17:33:06.418  3419  3556 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/rLsTS3eQiyoAAAAk/tonton-friends-tobi.gif)
+12-19 17:33:06.423  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563484
+12-19 17:33:06.423  3419  4103 D dasx    : Starting download: https://media.tenor.com/fw1tSaC3MvUAAAAk/danser-encourager.gif
+12-19 17:33:06.423  3419  4103 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/fw1tSaC3MvUAAAAk/danser-encourager.gif)
+12-19 17:33:06.427  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563485
+12-19 17:33:06.429  3419  3544 D dasx    : Starting download: https://media.tenor.com/PeVTYLl4H0UAAAAk/cheering-encouraging.gif
+12-19 17:33:06.429  3419  3544 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/PeVTYLl4H0UAAAAk/cheering-encouraging.gif)
+12-19 17:33:06.434  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563486
+12-19 17:33:06.436  3419  3556 D dasx    : Starting download: https://media.tenor.com/yz6NdVlFMnwAAAAk/graduation-grad.gif
+12-19 17:33:06.436  3419  3556 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/yz6NdVlFMnwAAAAk/graduation-grad.gif)
+12-19 17:33:06.444  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563487
+12-19 17:33:06.445  3419  4103 D dasx    : Starting download: https://media.tenor.com/WHKPJhsQ69AAAAAk/heytvm-tvm.gif
+12-19 17:33:06.445  3419  4103 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/WHKPJhsQ69AAAAAk/heytvm-tvm.gif)
+12-19 17:33:06.447  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563488
+12-19 17:33:06.450  3419  3544 D dasx    : Starting download: https://media.tenor.com/Oy_rYG15YzgAAAAk/raf-rafs.gif
+12-19 17:33:06.450  3419  3544 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/Oy_rYG15YzgAAAAk/raf-rafs.gif)
+12-19 17:33:06.454  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563489
+12-19 17:33:06.456  3419  3556 D dasx    : Starting download: https://media.tenor.com/I_YaFQsuN84AAAAk/going-to-school-nibble-nom.gif
+12-19 17:33:06.456  3419  3556 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/I_YaFQsuN84AAAAk/going-to-school-nibble-nom.gif)
+12-19 17:33:06.460  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563490
+12-19 17:33:06.462  3419  4103 D dasx    : Starting download: https://media.tenor.com/XUC7T_bcbcYAAAAk/raf-rafs.gif
+12-19 17:33:06.462  3419  4103 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/XUC7T_bcbcYAAAAk/raf-rafs.gif)
+12-19 17:33:06.464  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563491
+12-19 17:33:06.468  3419  3544 D dasx    : Starting download: https://media.tenor.com/qidX4V9FxCcAAAAk/reading-nibble-nom.gif
+12-19 17:33:06.468  3419  3544 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/qidX4V9FxCcAAAAk/reading-nibble-nom.gif)
+12-19 17:33:06.469  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563492
+12-19 17:33:06.470  3419  3556 D dasx    : Starting download: https://media.tenor.com/hBr38cG4IzcAAAAk/homework-research.gif
+12-19 17:33:06.470  3419  3556 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/hBr38cG4IzcAAAAk/homework-research.gif)
+12-19 17:33:06.475  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563493
+12-19 17:33:06.479  3419  4103 D dasx    : Starting download: https://media.tenor.com/tXffFYxygbQAAAAk/raf-rafs.gif
+12-19 17:33:06.479  3419  4103 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/tXffFYxygbQAAAAk/raf-rafs.gif)
+12-19 17:33:06.481  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563494
+12-19 17:33:06.483  3419  3544 D dasx    : Starting download: https://media.tenor.com/8FzDBsdoLcwAAAAk/animated-cute.gif
+12-19 17:33:06.483  3419  3544 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/8FzDBsdoLcwAAAAk/animated-cute.gif)
+12-19 17:33:06.693   567   582 D OomAdjuster: Not killing cached processes
+12-19 17:33:06.694  1396  4306 I GmscoreIpa: Starting mediastore instant index [CONTEXT service_id=255 ]
+12-19 17:33:06.697  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563496
+12-19 17:33:06.698  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563495
+12-19 17:33:06.699  3419  3556 D dasx    : Starting download: https://media.tenor.com/5muD2FopQK0AAAAk/reading-om-nelle.gif
+12-19 17:33:06.699  3419  3556 V dasx    : Is http uri, downloading (uri: https://media.tenor.com/5muD2FopQK0AAAAk/reading-om-nelle.gif)
+12-19 17:33:06.700  3419  4103 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/smarts_expressive_content_scoped_v1/smart_tenor_stickers_pack_scoped_v2.pb_1734978962204
+12-19 17:33:06.700  3419  4103 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/smarts_expressive_content_scoped_v1/smart_tenor_stickers_pack_scoped_v2.pb_1734978962204)
+12-19 17:33:06.740  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563498
+12-19 17:33:06.742  3419  3544 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/multitask_experiment/multi_lite_9head_20200301_model.tflite_1584573658696
+12-19 17:33:06.742  3419  3544 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/multitask_experiment/multi_lite_9head_20200301_model.tflite_1584573658696)
+12-19 17:33:06.749  3419  3419 W JobService: onNetworkChanged() not implemented in androidx.work.impl.background.systemjob.SystemJobService. Must override in a subclass.
+12-19 17:33:06.750  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563497
+12-19 17:33:06.752  3648  3699 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=62 ]
+12-19 17:33:06.752  3648  3762 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[ec48e123-7ab4]>Handler" thread_id=70 ]
+12-19 17:33:06.752  1170  1181 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-19 17:33:06.752  1170  1181 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-19 17:33:06.753  1085  3960 V WifiPickerTracker: onWifiEntriesChanged: reason=0
+12-19 17:33:06.753  1085  3960 V WifiPickerTracker: Entry 1/1: [StandardWifiEntry][AndroidWifi][Connected][Level:4][Connected][Internet][Default][Primary][Saved]
+12-19 17:33:06.753  1085  3960 V WifiPickerTracker: MergedCarrierEntry: [MergedCarrierEntry][][][Level:-1][SubId:1]
+12-19 17:33:06.755  3648  3762 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=70 ]
+12-19 17:33:06.756  3419  4103 D dasx    : Starting download: https://www.gstatic.com/icing/idd/smart_actions_ml_models/multi_sr_phn_loc_wea_res_mov_spam_20190324_1554245216.pb
+12-19 17:33:06.756  3419  4103 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/icing/idd/smart_actions_ml_models/multi_sr_phn_loc_wea_res_mov_spam_20190324_1554245216.pb)
+12-19 17:33:06.767  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563507_5a00e86007f0c17a7a3e16b982a418c227cae52b
+12-19 17:33:06.777  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563104
+12-19 17:33:06.850   567   598 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 17:33:06.977  3419  3556 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/multitask_experiment/smartreply_only_20200301_control_tfmobile.pb_1591622697782
+12-19 17:33:06.978  3419  3556 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/multitask_experiment/smartreply_only_20200301_control_tfmobile.pb_1591622697782)
+12-19 17:33:07.027  1396  1396 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.ocr.service.internal.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsInternalApiService }
+12-19 17:33:07.060  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563508_bbb626669e3a164d27de7b986e506921386635e0
+12-19 17:33:07.060  3419  3544 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/multitask_experiment/smartreply_only_20200301_con0038_div025_emp_neg035.pb_1591622697782
+12-19 17:33:07.060  3419  3544 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/multitask_experiment/smartreply_only_20200301_con0038_div025_emp_neg035.pb_1591622697782)
+12-19 17:33:07.062  3419  3556 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/multitask_experiment/photo_intent_suggest_20201118_th060.pb_1605907326457
+12-19 17:33:07.062  3419  3556 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/multitask_experiment/photo_intent_suggest_20201118_th060.pb_1605907326457)
+12-19 17:33:07.076  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563509_bb9bee380c8d4cc4725e60df7b630a83e4e4af87
+12-19 17:33:07.077  3419  4103 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/multitask_experiment/multi_lite_9heads_plus_photo_suggest_20201118.tflite_1605907326457
+12-19 17:33:07.077  3419  4103 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/multitask_experiment/multi_lite_9heads_plus_photo_suggest_20201118.tflite_1605907326457)
+12-19 17:33:07.078  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563510_0daf57a7b816d6ecb9890344e6cebdd2167195bf
+12-19 17:33:07.078  3419  3544 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/multitask_experiment/photo_intent_suggest_20201118_th040.pb_1605907326457
+12-19 17:33:07.078  3419  3544 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/multitask_experiment/photo_intent_suggest_20201118_th040.pb_1605907326457)
+12-19 17:33:07.092  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563512_1173abb21be62f8870648d86c8a32327313a57e5
+12-19 17:33:07.093  3419  3556 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/multitask_experiment/photo_suggest_model_fa_templates.pb_1607108012639
+12-19 17:33:07.093  3419  3556 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/multitask_experiment/photo_suggest_model_fa_templates.pb_1607108012639)
+12-19 17:33:07.096  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563511_cf1a394a13465c081c706d81a5c8bcba48e1b8e5
+12-19 17:33:07.189  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563513
+12-19 17:33:07.190  3419  3544 D dasx    : Starting download: https://www.gstatic.com/android/keyboard/emoji/20230214122232/en_us.zip
+12-19 17:33:07.190  3419  3544 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/android/keyboard/emoji/20230214122232/en_us.zip)
+12-19 17:33:07.191  3419  4103 D dasx    : Starting download: https://www.gstatic.com/messages/sna/spam_fm_templates/20261219070349US_1797693286496
+12-19 17:33:07.191  3419  4103 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/sna/spam_fm_templates/20261219070349US_1797693286496)
+12-19 17:33:07.422  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701564026
+12-19 17:33:07.433  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701564025
+12-19 17:33:07.434  3419  3556 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/smart_actions_grammars/FindRestaurants_android.far_1565913559556
+12-19 17:33:07.434  3419  3556 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/smart_actions_grammars/FindRestaurants_android.far_1565913559556)
+12-19 17:33:07.445  3419  3544 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/smart_actions_grammars/pumpkin_model_config_no_about_movie_grammar_2019060600.pb_1565913559556
+12-19 17:33:07.445  3419  3544 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/smart_actions_grammars/pumpkin_model_config_no_about_movie_grammar_2019060600.pb_1565913559556)
+12-19 17:33:07.456  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563060
+12-19 17:33:07.458  3419  4103 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/smart_actions_grammars/model_based_provider_configs_pumpkin_model_config_no_about_movie_or_location_share_grammar_2019060600.pb_1565913559556
+12-19 17:33:07.458  3419  4103 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/smart_actions_grammars/model_based_provider_configs_pumpkin_model_config_no_about_movie_or_location_share_grammar_2019060600.pb_1565913559556)
+12-19 17:33:07.462  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563061
+12-19 17:33:07.463  3419  3556 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/smart_actions_grammars/AboutEntity_android.far_1565913559556
+12-19 17:33:07.463  3419  3556 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/smart_actions_grammars/AboutEntity_android.far_1565913559556)
+12-19 17:33:07.476  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563062
+12-19 17:33:07.477  3419  3544 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/smart_actions_grammars/Weather_android.far_1565913559556
+12-19 17:33:07.477  3419  3544 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/smart_actions_grammars/Weather_android.far_1565913559556)
+12-19 17:33:07.493  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563063
+12-19 17:33:07.494  3419  4103 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/smart_actions_grammars/model_based_provider_configs_pumpkin_model_config_with_scripted_reply_2019071500.pb_1565913559556
+12-19 17:33:07.494  3419  4103 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/smart_actions_grammars/model_based_provider_configs_pumpkin_model_config_with_scripted_reply_2019071500.pb_1565913559556)
+12-19 17:33:07.507  3419  3544 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563064
+12-19 17:33:07.508  3419  3556 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/smart_actions_grammars/SpamClassification_android.far_1565913559556
+12-19 17:33:07.508  3419  3556 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/smart_actions_grammars/SpamClassification_android.far_1565913559556)
+12-19 17:33:07.520  3419  4103 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563065
+12-19 17:33:07.521  3419  3544 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/smart_actions_grammars/MovieName_android.far_1565913559556
+12-19 17:33:07.521  3419  3544 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/smart_actions_grammars/MovieName_android.far_1565913559556)
+12-19 17:33:07.535  3419  3556 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797701563066
+12-19 17:33:07.536  3419  4103 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/smart_actions_grammars/pumpkin_model_config_no_about_movie_or_location_share_grammar_2019060600.pb_1565913559556
+12-19 17:33:07.536  3419  4103 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/smart_actions_grammars/pumpkin_model_config_no_about_movie_or_location_share_grammar_2019060600.pb_1565913559556)

@@ -1,0 +1,45 @@
+[
+  {
+    "status": "pass",
+    "engine": "gpui",
+    "n": 1000,
+    "mode": "single",
+    "repetition": 0,
+    "frames_ms": [
+      3.4873339999999997,
+      3.171541,
+      3.1962919999999997,
+      3.162833,
+      3.090041,
+      3.170209,
+      3.214667,
+      3.262292,
+      3.205667,
+      3.2950000000000004,
+      3.174291,
+      3.1495830000000002,
+      6.215208,
+      7.43775,
+      7.929375,
+      5.646917,
+      3.0989590000000002,
+      3.172625,
+      3.314583,
+      3.1269169999999997,
+      3.2735
+    ],
+    "sampled_peak_rss_bytes": 15351808,
+    "init_ms": 23.442208,
+    "primitives": 1000,
+    "process_wall_s": 0.1788047910000614,
+    "correctness": "passed_fixture_geometry_color_assertions"
+  },
+  {
+    "status": "failed",
+    "engine": "rune",
+    "n": 1000,
+    "mode": "single",
+    "repetition": 0,
+    "error": "RuntimeError('exit 101')"
+  }
+]
