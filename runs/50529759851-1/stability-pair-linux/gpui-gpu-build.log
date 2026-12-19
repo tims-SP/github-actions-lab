@@ -1,0 +1,45 @@
+
+$ ['git', 'init']
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/github-actions-lab/github-actions-lab/engine-work/gpui/.git/
+
+$ ['git', 'fetch', '--depth=1', 'https://github.com/zed-industries/zed.git', '610ea4b8de1c6e887f03563f067278002f41256e']
+From https://github.com/zed-industries/zed
+ * branch            610ea4b8de1c6e887f03563f067278002f41256e -> FETCH_HEAD
+
+$ ['git', 'checkout', '--detach', 'FETCH_HEAD']
+HEAD is now at 610ea4b v1.30.x stable for @JosephTLyons
+
+$ ['cargo', '+1.99.1', 'build', '--release', '-j', '2']
+    Updating crates.io index
+     Locking 2 packages to highest Rust 1.99.1 compatible versions
+      Adding async-task v4.8.0
+      Adding khronos-egl v6.0.0
+   Compiling ztracing v0.1.0 (/home/runner/work/github-actions-lab/github-actions-lab/engine-work/gpui/crates/ztracing)
+   Compiling ztracing_macro v0.1.0 (/home/runner/work/github-actions-lab/github-actions-lab/engine-work/gpui/crates/ztracing_macro)
+   Compiling gpui_util v0.1.0 (/home/runner/work/github-actions-lab/github-actions-lab/engine-work/gpui/crates/gpui_util)
+   Compiling derive_refineable v0.1.0 (/home/runner/work/github-actions-lab/github-actions-lab/engine-work/gpui/crates/refineable/derive_refineable)
+   Compiling gpui v0.2.2 (/home/runner/work/github-actions-lab/github-actions-lab/engine-work/gpui/crates/gpui)
+   Compiling refineable v0.1.0 (/home/runner/work/github-actions-lab/github-actions-lab/engine-work/gpui/crates/refineable)
+   Compiling scheduler v0.1.0 (/home/runner/work/github-actions-lab/github-actions-lab/engine-work/gpui/crates/scheduler)
+   Compiling collections v0.1.0 (/home/runner/work/github-actions-lab/github-actions-lab/engine-work/gpui/crates/collections)
+   Compiling sum_tree v0.1.0 (/home/runner/work/github-actions-lab/github-actions-lab/engine-work/gpui/crates/sum_tree)
+   Compiling http_client v0.1.0 (/home/runner/work/github-actions-lab/github-actions-lab/engine-work/gpui/crates/http_client)
+   Compiling bench_metrics v0.1.0 (/home/runner/work/github-actions-lab/github-actions-lab/engine-work/gpui/crates/bench_metrics)
+   Compiling gpui_shared_string v0.1.0 (/home/runner/work/github-actions-lab/github-actions-lab/engine-work/gpui/crates/gpui_shared_string)
+   Compiling gpui_macros v0.1.0 (/home/runner/work/github-actions-lab/github-actions-lab/engine-work/gpui/crates/gpui_macros)
+   Compiling gpui_wgpu v0.1.0 (/home/runner/work/github-actions-lab/github-actions-lab/engine-work/gpui/crates/gpui_wgpu)
+   Compiling gpu-gpui v0.1.0 (/home/runner/work/github-actions-lab/github-actions-lab/engine-work/gpu-gpui)
+    Finished `release` profile [optimized] target(s) in 39.10s

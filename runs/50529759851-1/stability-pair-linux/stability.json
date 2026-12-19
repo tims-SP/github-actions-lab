@@ -1,0 +1,40 @@
+[
+  {
+    "status": "pass",
+    "engine": "gpui",
+    "frames": 100000,
+    "wall_s": 175.46810079500005,
+    "p50_ms": 1.715806,
+    "p95_ms": 1.8811689999999999,
+    "p99_ms": 1.92701,
+    "max_ms": 4.383855,
+    "first_10k_p50_ms": 1.716153,
+    "last_10k_p50_ms": 1.71895,
+    "sampled_peak_rss_bytes": 117137408,
+    "steady_early_median_rss_bytes": 117112832,
+    "steady_late_median_rss_bytes": 117112832,
+    "steady_rss_delta_bytes": 0,
+    "last_sample_cpu_s": 341.08,
+    "resource_samples": 175,
+    "long_run_5min_observed": false
+  },
+  {
+    "status": "pass",
+    "engine": "rune",
+    "frames": 100000,
+    "wall_s": 219.51190670799997,
+    "p50_ms": 2.1636439999999997,
+    "p95_ms": 2.4171899999999997,
+    "p99_ms": 2.477836,
+    "max_ms": 5.544371,
+    "first_10k_p50_ms": 2.170364,
+    "last_10k_p50_ms": 2.1625415,
+    "sampled_peak_rss_bytes": 173711360,
+    "steady_early_median_rss_bytes": 173711360,
+    "steady_late_median_rss_bytes": 173711360,
+    "steady_rss_delta_bytes": 0,
+    "last_sample_cpu_s": 589.28,
+    "resource_samples": 219,
+    "long_run_5min_observed": false
+  }
+]

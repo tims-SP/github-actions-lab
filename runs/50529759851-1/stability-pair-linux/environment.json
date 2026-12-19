@@ -1,0 +1,18 @@
+{
+  "pins": {
+    "rune": {
+      "repo": "https://github.com/anomalyco/rune.git",
+      "sha": "295c17c77be13f6477935de0b390af7b1debc760"
+    },
+    "gpui": {
+      "repo": "https://github.com/zed-industries/zed.git",
+      "sha": "610ea4b8de1c6e887f03563f067278002f41256e"
+    },
+    "rust": "1.99.1"
+  },
+  "lab_sha": "170c9bb94d3e063bf68299999a0a36a9abd7aead",
+  "scope": "Fixed 100000-frame software Vulkan moving-rectangle workload, synchronous readback. Each frame center validated; final full image oracle. Actual duration reported; no idle, physical GPU, power or leak-free claim.",
+  "frame_count": 100000,
+  "rectangles": 1024,
+  "icd": "/usr/share/vulkan/icd.d/lvp_icd.json"
+}
