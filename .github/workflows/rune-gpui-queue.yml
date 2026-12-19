@@ -1,0 +1,105 @@
+name: Rune vs GPUI paired benchmark queue
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 8 * * 1'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rune-gpui-queue.yml'
+      - 'experiments/rune-gpui/**'
+permissions:
+  contents: read
+concurrency:
+  group: rune-gpui-paired-queue
+  cancel-in-progress: false
+jobs:
+  paired-headless:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    env:
+      CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Linux system prerequisites
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pkg-config clang libssl-dev libfontconfig1-dev libfreetype6-dev libx11-dev libxext-dev libxkbcommon-dev libwayland-dev libvulkan1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Toolchain
+        run: |
+          rustup toolchain install 1.99.1 --profile minimal
+          python -m pip install psutil==7.1.3
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: rune-gpui-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('experiments/rune-gpui/pins.json') }}
+      - name: Run paired CPU workload
+        run: python experiments/rune-gpui/run.py
+      - name: Preserve evidence including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paired-${{ matrix.os }}
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 90
+  persist:
+    needs: paired-headless
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: paired-*
+          path: incoming
+      - name: Append evidence to persistent results branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOB_RESULT: ${{ needs.paired-headless.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          mkdir -p incoming
+          printf '{"run_id":"%s","attempt":"%s","lab_sha":"%s","job_result":"%s"}\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$JOB_RESULT" > incoming/run.json
+          cd "$RUNNER_TEMP"
+          git init rune-gpui-history
+          cd rune-gpui-history
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          branch=bench/rune-gpui-results
+          set +e
+          git ls-remote --exit-code --heads origin "$branch"
+          code=$?
+          set -e
+          if [ "$code" = 0 ]; then
+            git fetch --depth=1 origin "$branch"
+            git switch -c "$branch" FETCH_HEAD
+          elif [ "$code" = 2 ]; then
+            git symbolic-ref HEAD "refs/heads/$branch"
+          else
+            exit "$code"
+          fi
+          dest="runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test ! -e "$dest"
+          mkdir -p "$dest"
+          cp -a "$GITHUB_WORKSPACE/incoming/." "$dest/"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$dest"
+          git commit -m "bench: record Rune/GPUI run $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+          git push origin "HEAD:refs/heads/$branch"
+          echo "Persistent evidence: $dest ($JOB_RESULT)" >> "$GITHUB_STEP_SUMMARY"
