@@ -1,0 +1,11 @@
+initial geometry/color check
+store fill after patch: Some(Some(Hex("#ff0000"))); subtree version: Some(3)
+first-frame instance color: Some([0.03493041, 0.06518959, 0.9880714, 1.0])
+
+thread 'main' (9776) panicked at src\main.rs:43:13:
+wrong color at 0: [0.03493041, 0.06518959, 0.9880714, 1.0]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+DIAGNOSTIC settled=true explicit_invalidate=true
+
+thread 'main' (9776) panicked at src\main.rs:79:17:
+first-frame correctness failed; diagnostic recovery is not a benchmark pass

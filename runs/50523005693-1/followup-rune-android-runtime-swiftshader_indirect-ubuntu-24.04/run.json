@@ -1,0 +1,11 @@
+{
+  "phase": "run",
+  "pin": {
+    "repo": "https://github.com/anomalyco/rune.git",
+    "sha": "295c17c77be13f6477935de0b390af7b1debc760"
+  },
+  "scope": "emulator only",
+  "status": "failed",
+  "launch_wall_ms": 984.9154309999903,
+  "error": "AssertionError('switch semantics not observable: expected checked=false, last=None')"
+}

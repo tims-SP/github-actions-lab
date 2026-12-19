@@ -1,0 +1,10 @@
+{
+  "phase": "build",
+  "pin": {
+    "repo": "https://github.com/anomalyco/rune.git",
+    "sha": "295c17c77be13f6477935de0b390af7b1debc760"
+  },
+  "scope": "emulator only",
+  "status": "pass",
+  "apk_bytes": 154731023
+}

@@ -1,0 +1,18 @@
+{
+  "platform": "macOS-15.8.3-arm64-arm-64bit",
+  "machine": "arm64",
+  "cpu_count": 3,
+  "pins": {
+    "rune": {
+      "repo": "https://github.com/anomalyco/rune.git",
+      "sha": "295c17c77be13f6477935de0b390af7b1debc760"
+    },
+    "gpui": {
+      "repo": "https://github.com/zed-industries/zed.git",
+      "sha": "610ea4b8de1c6e887f03563f067278002f41256e"
+    },
+    "rust": "1.99.1"
+  },
+  "lab_sha": "bdbaf17082ab69e0091cbc0129bafc6ae8475f70",
+  "scope": "CPU-only public cached GPUI vs Rune HeadlessEmbed patches with reduced motion for immediate-update equivalence; geometry/color checked outside timing at initial, first, warm and final frame; no pixel parity or hardware claims"
+}

@@ -1,0 +1,6 @@
+Starting: Intent { cmp=dev.rune.hello/dev.rune.RuneActivity }
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: dev.rune.hello/dev.rune.RuneActivity
+WaitTime: 885
+Complete
