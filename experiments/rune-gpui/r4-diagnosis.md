@@ -1,0 +1,11 @@
+# R4 findings and R5 verification plan (2026-12-20 UTC+08)
+R4 evidence: https://github.com/tims-SP/github-actions-lab/tree/bench/rune-gpui-results/runs/50511243495-1
+
+- GPUI iOS toolchain fix: simulator build/install/launch/screenshot and device target check succeeded. Screenshot not yet visually reviewed; no touch or physical hardware claim.
+- All six cache fixture binaries built. GPUI 1k/single first pair passed color/geometry on all three OSes, Rune failed exact fill assertion on all three, with nearly identical [0.0918246,0.1293277,0.96570545,1]. R4 lacked an explicit immediate-change contract. Rune's pinned runtime commit/apply/channels.rs animates P_FILL via commit_paint; runtime/api/settings.rs exposes set_system_reduced_motion. R5 sets that preference before the initial commit, asserts effective reduced motion, preserves exact geometry/color gates, logs phase, and counts GPUI actual cell renders. This is a hypothesis to verify, not a passed test or proof of an upstream color bug. Default animation needs separate Q05 coverage. Full 100k ratio matrix restored.
+- Linux/macOS text-release gauges recheck passed; Windows 1267 passed, 3 failed, 5 ignored (DirectWrite ownership/layout settling).
+- Linux media-ICC recheck 766 passed/1 failed (P3 thumbnail output [200,120,60,255]); Windows still STATUS_ACCESS_VIOLATION. No upstream edits.
+- Linux embed serial upstream test profile 24 passed/4 failed. Memo root key collision warning explains missing element keys; focus/click/rect failures persist. Public API 87 passed/1 failed (root view skipped assertion); integration 653 passed/9 failed/3 ignored. Retain as pinned upstream failures, no repeated identical rerun.
+- Linux shader archive size assertion still fails (25024 bytes). Not evidence of GPU rendering failure.
+- R5 runs only the revised cache pairing and a new actual Android emulator input lane. Android uses pinned upstream APK and UI accessibility checked-state assertions; screenshot and logs are retained even on failure. No physical device/GPU inference. Emulator runner docs: https://github.com/ReactiveCircus/android-emulator-runner
+- Q01 Web execution/input, Android GPUI Cavetto lane, desktop native input; Q02 native start/idle; Q05-Q12 paired scene drivers and actual GPU/hardware remain open. No final score.

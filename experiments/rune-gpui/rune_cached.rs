@@ -13,6 +13,9 @@ fn main(){
     let rows=n.div_ceil(columns);
     let start=Instant::now();
     let mut host=HeadlessEmbed::with_limits((800.,800.),Env::new(true,1.),Limits{max_nodes:n+rows+1,max_ops_per_patch:n.max(100000),..Default::default()});
+    // This benchmark specifies immediate updates, not implicit spring transitions.
+    // Keep the default-motion R4 failure as evidence; test animation separately.
+    host.runtime_mut().set_system_reduced_motion(true);
     let mut root=TreeSpec::new(NodeId(1),NodeKind::Col).props(NodeProps{w_full:true,h_full:true,..Default::default()});
     for r in 0..rows{
         let mut row=TreeSpec::new(NodeId((n+2+r) as u32),NodeKind::Row).props(NodeProps{h:Some(2.),shrink:Some(0.),..Default::default()});
@@ -23,6 +26,7 @@ fn main(){
     }
     host.replace_tree(root).unwrap();
     host.frame(0.);
+    assert!(host.runtime().reduced_motion(),"host preference did not reach committed runtime");
     let init=start.elapsed().as_secs_f64()*1000.;
     let check=|host:&HeadlessEmbed,on:bool|{
         let instances=host.runtime().instances();
@@ -42,6 +46,7 @@ fn main(){
         assert!(seen.iter().all(|x|*x),"missing cells");
         instances.len()
     };
+    eprintln!("initial geometry/color check");
     check(&host,false);
     let warm=if n==100000{1}else{3};
     for i in 0..(runs+warm){
@@ -52,7 +57,7 @@ fn main(){
         assert!(host.apply_ops(&ops).unwrap());
         host.frame(1./60.);
         let ms=t.elapsed().as_secs_f64()*1000.;
-        if i==0 || i==warm || i+1==runs+warm {check(&host,on);}
+        if i==0 || i==warm || i+1==runs+warm {eprintln!("checking update {i}, target_red={on}");check(&host,on);}
         if i>=warm{println!("{{\"frame_ms\":{ms}}}");}
     }
     let last=check(&host,(runs+warm-1)%2==0);

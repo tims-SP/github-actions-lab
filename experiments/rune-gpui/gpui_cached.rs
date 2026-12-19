@@ -2,9 +2,12 @@
 // CPU draw-list correctness gate; not GPU pixel parity.
 use gpui::{AppContext, Context, Entity, IntoElement, ParentElement, Render, Styled, TestAppContext, Window, div, px, rgb, size};
 use std::time::Instant;
+use std::sync::atomic::{AtomicUsize, Ordering};
+static CELL_RENDERS: AtomicUsize = AtomicUsize::new(0);
 struct Cell { on: bool }
 impl Render for Cell {
     fn render(&mut self,_:&mut Window,_:&mut Context<Self>)->impl IntoElement {
+        CELL_RENDERS.fetch_add(1,Ordering::Relaxed);
         div().size_full().bg(rgb(if self.on {0xff0000} else {0x0000ff}))
     }
 }
@@ -58,6 +61,7 @@ fn main(){
     let warm=if n==100000{1}else{3};
     for i in 0..(runs+warm){
         let on=i%2==0;
+        CELL_RENDERS.store(0,Ordering::Relaxed);
         let t=Instant::now();
         win.update(&mut cx,|s,_,cx|{
             for cell in s.cells.iter().take(changed){
@@ -67,6 +71,7 @@ fn main(){
         draw(&mut cx);
         let ms=t.elapsed().as_secs_f64()*1000.;
         if i==0 || i==warm || i+1==runs+warm {check(&mut cx,on);}
+        if i==0 || i==warm || i+1==runs+warm {eprintln!("update={i} cell_renders={} requested_changes={changed}",CELL_RENDERS.load(Ordering::Relaxed));}
         if i>=warm{println!("{{\"frame_ms\":{ms}}}");}
     }
     let last=check(&mut cx,(runs+warm-1)%2==0);

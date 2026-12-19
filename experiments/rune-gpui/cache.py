@@ -23,7 +23,7 @@ def build(engine):
     return exe,{"status":"built","build_s":time.monotonic()-t,"binary_bytes":exe.stat().st_size}
 
 def main():
-    base.write("environment.json",{"platform":base.platform.platform(),"machine":base.platform.machine(),"cpu_count":os.cpu_count(),"pins":base.PINS,"lab_sha":os.getenv("GITHUB_SHA"),"scope":"CPU-only public cached GPUI vs Rune HeadlessEmbed patches; geometry/color checked outside timing at initial, first, warm and final frame; no pixel parity or hardware claims"})
+    base.write("environment.json",{"platform":base.platform.platform(),"machine":base.platform.machine(),"cpu_count":os.cpu_count(),"pins":base.PINS,"lab_sha":os.getenv("GITHUB_SHA"),"scope":"CPU-only public cached GPUI vs Rune HeadlessEmbed patches with reduced motion for immediate-update equivalence; geometry/color checked outside timing at initial, first, warm and final frame; no pixel parity or hardware claims"})
     bins={};status={};samples=[];pairs=[]
     for e in base.ENGINES:
         try:bins[e],status[e]=build(e)
@@ -31,7 +31,7 @@ def main():
     base.write("build.json",status)
     if len(bins)!=2:return 1
     for n in (1000,10000,100000):
-        for mode in ("single","1","5","10","25","50","all") if n<100000 else ("single","10","all"):
+        for mode in ("single","1","5","10","25","50","all"):
             for rep in range(3 if n<100000 else 1):
                 pair={}
                 for e in (base.ENGINES if rep%2==0 else base.ENGINES[::-1]):

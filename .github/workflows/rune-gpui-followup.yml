@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/rune-gpui-followup.yml'
-      - 'experiments/rune-gpui/recheck.py'
+      - 'experiments/rune-gpui/android_smoke.py'
       - 'experiments/rune-gpui/cache.py'
       - 'experiments/rune-gpui/gpui_cached.rs'
       - 'experiments/rune-gpui/rune_cached.rs'
@@ -20,21 +20,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - engine: rune
-            suite: core-retry
-            os: ubuntu-24.04
-          - engine: rune
-            suite: core-retry
-            os: windows-2025
-          - engine: rune
-            suite: core-retry
-            os: macos-15
-          - engine: rune
-            suite: render-retry
-            os: ubuntu-24.04
-          - engine: gpui
-            suite: ios-retry
-            os: macos-15
           - engine: paired
             suite: cache
             os: ubuntu-24.04
@@ -71,9 +56,6 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
           key: verify-${{ matrix.engine }}-${{ matrix.suite }}-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('experiments/rune-gpui/pins.json') }}
-      - name: Execute targeted retry
-        if: matrix.engine != 'paired'
-        run: python experiments/rune-gpui/recheck.py ${{ matrix.engine }} ${{ matrix.suite }}
       - name: Execute cached pairing
         if: matrix.engine == 'paired'
         run: python experiments/rune-gpui/cache.py
@@ -84,8 +66,47 @@ jobs:
           path: evidence/
           if-no-files-found: warn
           retention-days: 90
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+      RUSTUP_TOOLCHAIN: '1.99.1'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install toolchain and enable emulator KVM
+        run: |
+          mkdir -p evidence
+          rustup toolchain install 1.99.1 --profile minimal
+          rustup target add --toolchain 1.99.1 x86_64-linux-android
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Build pinned APK
+        run: python experiments/rune-gpui/android_smoke.py build
+      - name: Run Android emulator input
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7_pro
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          disable-animations: false
+          script: python experiments/rune-gpui/android_smoke.py run
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: followup-rune-android-runtime-ubuntu-24.04
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 90
   persist:
-    needs: verify
+    needs: [verify, android]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -99,7 +120,7 @@ jobs:
       - name: Append evidence to persistent results branch
         env:
           GH_TOKEN: ${{ github.token }}
-          JOB_RESULT: ${{ needs.verify.result }}
+          JOB_RESULT: ${{ needs.verify.result }} / android: ${{ needs.android.result }}
         shell: bash
         run: |
           set -euo pipefail
