@@ -1,0 +1,10 @@
+{
+  "gpui": {
+    "status": "built",
+    "seconds": 159.661918127
+  },
+  "rune": {
+    "status": "failed",
+    "error": "CalledProcessError(101, ['cargo', '+1.99.1', 'build', '--release', '-j', '2'])"
+  }
+}
