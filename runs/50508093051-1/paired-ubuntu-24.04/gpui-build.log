@@ -1,0 +1,302 @@
+
+$ ['git', 'init']
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/github-actions-lab/github-actions-lab/engine-work/gpui/.git/
+
+$ ['git', 'fetch', '--depth=1', 'https://github.com/zed-industries/zed.git', '610ea4b8de1c6e887f03563f067278002f41256e']
+From https://github.com/zed-industries/zed
+ * branch            610ea4b8de1c6e887f03563f067278002f41256e -> FETCH_HEAD
+
+$ ['git', 'checkout', '--detach', 'FETCH_HEAD']
+HEAD is now at 610ea4b v1.30.x stable for @JosephTLyons
+
+$ ['cargo', '+1.99.1', 'build', '--release', '-j', '2']
+    Updating crates.io index
+     Locking 2 packages to highest Rust 1.99.1 compatible versions
+      Adding async-task v4.8.0
+      Adding windows-capture v1.5.0
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.24
+   Compiling cfg-if v1.0.4
+   Compiling libc v0.2.186
+   Compiling syn v2.0.117
+   Compiling syn v3.0.3
+   Compiling serde_core v1.0.229
+   Compiling synstructure v0.13.2
+   Compiling smallvec v1.16.1
+   Compiling stable_deref_trait v1.2.1
+   Compiling zerofrom-derive v0.1.6
+   Compiling zerofrom v0.1.6
+   Compiling yoke-derive v0.8.2
+   Compiling memchr v2.8.3
+   Compiling yoke v0.8.3
+   Compiling zerovec-derive v0.11.5
+   Compiling zerovec v0.11.8
+   Compiling displaydoc v0.2.5
+   Compiling crossbeam-utils v0.8.21
+   Compiling pin-project-lite v0.2.16
+   Compiling autocfg v1.5.0
+   Compiling simd-adler32 v0.3.7
+   Compiling libm v0.2.16
+   Compiling num-traits v0.2.19
+   Compiling bytemuck_derive v1.10.2
+   Compiling once_cell v1.21.4
+   Compiling bytemuck v1.24.0
+   Compiling adler2 v2.0.1
+   Compiling miniz_oxide v0.8.9
+   Compiling tinystr v0.8.4
+   Compiling zerocopy v0.8.27
+   Compiling writeable v0.6.4
+   Compiling futures-core v0.3.34
+   Compiling litemap v0.8.0
+   Compiling serde v1.0.229
+   Compiling bitflags v2.13.1
+   Compiling icu_locale_core v2.3.0
+   Compiling potential_utf v0.1.3
+   Compiling zerotrie v0.2.5
+   Compiling zerocopy-derive v0.8.27
+   Compiling serde_derive v1.0.229
+   Compiling crc32fast v1.5.0
+   Compiling icu_provider v2.3.0
+   Compiling log v0.4.29
+   Compiling scopeguard v1.2.0
+   Compiling getrandom v0.3.4
+   Compiling crossbeam-epoch v0.9.20
+   Compiling utf8_iter v1.0.4
+   Compiling arrayvec v0.7.6
+   Compiling icu_collections v2.3.0
+   Compiling lock_api v0.4.14
+   Compiling itoa v1.0.18
+   Compiling version_check v0.9.5
+   Compiling icu_properties_data v2.3.0
+   Compiling icu_normalizer_data v2.3.0
+   Compiling rand_core v0.10.1
+   Compiling futures-io v0.3.34
+   Compiling futures-sink v0.3.34
+   Compiling slotmap v1.0.7
+   Compiling flate2 v1.1.8
+   Compiling equivalent v1.0.2
+   Compiling unicode-segmentation v1.13.3
+   Compiling hashbrown v0.17.1
+   Compiling parking_lot_core v0.9.12
+   Compiling zmij v1.0.23
+   Compiling getrandom v0.4.1
+   Compiling rayon-core v1.13.0
+   Compiling crossbeam-deque v0.8.6
+   Compiling indexmap v2.14.2
+   Compiling futures-channel v0.3.34
+   Compiling font-types v0.12.7
+   Compiling futures-macro v0.3.34
+   Compiling slab v0.4.11
+   Compiling anyhow v1.0.104
+   Compiling futures-task v0.3.34
+   Compiling fastrand v2.3.0
+   Compiling parking v2.2.1
+   Compiling rustix v1.1.4
+   Compiling fnv v1.0.7
+   Compiling float-cmp v0.9.0
+   Compiling serde_json v1.0.154
+   Compiling strict-num v0.1.1
+   Compiling futures-util v0.3.34
+   Compiling read-fonts v0.41.0
+   Compiling icu_normalizer v2.3.0
+   Compiling icu_properties v2.3.0
+   Compiling polycool v0.4.0
+   Compiling fdeflate v0.3.7
+   Compiling weezl v0.1.10
+   Compiling percent-encoding v2.3.2
+   Compiling quick-error v2.0.1
+   Compiling arrayref v0.3.9
+   Compiling either v1.15.0
+   Compiling roxmltree v0.20.0
+   Compiling icu_locale_fallback_data v2.3.0
+   Compiling tinyvec_macros v0.1.1
+   Compiling linux-raw-sys v0.12.1
+   Compiling ref-cast v1.0.25
+   Compiling object v0.37.3
+   Compiling foldhash v0.2.0
+   Compiling zune-core v0.5.1
+   Compiling zune-jpeg v0.5.15
+   Compiling tinyvec v1.10.0
+   Compiling fontconfig-parser v0.5.8
+   Compiling tiny-skia-path v0.12.0
+   Compiling form_urlencoded v1.2.2
+   Compiling png v0.18.0
+   Compiling kurbo v0.13.1
+   Compiling parking_lot v0.12.5
+   Compiling idna_adapter v1.2.1
+   Compiling futures-executor v0.3.34
+   Compiling rand_core v0.9.3
+   Compiling half v2.7.1
+   Compiling ppv-lite86 v0.2.21
+   Compiling euclid v0.22.14
+   Compiling tracing-core v0.1.36
+   Compiling ref-cast-impl v1.0.25
+   Compiling pin-project-internal v1.1.10
+   Compiling fax_derive v0.2.0
+   Compiling tracing-attributes v0.1.31
+   Compiling serde_derive_internals v0.29.1
+   Compiling memmap2 v0.9.11
+   Compiling thiserror v1.0.69
+   Compiling byteorder-lite v0.1.0
+   Compiling byteorder v1.5.0
+   Compiling gimli v0.32.3
+   Compiling icu_segmenter_data v2.3.0
+   Compiling bytes v1.12.1
+   Compiling siphasher v1.0.1
+   Compiling color_quant v1.1.0
+   Compiling ztracing v0.1.0 (/home/runner/work/github-actions-lab/github-actions-lab/engine-work/gpui/crates/ztracing)
+   Compiling heck v0.5.0
+   Compiling heapless v0.9.2
+   Compiling regex-syntax v0.8.11
+   Compiling addr2line v0.25.1
+   Compiling gif v0.14.2
+   Compiling svgtypes v0.16.1
+   Compiling http v1.3.1
+   Compiling hash32 v0.3.1
+   Compiling image-webp v0.2.4
+   Compiling fontdb v0.24.0
+   Compiling tracing v0.1.44
+   Compiling schemars_derive v1.0.4
+   Compiling pin-project v1.1.10
+   Compiling fax v0.2.6
+   Compiling rand_chacha v0.9.0
+   Compiling futures v0.3.34
+   Compiling idna v1.1.0
+   Compiling tempfile v3.27.0
+   Compiling rayon v1.11.0
+   Compiling harfrust v0.12.0
+   Compiling skrifa v0.44.0
+   Compiling event-listener v5.4.2
+   Compiling convert_case v0.11.0
+   Compiling convert_case v0.10.0
+   Compiling spin v0.9.8
+   Compiling simplecss v0.2.2
+   Compiling pxfm v0.1.25
+   Compiling zune-inflate v0.2.54
+   Compiling aho-corasick v1.1.3
+   Compiling roxmltree v0.21.2
+   Compiling thiserror-impl v1.0.69
+   Compiling wait-timeout v0.2.1
+   Compiling quick-error v1.2.3
+   Compiling imagesize v0.15.0
+   Compiling ryu v1.0.23
+   Compiling dyn-clone v1.0.20
+   Compiling bit-vec v0.10.1
+   Compiling data-url v0.3.2
+   Compiling unicode-vo v0.1.0
+   Compiling base64 v0.23.1
+   Compiling unicode-bidi v0.3.18
+   Compiling iana-time-zone v0.1.64
+   Compiling rustc-demangle v0.1.26
+   Compiling thiserror v2.0.21
+   Compiling lebe v0.5.3
+   Compiling pico-args v0.5.0
+   Compiling xmlwriter v0.1.0
+   Compiling cpufeatures v0.3.0
+   Compiling unicode-script v0.5.8
+   Compiling bit_field v0.10.3
+   Compiling ztracing_macro v0.1.0 (/home/runner/work/github-actions-lab/github-actions-lab/engine-work/gpui/crates/ztracing_macro)
+   Compiling exr v1.74.0
+   Compiling usvg v0.49.0
+   Compiling chacha20 v0.10.1
+   Compiling backtrace v0.3.76
+   Compiling chrono v0.4.42
+   Compiling bit-set v0.11.1
+   Compiling schemars v1.0.4
+   Compiling serde_urlencoded v0.7.1
+   Compiling rusty-fork v0.3.1
+   Compiling regex-automata v0.4.18
+   Compiling moxcms v0.8.1
+   Compiling flume v0.12.0
+   Compiling derive_more-impl v2.1.1
+   Compiling proptest-macro v0.6.0
+   Compiling event-listener-strategy v0.5.4
+   Compiling icu_locale_fallback v2.3.0
+   Compiling url v2.5.8
+   Compiling rand v0.9.4
+   Compiling tiff v0.11.3
+   Compiling http-body v1.0.1
+   Compiling strum_macros v0.28.0
+   Compiling lyon_geom v1.0.19
+   Compiling gpui_util v0.1.0 (/home/runner/work/github-actions-lab/github-actions-lab/engine-work/gpui/crates/gpui_util)
+   Compiling tiny-skia v0.12.0
+   Compiling rand v0.10.2
+   Compiling futures-lite v2.6.1
+   Compiling uuid v1.18.1
+   Compiling rand_xorshift v0.5.0
+   Compiling rgb v0.8.52
+   Compiling qoi v0.4.1
+   Compiling concurrent-queue v2.5.0
+   Compiling crossbeam-queue v0.3.12
+   Compiling smol_str v0.3.6
+   Compiling profiling-procmacros v1.0.17
+   Compiling enumn v0.1.14
+   Compiling derive_refineable v0.1.0 (/home/runner/work/github-actions-lab/github-actions-lab/engine-work/gpui/crates/refineable/derive_refineable)
+   Compiling thiserror-impl v2.0.21
+   Compiling fixedbitset v0.5.7
+   Compiling atomic v0.5.3
+   Compiling static_assertions v1.1.0
+   Compiling unarray v0.1.4
+   Compiling web-time v1.1.0
+   Compiling core_detect v1.0.0
+   Compiling svg_fmt v0.4.5
+   Compiling async-task v4.8.0
+   Compiling pollster v0.2.5
+   Compiling gpui v0.2.2 (/home/runner/work/github-actions-lab/github-actions-lab/engine-work/gpui/crates/gpui)
+   Compiling rustc-hash v2.1.3
+   Compiling collections v0.1.0 (/home/runner/work/github-actions-lab/github-actions-lab/engine-work/gpui/crates/collections)
+   Compiling postage v0.5.0
+   Compiling scheduler v0.1.0 (/home/runner/work/github-actions-lab/github-actions-lab/engine-work/gpui/crates/scheduler)
+   Compiling etagere v0.2.15
+   Compiling proptest v1.12.0
+   Compiling futures-concurrency v7.7.1
+   Compiling refineable v0.1.0 (/home/runner/work/github-actions-lab/github-actions-lab/engine-work/gpui/crates/refineable)
+   Compiling accesskit v0.24.1
+   Compiling profiling v1.0.17
+   Compiling gpui_shared_string v0.1.0 (/home/runner/work/github-actions-lab/github-actions-lab/engine-work/gpui/crates/gpui_shared_string)
+   Compiling async-channel v2.5.0
+   Compiling image v0.25.10
+   Compiling resvg v0.49.0
+   Compiling strum v0.28.0
+   Compiling lyon_path v1.0.19
+   Compiling http_client v0.1.0 (/home/runner/work/github-actions-lab/github-actions-lab/engine-work/gpui/crates/http_client)
+   Compiling icu_segmenter v2.3.0
+   Compiling sum_tree v0.1.0 (/home/runner/work/github-actions-lab/github-actions-lab/engine-work/gpui/crates/sum_tree)
+   Compiling derive_more v2.1.1
+   Compiling regex v1.12.3
+   Compiling gpui_macros v0.1.0 (/home/runner/work/github-actions-lab/github-actions-lab/engine-work/gpui/crates/gpui_macros)
+   Compiling itertools v0.14.0
+   Compiling taffy v0.15.0
+   Compiling spin v0.10.0
+   Compiling num_cpus v1.17.0
+   Compiling raw-window-handle v0.6.2
+   Compiling seahash v4.1.0
+   Compiling inventory v0.3.21
+   Compiling ttf-parser v0.25.1
+   Compiling pollster v0.4.0
+   Compiling waker-fn v1.2.0
+   Compiling paired-gpui v0.1.0 (/home/runner/work/github-actions-lab/github-actions-lab/engine-work/gpui-fixture)
+warning: unused import: `AppContext`
+ --> src/main.rs:2:12
+  |
+2 | use gpui::{AppContext, Context, IntoElement, ParentElement, Render, Styled, TestAppContext, Window, div, px, rgb, size};
+  |            ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `paired-gpui` (bin "paired-gpui") generated 1 warning (run `cargo fix --bin "paired-gpui" -p paired-gpui` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 2m 48s

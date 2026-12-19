@@ -1,0 +1,87 @@
+{
+  "tasks": [
+    {
+      "id": "Q01",
+      "name": "Six-platform build/run/render/input",
+      "state": "pending_driver",
+      "run_status": "not_run"
+    },
+    {
+      "id": "Q02",
+      "name": "Startup/idle resources",
+      "state": "partial",
+      "driver": "headless-grid",
+      "run_status": "partial_pass"
+    },
+    {
+      "id": "Q03",
+      "name": "1k/10k/100k eager layout and paint list",
+      "state": "partial",
+      "driver": "headless-grid",
+      "run_status": "pass"
+    },
+    {
+      "id": "Q04",
+      "name": "Single and all node updates",
+      "state": "partial",
+      "driver": "headless-grid",
+      "run_status": "partial_pass"
+    },
+    {
+      "id": "Q05",
+      "name": "Animation/Spring/Hero/Presence",
+      "state": "pending_driver",
+      "run_status": "not_run"
+    },
+    {
+      "id": "Q06",
+      "name": "Blur/Transform/Clip/Blend",
+      "state": "pending_driver",
+      "run_status": "not_run"
+    },
+    {
+      "id": "Q07",
+      "name": "Text/CJK/emoji/cache",
+      "state": "pending_driver",
+      "run_status": "not_run"
+    },
+    {
+      "id": "Q08",
+      "name": "Virtual list/image waterfall",
+      "state": "pending_driver",
+      "run_status": "not_run"
+    },
+    {
+      "id": "Q09",
+      "name": "GPU resource sharing/video",
+      "state": "pending_driver",
+      "run_status": "not_run"
+    },
+    {
+      "id": "Q10",
+      "name": "Multi-surface/multi-app",
+      "state": "pending_driver",
+      "run_status": "not_run"
+    },
+    {
+      "id": "Q11",
+      "name": "Long-running memory/power/stability",
+      "state": "pending_driver",
+      "run_status": "not_run"
+    },
+    {
+      "id": "Q12",
+      "name": "Cavetto Scene/Motion/Runtime and embed",
+      "state": "pending_driver",
+      "run_status": "not_run"
+    },
+    {
+      "id": "Q13",
+      "name": "Architecture, source quality, roadmap and external framework evaluation",
+      "state": "partial",
+      "evidence": "evaluation.md",
+      "driver": "source-audit",
+      "run_status": "documented_not_measured"
+    }
+  ]
+}
