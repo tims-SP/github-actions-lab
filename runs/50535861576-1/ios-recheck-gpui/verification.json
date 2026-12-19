@@ -1,0 +1,89 @@
+{
+  "engine": "gpui",
+  "suite": "ios",
+  "pin": {
+    "repo": "https://github.com/zed-industries/zed.git",
+    "sha": "610ea4b8de1c6e887f03563f067278002f41256e"
+  },
+  "runner": "macOS-15.8.3-arm64-arm-64bit",
+  "arch": "arm64",
+  "results": [
+    {
+      "name": "git-init",
+      "status": "pass",
+      "code": 0,
+      "seconds": 0.057310667000024296,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "git-fetch",
+      "status": "pass",
+      "code": 0,
+      "seconds": 2.9672387909999998,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "git-checkout",
+      "status": "pass",
+      "code": 0,
+      "seconds": 1.245124374999989,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "rust-target",
+      "status": "pass",
+      "code": 0,
+      "seconds": 0.10379633399998056,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "sim-package",
+      "status": "pass",
+      "code": 0,
+      "seconds": 432.843359458,
+      "evidence_level": "simulator_build"
+    },
+    {
+      "name": "device-check",
+      "status": "pass",
+      "code": 0,
+      "seconds": 136.41075420799996,
+      "evidence_level": "cross_compile"
+    },
+    {
+      "name": "boot",
+      "status": "pass",
+      "code": 0,
+      "seconds": 2.9660904999999502,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "bootstatus",
+      "status": "pass",
+      "code": 0,
+      "seconds": 73.24133195799993,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "install",
+      "status": "pass",
+      "code": 0,
+      "seconds": 29.749668582999902,
+      "evidence_level": "simulator_install"
+    },
+    {
+      "name": "launch",
+      "status": "pass",
+      "code": 0,
+      "seconds": 67.14264800000001,
+      "evidence_level": "simulator_launch"
+    },
+    {
+      "name": "screenshot",
+      "status": "pass",
+      "code": 0,
+      "seconds": 7.552994958999989,
+      "evidence_level": "screenshot_unreviewed"
+    }
+  ]
+}
