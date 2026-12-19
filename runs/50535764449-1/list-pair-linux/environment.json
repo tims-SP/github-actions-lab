@@ -1,0 +1,16 @@
+{
+  "pins": {
+    "rune": {
+      "repo": "https://github.com/anomalyco/rune.git",
+      "sha": "295c17c77be13f6477935de0b390af7b1debc760"
+    },
+    "gpui": {
+      "repo": "https://github.com/zed-industries/zed.git",
+      "sha": "610ea4b8de1c6e887f03563f067278002f41256e"
+    },
+    "rust": "1.99.1"
+  },
+  "lab_sha": "bd79ded3eb05f8998cf92a0a8326907a254eba8f",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "scope": "320x400 headless viewport, uniform 20px rows, 21 deterministic jumps after warmup, request-to-settled CPU draw-list, visible geometry/color assertions. GPUI forced draw; Rune settles native runtime steps. No GPU/present, native scroll-input or variable-height claim."
+}
