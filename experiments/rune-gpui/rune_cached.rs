@@ -55,8 +55,30 @@ fn main(){
         let color=if on{"#ff0000"}else{"#0000ff"};
         let ops=(0..changed).map(|i|TreeOp::PatchProps{id:leaf(i),patch:PropsPatch{fill:PropChange::Set(ColorSpec::Hex(color.into())),..Default::default()}}).collect::<Vec<_>>();
         assert!(host.apply_ops(&ops).unwrap());
+        // Preserve the original timed path. On the first update, diagnose store and frame
+        // separately, without substituting a workaround into the timed sample.
+        if i==0 {
+            eprintln!("store fill after patch: {:?}; subtree version: {:?}",host.store().props_of(leaf(0)).map(|p| &p.fill),host.store().subtree_version(leaf(0)));
+        }
         host.frame(1./60.);
         let ms=t.elapsed().as_secs_f64()*1000.;
+        if i==0 {
+            let p=host.store().props_of(leaf(0)).expect("leaf exists");
+            assert_eq!(p.fill,Some(ColorSpec::Hex(color.into())),"store patch did not take effect");
+            eprintln!("first-frame instance color: {:?}",host.runtime().instances().first().map(|q|q.fill));
+            // Diagnose whether more frames or explicit public invalidation change output.
+            // If original frame was wrong, fail the benchmark regardless of diagnostic outcome.
+            let initial=std::panic::catch_unwind(std::panic::AssertUnwindSafe(||check(&host,on)));
+            if initial.is_err() {
+                for _ in 0..60 {host.frame(1./60.);}
+                let settled=std::panic::catch_unwind(std::panic::AssertUnwindSafe(||check(&host,on))).is_ok();
+                host.runtime_mut().invalidate();
+                host.frame(1./60.);
+                let invalidated=std::panic::catch_unwind(std::panic::AssertUnwindSafe(||check(&host,on))).is_ok();
+                eprintln!("DIAGNOSTIC settled={settled} explicit_invalidate={invalidated}");
+                panic!("first-frame correctness failed; diagnostic recovery is not a benchmark pass");
+            }
+        }
         if i==0 || i==warm || i+1==runs+warm {eprintln!("checking update {i}, target_red={on}");check(&host,on);}
         if i>=warm{println!("{{\"frame_ms\":{ms}}}");}
     }

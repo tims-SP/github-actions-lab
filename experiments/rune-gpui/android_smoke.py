@@ -58,10 +58,15 @@ def main():
             write("device.txt",run("adb","shell","getprop"))
             write("install.txt",run("adb","install","-r",str(APK)))
             run("adb","logcat","-c")
+            run("adb","shell","input","keyevent","KEYCODE_WAKEUP")
+            run("adb","shell","wm","dismiss-keyguard")
             t=time.monotonic()
             write("launch.txt",run("adb","shell","am","start","-W","-n",app+"/dev.rune.RuneActivity"))
             result["launch_wall_ms"]=(time.monotonic()-t)*1000
             time.sleep(3)
+            write("activity-after-launch.txt",run("adb","shell","dumpsys","activity","activities"))
+            write("pid-after-launch.txt",subprocess.run(["adb","shell","pidof",app],capture_output=True).stdout)
+            write("logcat-after-launch.txt",run("adb","logcat","-d","-v","threadtime"))
             screenshot("before")
             before=wait_switch("before","false")
             coords=list(map(int,re.findall(r"\d+",before["bounds"])))
@@ -78,7 +83,7 @@ def main():
         raise
     finally:
         if phase=="run":
-            try:write("logcat.txt",run("adb","logcat","-d","-t","1000"))
+            try:write("logcat.txt",run("adb","logcat","-d","-v","threadtime"))
             except Exception:pass
         (OUT/(phase+".json")).write_text(json.dumps(result,indent=2)+"\n")
 if __name__=="__main__":main()
