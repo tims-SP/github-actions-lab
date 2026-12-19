@@ -1,0 +1,4 @@
+
+thread 'main' (7196) panicked at src\main.rs:39:13:
+wrong color at 0: [0.09182482, 0.12932763, 0.96570545, 1.0]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

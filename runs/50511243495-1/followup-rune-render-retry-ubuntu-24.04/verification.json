@@ -1,0 +1,47 @@
+{
+  "engine": "rune",
+  "suite": "render-retry",
+  "pin": {
+    "repo": "https://github.com/anomalyco/rune.git",
+    "sha": "295c17c77be13f6477935de0b390af7b1debc760"
+  },
+  "runner": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "arch": "x86_64",
+  "results": [
+    {
+      "name": "git-init",
+      "status": "pass",
+      "code": 0,
+      "seconds": 0.003713505999996869,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "git-fetch",
+      "status": "pass",
+      "code": 0,
+      "seconds": 12.292317943,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "git-checkout",
+      "status": "pass",
+      "code": 0,
+      "seconds": 1.2668873010000539,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "integration-test-profile",
+      "status": "failed",
+      "code": 101,
+      "seconds": 824.847157399,
+      "evidence_level": "upstream_test"
+    },
+    {
+      "name": "public-api-test-profile",
+      "status": "failed",
+      "code": 101,
+      "seconds": 49.58132303000002,
+      "evidence_level": "upstream_test"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+['xcrun', 'simctl', 'launch', '30C6870E-AA68-44A7-B12E-03E531DF4DD1', 'dev.zed.gpui-ios-example']
+dev.zed.gpui-ios-example: 20147

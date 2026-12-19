@@ -1,0 +1,89 @@
+{
+  "engine": "gpui",
+  "suite": "ios-retry",
+  "pin": {
+    "repo": "https://github.com/zed-industries/zed.git",
+    "sha": "610ea4b8de1c6e887f03563f067278002f41256e"
+  },
+  "runner": "macOS-15.8.3-arm64-arm-64bit",
+  "arch": "arm64",
+  "results": [
+    {
+      "name": "git-init",
+      "status": "pass",
+      "code": 0,
+      "seconds": 0.031685249999981124,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "git-fetch",
+      "status": "pass",
+      "code": 0,
+      "seconds": 3.1423532910000063,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "git-checkout",
+      "status": "pass",
+      "code": 0,
+      "seconds": 1.0700684169999874,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "rust-target",
+      "status": "pass",
+      "code": 0,
+      "seconds": 5.732250790999984,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "sim-package",
+      "status": "pass",
+      "code": 0,
+      "seconds": 439.21862250000004,
+      "evidence_level": "simulator_build"
+    },
+    {
+      "name": "device-check",
+      "status": "pass",
+      "code": 0,
+      "seconds": 120.25026416700007,
+      "evidence_level": "cross_compile"
+    },
+    {
+      "name": "boot",
+      "status": "pass",
+      "code": 0,
+      "seconds": 7.224905624999906,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "bootstatus",
+      "status": "pass",
+      "code": 0,
+      "seconds": 61.57248079100009,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "install",
+      "status": "pass",
+      "code": 0,
+      "seconds": 30.928158374999953,
+      "evidence_level": "simulator_install"
+    },
+    {
+      "name": "launch",
+      "status": "pass",
+      "code": 0,
+      "seconds": 24.776486625000075,
+      "evidence_level": "simulator_launch"
+    },
+    {
+      "name": "screenshot",
+      "status": "pass",
+      "code": 0,
+      "seconds": 17.758882250000056,
+      "evidence_level": "screenshot_unreviewed"
+    }
+  ]
+}

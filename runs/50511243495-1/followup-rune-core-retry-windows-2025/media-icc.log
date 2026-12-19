@@ -1,0 +1,440 @@
+['cargo', '+1.99.1', 'test', '--locked', '--release', '-j', '2', '-p', 'rune-media-av', '--features', 'rune-image/icc', '--lib', '--no-fail-fast']
+ Downloading crates ...
+  Downloaded raw-window-handle v0.6.2
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+  --> crates\rune-core\src\hosted_surface.rs:32:14
+   |
+32 |             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |cur| {
+   |              ^^^^^^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+help: replace the use of the deprecated method
+   |
+32 -             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |cur| {
+32 +             .try_update(Ordering::Relaxed, Ordering::Relaxed, |cur| {
+   |
+
+warning: `rune-core` (lib) generated 1 warning (run `cargo fix --lib -p rune-core` to apply 1 suggestion)
+   Compiling procwatch v0.1.0 (D:\a\github-actions-lab\github-actions-lab\upstream\crates\procwatch)
+   Compiling rune-win-com v0.0.1 (D:\a\github-actions-lab\github-actions-lab\upstream\crates\rune-win-com)
+   Compiling raw-window-handle v0.6.2
+   Compiling rune-vector v0.0.1 (D:\a\github-actions-lab\github-actions-lab\upstream\crates\rune-vector)
+   Compiling rune-gpu v0.0.1 (D:\a\github-actions-lab\github-actions-lab\upstream\crates\rune-gpu)
+warning: unused imports: `can_resize_swapchain` and `clamp_dirty_rects`
+  --> crates\rune-gpu\src\dx12\swapchain.rs:35:5
+   |
+35 |     can_resize_swapchain, clamp_dirty_rects, mode_uses_waitable, wait_for_frame_latency,
+   |     ^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling rune-wgsl v0.0.1 (D:\a\github-actions-lab\github-actions-lab\upstream\crates\rune-wgsl)
+warning: methods `contains` and `without` are never used
+  --> crates\rune-gpu\src\lazy_init.rs:60:19
+   |
+55 | impl SubresourceRange {
+   | --------------------- methods in this implementation
+...
+60 |     pub(crate) fn contains(self, sub: Subresource) -> bool {
+   |                   ^^^^^^^^
+...
+68 |     pub(crate) fn without(self, sub: Subresource) -> impl Iterator<Item = SubresourceRange> {
+   |                   ^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: variants `Load` and `DontCare` are never constructed
+   --> crates\rune-gpu\src\lazy_init.rs:108:5
+    |
+106 | pub(crate) enum LoadKind {
+    |                 -------- variants in this enum
+107 |     Clear,
+108 |     Load,
+    |     ^^^^
+109 |     DontCare,
+    |     ^^^^^^^^
+    |
+    = note: `LoadKind` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: variant `Discard` is never constructed
+   --> crates\rune-gpu\src\lazy_init.rs:115:5
+    |
+113 | pub(crate) enum StoreKind {
+    |                 --------- variant in this enum
+114 |     Store,
+115 |     Discard,
+    |     ^^^^^^^
+    |
+    = note: `StoreKind` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: variants `Attach`, `Read`, and `WritePartial` are never constructed
+   --> crates\rune-gpu\src\lazy_init.rs:222:5
+    |
+220 | pub(crate) enum Event {
+    |                 ----- variants in this enum
+221 |     /// Render pass attaches `sub` as a color attachment with `load` and `store`.
+222 |     Attach { sub: Subresource, load: LoadKind, store: StoreKind },
+    |     ^^^^^^
+223 |     /// Sampling, texture-to-buffer readback, or texture-to-texture copy source over `range`.
+224 |     Read(SubresourceRange),
+    |     ^^^^
+...
+228 |     WritePartial(SubresourceRange),
+    |     ^^^^^^^^^^^^
+    |
+    = note: `Event` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: type `SpecialConstantsNames` is more private than the item `HlslWriter::special_constants`
+  --> crates\rune-wgsl\src\hlsl\mod.rs:90:5
+   |
+90 |     pub(super) special_constants: Option<SpecialConstantsNames>,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ field `HlslWriter::special_constants` is reachable at visibility `pub(crate)`
+   |
+note: but type `SpecialConstantsNames` is only usable at visibility `pub(in crate::hlsl)`
+  --> crates\rune-wgsl\src\hlsl\io.rs:26:1
+   |
+26 | pub(super) struct SpecialConstantsNames {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = note: `#[warn(private_interfaces)]` on by default
+
+warning: `rune-wgsl` (lib) generated 1 warning
+   Compiling rune-wgsl-gpu v0.0.1 (D:\a\github-actions-lab\github-actions-lab\upstream\crates\rune-wgsl-gpu)
+   Compiling rune-staging v0.0.1 (D:\a\github-actions-lab\github-actions-lab\upstream\crates\rune-staging)
+warning: `rune-gpu` (lib) generated 5 warnings (run `cargo fix --lib -p rune-gpu` to apply 1 suggestion)
+   Compiling rune-image v0.0.1 (D:\a\github-actions-lab\github-actions-lab\upstream\crates\rune-image)
+   Compiling rune-media-surface v0.0.1 (D:\a\github-actions-lab\github-actions-lab\upstream\crates\rune-media-surface)
+   Compiling rune-media-av v0.0.1 (D:\a\github-actions-lab\github-actions-lab\upstream\crates\rune-media-av)
+warning: unused import: `TextTrackSpec`
+   --> crates\rune-media-av\src\video\web\state.rs:180:24
+    |
+180 |     TextTrackRegistry, TextTrackSpec, TrackReplaceOutcome, join_active_cues,
+    |                        ^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `0` is never read
+   --> crates\rune-media-av\src\audio\watcher\mod.rs:179:12
+    |
+179 |     Wasapi(windows::WasapiWatcher),
+    |     ------ ^^^^^^^^^^^^^^^^^^^^^^
+    |     |
+    |     field in this variant
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+    |
+179 -     Wasapi(windows::WasapiWatcher),
+179 +     Wasapi(()),
+    |
+
+warning: calls to `std::mem::drop` with a value that implements `Copy` does nothing
+   --> crates\rune-media-av\src\recorder\container.rs:130:9
+    |
+130 |         drop(write!(tmp_name, ".{pid}.{seq}.{nonce:016x}.tmp"));
+    |         ^^^^^-------------------------------------------------^
+    |              |
+    |              argument has type `Result<(), std::fmt::Error>`
+    |
+    = note: `#[warn(dropping_copy_types)]` on by default
+help: use `let _ = ...` to ignore the expression or result
+    |
+130 -         drop(write!(tmp_name, ".{pid}.{seq}.{nonce:016x}.tmp"));
+130 +         let _ = write!(tmp_name, ".{pid}.{seq}.{nonce:016x}.tmp");
+    |
+
+warning: `rune-media-av` (lib test) generated 3 warnings (run `cargo fix --lib -p rune-media-av --tests` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 1m 31s
+     Running unittests src\lib.rs (target\release\deps\rune_media_av-f9bb0043acbb85ae.exe)
+
+running 843 tests
+test audio::buffer_tests::capacity_bounds_clamp_duration_and_enforce_16_mib_cap ... ok
+test audio::buffer_tests::gain_and_mute_are_exact_at_full_scale_zero_and_fractional_for_both_formats ... ok
+test audio::buffer_tests::push_reports_full_partial_unaligned_and_format_mismatch ... ok
+test audio::buffer_tests::ring_wrap_around_preserves_exact_fifo_order ... ok
+test audio::buffer_tests::tail_rewind_replays_exact_unheard_frames_ahead_of_ring_with_new_gain ... ok
+test audio::clip::bounds_tests::awaiting_flush_ignores_stale_nonzero_frame_index_until_zero ... ok
+test audio::clip::bounds_tests::bounds_validation_covers_valid_and_invalid_ranges ... ok
+test audio::clip::bounds_tests::channel_adaptation_handles_upmix_downmix_and_padding ... ok
+test audio::clip::bounds_tests::disabling_loop_mid_body_plays_outro_tail_to_clean_eof ... ok
+test audio::clip::bounds_tests::draining_rate_change_rebases_active_gain_fade_without_snapping ... ok
+test audio::clip::bounds_tests::gain_envelope_preserves_unheard_history_across_retarget_and_rollback ... ok
+test audio::clip::bounds_tests::gain_envelope_ramping_and_rollback_determinism ... ok
+test audio::clip::bounds_tests::intro_plus_sub_range_loop_wraps_sample_accurately_across_prime_quanta ... ok
+test audio::clip::bounds_tests::large_stream_frame_offsets_have_zero_drift ... ok
+test audio::clip::bounds_tests::live_rebase_rate_preserves_sub_frame_phase_and_rollback ... ok
+test audio::clip::bounds_tests::one_shot_playback_emits_partial_tail_before_eof ... ok
+test audio::clip::bounds_tests::rapid_live_rate_changes_never_evict_unheard_segments ... ok
+test audio::clip::bounds_tests::rate_cross_seam_linear_interpolation_across_intro_loop_and_outro ... ok
+test audio::clip::bounds_tests::rate_half_one_point_five_and_double_render_exact_counts_and_samples ... ok
+test audio::clip::bounds_tests::rational_resampling_44100_to_48000_emits_exact_160_frames_without_slip ... ok
+test audio::clip::bounds_tests::resampled_loop_interpolates_across_loop_seam_and_handles_rate_change ... ok
+test audio::clip::bounds_tests::seeking_into_outro_plays_to_end_even_when_looping ... ok
+test audio::clip::bounds_tests::single_frame_and_ultra_short_loops_wrap_many_times_in_one_quantum ... ok
+test audio::clip::bounds_tests::tightening_loop_end_below_active_playhead_folds_into_new_loop ... ok
+test audio::clip::decode_tests::decodes_silence_wav_fixture_even_without_default_features ... ok
+test audio::clip::decode_tests::pcm_constructors_validate_sanitize_and_slice ... ok
+test audio::clip::decode_tests::itunsmpb_and_mp4_trim_parsing_and_application ... ok
+test audio::clip::decode_tests::non_wav_fails_clearly_when_decoders_disabled ... ok
+test audio::clip::decode_tests::reorders_multichannel_vorbis_and_aac_to_smpte ... ok
+test audio::clip::decode_tests::sanitizes_and_clamps_decoded_pcm_to_unit_range ... ok
+test audio::clip::decode_tests::wav_decoder_rejects_malformed_inputs ... ok
+test audio::clip::decode_tests::wav_decoder_supports_pcm_float_extensible_and_odd_chunks ... ok
+test audio::clip::decode_tests::wav_decoder_tolerates_truncated_and_streaming_data_chunks ... ok
+test audio::clip::gain_tests::exponential_ramp_hits_geometric_midpoint_and_exact_zero_endpoints ... ok
+test audio::clip::gain_tests::heard_gain_preserves_prior_audible_value_at_zero_duration_transition_boundary ... ok
+test audio::clip::gain_tests::muted_playback_advances_volume_ramps_silently_in_both_directions ... ok
+test audio::clip::gain_tests::pause_rollback_and_draining_rate_rebase_preserve_exact_curve_continuity ... ok
+test audio::clip::gain_tests::player_exponential_target_and_gain_accessors_smoke ... ok
+test audio::clip::gain_tests::rapid_volume_retargets_while_muted_bulk_zero_and_unmute_at_exact_curve_level ... ok
+test audio::clip::gain_tests::target_curve_follows_rc_decay_and_settles_to_exact_target ... ok
+test audio::clip::tests::native::drop_is_non_blocking_and_has_no_reference_cycle ... ok
+test audio::clip::tests::native::device_rebind_with_format_negotiation_keeps_loop_continuous ... ok
+test audio::clip::tests::native::gapless_intro_and_sub_range_loop_under_partial_writes_and_underrun ... ok
+test audio::clip::tests::native::in_flight_write_across_set_rate_and_set_volume_never_skips_samples_or_ramps ... ok
+test audio::clip::tests::native::disabling_loop_mid_stream_plays_outro_and_ends ... ok
+test audio::clip::tests::native::one_shot_finishes_cleanly_without_underrun_and_restarts_on_play ... ok
+test audio::clip::tests::native::pause_rollback_and_seek_preserve_exact_sample_positions ... ok
+test audio::clip::tests::native::paused_zero_snap_followed_by_play_and_immediate_fade_in_ramps_from_zero ... ok
+test audio::clip::tests::silent_clip_player_smoke ... ok
+test audio::coreaudio_pool_tests::ios_default_pool_uses_eight_buffers_with_fast_two_buffer_start ... ok
+test audio::coreaudio_pool_tests::ios_explicit_target_latency_clamps_buffer_count_between_three_and_eight ... ok
+test audio::coreaudio_pool_tests::macos_pool_plan_keeps_three_buffers_and_two_buffer_start_for_default_and_explicit_latency ... ok
+test audio::coreaudio_pool_tests::pool_constants_preserve_macos_triple_buffer_and_ios_eight_buffer_bounds ... ok
+test audio::coreaudio_tests::coreaudio_tail_decays_smoothly_across_short_clip_steady_drain_and_flush ... ok
+test audio::coreaudio_tests::hardware_tail_frames_accounts_for_mixer_hal_safety_and_latencies_with_ceiling ... ok
+test audio::coreaudio_tests::ios_iphone_48khz_1024_frame_timing_pool_plan_and_tail_prevent_starvation ... ok
+test audio::coreaudio_tests::layout_invariants_match_coreaudio_c_abi ... ok
+test audio::coreaudio_tests::multi_buffer_list_mut_preserves_provenance_for_trailing_entries ... ok
+test audio::coreaudio_tests::multi_buffer_list_preserves_full_allocation_provenance ... ok
+test audio::coreaudio_tests::null_and_unaligned_pointers_are_rejected ... ok
+test audio::coreaudio_tests::number_buffers_overflow_is_rejected ... ok
+test audio::coreaudio_tests::pool_plan_floors_default_10ms_pull_mode_above_512_frame_hal_cycle ... ok
+test audio::clip::tests::native::clip_player_interruption_seek_and_draining_controls_keep_hold ... ok
+test audio::coreaudio_tests::pool_plan_scales_hal_slice_and_adds_lookahead_when_resampling ... ok
+test audio::coreaudio_tests::short_byte_buffers_for_declared_count_are_rejected ... ok
+test audio::coreaudio_tests::pre_start_pause_and_rebind_replay_all_staged_frames ... ok
+test audio::coreaudio_tests::single_buffer_list_parses_exact_and_with_trailing_bytes ... ok
+test audio::coreaudio_tests::total_channels_saturates_to_u16_max_without_u32_overflow ... ok
+test audio::coreaudio_tests::truncated_headers_are_rejected ... ok
+test audio::coreaudio_tests::zero_buffer_header_only_allocation_is_empty_and_sound ... ok
+test audio::input::linux_tests::alsa_hint_filtering_excludes_outputs_and_null_and_uses_first_description_line ... ok
+test audio::input::linux_tests::classify_open_failure_distinguishes_missing_explicit_device_from_generic_open_error ... ok
+test audio::input::linux_tests::pulse_default_pointing_to_monitor_leaves_no_false_default ... ok
+test audio::input::linux_tests::pulse_device_param_and_resolved_id_handle_default_aliases_and_explicit_sources ... ok
+test audio::input::linux_tests::pulse_sources_exclude_monitors_and_mark_default_first ... ok
+test audio::input::linux_tests::select_linux_devices_prefers_pulse_avoids_alsa_noise_when_only_monitors_and_falls_back_cleanly ... ok
+test audio::input::ring_tests::chunk_rms_peak_handles_silence_signal_clipping_and_non_finite ... ok
+test audio::input::ring_tests::decode_f32_le_into_handles_unaligned_and_trailing_bytes ... ok
+test audio::input::ring_tests::ring_drops_oldest_frames_under_backpressure ... ok
+test audio::input::ring_tests::ring_fifo_and_wraparound_preserve_order ... ok
+test audio::input::ring_tests::ring_maintains_stereo_frame_alignment_and_bounds_capacity ... ok
+test audio::input::ring_tests::ring_push_larger_than_capacity_keeps_newest_tail ... ok
+test audio::input::tests::buffer_duration_is_builder_order_independent_and_saturates_extreme_durations ... ok
+test audio::input::tests::callback_runs_outside_locks_and_can_stop_without_deadlock ... ok
+test audio::input::tests::config_validation_rejects_out_of_range_parameters ... ok
+test audio::input::tests::device_normalization_cleans_dedupes_and_sorts_default_first ... ok
+test audio::input::tests::list_audio_input_devices_is_safe_and_normalized ... ok
+test audio::input::tests::push_captured_catches_panics_in_callback_and_waker_without_losing_samples ... ok
+test audio::input::tests::recorder_device_id_builder_preserves_existing_api ... ok
+test audio::input::tests::silent_stream_lifecycle_and_idempotent_stop ... ok
+test audio::input::tests::synthetic_disconnect_and_drop_teardown ... ok
+test audio::input::tests::synthetic_stream_delivers_samples_backpressure_and_meters ... ok
+test audio::input::web_tests::classify_web_input_error_maps_dom_exceptions ... ok
+test audio::input::web_tests::open_async_rejects_invalid_config_and_list_async_returns_ok_off_web ... ok
+test audio::input::web_tests::parse_web_input_devices_filters_audioinput_and_marks_default ... ok
+test audio::input::web_tests::pcm_converter_downmixes_upmixes_and_sanitizes ... ok
+test audio::input::web_tests::pcm_converter_resamples_across_chunk_boundaries_without_drift ... ok
+test audio::input::web_tests::worklet_processor_script_registers_expected_name ... ok
+test audio::input::web_tests::worklet_script_and_resume_state_enforce_bounds_and_first_wins ... ok
+test audio::clip::tests::native::set_rate_end_to_end_live_rebase_and_draining_restart ... ok
+test audio::interruption_tests::continuous_pull_callback_explicit_finish_interruption_ends_at_exact_boundary ... ok
+test audio::interruption_tests::interruption_hold_refuses_then_reclaims_on_explicit_play ... ok
+test audio::interruption_tests::interruption_should_resume_rebinds_losslessly_with_frozen_clock ... ok
+test audio::interruption_tests::pull_mode_mid_draining_interruption_rebinds_without_dropping_tail ... ok
+test audio::interruption_tests::rapid_interruption_begin_and_end_before_worker_polls_emits_both_events ... ok
+test audio::machine_tests::device_lost_is_terminal_and_emits_once ... ok
+test audio::machine_tests::draining_stall_timer_bounds_stuck_device_latency ... ok
+test audio::machine_tests::flush_while_playing_preserves_playing_and_suppresses_spurious_underrun ... ok
+test audio::machine_tests::frames_duration_conversions_are_exact ... ok
+test audio::machine_tests::heard_clock_interpolates_smoothly_and_never_moves_backward_or_past_written ... ok
+test audio::machine_tests::interruption_freezes_clock_preserves_unheard_and_resumes_in_place ... ok
+test audio::machine_tests::interruption_mid_draining_and_inactive_phases ... ok
+test audio::machine_tests::interruption_pause_flush_and_finish_preserve_invariants ... ok
+test audio::machine_tests::interruption_rebind_rewinds_unheard_and_orders_device_changed_before_resumed ... ok
+test audio::machine_tests::lifecycle_paused_playing_draining_ended_and_flush_reset ... ok
+test audio::machine_tests::pause_during_draining_resumes_draining_and_flush_cancels_drain ... ok
+test audio::machine_tests::pause_snaps_clock_rewinds_exact_unheard_tail_and_resumes_monotonically ... ok
+test audio::machine_tests::play_immediately_after_pause_still_flushes_and_rewinds_before_writing ... ok
+test audio::machine_tests::pre_start_staged_frames_do_not_extrapolate_heard_before_playback_progress ... ok
+test audio::machine_tests::underrun_is_edge_triggered_and_rearms_after_recovery ... ok
+test audio::mixer::tests::mix_block_crosses_u64_max_without_dropping_frames_events_or_gain_ramps ... ok
+test audio::mixer::tests::mixer_validates_errors_and_integrates_with_silent_audio_output ... ok
+test audio::mixer::tests::multi_track_mixer_sums_dialogue_music_and_reference_sample_exact ... ok
+test audio::mixer::tests::scheduled_solo_and_mute_events_switch_at_exact_sample_boundaries ... ok
+test audio::mixer::tests::solo_overrides_mute_soft_clip_gain_ramp_and_track_removal ... ok
+test audio::mixer::tests::stereo_pan_track_offset_chunking_and_output_limiters_behave_cleanly ... ok
+test audio::mixer::tests::unity_gain_no_limiter_sanitizes_overflowed_track_sums_and_caps_initial_event_alloc ... ok
+test audio::output_devices_tests::fake_audio_devices_guard_restores_previous_on_drop_and_panic ... ok
+test audio::output_devices_tests::fake_audio_devices_lists_sync_and_async_and_restores_on_uninstall ... ok
+test audio::output_devices_tests::fake_audio_devices_open_selects_default_or_explicit_and_rejects_missing ... ok
+test audio::output_devices_tests::linux_output_filtering_and_error_classification ... ok
+test audio::output_devices_tests::list_audio_output_devices_is_safe_and_normalized ... ok
+test audio::output_devices_tests::normalize_output_devices_deduplicates_clamps_and_sorts_default_first ... ok
+test audio::output_devices_tests::parse_web_output_devices_filters_audiooutput_and_marks_default ... ok
+test audio::interruption_tests::pause_and_mid_draining_interruption_preserve_unheard_audio ... ok
+test audio::output_devices_tests::pinned_stream_reports_device_lost_instead_of_rebinding ... ok
+test audio::output_devices_tests::player_supports_output_device_matches_target_capabilities ... ok
+test audio::render_tests::drop_is_non_blocking_while_sink_write_is_blocked ... ok
+test audio::render_tests::encode_rendered_f32_scales_mutes_sanitizes_and_quantizes ... ok
+test audio::render_tests::open_falls_back_to_silent_when_headless_and_still_validates_spec ... ok
+test audio::render_tests::pull_callback_can_query_audio_output_without_deadlock ... ok
+test audio::render_tests::pull_mode_flush_during_pause_rewind_keeps_cursor_clean ... ok
+test audio::coreaudio_tests::simulated_512_frame_hal_cycles_play_default_clip_player_without_underrun_or_tail_clip ... ok
+test audio::render_tests::pull_mode_pause_rolls_back_to_heard_and_flush_resets_cursor ... ok
+test audio::render_tests::pull_mode_rejects_pushes_allocates_no_ring_and_tracks_partial_and_zero_acceptance ... ok
+test audio::clip::tests::native::gain_ramp_pre_play_snap_live_declick_ramped_and_rollback ... ok
+test audio::render_tests::render_state_advances_only_on_confirmed_acceptance_and_rolls_back ... ok
+test audio::render_tests::target_latency_clamps_and_resolves_low_latency_pull_quantum ... ok
+test audio::render_tests::transparent_rebind_in_pull_mode_negotiates_new_format_and_rolls_back ... ok
+test audio::render_tests::transparent_rebind_in_push_mode_rewinds_unheard_and_failure_falls_back_to_device_lost ... ok
+test audio::render_tests::zero_render_after_concurrent_pause_or_flush_skips_flush_pending ... ok
+test audio::scrub::tests::jkl_shuttle_state_machine_transitions_and_mute_flags ... ok
+test audio::scrub::tests::pcm_window_streamer_audio_reads_and_cursor_never_block_under_contention ... ok
+test audio::scrub::tests::pcm_window_streamer_fetches_bounded_windows_without_full_file_decode ... ok
+test audio::output_devices_tests::pinned_stream_disconnects_before_play_and_while_paused ... ok
+test audio::scrub::tests::shuttle_handles_empty_source_boundaries_and_declick_pause_smoothly ... ok
+test audio::scrub::tests::shuttle_2x_preserves_pitch_and_4x_8x_are_muted ... ok
+test audio::scrub::tests::single_frame_scrub_blips_emit_audible_click_free_snippets_without_full_decode ... ok
+test audio::scrub::tests::streaming_pcm_ring_enforces_bounds_and_rolls_forward_and_backward ... ok
+test audio::scrub::tests::streaming_pcm_ring_rejects_invalid_configs_and_huge_sizes ... ok
+test audio::scrub::transport::transport_parity_tests::reverse_unit_and_ola_preserve_distinct_channel_order_and_short_read_padding ... ok
+test audio::render_tests::pull_mode_skips_callback_when_available_zero_and_handles_panic_and_finish ... ok
+test audio::render_tests::rebind_with_format_change_in_push_mode_does_not_emit_spurious_underrun ... ok
+test audio::tests::dropping_last_audio_output_inside_waker_exits_worker_without_self_join_panic ... ok
+test audio::tests::flush_resets_clock_and_device_lost_exits_worker ... ok
+test audio::tests::open_returns_unsupported_and_validates_spec_ranges ... ok
+test audio::tests::backpressure_underrun_single_wake_recovery_and_non_blocking_drain ... ok
+test audio::tests::pause_flushes_rewinds_exact_tail_and_resumes_monotonically_with_new_volume ... ok
+test audio::tests::play_while_playing_invokes_sink_resume_and_rebinds ... ok
+test audio::tests::open_silent_works_with_real_clock_and_replaced_waker_drops_outside_lock ... ok
+test audio::tests::post_buffer_volume_and_mute_apply_immediately_with_2_4_seconds_queued ... ok
+test audio::wasapi_tests::classify_wasapi_hresult_distinguishes_invalidation_service_loss_and_missing_endpoint ... ok
+test audio::wasapi_tests::format_mismatch_rejected_without_touching_destination ... ok
+test audio::wasapi_tests::ieee_float_constructor_validates_channel_bounds ... ok
+test audio::wasapi_tests::null_pointer_rejected_for_non_empty_write ... ok
+test audio::wasapi_tests::overflow_and_isize_max_bounds_are_rejected ... ok
+test audio::wasapi_tests::source_length_mismatch_rejected_without_touching_destination ... ok
+test audio::wasapi_tests::writes_exact_samples_into_uninitialized_and_unaligned_destinations ... ok
+test audio::wasapi_tests::writes_multichannel_and_i16_byte_buffers_exact_length ... ok
+test audio::wasapi_tests::zero_frames_rejected_without_touching_destination ... ok
+test audio::watcher::tests::device_snapshot_ignores_reordering_and_emits_exact_deltas ... ok
+test audio::watcher::tests::fake_watcher_drop_stops_notifications_and_prunes_slot ... ok
+test audio::watcher::tests::fake_watcher_receives_input_add_remove_and_default_change_events ... ok
+test audio::watcher::tests::fake_watcher_receives_output_add_remove_and_default_change_events ... ok
+test audio::watcher::tests::fake_watcher_reentrant_drop_from_waker_does_not_deadlock ... ok
+test audio::watcher::tests::fake_watcher_set_lists_emit_only_on_change_and_queue_bounds_to_max_events ... ok
+test audio::watcher::tests::fake_watcher_set_waker_wakes_immediately_for_unread_events_and_allows_reentrant_reads ... ok
+test audio::watcher::tests::headless_mode_without_fake_opens_silent_watcher ... ok
+test audio::watcher::tests::pulse_subscription_classification_filters_volume_changes ... ok
+test audio::watcher::tests::wake_dispatcher_close_does_not_deadlock_while_waker_waits_on_caller_lock ... ok
+test audio::watcher::tests::wake_dispatcher_reentrant_close_from_waker_does_not_deadlock ... ok
+test audio::waveform::tests::off_thread_waveform_job_streams_chunks_wakes_and_supports_cancellation ... ok
+test audio::waveform::tests::streaming_beat_detector_localizes_pulse_train_and_ignores_silence ... ok
+test audio::waveform::tests::waveform_job_clone_keeps_worker_alive_and_dropping_last_handle_cancels_worker ... ok
+test audio::waveform::tests::waveform_mipmap_pyramid_preserves_exact_min_max_and_weighted_rms_across_levels ... ok
+test camera::native_tests::allows_shared_texture_requires_both_luids_known_and_equal ... ok
+test camera::native_tests::linux_appsink_caps_orders_exact_then_relaxed_then_presets_then_unconstrained ... ok
+test camera::native_tests::linux_device_path_validation_accepts_only_canonical_video_nodes ... ok
+test camera::native_tests::linux_gst_error_classification_and_capture_state_ordering ... ok
+test camera::native_tests::linux_source_selection_prefers_v4l2_and_falls_back_to_pipewire_only_when_unspecified ... ok
+test camera::native_tests::linux_teardown_state_is_idempotent_and_never_drains_quarantined_buffers ... ok
+test camera::native_tests::mf_color_rotation_and_hresult_classification ... ok
+test camera::native_tests::mf_ratio_pack_unpack_round_trips ... ok
+test camera::native_tests::rank_media_type_breaks_resolution_ties_toward_covering_size_and_handles_ntsc_fps ... ok
+test camera::native_tests::rank_media_type_prefers_exact_match_then_closest_size_and_fps ... ok
+test camera::native_tests::rank_media_type_prefers_higher_fps_when_fps_omitted_and_handles_single_axis ... ok
+test camera::native_tests::unpack_cpu_frame_handles_bottom_up_nv12_and_rejects_out_of_bounds ... ok
+test camera::native_tests::unpack_cpu_frame_handles_nv12_yuy2_rgb32_and_negative_stride ... ok
+test camera::tests::apple_and_web_capture_helpers ... ok
+test camera::tests::apple_permission_callback_invokes_once_and_catches_panic ... ok
+test camera::tests::apple_status_position_and_usage_description_helpers ... ok
+test camera::tests::camera_config_defaults_builders_and_validation ... ok
+test camera::tests::camera_types_are_send_sync_and_errors_format_cleanly ... ok
+test camera::tests::capture_state_publishes_error_before_stopped_flag ... ok
+test camera::tests::fake_camera_errors_initial_frame_flag_and_headless_fallback ... ok
+test camera::tests::fake_camera_guard_overrides_nests_and_restores_on_drop ... ok
+test camera::tests::fake_camera_guard_restores_on_panic_unwind ... ok
+test camera::tests::fake_camera_permission_resolution_and_shared_clones ... ok
+test camera::tests::fake_camera_start_frames_cloning_stop_and_drop ... ok
+test camera::tests::linux_sysfs_and_v4l2_helpers_skip_metadata_nodes ... ok
+test camera::tests::mic_permission_reexports_media_permission_and_variants ... ok
+test camera::tests::normalize_camera_devices_cleans_dedups_picks_single_default_and_sorts ... ok
+test camera::tests::normalize_camera_devices_leaves_all_non_default_when_none_flagged ... ok
+test camera::tests::web_permission_and_device_parsing_helpers ... ok
+test clock::tests::mode_guards_and_error_reporting ... ok
+test audio::tests::silent_backend_paced_by_fake_clock_advances_and_drains_end_to_end ... ok
+test clock::tests::realtime_syncs_directly_from_audio_position_and_anchors ... ok
+test audio::tests::idle_paused_and_ended_outputs_perform_zero_wakeups ... ok
+test clock::tests::realtime_ten_minutes_ntsc_23_976_audio_slaved_drift_free ... ok
+test clock::tests::stepped_barrier_records_failures_without_hanging ... ok
+test clock::tests::stepped_barrier_rejects_stale_tokens_after_new_seek_or_rate_change ... ok
+test clock::tests::realtime_drops_video_frames_under_load_without_drifting_audio ... ok
+test clock::tests::stepped_barrier_waits_for_decoders_images_and_fonts ... ok
+test frame::ring_tests::backpressure_preemption_cancellation_and_ticket_drop_accounting ... ok
+test frame::ring_tests::eviction_callback_runs_outside_cache_lock_without_deadlock ... ok
+test frame::ring_tests::lru_eviction_respects_frame_count_byte_budgets_and_recency ... ok
+test frame::ring_tests::multi_shot_scrubbing_keeps_memory_flat_and_warms_adjacent_clips ... ok
+test clock::tests::stepped_zero_to_n_to_zero_round_trip_is_bit_identical ... ok
+test frame::ring_tests::warmup_plan_and_timeline_clip_guard_extreme_windows_negative_preroll_and_inverted_bounds ... ok
+test grade::cpu::tests::precomputed_blur_matches_naive_reference_within_ieee754_parity ... ok
+test grade::cpu_tests::asc_cdl_matches_spec_and_clamps_negative_before_power ... ok
+test grade::cpu_tests::blur_primary_cdl_and_chain_sanitize_extreme_and_non_finite_values ... ok
+test grade::cpu_tests::film_grain_is_deterministic_seed_sensitive_and_enveloped ... ok
+test grade::cpu_tests::pass_chain_ordering_and_identity_bypass ... ok
+test grade::cpu_tests::primary_grade_identity_and_controls ... ok
+test grade::cpu_tests::rgba_image_f32_rejects_oversized_dimensions_and_guards_mutated_public_fields ... ok
+test grade::cpu_tests::separable_gaussian_blur_preserves_constants_and_conserves_energy ... ok
+test grade::cpu_tests::wipe_composite_modes_and_swap_accuracy ... ok
+test grade::dxbc_archive_tests::grade_dxbc_archive_and_table_are_valid_and_sorted ... ok
+test clock::tests::realtime_ten_minutes_ntsc_29_97_audio_slaved_drift_free ... ok
+test audio::tests::concurrent_push_and_position_reads_stay_monotonic_within_timeout ... ok
+test grade::gpu_tests::gpu_single_turn_external_surface_and_rgba8_fallback ... ok
+test grade::lut_tests::content_hash_is_deterministic_and_sensitive ... ok
+test grade::lut_tests::custom_domain_scales_input_correctly ... ok
+test grade::lut_tests::f16_conversion_round_trips_normals_subnormals_and_extremes ... ok
+test grade::lut_tests::identity_lut_is_exact_for_trilinear_and_tetrahedral ... ok
+test grade::lut_tests::lut3d_sample_clamps_non_finite_coordinates_cleanly ... ok
+test grade::lut_tests::pack_rgba16f_clamps_out_of_f16_range_to_finite_max ... ok
+test grade::lut_tests::parse_cube_accepts_input_range_shorthand ... ok
+test grade::lut_tests::parse_cube_rejects_invalid_headers_and_bounds ... ok
+test grade::gpu_tests::gpu_custom_pass_caches_by_shader_and_defines_not_uniforms ... ok
+test grade::lut_tests::parse_cube_valid_with_comments_title_and_domain ... ok
+test grade::lut_tests::tetrahedral_and_trilinear_cover_all_six_simplices_on_affine_transform ... ok
+test grade::lut_tests::wide_domain_and_extreme_entries_sample_without_f32_overflow ... ok
+test grade::pool_tests::ping_pong_pool_reuses_slots_across_frames_with_zero_churn ... ok
+test grade::pool_tests::pipeline_key_ignores_uniforms_and_canonicalizes_defines ... ok
+test grade::pool_tests::pool_enforces_byte_budget_and_resizes_without_invalidating_live_slots ... ok
+test grade::pool_tests::pool_prunes_stale_idle_textures_after_max_idle_frames ... ok
+test grade::runner::binds::tests::bounded_cache_reuses_hits_and_evicts_least_recently_used ... ok
+test grade::runner::binds::tests::bounded_cache_separates_lut_generations_and_evicts_stale_views ... ok
+test grade::runner::binds::tests::coupled_eviction_removes_dependent_dual_binds_and_releases_handles ... ok
+test grade::gpu_tests::gpu_pass_ordering_uniform_updates_and_pool_reuse_without_rebuilds ... ok
+test grade::lut_tests::parse_cube_rejects_oversized_input ... ok
+test grade::runner::binds::tests::seen_once_bypasses_32_distinct_one_shot_frames_and_promotes_repeats ... ok
+test grade::spv_archive_tests::grade_spv_archive_and_table_are_valid_and_sorted ... ok
+test recorder::control::tests::a_device_recording_pauses_resumes_and_hands_its_session_to_stop ... ok
+test recorder::control::tests::a_permission_answer_after_cancel_opens_nothing ... ok
+test recorder::control::tests::a_start_while_starting_changes_nothing ... ok
+test recorder::control::tests::an_input_opened_for_a_gone_attempt_is_cancelled ... ok
+test recorder::control::tests::an_interruption_while_the_device_finishes_returns_what_it_saved ... ok
+test recorder::control::tests::frames_at_meter_to_advance_and_transition_guard_non_finite_and_extreme_values ... ok
+test recorder::control::tests::stale_reports_change_nothing ... ok
+test recorder::control::tests::stopped_device_path_override_replaces_initial_path ... ok
+test recorder::control::tests::stopping_reads_as_the_phase_it_left ... ok
+error: test failed, to rerun pass `-p rune-media-av --lib`
+
+Caused by:
+  process didn't exit successfully: `D:\a\github-actions-lab\github-actions-lab\upstream\target\release\deps\rune_media_av-f9bb0043acbb85ae.exe` (exit code: 0xc0000005, STATUS_ACCESS_VIOLATION)
+note: test exited abnormally; to see the full output pass --no-capture to the harness.
+error: 1 target failed:
+    `-p rune-media-av --lib`

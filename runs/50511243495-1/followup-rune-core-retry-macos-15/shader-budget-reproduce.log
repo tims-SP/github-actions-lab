@@ -1,0 +1,107 @@
+['cargo', '+1.99.1', 'test', '--locked', '--release', '-j', '2', '-p', 'rune-gpu', '--lib', 'flat_uber_and_effects_archives_are_word_aligned_sorted_and_valid_spirv']
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+  --> crates/rune-core/src/hosted_surface.rs:32:14
+   |
+32 |             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |cur| {
+   |              ^^^^^^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+help: replace the use of the deprecated method
+   |
+32 -             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |cur| {
+32 +             .try_update(Ordering::Relaxed, Ordering::Relaxed, |cur| {
+   |
+
+warning: `rune-core` (lib) generated 1 warning (run `cargo fix --lib -p rune-core` to apply 1 suggestion)
+   Compiling rune-objc v0.1.0 (/Users/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-objc)
+   Compiling rune-wgsl v0.0.1 (/Users/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-wgsl)
+warning: unused import: `msl_fn_name`
+ --> crates/rune-wgsl/src/msl/helpers.rs:9:35
+  |
+9 | pub(super) use super::ptr_ident::{msl_fn_name, msl_ident};
+  |                                   ^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `field_binding_is_flat`
+  --> crates/rune-wgsl/src/spv/mod.rs:21:39
+   |
+21 | pub(crate) use fn_emit::{emit_io_var, field_binding_is_flat};
+   |                                       ^^^^^^^^^^^^^^^^^^^^^
+
+   Compiling rune-gpu v0.0.1 (/Users/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-gpu)
+warning: type `SpecialConstantsNames` is more private than the item `HlslWriter::special_constants`
+  --> crates/rune-wgsl/src/hlsl/mod.rs:90:5
+   |
+90 |     pub(super) special_constants: Option<SpecialConstantsNames>,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ field `HlslWriter::special_constants` is reachable at visibility `pub(crate)`
+   |
+note: but type `SpecialConstantsNames` is only usable at visibility `pub(in crate::hlsl)`
+  --> crates/rune-wgsl/src/hlsl/io.rs:26:1
+   |
+26 | pub(super) struct SpecialConstantsNames {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = note: `#[warn(private_interfaces)]` on by default
+
+warning: type `MslHelperNames` is more private than the item `MslWriter::names`
+   --> crates/rune-wgsl/src/msl/mod.rs:164:5
+    |
+164 |     pub(super) names: MslHelperNames,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ field `MslWriter::names` is reachable at visibility `pub(crate)`
+    |
+note: but type `MslHelperNames` is only usable at visibility `pub(in crate::msl)`
+   --> crates/rune-wgsl/src/msl/ext_sizes.rs:23:1
+    |
+ 23 | pub(super) struct MslHelperNames {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated function `from_attachments` is never used
+  --> crates/rune-gpu/src/bundle/check.rs:60:19
+   |
+33 | impl PassContext {
+   | ---------------- associated function in this implementation
+...
+60 |     pub(crate) fn from_attachments(
+   |                   ^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `rune-gpu` (lib) generated 1 warning
+   Compiling rune-staging v0.0.1 (/Users/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-staging)
+warning: `rune-wgsl` (lib) generated 4 warnings (run `cargo fix --lib -p rune-wgsl` to apply 2 suggestions)
+warning: this creates a dangling pointer because temporary `std::vec::Vec<u32>` is dropped at end of statement
+   --> crates/rune-gpu/src/webgpu/tests.rs:853:44
+    |
+853 |     assert_eq!(pop_retained_scratch(&pool).as_ptr(), second_ptr);
+    |                --------------------------- ^^^^^^ pointer created here
+    |                |
+    |                this `std::vec::Vec<u32>` is dropped at end of statement
+    |
+    = help: bind the `std::vec::Vec<u32>` to a variable such that it outlives the pointer returned by `as_ptr`
+    = note: a dangling pointer is safe, but dereferencing one is undefined behavior
+    = note: returning a pointer to a local variable will always result in a dangling pointer
+    = note: for more information, see <https://doc.rust-lang.org/reference/destructors.html>
+    = note: `#[warn(dangling_pointers_from_temporaries)]` on by default
+
+warning: `rune-gpu` (lib test) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 44.97s
+     Running unittests src/lib.rs (target/release/deps/rune_gpu-744285048fcee454)
+
+running 1 test
+test builtin_spv::tests::flat_uber_and_effects_archives_are_word_aligned_sorted_and_valid_spirv ... FAILED
+
+failures:
+
+---- builtin_spv::tests::flat_uber_and_effects_archives_are_word_aligned_sorted_and_valid_spirv stdout ----
+
+thread 'builtin_spv::tests::flat_uber_and_effects_archives_are_word_aligned_sorted_and_valid_spirv' (36220) panicked at crates/rune-gpu/src/builtin_spv_tests.rs:18:5:
+builtin_flat_vulkan.spv must stay lean (actual: 25024 bytes)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    builtin_spv::tests::flat_uber_and_effects_archives_are_word_aligned_sorted_and_valid_spirv
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 363 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p rune-gpu --lib`
