@@ -1,0 +1,12 @@
+{
+  "gpui": {
+    "status": "built",
+    "build_s": 299.172,
+    "binary_bytes": 7126528
+  },
+  "rune": {
+    "status": "built",
+    "build_s": 408.547,
+    "binary_bytes": 21997056
+  }
+}

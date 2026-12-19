@@ -1,0 +1,25 @@
+{
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "processor": "x86_64",
+  "cpu_count": 4,
+  "memory_bytes": 16759283712,
+  "runner_os": "Linux",
+  "runner_arch": "X64",
+  "image_os": "ubuntu24",
+  "image_version": "20261129.29.1",
+  "lab_sha": "37bdadc67ad6189e05a5c7c9a0acff4930498a8b",
+  "run_id": "50492550210",
+  "pins": {
+    "rune": {
+      "repo": "https://github.com/anomalyco/rune.git",
+      "sha": "295c17c77be13f6477935de0b390af7b1debc760"
+    },
+    "gpui": {
+      "repo": "https://github.com/zed-industries/zed.git",
+      "sha": "610ea4b8de1c6e887f03563f067278002f41256e"
+    },
+    "rust": "1.99.1"
+  },
+  "scope": "headless CPU frame generation; no GPU, native startup, input latency or physical-device claims"
+}

@@ -1,0 +1,25 @@
+{
+  "platform": "Windows-2025Server-10.0.26100-SP0",
+  "machine": "AMD64",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "cpu_count": 4,
+  "memory_bytes": 17174360064,
+  "runner_os": "Windows",
+  "runner_arch": "X64",
+  "image_os": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "lab_sha": "37bdadc67ad6189e05a5c7c9a0acff4930498a8b",
+  "run_id": "50492550210",
+  "pins": {
+    "rune": {
+      "repo": "https://github.com/anomalyco/rune.git",
+      "sha": "295c17c77be13f6477935de0b390af7b1debc760"
+    },
+    "gpui": {
+      "repo": "https://github.com/zed-industries/zed.git",
+      "sha": "610ea4b8de1c6e887f03563f067278002f41256e"
+    },
+    "rust": "1.99.1"
+  },
+  "scope": "headless CPU frame generation; no GPU, native startup, input latency or physical-device claims"
+}
