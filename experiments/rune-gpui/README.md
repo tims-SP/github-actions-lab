@@ -9,3 +9,6 @@ queue.json lists all required tasks; only the CPU grid driver is currently imple
 Each run retains raw logs, pins, samples, CSV, pair results and queue status in artifacts. The publish job appends available evidence to branch bench/rune-gpui-results, independent of artifact expiry, with a unique run/attempt directory. Failed benchmark cases are kept and the matrix reports failure; the next scheduled execution repeats enabled work. GitHub concurrency serializes active runs, but may replace pending runs; this is a recurring durable task registry/evidence ledger, not an exactly-once FIFO scheduler.
 
 Workflow: https://github.com/tims-SP/github-actions-lab/actions/workflows/rune-gpui-queue.yml
+
+## R2
+The grid driver sweeps single, 1, 5, 10, 25, 50 and 100 percent updates; 100k uses one warmup and three measured frames with a 600s deadline. Smaller cases retain three warmups and 21 frames. RSS polling is 5ms, still a lower bound. R1 and R2 must be labeled separately. Q03/Q04 remain partial because pixel/color correctness and GPUI cached entity comparison are not established. See evaluation.md for the separate architectural rubric.

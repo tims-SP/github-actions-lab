@@ -69,11 +69,11 @@ def execute(binary,engine,n,mode,repetition,runs):
         while p.poll() is None:
             try: peak=max(peak,p.memory_info().rss)
             except (psutil.NoSuchProcess,psutil.AccessDenied): pass
-            if time.monotonic()-started>180:
+            if time.monotonic()-started>600:
                 p.kill()
                 p.wait()
-                raise TimeoutError("180s process deadline")
-            time.sleep(.05)
+                raise TimeoutError("600s process deadline")
+            time.sleep(.005)
         if p.returncode: raise RuntimeError(f"exit {p.returncode}")
     data=[json.loads(line) for line in log.read_text().splitlines() if line.startswith("{")]
     frames=[x["frame_ms"] for x in data if "frame_ms" in x]
@@ -96,6 +96,7 @@ def main():
           "lab_sha":os.getenv("GITHUB_SHA"),"run_id":os.getenv("GITHUB_RUN_ID"),
           "pins":PINS,"scope":"headless CPU frame generation; no GPU, native startup, input latency or physical-device claims"}
     write("environment.json",meta)
+    shutil.copyfile(HERE/"evaluation.md",OUT/"evaluation.md")
     build_status={}
     binaries={}
     for engine in ENGINES:
@@ -105,9 +106,9 @@ def main():
     rows=[]
     pairs=[]
     for n in (1000,10000,100000):
-        for mode in ("single","all"):
+        for mode in ("single","1","5","10","25","50","all"):
             results={}
-            runs=21 if n<100000 else 11
+            runs=21 if n<100000 else 3
             for repetition in range(3):
                 for engine in (ENGINES if repetition%2==0 else ENGINES[::-1]):
                     try:
@@ -139,13 +140,13 @@ def main():
     failed=len(pairs)-completed
     report=["# Paired headless grid benchmark",f"Pairs: {completed}/{len(pairs)} passed.",
             "CPU-only; counts are draw-list correctness smoke checks, not pixel equality. GPUI forced redraw vs Rune invalidate/frame.",
-            "P99 with 11/21 samples is a coarse estimate; do not rank GPU or real mobile performance from these results.",
+            "P99 with 3/21 samples is a coarse estimate; do not rank GPU or real mobile performance from these results.",
             "", "| Nodes | Update | Pair | GPUI p50 ms | Rune p50 ms | Rune/GPUI |", "|---:|---|---:|---:|---:|---:|"]
     for p in pairs:
         if p["status"]=="pass": report.append(f"| {p['n']} | {p['mode']} | {p['repetition']} | {p['gpui_p50_ms']:.3f} | {p['rune_p50_ms']:.3f} | {p['rune_over_gpui']:.3f} |")
         else: report.append(f"| {p['n']} | {p['mode']} | {p['repetition']} | failed | failed pair | — |")
     (OUT/"report.md").write_text("\n".join(report)+"\n",encoding="utf-8")
-    write("queue-status.json",{"tasks":[{**t,"run_status":("pass" if not failed else "failed") if t["id"]=="Q03" else ("partial_pass" if not failed else "partial_failed") if t.get("driver") else "not_run"} for t in QUEUE["tasks"]]})
+    write("queue-status.json",{"tasks":[{**t,"run_status":("pass" if not failed else "failed") if t["id"]=="Q03" else ("partial_pass" if not failed else "partial_failed") if t.get("driver")=="headless-grid" else "documented_not_measured" if t.get("driver")=="source-audit" else "not_run"} for t in QUEUE["tasks"]]})
     return int(bool(failed))
 if __name__=="__main__":
     sys.exit(main())

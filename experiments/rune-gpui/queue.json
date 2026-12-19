@@ -15,7 +15,7 @@
     {
       "id": "Q03",
       "name": "1k/10k/100k eager layout and paint list",
-      "state": "ready",
+      "state": "partial",
       "driver": "headless-grid"
     },
     {
@@ -63,6 +63,13 @@
       "id": "Q12",
       "name": "Cavetto Scene/Motion/Runtime and embed",
       "state": "pending_driver"
+    },
+    {
+      "id": "Q13",
+      "name": "Architecture, source quality, roadmap and external framework evaluation",
+      "state": "partial",
+      "evidence": "evaluation.md",
+      "driver": "source-audit"
     }
   ]
 }
