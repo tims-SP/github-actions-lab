@@ -1,0 +1,15 @@
+{
+  "pins": {
+    "rune": {
+      "repo": "https://github.com/anomalyco/rune.git",
+      "sha": "295c17c77be13f6477935de0b390af7b1debc760"
+    },
+    "gpui": {
+      "repo": "https://github.com/zed-industries/zed.git",
+      "sha": "610ea4b8de1c6e887f03563f067278002f41256e"
+    },
+    "rust": "1.99.1"
+  },
+  "lab_sha": "6dd9f928bce56890b27bcbf9851b8228504b7634",
+  "scope": "CPU native spring UI draw-list; same physical parameters k=(2*pi/0.5)^2,c=2*(2*pi/0.5),m=1; virtual clock, width changes, real geometry and colors. GPUI forced draw; Rune frame steps. Retarget timestamp aligned using two documented frame calls on Rune event frame only; active CPU medians exclude event frame. Independent analytic oracle <=2px in addition to original paired <=2px; event-frame timing recorded separately, not a one-pass comparison. No actual display, GPU, compositor or frame scheduling performance claim."
+}
