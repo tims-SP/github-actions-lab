@@ -1,0 +1,106 @@
+name: Rune GPUI independent line-layout pairing
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rune-gpui-text-pair.yml'
+      - 'experiments/rune-gpui/text_*.rs'
+      - 'experiments/rune-gpui/text_pair.py'
+      - 'experiments/rune-gpui/pins.json'
+permissions:
+  contents: read
+concurrency:
+  group: rune-gpui-text-pair
+  cancel-in-progress: false
+jobs:
+  paired:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    env:
+      CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+      CARGO_INCREMENTAL: '0'
+      RUST_LOG: info
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Toolchain and common fonts
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          sudo apt-get update
+          sudo apt-get install -y pkg-config clang libssl-dev libfontconfig1-dev libfreetype6-dev libx11-dev libxext-dev libxkbcommon-dev libwayland-dev libvulkan1 mesa-vulkan-drivers vulkan-tools libasound2-dev libudev-dev fonts-noto-core fonts-noto-cjk fonts-noto-color-emoji
+          rustup toolchain install 1.99.1 --profile minimal
+          python -m pip install psutil==7.1.3
+          fc-list > evidence/fonts.txt
+          lscpu > evidence/cpu.txt
+      - uses: actions/cache/restore@v4
+        id: rust-cache
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            engine-work/text-gpui/target
+            engine-work/text-rune/target
+          key: text-pair-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('experiments/rune-gpui/pins.json') }}-${{ hashFiles('experiments/rune-gpui/text_*.rs','experiments/rune-gpui/text_pair.py') }}
+          restore-keys: |
+            text-pair-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('experiments/rune-gpui/pins.json') }}-
+      - name: Execute independent render-readback workloads
+        run: python experiments/rune-gpui/text_pair.py
+      - uses: actions/cache/save@v4
+        if: always() && steps.rust-cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            engine-work/text-gpui/target
+            engine-work/text-rune/target
+          key: text-pair-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('experiments/rune-gpui/pins.json') }}-${{ hashFiles('experiments/rune-gpui/text_*.rs','experiments/rune-gpui/text_pair.py') }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: text-pair-linux
+          path: evidence/
+          if-no-files-found: warn
+  persist:
+    needs: paired
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: text-pair-*
+          path: incoming
+      - name: Append independently with optimistic retry
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.paired.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          mkdir -p incoming
+          printf '{"run_id":"%s","attempt":"%s","lab_sha":"%s","job_result":"%s"}\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$RESULT" > incoming/run.json
+          branch=bench/rune-gpui-results
+          git clone --depth 1 --branch "$branch" "https://github.com/$GITHUB_REPOSITORY.git" history
+          cd history
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          dest="runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for i in 1 2 3 4 5; do
+            git fetch --depth=1 origin "$branch"
+            git reset --hard FETCH_HEAD
+            test ! -e "$dest"
+            mkdir -p "$dest"
+            cp -a "$GITHUB_WORKSPACE/incoming/." "$dest/"
+            git add "$dest"
+            git commit -m "bench: archive text pair $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
