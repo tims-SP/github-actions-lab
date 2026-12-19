@@ -1,0 +1,5 @@
+original=/usr/bin/kotlinc
+resolved=/usr/share/kotlinc/bin/kotlinc
+selected=/usr/share/kotlinc
+stdlib=/usr/share/kotlinc/lib/kotlin-stdlib.jar
+info: kotlinc-jvm 2.4.21 (JRE 17.0.21.1+2)

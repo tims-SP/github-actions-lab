@@ -1,0 +1,52 @@
+{
+  "phase": "run",
+  "pin": {
+    "repo": "https://github.com/anomalyco/rune.git",
+    "sha": "295c17c77be13f6477935de0b390af7b1debc760"
+  },
+  "scope": "emulator only",
+  "status": "pass",
+  "launch_wall_ms": 2856.2883060000104,
+  "before": {
+    "index": "1",
+    "text": "",
+    "resource-id": "",
+    "class": "android.widget.ToggleButton",
+    "package": "dev.rune.hello",
+    "content-desc": "Lights",
+    "checkable": "true",
+    "checked": "false",
+    "clickable": "true",
+    "enabled": "true",
+    "focusable": "true",
+    "focused": "false",
+    "scrollable": "false",
+    "long-clickable": "false",
+    "password": "false",
+    "selected": "false",
+    "bounds": "[634,1492][805,1590]"
+  },
+  "after": {
+    "index": "1",
+    "text": "",
+    "resource-id": "",
+    "class": "android.widget.ToggleButton",
+    "package": "dev.rune.hello",
+    "content-desc": "Lights",
+    "checkable": "true",
+    "checked": "true",
+    "clickable": "true",
+    "enabled": "true",
+    "focusable": "true",
+    "focused": "true",
+    "scrollable": "false",
+    "long-clickable": "false",
+    "password": "false",
+    "selected": "false",
+    "bounds": "[634,1492][805,1590]"
+  },
+  "tap": [
+    719,
+    1541
+  ]
+}

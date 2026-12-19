@@ -1,0 +1,7 @@
+Starting: Intent { cmp=dev.rune.hello/dev.rune.RuneActivity }
+Status: ok
+LaunchState: COLD
+Activity: dev.rune.hello/dev.rune.RuneActivity
+TotalTime: 2794
+WaitTime: 2806
+Complete

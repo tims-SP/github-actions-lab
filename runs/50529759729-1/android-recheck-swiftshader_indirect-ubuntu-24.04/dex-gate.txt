@@ -1,0 +1,1 @@
+PASS: Kotlin Intrinsics and RuneActivity are actually defined in packaged DEX
