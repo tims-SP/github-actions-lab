@@ -120,7 +120,7 @@ jobs:
       - name: Append evidence to persistent results branch
         env:
           GH_TOKEN: ${{ github.token }}
-          JOB_RESULT: ${{ needs.verify.result }} / android: ${{ needs.android.result }}
+          JOB_RESULT: '${{ needs.verify.result }} / android: ${{ needs.android.result }}'
         shell: bash
         run: |
           set -euo pipefail
