@@ -6,8 +6,10 @@ on:
   push:
     branches: [main]
     paths:
-      - '.github/workflows/rune-gpui-queue.yml'
-      - 'experiments/rune-gpui/**'
+      - 'experiments/rune-gpui/run.py'
+      - 'experiments/rune-gpui/gpui.rs'
+      - 'experiments/rune-gpui/rune.rs'
+      - 'experiments/rune-gpui/pins.json'
 permissions:
   contents: read
 concurrency:
