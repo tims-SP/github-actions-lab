@@ -1,0 +1,61 @@
+{
+  "engine": "rune",
+  "suite": "render",
+  "pin": {
+    "repo": "https://github.com/anomalyco/rune.git",
+    "sha": "295c17c77be13f6477935de0b390af7b1debc760"
+  },
+  "runner": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "arch": "x86_64",
+  "results": [
+    {
+      "name": "git-init",
+      "status": "pass",
+      "code": 0,
+      "seconds": 0.0039037600000142447,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "git-fetch",
+      "status": "pass",
+      "code": 0,
+      "seconds": 11.692582735999991,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "git-checkout",
+      "status": "pass",
+      "code": 0,
+      "seconds": 1.1162076149999791,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "integration",
+      "status": "failed",
+      "code": 101,
+      "seconds": 443.590501133,
+      "evidence_level": "upstream_test"
+    },
+    {
+      "name": "public-api",
+      "status": "failed",
+      "code": 101,
+      "seconds": 166.96533564899994,
+      "evidence_level": "upstream_test"
+    },
+    {
+      "name": "pixel",
+      "status": "pass",
+      "code": 0,
+      "seconds": 139.78187393899998,
+      "evidence_level": "upstream_test"
+    },
+    {
+      "name": "headless-perf",
+      "status": "pass",
+      "code": 0,
+      "seconds": 392.55259319800007,
+      "evidence_level": "unpaired_benchmark"
+    }
+  ]
+}

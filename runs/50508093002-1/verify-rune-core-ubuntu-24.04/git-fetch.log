@@ -1,0 +1,3 @@
+['git', 'fetch', '--depth=1', 'https://github.com/anomalyco/rune.git', '295c17c77be13f6477935de0b390af7b1debc760']
+From https://github.com/anomalyco/rune
+ * branch              295c17c77be13f6477935de0b390af7b1debc760 -> FETCH_HEAD

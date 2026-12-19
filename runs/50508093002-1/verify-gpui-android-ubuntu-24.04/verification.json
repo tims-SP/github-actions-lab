@@ -1,0 +1,38 @@
+{
+  "engine": "gpui",
+  "suite": "android",
+  "pin": {
+    "repo": "https://github.com/zed-industries/zed.git",
+    "sha": "610ea4b8de1c6e887f03563f067278002f41256e"
+  },
+  "runner": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "arch": "x86_64",
+  "results": [
+    {
+      "name": "git-init",
+      "status": "pass",
+      "code": 0,
+      "seconds": 0.00403095500000461,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "git-fetch",
+      "status": "pass",
+      "code": 0,
+      "seconds": 0.915868218,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "git-checkout",
+      "status": "pass",
+      "code": 0,
+      "seconds": 0.3650034620000042,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "official-android-host",
+      "status": "unsupported_at_pin",
+      "reason": "No GPUI Android host crate; Cavetto has a separate patched integration which requires its own lane."
+    }
+  ]
+}
