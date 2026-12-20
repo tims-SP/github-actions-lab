@@ -1,0 +1,17 @@
+Failed to load resource: the server responded with a status of 404 (Not Found)
+scope: independent mirror, skipped touch momentum and pan assertions
+response 200 http://127.0.0.1:41969/Inter-Regular.ttf
+response 200 http://127.0.0.1:41969/Inter-Medium.ttf
+response 200 http://127.0.0.1:41969/Inter-SemiBold.ttf
+mirror immediate 1205
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 3000ms exceeded.
+    at main (/home/runner/work/_temp/rune-diagnostic/web-smoke.mjs:294:24)
+    at async file:///home/runner/work/_temp/rune-diagnostic/web-smoke.mjs:398:5 {
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.3

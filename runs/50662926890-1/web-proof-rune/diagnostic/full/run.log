@@ -1,0 +1,23 @@
+Failed to load resource: the server responded with a status of 404 (Not Found)
+release {"submits":14,"rafs":20,"gpuErrors":[],"now":34247.59999999998}
+response 200 http://127.0.0.1:44577/Inter-Regular.ttf
+response 200 http://127.0.0.1:44577/Inter-SemiBold.ttf
+response 200 http://127.0.0.1:44577/Inter-Medium.ttf
+mirror immediate 1205
+mirror at assert 1205
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: mirror is a sliding context
+    at main (file:///home/runner/work/_temp/rune-diagnostic/web-smoke.mjs:297:16)
+    at async file:///home/runner/work/_temp/rune-diagnostic/web-smoke.mjs:398:5 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

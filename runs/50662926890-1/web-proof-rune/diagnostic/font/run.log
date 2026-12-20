@@ -1,0 +1,12 @@
+Failed to load resource: the server responded with a status of 404 (Not Found)
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 30000ms exceeded.
+    at main (/home/runner/work/_temp/rune-diagnostic/web-smoke.mjs:235:24)
+    at async file:///home/runner/work/_temp/rune-diagnostic/web-smoke.mjs:398:5 {
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.3
