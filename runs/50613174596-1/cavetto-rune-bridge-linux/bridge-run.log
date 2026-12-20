@@ -1,0 +1,24 @@
+node_rect=None; draw list count=1; expected fill=[0.0, 0.0, 1.0, 1.0]
+draw rect=[0.0, 0.0, 40.0, 30.0], fill=[0.0, 0.0, 0.99999994, 1.0]
+layout event LayoutRect { id: NodeId(2), key: Some("a-button"), rect: [0.0, 0.0, 40.0, 30.0], scale: 1.0 }
+node_rect=None; draw list count=1; expected fill=[0.0, 1.0, 0.0, 1.0]
+draw rect=[0.0, 0.0, 40.0, 30.0], fill=[0.0, 0.99999994, 0.0, 1.0]
+layout event LayoutRect { id: NodeId(2), key: Some("b-button"), rect: [0.0, 0.0, 40.0, 30.0], scale: 1.0 }
+node_rect=None; draw list count=1; expected fill=[0.0, 0.0, 1.0, 1.0]
+draw rect=[0.0, 0.0, 40.0, 30.0], fill=[0.0, 0.0, 0.99999994, 1.0]
+PASS initial scene translation and independent draw lists; high IDs with identical low bits mapped without aliasing
+named click B=Err(NotFound { key: "embed:2" }); events=[]
+R22 selector inventory: [{"bare_key_lookup":true,"exiting":false,"full_path_lookup":true,"key":"embed:m:1","path":"embed:m:1","rect":[0.0,0.0,100.0,100.0]},{"bare_key_lookup":true,"exiting":false,"full_path_lookup":true,"key":"embed:m:2","path":"embed:m:1/embed:m:2","rect":[0.0,0.0,40.0,30.0]}]
+R22 full path diagnostic: path="embed:m:1/embed:m:2", result=Ok(()), events=[Press { id: NodeId(2), key: Some("b-button") }]
+node_rect=None; draw list count=1; expected fill=[0.0, 0.0, 1.0, 1.0]
+draw rect=[0.0, 0.0, 40.0, 30.0], fill=[0.0, 0.0, 0.99999994, 1.0]
+PASS Rune hit event -> actual Cavetto target/bubble HostEvent; generation rejection
+node_rect=None; draw list count=1; expected fill=[1.0, 0.0, 0.0, 1.0]
+draw rect=[0.0, 0.0, 40.0, 30.0], fill=[0.99999994, 0.0, 0.0, 1.0]
+node_rect=None; draw list count=1; expected fill=[0.0, 1.0, 0.0, 1.0]
+draw rect=[0.0, 0.0, 40.0, 30.0], fill=[0.0, 0.99999994, 0.0, 1.0]
+PASS Scene commit -> immediate Rune patch; pending revision rejects input; surface B unchanged
+node_rect=None; draw list count=1; expected fill=[1.0, 0.0, 0.0, 1.0]
+draw rect=[0.0, 0.0, 40.0, 30.0], fill=[0.99999994, 0.0, 0.0, 1.0]
+PASS actual Scene atomic rollback and lossless ID translation
+{"assertion_groups":4,"coordinate_hit_and_miss_checked":true,"full_path_click_diagnostic":"path=\"embed:m:1/embed:m:2\", result=Ok(()), events=[Press { id: NodeId(2), key: Some(\"b-button\") }]","full_path_click_matches":true,"full_path_rect_matches":true,"layout_report_checked":true,"lossless_high_id_round_trip_checked":true,"named_click_b_pass":false,"node_rect_a_available":false,"node_rect_b_available":false,"scene_button_id":8589934594,"scene_root_id":4294967298,"scope":"headless fixture, actual Cavetto Scene and HostEvent, lossless high-ID mapping, Rune draw-list and hit test, two independent local hosts; no production integration, GPUI pairing, physical GPU or JS runtime","selector_inventory":[{"bare_key_lookup":true,"exiting":false,"full_path_lookup":true,"key":"embed:m:1","path":"embed:m:1","rect":[0.0,0.0,100.0,100.0]},{"bare_key_lookup":true,"exiting":false,"full_path_lookup":true,"key":"embed:m:2","path":"embed:m:1/embed:m:2","rect":[0.0,0.0,40.0,30.0]}],"status":"pass"}

@@ -1,0 +1,24 @@
+{
+  "lab_sha": "7ce9c8463763c006e7ee29ab25cd06fdfbc65e9f",
+  "cavetto_sha": "d3570cc095b9d5b8c6c1c8ae689e320605c059a9",
+  "pins": {
+    "rune": {
+      "repo": "https://github.com/anomalyco/rune.git",
+      "sha": "295c17c77be13f6477935de0b390af7b1debc760"
+    },
+    "gpui": {
+      "repo": "https://github.com/zed-industries/zed.git",
+      "sha": "610ea4b8de1c6e887f03563f067278002f41256e"
+    },
+    "rust": "1.99.1"
+  },
+  "rune_features": [
+    "full-runtime",
+    "text-full",
+    "retained-paint",
+    "headless"
+  ],
+  "default_features": false,
+  "reference_run": 50601710084,
+  "scope": "actual Scene/HostEvent, headless Rune, narrow fixture subset; not production backend or paired benchmark"
+}
