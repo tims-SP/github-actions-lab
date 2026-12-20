@@ -135,6 +135,34 @@ fn create_scene(key: &str, bg: &str) -> Scene {
     ]));
     scene
 }
+// R23: pinned-version Lab workaround. Match the numeric identity, not geometry or caller key.
+// The memo key format is internal to this Rune revision, not a stable public contract.
+fn mounted_path(host: &HeadlessEmbed, id: NodeId) -> String {
+    let canonical = id.element_key();
+    let memo = format!("embed:m:{}", id.0);
+    let elements = host.runtime().elements();
+    let mut paths = elements.iter().filter(|e| !e.exiting &&
+        (e.key.as_deref() == Some(canonical.as_str()) ||
+         e.key.as_deref() == Some(memo.as_str()))).map(|e| e.path.clone());
+    let path = paths.next().expect("numeric identity must be mounted");
+    assert!(paths.next().is_none(), "ambiguous mounted numeric identity");
+    path
+}
+fn check_id_selector(host: &mut HeadlessEmbed, ids: &IdMap, expected: [f32; 4], public_key: &str) -> String {
+    let local = ids.local(BUTTON);
+    let path = mounted_path(host, local);
+    let rect = host.runtime().presented(&path).expect("presented numeric selector").0;
+    assert!(same_rect(rect, expected));
+    assert!(host.drain_events().is_empty());
+    host.runtime_mut().try_click(&path).expect("numeric selector click");
+    let events = host.drain_events();
+    assert_eq!(events, vec![EmbedEvent::Press { id: local, key: Some(public_key.into()) }]);
+    match &events[0] {
+        EmbedEvent::Press { id, .. } => assert_eq!(ids.original(*id), Some(BUTTON)),
+        _ => unreachable!(),
+    }
+    path
+}
 fn main() {
     // Separate ID maps per host; never reuse a local ID within the fixture lifetime.
     // This tests mapping, not production reclamation or cross-generation lifecycle.
@@ -167,6 +195,8 @@ fn main() {
     assert_eq!(ids_a.original(NodeId(3)),None);
     println!("PASS initial scene translation and independent draw lists; high IDs with identical low bits mapped without aliasing");
 
+    let path_a_before = check_id_selector(&mut ha, &ids_a, rect_a, "a-button");
+    let path_b_before = check_id_selector(&mut hb, &ids_b, rect_b, "b-button");
     let mut shared = UiHostState::default();
     shared.scene = a.clone();
     shared.generation = 7;
@@ -264,5 +294,11 @@ fn main() {
     assert_eq!(ha.dropped_events(),0);
     assert_eq!(hb.dropped_events(),0);
     println!("PASS actual Scene atomic rollback and lossless ID translation");
-    println!("{}",json!({"status":"pass","scope":"headless fixture, actual Cavetto Scene and HostEvent, lossless high-ID mapping, Rune draw-list and hit test, two independent local hosts; no production integration, GPUI pairing, physical GPU or JS runtime","assertion_groups":4,"lossless_high_id_round_trip_checked":true,"scene_root_id":ROOT,"scene_button_id":BUTTON,"node_rect_a_available":ha.node_rect(NodeId(2)).is_some(),"node_rect_b_available":hb.node_rect(NodeId(2)).is_some(),"layout_report_checked":true,"named_click_b_pass":named_click_b_pass,"coordinate_hit_and_miss_checked":true,"selector_inventory":selector_inventory,"full_path_rect_matches":full_path_rect_matches,"full_path_click_matches":full_path_click_matches,"full_path_click_diagnostic":full_path_click_diagnostic}));
+    let path_a_after = check_id_selector(&mut ha, &ids_a, rect_a, "a-button");
+    let path_b_after = check_id_selector(&mut hb, &ids_b, rect_b, "b-button");
+    assert_eq!(path_a_before, path_a_after);
+    assert_eq!(path_b_before, path_b_after);
+    assert!(ha.drain_events().is_empty() && hb.drain_events().is_empty());
+    println!("PASS R23 pinned numeric selector on both hosts before and after patch/rollback");
+    println!("{}",json!({"pinned_numeric_selector_checked":true,"path_a":path_a_after,"path_b":path_b_after,"status":"pass","scope":"headless fixture, actual Cavetto Scene and HostEvent, lossless high-ID mapping, Rune draw-list and hit test, two independent local hosts; no production integration, GPUI pairing, physical GPU or JS runtime","assertion_groups":4,"lossless_high_id_round_trip_checked":true,"scene_root_id":ROOT,"scene_button_id":BUTTON,"node_rect_a_available":ha.node_rect(NodeId(2)).is_some(),"node_rect_b_available":hb.node_rect(NodeId(2)).is_some(),"layout_report_checked":true,"named_click_b_pass":named_click_b_pass,"coordinate_hit_and_miss_checked":true,"selector_inventory":selector_inventory,"full_path_rect_matches":full_path_rect_matches,"full_path_click_matches":full_path_click_matches,"full_path_click_diagnostic":full_path_click_diagnostic}));
 }
