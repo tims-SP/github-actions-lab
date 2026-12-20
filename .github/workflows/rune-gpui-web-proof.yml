@@ -111,6 +111,14 @@ jobs:
                       console.log(JSON.stringify({ok:true,scope:'fresh main route, not image-proof route',fonts}));
                       return;
                   }""")
+          # R29: independent mirror diagnostic must not depend on touch momentum.
+          replace("        const beforePan = await page.screenshot", """        if (!process.env.LAB_MIRROR_WAIT) {
+                  const beforePan = await page.screenshot""")
+          replace("        await page.touchscreen.tap(100, 720);\n        await page.waitForFunction", """        } else {
+                      console.log('scope: independent mirror, skipped touch momentum and pan assertions');
+                  }
+                  await page.touchscreen.tap(100, 720);
+                  await page.waitForFunction""")
           replace("        const releaseSubmits = await page.evaluate(() => window.__proof.submits);", """        const releaseSubmits = await page.evaluate(() => window.__proof.submits);
                   console.log('release', JSON.stringify(await page.evaluate(() => ({...window.__proof, now:performance.now()}))));""")
           replace(".catch(() => assert.fail('touch release continues momentum'));", """.catch(async () => {
@@ -132,6 +140,8 @@ jobs:
                   }
                   console.log('mirror at assert', (await page.locator('textarea').inputValue()).length);
                   assert.ok((await page.locator('textarea').inputValue()).length <= 1024, 'mirror is a sliding context');""")
+          replace("'touch momentum', 'Unicode input'", "...(process.env.LAB_MIRROR_WAIT ? [] : ['touch momentum']), 'Unicode input'")
+          replace("'idle', 'touch focus',", "'idle', ...(process.env.LAB_MIRROR_WAIT ? [] : ['touch focus']),")
           pathlib.Path(sys.argv[1]).write_text(s)
           PY
             cp "$RUNNER_TEMP/rune-diagnostic/web-smoke.mjs" "$out/diagnostic/"
@@ -146,7 +156,7 @@ jobs:
                 font) LAB_FONT_ONLY=1 node "$RUNNER_TEMP/rune-diagnostic/web-smoke.mjs" target/web-proof-app "$out/diagnostic/$mode" 2>&1 | tee "$out/diagnostic/$mode/run.log";;
                 mirror-wait) LAB_MIRROR_WAIT=1 node "$RUNNER_TEMP/rune-diagnostic/web-smoke.mjs" target/web-proof-app "$out/diagnostic/$mode" 2>&1 | tee "$out/diagnostic/$mode/run.log";;
               esac
-              code=$?
+              code=${PIPESTATUS[0]}
               set -e
               printf '%s\n' "$code" > "$out/diagnostic/$mode/exit.txt"
             done
@@ -312,7 +322,7 @@ jobs:
             node --check "$RUNNER_TEMP/gpui-selection-sync.mjs"
             set +e
             timeout 300 node "$RUNNER_TEMP/gpui-selection-sync.mjs" http://127.0.0.1:8080 2>&1 | tee "$out/selection-sync/run.log"
-            sync_rc=$?
+            sync_rc=${PIPESTATUS[0]}
             set -e
             printf '%s\n' "$sync_rc" > "$out/selection-sync/exit.txt"
             find "$RUNNER_TEMP/target/canvas-fallback-test" -type f -name input.png -exec cp '{}' "$out/selection-sync/" \; || true
