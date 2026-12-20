@@ -1,0 +1,240 @@
+name: Rune GPUI Linux native window and input evidence
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rune-gpui-linux-native.yml'
+permissions:
+  contents: read
+concurrency:
+  group: rune-gpui-linux-native
+  cancel-in-progress: false
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [rune, gpui]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      CARGO_BUILD_JOBS: '2'
+      CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+      CARGO_INCREMENTAL: '0'
+      WGPU_BACKEND: vulkan
+      WGPU_ADAPTER_NAME: llvmpipe
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Native Linux prerequisites
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          sudo apt-get update
+          sudo apt-get install -y pkg-config clang libssl-dev libfontconfig1-dev libfreetype6-dev libx11-dev libxext-dev libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libvulkan1 mesa-vulkan-drivers vulkan-tools libasound2-dev libudev-dev libxcb1-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxinerama-dev libxi-dev libxcursor-dev libxrandr-dev libxkbfile-dev xvfb xauth xdotool imagemagick fonts-dejavu-core
+          python -m pip install pillow psutil
+          rustup toolchain install "$(jq -r .rust experiments/rune-gpui/pins.json)" --profile minimal
+          lscpu > evidence/cpu.txt
+          icd=$(find /usr/share/vulkan/icd.d -name '*lvp*.json' -print -quit)
+          test -n "$icd"
+          echo "VK_ICD_FILENAMES=$icd" >> "$GITHUB_ENV"
+          VK_ICD_FILENAMES="$icd" vulkaninfo --summary > evidence/vulkan.txt 2>&1
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: native-linux-v1-${{ matrix.engine }}-${{ hashFiles('experiments/rune-gpui/pins.json') }}
+      - name: Build pinned official native examples
+        shell: bash
+        env:
+          ENGINE: ${{ matrix.engine }}
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/evidence"
+          rust=$(jq -r .rust experiments/rune-gpui/pins.json)
+          export RUSTUP_TOOLCHAIN="$rust"
+          rustc -Vv > "$out/rustc.txt"
+          cp experiments/rune-gpui/pins.json "$out/pins.json"
+          repo=$(jq -r --arg e "$ENGINE" '.[$e].repo' experiments/rune-gpui/pins.json)
+          sha=$(jq -r --arg e "$ENGINE" '.[$e].sha' experiments/rune-gpui/pins.json)
+          git init upstream
+          git -C upstream fetch --depth=1 "$repo" "$sha"
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = "$sha"
+          cd upstream
+          if [ "$ENGINE" = rune ]; then
+            cargo build --locked --release -p hello 2>&1 | tee "$out/build.log"
+            test -x target/release/hello
+            realpath target/release/hello > "$out/executable.txt"
+          else
+            cargo build --locked --release -p gpui --example input 2>&1 | tee "$out/build.log"
+            test -x target/release/examples/input
+            realpath target/release/examples/input > "$out/executable.txt"
+          fi
+          cp Cargo.lock "$out/Cargo.lock"
+      - name: Real X11 window, pixels, input and idle samples
+        shell: bash
+        env:
+          ENGINE: ${{ matrix.engine }}
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/evidence"
+          cat > "$out/probe.py" <<'PY'
+          import json, os, pathlib, subprocess, sys, time
+          import psutil
+          from PIL import Image, ImageChops
+          out = pathlib.Path(sys.argv[1])
+          engine = os.environ["ENGINE"]
+          executable = (out / "executable.txt").read_text().strip()
+          def cmd(*args):
+              return subprocess.check_output(args, text=True, timeout=15).strip()
+          def visible():
+              try:
+                  return set(cmd("xdotool", "search", "--onlyvisible", "--name", ".*").splitlines())
+              except subprocess.CalledProcessError:
+                  return set()
+          def geometry(w):
+              return dict(line.split("=", 1) for line in cmd("xdotool", "getwindowgeometry", "--shell", w).splitlines() if "=" in line)
+          def capture(w, name):
+              p = out / (name + ".png")
+              subprocess.run(["import", "-window", w, str(p)], check=True, timeout=15)
+              with Image.open(p) as im:
+                  return im.convert("RGB")
+          def delta(a,b):
+              if a.size != b.size:
+                  raise AssertionError(("window size changed", a.size,b.size))
+              d = ImageChops.difference(a,b)
+              return sum(max(rgb)>12 for rgb in d.getdata())
+          def colored(im):
+              return len(im.getcolors(im.width*im.height) or [])
+          before_ids = visible()
+          log = (out / "native.log").open("w")
+          start = time.monotonic()
+          proc = subprocess.Popen([executable], stdout=log, stderr=subprocess.STDOUT)
+          result = {"engine": engine, "scope": "official different example workloads; actual X11 virtual display, software Vulkan; no paired performance, physical GPU, native Wayland or text-content oracle claim", "status":"fail"}
+          try:
+              deadline = start+45
+              window = None
+              first = None
+              while time.monotonic()<deadline:
+                  if proc.poll() is not None:
+                      raise RuntimeError("app exited before visible frame: "+str(proc.returncode))
+                  for w in sorted(visible()-before_ids):
+                      try:
+                          g = geometry(w)
+                          if not (100 <= int(g["WIDTH"]) <= 1200 and 100 <= int(g["HEIGHT"]) <= 800):
+                              continue
+                          im = capture(w, "first-visible")
+                          if colored(im)>8:
+                              window,first = w,im
+                              break
+                      except (subprocess.SubprocessError, KeyError, OSError):
+                          continue
+                  if window:
+                      break
+                  time.sleep(.1)
+              assert window is not None, "no nonuniform visible window within 45 seconds"
+              result.update(window_id=window, geometry=geometry(window), first_nonuniform_window_observed_ms=(time.monotonic()-start)*1000, first_colors=colored(first))
+              cmd("xdotool","windowfocus","--sync",window)
+              time.sleep(2)
+              a=capture(window,"before")
+              if engine=="rune":
+                  # Official hello has one centered column: title, 16 px gap, 22 px switch.
+                  x,y=a.width//2,a.height//2+20
+                  cmd("xdotool","mousemove","--window",window,str(x),str(y),"click","1")
+                  time.sleep(2)
+                  b=capture(window,"after")
+                  cmd("xdotool","click","1")
+                  time.sleep(2)
+                  c=capture(window,"roundtrip")
+                  result.update(input="two real X11 clicks on expected switch", first_click_changed_pixels=delta(a,b), second_click_changed_pixels=delta(b,c), roundtrip_changed_pixels=delta(a,c))
+                  assert delta(a,b)>60 and delta(b,c)>60 and delta(a,c)<delta(a,b)*.2, result
+              else:
+                  # Official input example focuses its text entity at startup; type through X11.
+                  cmd("xdotool","type","--clearmodifiers","--delay","30","LABnative123")
+                  time.sleep(2)
+                  b=capture(window,"after")
+                  result.update(input="X11 typed ASCII; visual response only", changed_pixels=delta(a,b))
+                  assert delta(a,b)>150, result
+              assert proc.poll() is None
+              p=psutil.Process(proc.pid)
+              samples=[]
+              for _ in range(11):
+                  cpu=p.cpu_times()
+                  samples.append({"monotonic":time.monotonic(),"cpu_seconds":cpu.user+cpu.system,"rss_bytes":p.memory_info().rss})
+                  (out/"idle.json").write_text(json.dumps(samples,indent=2))
+                  if len(samples)<11:
+                      time.sleep(1)
+              result["idle_cpu_one_core_percent"]=100*(samples[-1]["cpu_seconds"]-samples[0]["cpu_seconds"])/(samples[-1]["monotonic"]-samples[0]["monotonic"])
+              result["status"]="pass"
+          except Exception as e:
+              result["error"]=repr(e)
+              raise
+          finally:
+              (out/"result.json").write_text(json.dumps(result,indent=2))
+              if proc.poll() is None:
+                  proc.terminate()
+                  try: proc.wait(timeout=5)
+                  except subprocess.TimeoutExpired:
+                      proc.kill()
+                      proc.wait()
+              log.close()
+          PY
+          python -m py_compile "$out/probe.py"
+          unset WAYLAND_DISPLAY
+          export XDG_SESSION_TYPE=x11
+          export XDG_RUNTIME_DIR="$RUNNER_TEMP/xdg"
+          mkdir -p "$XDG_RUNTIME_DIR"
+          chmod 700 "$XDG_RUNTIME_DIR"
+          cd upstream
+          xvfb-run -a -s '-screen 0 1280x960x24 +extension RANDR' python "$out/probe.py" "$out" 2>&1 | tee "$out/probe.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-linux-${{ matrix.engine }}
+          path: evidence/
+          if-no-files-found: warn
+  persist:
+    needs: native
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: native-linux-*
+          path: incoming
+      - name: Append native evidence including failures
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.native.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          mkdir -p incoming
+          printf '{"run_id":"%s","attempt":"%s","lab_sha":"%s","job_result":"%s"}\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$RESULT" > incoming/run.json
+          branch=bench/rune-gpui-results
+          git clone --depth 1 --branch "$branch" "https://github.com/$GITHUB_REPOSITORY.git" history
+          cd history
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          dest="runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for i in 1 2 3 4 5; do
+            git fetch --depth=1 origin "$branch"
+            git reset --hard FETCH_HEAD
+            test ! -e "$dest"
+            mkdir -p "$dest"
+            cp -a "$GITHUB_WORKSPACE/incoming/." "$dest/"
+            git add "$dest"
+            git commit -m "bench: archive native Linux evidence $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
