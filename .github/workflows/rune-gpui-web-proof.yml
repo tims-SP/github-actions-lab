@@ -56,7 +56,7 @@ jobs:
           export RUSTUP_TOOLCHAIN="$rust"
           rustc -Vv > "$out/rustc.txt"
           cd upstream
-          version=$(python3 -c 'import tomllib; print(next(p["version"] for p in tomllib.load(open("Cargo.lock","rb"))["package"] if p["name"]=="wasm-bindgen")))')
+          version=$(python3 -c 'import tomllib; print(next(p["version"] for p in tomllib.load(open("Cargo.lock","rb"))["package"] if p["name"]=="wasm-bindgen"))')
           cargo install wasm-bindgen-cli --version "$version" --locked 2>&1 | tee "$out/wasm-bindgen-install.log"
           wasm-bindgen --version > "$out/wasm-bindgen-version.txt"
           bash scripts/web-build.sh web-hello --out target/web-proof-app 2>&1 | tee "$out/web-build.log"
@@ -124,6 +124,38 @@ jobs:
           set -e
           if [ -d target/canvas-fallback-test ]; then
             find target/canvas-fallback-test -maxdepth 2 -type f \( -name chrome.log -o -name input.png \) -exec cp '{}' "$out/" \;
+          fi
+          printf '%s\n' "$rc" > "$out/upstream-test-exit.txt"
+          if [ "$rc" -ne 0 ]; then
+            # Separate Lab diagnostic copy; original upstream test and its failure remain intact.
+            mkdir -p "$out/diagnostic"
+            python3 - "$RUNNER_TEMP/gpui-diagnostic.mjs" <<'PY'
+          import pathlib, sys
+          source = pathlib.Path("test_canvas_fallback.mjs").read_text()
+          before = '    await insert("Hello ©");'
+          check = '    assert.equal(await rasterCount("😀"), 1, "Repeated emoji should share one atlas image");'
+          assert source.count(before) == 1 and source.count(check) == 1
+          source = source.replace(before, '''    console.log("before focus", await evaluate("JSON.stringify({active:document.activeElement?.tagName, platform:navigator.platform, focused:document.hasFocus(), canvas:document.querySelectorAll('canvas').length})"));
+              await evaluate('document.querySelector("textarea").focus()');
+              console.log("after focus", await evaluate("document.activeElement?.tagName"));
+              await insert("Hello ©");''')
+          source = source.replace("await delay(200);", "await delay(2000);")
+          source = source.replace(check, '''    console.log("emoji diagnostic", await evaluate("JSON.stringify({active:document.activeElement?.tagName,calls:canvasCalls,field:document.querySelector('textarea')?.value})"));
+              const diagnosticScreenshot = await call("Page.captureScreenshot", { format: "png" });
+              fs.writeFileSync(path.join(output, "before-emoji-assert.png"), Buffer.from(diagnosticScreenshot.data, "base64"));
+          ''' + check)
+          pathlib.Path(sys.argv[1]).write_text(source)
+          PY
+            cp "$RUNNER_TEMP/gpui-diagnostic.mjs" "$out/diagnostic/"
+            node --check "$RUNNER_TEMP/gpui-diagnostic.mjs"
+            set +e
+            timeout 300 node "$RUNNER_TEMP/gpui-diagnostic.mjs" http://127.0.0.1:8080 2>&1 | tee "$out/diagnostic/run.log"
+            diagnostic_rc=${PIPESTATUS[0]}
+            set -e
+            printf '%s\n' "$diagnostic_rc" > "$out/diagnostic/exit.txt"
+            if [ -d "$RUNNER_TEMP/target/canvas-fallback-test" ]; then
+              find "$RUNNER_TEMP/target/canvas-fallback-test" -maxdepth 2 -type f \( -name chrome.log -o -name input.png -o -name before-emoji-assert.png \) -exec cp '{}' "$out/diagnostic/" \;
+            fi
           fi
           test "$rc" -eq 0
           grep -q 'Canvas fallback checks passed' "$out/canvas-fallback.log"
