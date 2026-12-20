@@ -1,0 +1,57 @@
+[
+  {
+    "monotonic": 570.008568291,
+    "cpu_seconds": 0.338966592,
+    "rss_bytes": 67633152
+  },
+  {
+    "monotonic": 571.021913208,
+    "cpu_seconds": 0.339120408,
+    "rss_bytes": 67633152
+  },
+  {
+    "monotonic": 572.092494458,
+    "cpu_seconds": 0.339179536,
+    "rss_bytes": 67633152
+  },
+  {
+    "monotonic": 573.109418708,
+    "cpu_seconds": 0.33928020000000003,
+    "rss_bytes": 67616768
+  },
+  {
+    "monotonic": 574.118906875,
+    "cpu_seconds": 0.339400504,
+    "rss_bytes": 67600384
+  },
+  {
+    "monotonic": 575.191936333,
+    "cpu_seconds": 0.33955696,
+    "rss_bytes": 67600384
+  },
+  {
+    "monotonic": 576.267032833,
+    "cpu_seconds": 0.33969516,
+    "rss_bytes": 67600384
+  },
+  {
+    "monotonic": 577.293014458,
+    "cpu_seconds": 0.339801504,
+    "rss_bytes": 67600384
+  },
+  {
+    "monotonic": 578.356381875,
+    "cpu_seconds": 0.34007832800000004,
+    "rss_bytes": 67584000
+  },
+  {
+    "monotonic": 579.3690835,
+    "cpu_seconds": 0.34018161599999996,
+    "rss_bytes": 67584000
+  },
+  {
+    "monotonic": 580.44239225,
+    "cpu_seconds": 0.34031588,
+    "rss_bytes": 67584000
+  }
+]

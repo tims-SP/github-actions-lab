@@ -1,0 +1,3 @@
+screen_capture_preflight True
+accessibility_trusted unavailable
+post_event_preflight True

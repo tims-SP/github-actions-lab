@@ -1,0 +1,21 @@
+<dictionary> {
+  GID : 20
+  Name : runner
+  SessionInfo : <array> {
+    0 : <dictionary> {
+      CGSSessionUniqueSessionUUID : FF19C012-7161-43F4-9F47-7DCBCD6A2F62
+      kCGSSessionAuditIDKey : 100003
+      kCGSSessionGroupIDKey : 20
+      kCGSSessionIDKey : 257
+      kCGSSessionLoginwindowSafeLogin : FALSE
+      kCGSSessionOnConsoleKey : TRUE
+      kCGSSessionSystemSafeBoot : FALSE
+      kCGSSessionUserIDKey : 501
+      kCGSSessionUserNameKey : runner
+      kCGSessionLoginDoneKey : TRUE
+      kCGSessionLongUserNameKey : Anka
+      kSCSecuritySessionID : 100003
+    }
+  }
+  UID : 501
+}

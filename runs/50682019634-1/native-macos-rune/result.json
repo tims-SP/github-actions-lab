@@ -1,0 +1,25 @@
+{
+  "engine": "rune",
+  "status": "pass",
+  "scope": "hosted macOS desktop, different official examples, Quartz synthetic OS input, screen capture; no paired performance, physical GPU or exact text-content claim",
+  "capture_errors": [],
+  "window_id": 24,
+  "bounds": {
+    "X": 302.0,
+    "Height": 400.0,
+    "Y": 96.0,
+    "Width": 420.0
+  },
+  "first_nonuniform_window_observed_ms": 1202.6537500000813,
+  "first_colors": 264,
+  "activate_return": true,
+  "is_active": true,
+  "click_point": [
+    512.0,
+    316.0
+  ],
+  "first_click_changed_pixels": 1113,
+  "second_click_changed_pixels": 1113,
+  "roundtrip_changed_pixels": 0,
+  "idle_cpu_one_core_percent": 0.012931864724784144
+}
