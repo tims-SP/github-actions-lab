@@ -93,7 +93,7 @@ jobs:
           s = pathlib.Path("scripts/web-smoke.mjs").read_text()
           def replace(old, new):
               global s
-              assert s.count(old) == 1, old
+              assert s.count(old) == 1, (s.count(old), old)
               s = s.replace(old, new)
           replace("        await page.goto(url);", """        page.on('response', r => { if (r.url().includes('Inter-') || r.status() >= 400) console.log('response', r.status(), r.url()); });
                   page.on('requestfailed', r => console.log('requestfailed', r.url(), r.failure()));
@@ -105,7 +105,7 @@ jobs:
                   await page.goto(url);
                   if (process.env.LAB_FONT_ONLY) {
                       await page.waitForFunction(() => window.__proof?.submits > 0);
-                      await page.waitForFunction(() => performance.getEntriesByType('resource').filter(e => /\\/Inter-\\w+\\.ttf$/.test(e.name) && e.responseEnd > 0).length === 3);
+                      await page.waitForFunction(() => performance.getEntriesByType('resource').filter(e => /\\/Inter-\\w+\\.ttf$/.test(e.name) && e.responseEnd > 0).length === 3, undefined, {timeout:30000});
                       const fonts = await page.evaluate(() => performance.getEntriesByType('resource').filter(e => /\\/Inter-\\w+\\.ttf$/.test(e.name)).map(e => ({name:e.name,status:e.responseStatus ?? 200,transferSize:e.transferSize})));
                       assert.deepEqual(fonts.map(f => f.status), [200,200,200]);
                       console.log(JSON.stringify({ok:true,scope:'fresh main route, not image-proof route',fonts}));
