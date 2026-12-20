@@ -1,0 +1,21 @@
+before focus {"active":"TEXTAREA","platform":"Linux x86_64","focused":false,"canvas":1}
+after focus TEXTAREA
+emoji diagnostic {"active":"TEXTAREA","calls":[{"type":"measureText","text":"😀","font":"24px emoji","willReadFrequently":true},{"type":"fillText","text":"😀","font":"24px emoji","willReadFrequently":true}],"field":"😀😀😀"}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'�🕸🕸' !== '🕸🕸🕸'
+
+    at file:///home/runner/work/_temp/gpui-diagnostic.mjs:171:12 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '�🕸🕸',
+  expected: '🕸🕸🕸',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

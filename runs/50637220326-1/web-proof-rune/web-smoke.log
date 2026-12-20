@@ -1,0 +1,18 @@
+Failed to load resource: the server responded with a status of 404 (Not Found)
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: touch release continues momentum
+    at file:///home/runner/work/github-actions-lab/github-actions-lab/upstream/scripts/web-smoke.mjs:253:33
+    at async main (file:///home/runner/work/github-actions-lab/github-actions-lab/upstream/scripts/web-smoke.mjs:252:9)
+    at async file:///home/runner/work/github-actions-lab/github-actions-lab/upstream/scripts/web-smoke.mjs:363:5 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: undefined,
+  operator: 'fail',
+  diff: 'simple'
+}
+
+Node.js v24.22.3
