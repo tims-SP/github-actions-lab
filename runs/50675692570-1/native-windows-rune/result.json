@@ -1,0 +1,26 @@
+{
+  "engine": "rune",
+  "status": "pass",
+  "scope": "hosted Windows desktop, different upstream example workloads, foreground screen capture, synthetic OS mouse/keyboard; no paired performance or physical GPU claim",
+  "first_nonuniform_window_observed_ms": 360.00000000001364,
+  "first_colors": 141,
+  "client_rect": [
+    86,
+    109,
+    506,
+    509
+  ],
+  "window_capture_errors": [],
+  "window_title": "Hello",
+  "window_handle": 327708,
+  "pid": 7240,
+  "screen_size": [
+    1024,
+    768
+  ],
+  "input": "two Windows clicks on expected switch",
+  "first_click_changed_pixels": 1165,
+  "second_click_changed_pixels": 1165,
+  "roundtrip_changed_pixels": 0,
+  "idle_cpu_one_core_percent": 0.0
+}

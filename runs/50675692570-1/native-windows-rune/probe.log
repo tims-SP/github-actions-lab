@@ -1,0 +1,2 @@
+D:\a\github-actions-lab\github-actions-lab\evidence\probe.py:53: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(p)>12 for p in ImageChops.difference(a,b).getdata())

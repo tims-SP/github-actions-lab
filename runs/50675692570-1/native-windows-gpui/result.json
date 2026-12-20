@@ -1,0 +1,24 @@
+{
+  "engine": "gpui",
+  "status": "pass",
+  "scope": "hosted Windows desktop, different upstream example workloads, foreground screen capture, synthetic OS mouse/keyboard; no paired performance or physical GPU claim",
+  "first_nonuniform_window_observed_ms": 375.0,
+  "first_colors": 282,
+  "client_rect": [
+    362,
+    222,
+    662,
+    522
+  ],
+  "window_capture_errors": [],
+  "window_title": "",
+  "window_handle": 262442,
+  "pid": 9132,
+  "screen_size": [
+    1024,
+    768
+  ],
+  "input": "Windows typed ASCII; visual response only",
+  "changed_pixels": 2791,
+  "idle_cpu_one_core_percent": 0.4680479281078336
+}

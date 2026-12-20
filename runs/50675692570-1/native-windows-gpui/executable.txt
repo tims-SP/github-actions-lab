@@ -1,0 +1,1 @@
+D:\a\github-actions-lab\github-actions-lab\upstream\target\release\examples\input.exe
