@@ -57,6 +57,19 @@ jobs:
         run: |
           set -euo pipefail
           {
+            echo "Xcode before HID setup:"
+            xcodebuild -version
+            ls -d /Applications/Xcode*.app
+            # Preserve the previously verified application build toolchain.
+            # idb companion requires selected full Xcode 26+, not the default 16.4.
+            test -d /Applications/Xcode_26.0.app/Contents/Developer
+            sudo xcode-select --switch /Applications/Xcode_26.0.app/Contents/Developer
+            unset DEVELOPER_DIR
+            echo "Xcode for HID setup and input:"
+            xcode-select -p
+            xcodebuild -version
+            xcodebuild -version | grep -E '^Xcode 26\.'
+            xcrun simctl list devices booted
             brew tap meta/fb
             if brew help trust >/dev/null 2>&1; then brew trust meta/fb; fi
             brew install meta/fb/idb
