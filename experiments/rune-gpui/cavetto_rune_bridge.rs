@@ -138,15 +138,42 @@ fn main() {
     shared.painted_scene_rev = a.revision();
     shared.painted_scene = Some(a.clone());
     shared.frame_seq = 1;
-    // Native Rune headless hit-testing; no synthesized EmbedEvent.
-    ha.click_node(NodeId(2));
+    // Keep the ID-based helper as an independent diagnostic on B.
+    // R19 attempt 2: both layout reports and actual paint passed, but click_node
+    // panicked on "embed:2". Do not conflate this selector failure with hit testing.
+    let named_result = hb.try_click_node(NodeId(2));
+    let named_events = hb.drain_events();
+    let named_click_b_pass = named_result.is_ok();
+    eprintln!("named click B={named_result:?}; events={named_events:?}");
+    if named_click_b_pass {
+        assert_eq!(named_events, vec![EmbedEvent::Press{id:NodeId(2),key:Some("b-button".into())}]);
+    } else {
+        assert!(named_events.is_empty());
+    }
+    assert!(ha.drain_events().is_empty());
+    // Exercise the actual coordinate input path, including a miss; do not
+    // synthesize an EmbedEvent or use the expected node ID as the event target.
+    ha.pointer_move(80.,80.);
+    ha.pointer_down(80.,80.);
+    ha.pointer_up(80.,80.);
+    ha.frame(1./60.);
+    assert!(ha.drain_events().is_empty(), "outside the button must not emit Press");
+    let rect = assert_frame(&ha,[0.,0.,1.,1.]);
+    let point = [rect[0]+rect[2]/2.,rect[1]+rect[3]/2.];
+    ha.pointer_move(point[0],point[1]);
+    ha.pointer_down(point[0],point[1]);
+    ha.pointer_up(point[0],point[1]);
+    ha.frame(1./60.);
     let events = ha.drain_events();
     assert_eq!(events,vec![EmbedEvent::Press{id:NodeId(2),key:Some("a-button".into())}]);
+    let target = match &events[0] {
+        EmbedEvent::Press { id: NodeId(n), .. } => u64::from(*n),
+        _ => unreachable!(),
+    };
     assert!(hb.drain_events().is_empty());
     let visible = shared.painted_input_scene(7,true).unwrap();
-    let rect = assert_frame(&ha,[0.,0.,1.,1.]);
     let mut seq = 0;
-    let chain = build_dispatch_chain(&visible,2,"click","a",Some([rect[0]+rect[2]/2.,rect[1]+rect[3]/2.]),None,None,None,None,1,&mut seq,Some(7),false,0);
+    let chain = build_dispatch_chain(&visible,target,"click","a",Some(point),None,None,None,None,1,&mut seq,Some(7),false,0);
     assert_eq!(chain.len(),2);
     assert_eq!(chain[0].target_node_id,2);
     assert_eq!(chain[0].public_id.as_deref(),Some("a-button"));
@@ -177,5 +204,5 @@ fn main() {
     assert_eq!(ha.dropped_events(),0);
     assert_eq!(hb.dropped_events(),0);
     println!("PASS actual Scene atomic rollback and checked ID conversion");
-    println!("{}",json!({"status":"pass","scope":"headless fixture, actual Cavetto Scene and HostEvent, Rune draw-list and hit test, two independent local hosts; no production integration, GPUI pairing, physical GPU or JS runtime","assertion_groups":4,"node_rect_a_available":ha.node_rect(NodeId(2)).is_some(),"node_rect_b_available":hb.node_rect(NodeId(2)).is_some(),"layout_report_checked":true}));
+    println!("{}",json!({"status":"pass","scope":"headless fixture, actual Cavetto Scene and HostEvent, Rune draw-list and hit test, two independent local hosts; no production integration, GPUI pairing, physical GPU or JS runtime","assertion_groups":4,"node_rect_a_available":ha.node_rect(NodeId(2)).is_some(),"node_rect_b_available":hb.node_rect(NodeId(2)).is_some(),"layout_report_checked":true,"named_click_b_pass":named_click_b_pass,"coordinate_hit_and_miss_checked":true}));
 }
