@@ -1,0 +1,13 @@
+node_rect=None; draw list count=1; expected fill=[0.0, 0.0, 1.0, 1.0]
+draw rect=[0.0, 0.0, 40.0, 30.0], fill=[0.0, 0.0, 0.99999994, 1.0]
+layout event LayoutRect { id: NodeId(2), key: Some("a-button"), rect: [0.0, 0.0, 40.0, 30.0], scale: 1.0 }
+node_rect=None; draw list count=1; expected fill=[0.0, 1.0, 0.0, 1.0]
+draw rect=[0.0, 0.0, 40.0, 30.0], fill=[0.0, 0.99999994, 0.0, 1.0]
+layout event LayoutRect { id: NodeId(2), key: Some("b-button"), rect: [0.0, 0.0, 40.0, 30.0], scale: 1.0 }
+node_rect=None; draw list count=1; expected fill=[0.0, 0.0, 1.0, 1.0]
+draw rect=[0.0, 0.0, 40.0, 30.0], fill=[0.0, 0.0, 0.99999994, 1.0]
+PASS initial scene translation and independent draw lists
+
+thread 'main' (6132) panicked at src/main.rs:142:8:
+cannot click "embed:2": no live element with that key
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
