@@ -1,0 +1,89 @@
+{
+  "engine": "rune",
+  "suite": "ios",
+  "pin": {
+    "repo": "https://github.com/anomalyco/rune.git",
+    "sha": "295c17c77be13f6477935de0b390af7b1debc760"
+  },
+  "runner": "macOS-15.8.3-arm64-arm-64bit",
+  "arch": "arm64",
+  "results": [
+    {
+      "name": "git-init",
+      "status": "pass",
+      "code": 0,
+      "seconds": 0.07127200000002176,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "git-fetch",
+      "status": "pass",
+      "code": 0,
+      "seconds": 12.864099833000012,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "git-checkout",
+      "status": "pass",
+      "code": 0,
+      "seconds": 2.619464375000007,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "rust-target",
+      "status": "pass",
+      "code": 0,
+      "seconds": 0.1378976249999937,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "sim-package",
+      "status": "pass",
+      "code": 0,
+      "seconds": 484.54109329100004,
+      "evidence_level": "simulator_build"
+    },
+    {
+      "name": "device-check",
+      "status": "pass",
+      "code": 0,
+      "seconds": 78.83472675000007,
+      "evidence_level": "cross_compile"
+    },
+    {
+      "name": "boot",
+      "status": "pass",
+      "code": 0,
+      "seconds": 2.5599184580000838,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "bootstatus",
+      "status": "pass",
+      "code": 0,
+      "seconds": 70.18958533300008,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "install",
+      "status": "pass",
+      "code": 0,
+      "seconds": 33.32757604199992,
+      "evidence_level": "simulator_install"
+    },
+    {
+      "name": "launch",
+      "status": "pass",
+      "code": 0,
+      "seconds": 10.757606459000044,
+      "evidence_level": "simulator_launch"
+    },
+    {
+      "name": "screenshot",
+      "status": "pass",
+      "code": 0,
+      "seconds": 6.133711749999975,
+      "evidence_level": "screenshot_unreviewed"
+    }
+  ]
+}

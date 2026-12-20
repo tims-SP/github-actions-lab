@@ -1,0 +1,10 @@
+[34m==>[0m [1mTapping meta/fb[0m
+Cloning into '/opt/homebrew/Library/Taps/meta/homebrew-fb'...
+Tapped 7 formulae (28 files, 5.9MB).
+Trusted tap: meta/fb
+[34m==>[0m [1mTrusted formula meta/fb/idb[0m
+idb-companion: A full installation of Xcode.app 26.0 is required to compile
+this software. Installing just the Command Line Tools is not sufficient.
+
+Xcode can be installed from the App Store.
+::error::An unsatisfied requirement failed this build.
