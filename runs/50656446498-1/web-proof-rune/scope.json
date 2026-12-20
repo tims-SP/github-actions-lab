@@ -1,0 +1,6 @@
+{
+  "engine": "rune",
+  "upstream_sha": "295c17c77be13f6477935de0b390af7b1debc760",
+  "lab_sha": "0d879832fe531bfc6ca08a652228d4c018c059a3",
+  "scope": "upstream functional browser tests, different workloads, software GPU; no paired performance or physical device claim"
+}

@@ -1,0 +1,10 @@
+127.0.0.1 - - [20/Dec/2026 17:36:06] "GET /input HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:36:06] "GET /input HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:36:07] "GET /input HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:36:08] "GET /gallery.js HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:36:08] "GET /input.js HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:36:08] "GET /input_bg.wasm HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:36:08] code 404, message File not found
+127.0.0.1 - - [20/Dec/2026 17:36:08] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [20/Dec/2026 17:36:08] "GET /font-fallback-test.js HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 17:36:08] "GET /font-fallback-test_bg.wasm HTTP/1.1" 200 -
