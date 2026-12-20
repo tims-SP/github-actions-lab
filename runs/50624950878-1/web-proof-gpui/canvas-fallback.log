@@ -1,0 +1,18 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Repeated emoji should share one atlas image
+
+0 !== 1
+
+    at file:///home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/gpui_web/examples/hello_web/test_canvas_fallback.mjs:154:12 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3
