@@ -1,20 +1,42 @@
-//! R19: actual Cavetto Scene/HostEvent + Rune public headless embedding.
+//! R20: actual Cavetto Scene/HostEvent + Rune public headless embedding, with lossless per-host node ID translation.
 //! Narrow Lab adapter: supported fixture subset only, no native host or JS runtime.
 use cavetto_scene_mutation::{Scene, ui_backend::{UiHostState, build_dispatch_chain}};
 use rune::Env;
 use rune_embed::{ColorSpec, EmbedEvent, HeadlessEmbed, NodeId, NodeKind, NodeProps, PropChange, PropsPatch, TreeOp, TreeSpec};
 use serde_json::{json, Value};
+use std::collections::BTreeMap;
+
+// Both IDs exceed u32 and share the same low 32 bits: truncation would alias.
+const ROOT: u64 = 0x1_0000_0002;
+const BUTTON: u64 = 0x2_0000_0002;
+
+#[derive(Default)]
+struct IdMap {
+    forward: BTreeMap<u64, u32>,
+    reverse: Vec<u64>,
+}
+impl IdMap {
+    fn intern(&mut self, id: u64) -> NodeId {
+        if let Some(&local) = self.forward.get(&id) { return NodeId(local); }
+        let local = u32::try_from(self.reverse.len()).expect("Rune ID capacity exhausted")
+            .checked_add(1).expect("Rune ID capacity exhausted");
+        self.forward.insert(id, local);
+        self.reverse.push(id);
+        NodeId(local)
+    }
+    fn local(&self, id: u64) -> NodeId { NodeId(*self.forward.get(&id).expect("mapped scene node")) }
+    fn original(&self, NodeId(id): NodeId) -> Option<u64> {
+        id.checked_sub(1).and_then(|index| self.reverse.get(index as usize)).copied()
+    }
+}
 
 fn batch(scene: &mut Scene, v: Value) {
     scene.apply_batch(v.as_array().expect("batch array")).expect("valid scene batch");
 }
-fn id(n: u64) -> Result<NodeId, std::num::TryFromIntError> {
-    u32::try_from(n).map(NodeId)
-}
 fn color(scene: &Scene) -> String {
-    scene.node(2).unwrap().attrs["background"].as_str().unwrap().to_owned()
+    scene.node(BUTTON).unwrap().attrs["background"].as_str().unwrap().to_owned()
 }
-fn node_spec(scene: &Scene, n: u64) -> TreeSpec {
+fn node_spec(scene: &Scene, n: u64, ids: &mut IdMap) -> TreeSpec {
     let node = scene.node(n).unwrap();
     let kind = match node.kind.as_str() {
         "fragment" => NodeKind::Col,
@@ -32,9 +54,9 @@ fn node_spec(scene: &Scene, n: u64) -> TreeSpec {
             ..Default::default()
         }
     };
-    let mut spec = TreeSpec::new(id(n).unwrap(), kind).props(props);
+    let mut spec = TreeSpec::new(ids.intern(n), kind).props(props);
     if let Some(key) = node.attrs.get("id").and_then(Value::as_str) { spec = spec.key(key); }
-    for child in &node.children { spec = spec.child(node_spec(scene, *child)); }
+    for child in &node.children { spec = spec.child(node_spec(scene, *child, ids)); }
     spec
 }
 fn same_rect(a: [f32; 4], b: [f32; 4]) -> bool {
@@ -88,8 +110,8 @@ fn check_layout_report(host: &mut HeadlessEmbed, key: &str, expected: [f32; 4]) 
     }
     assert!(seen, "missing node-specific layout report");
 }
-fn patch_color(host: &mut HeadlessEmbed, scene: &Scene) {
-    let ops = [TreeOp::PatchProps { id: NodeId(2), patch: PropsPatch {
+fn patch_color(host: &mut HeadlessEmbed, scene: &Scene, ids: &IdMap) {
+    let ops = [TreeOp::PatchProps { id: ids.local(BUTTON), patch: PropsPatch {
         fill: PropChange::Set(ColorSpec::Hex(color(scene))), ..Default::default()
     }}];
     host.runtime_mut().update_if(|state, tx| {
@@ -101,35 +123,49 @@ fn patch_color(host: &mut HeadlessEmbed, scene: &Scene) {
 fn create_scene(key: &str, bg: &str) -> Scene {
     let mut scene = Scene::default();
     batch(&mut scene, json!([
-        ["create",1,"fragment","",""],
-        ["create",2,"element","box",""],
-        ["attr",2,"id",key],
-        ["attr",2,"width",40],
-        ["attr",2,"height",30],
-        ["attr",2,"background",bg],
-        ["insert",1,2,null],
-        ["event",1,"click",true],
-        ["event",2,"click",true]
+        ["create",ROOT,"fragment","",""],
+        ["create",BUTTON,"element","box",""],
+        ["attr",BUTTON,"id",key],
+        ["attr",BUTTON,"width",40],
+        ["attr",BUTTON,"height",30],
+        ["attr",BUTTON,"background",bg],
+        ["insert",ROOT,BUTTON,null],
+        ["event",ROOT,"click",true],
+        ["event",BUTTON,"click",true]
     ]));
     scene
 }
 fn main() {
-    // Independent app-local ID spaces. Reject truncation; production mapping is out of scope.
-    assert!(id(u64::from(u32::MAX)+1).is_err());
+    // Separate ID maps per host; never reuse a local ID within the fixture lifetime.
+    // This tests mapping, not production reclamation or cross-generation lifecycle.
+    assert!(ROOT > u64::from(u32::MAX) && BUTTON > u64::from(u32::MAX));
+    assert_eq!(ROOT as u32, BUTTON as u32);
+    let mut ids_a = IdMap::default();
+    let mut ids_b = IdMap::default();
     let mut a = create_scene("a-button","#0000ff");
     let b = create_scene("b-button","#00ff00");
     let mut ha = HeadlessEmbed::new((100.,100.),Env::new(true,1.));
-    ha.replace_tree(node_spec(&a,a.root_id().unwrap())).unwrap();
+    ha.replace_tree(node_spec(&a,a.root_id().unwrap(),&mut ids_a)).unwrap();
     ha.frame(0.);
     let rect_a = assert_frame(&ha,[0.,0.,1.,1.]);
     check_layout_report(&mut ha,"a-button",rect_a);
     let mut hb = HeadlessEmbed::new((100.,100.),Env::new(true,1.));
-    hb.replace_tree(node_spec(&b,b.root_id().unwrap())).unwrap();
+    hb.replace_tree(node_spec(&b,b.root_id().unwrap(),&mut ids_b)).unwrap();
     hb.frame(0.);
     let rect_b = assert_frame(&hb,[0.,1.,0.,1.]);
     check_layout_report(&mut hb,"b-button",rect_b);
     assert!(same_rect(assert_frame(&ha,[0.,0.,1.,1.]),rect_a));
-    println!("PASS initial scene translation and independent draw lists");
+    assert_eq!(ids_a.local(ROOT),NodeId(1));
+    assert_eq!(ids_a.local(BUTTON),NodeId(2));
+    assert_eq!(ids_a.intern(BUTTON),NodeId(2));
+    assert_eq!(ids_a.original(NodeId(1)),Some(ROOT));
+    assert_eq!(ids_a.original(NodeId(2)),Some(BUTTON));
+    assert_eq!(ids_a.original(NodeId(0)),None);
+    assert_eq!(ids_a.original(NodeId(3)),None);
+    assert_eq!(ids_b.original(NodeId(2)),Some(BUTTON));
+    assert_eq!(ids_b.intern(2),NodeId(3));
+    assert_eq!(ids_a.original(NodeId(3)),None);
+    println!("PASS initial scene translation and independent draw lists; high IDs with identical low bits mapped without aliasing");
 
     let mut shared = UiHostState::default();
     shared.scene = a.clone();
@@ -167,7 +203,7 @@ fn main() {
     let events = ha.drain_events();
     assert_eq!(events,vec![EmbedEvent::Press{id:NodeId(2),key:Some("a-button".into())}]);
     let target = match &events[0] {
-        EmbedEvent::Press { id: NodeId(n), .. } => u64::from(*n),
+        EmbedEvent::Press { id, .. } => ids_a.original(*id).expect("known event source"),
         _ => unreachable!(),
     };
     assert!(hb.drain_events().is_empty());
@@ -175,19 +211,19 @@ fn main() {
     let mut seq = 0;
     let chain = build_dispatch_chain(&visible,target,"click","a",Some(point),None,None,None,None,1,&mut seq,Some(7),false,0);
     assert_eq!(chain.len(),2);
-    assert_eq!(chain[0].target_node_id,2);
+    assert_eq!(chain[0].target_node_id,BUTTON);
     assert_eq!(chain[0].public_id.as_deref(),Some("a-button"));
-    assert_eq!(chain[1].target_node_id,1);
+    assert_eq!(chain[1].target_node_id,ROOT);
     assert!(chain.iter().all(|e| e.scene_revision==a.revision() && e.window_id=="a"));
     assert!(shared.painted_input_scene(8,true).is_err());
     println!("PASS Rune hit event -> actual Cavetto target/bubble HostEvent; generation rejection");
 
     // A test callback represents the application response; no SpiderMonkey is linked.
     let prior = a.clone();
-    batch(&mut a,json!([["attr",2,"background","#ff0000"]]));
+    batch(&mut a,json!([["attr",BUTTON,"background","#ff0000"]]));
     shared.scene = a.clone();
     assert!(shared.painted_input_scene(7,true).is_err());
-    patch_color(&mut ha,&a);
+    patch_color(&mut ha,&a,&ids_a);
     assert_frame(&ha,[1.,0.,0.,1.]); assert_frame(&hb,[0.,1.,0.,1.]);
     assert_eq!(color(&prior),"#0000ff");
     shared.painted_scene = Some(a.clone());
@@ -197,12 +233,12 @@ fn main() {
     println!("PASS Scene commit -> immediate Rune patch; pending revision rejects input; surface B unchanged");
 
     let before = a.clone();
-    let malformed = json!([["attr",2,"background","#ffffff"],["insert",999,2,null]]);
+    let malformed = json!([["attr",BUTTON,"background","#ffffff"],["insert",999,BUTTON,null]]);
     assert!(a.apply_batch(malformed.as_array().unwrap()).is_err());
     assert!(a.same_snapshot(&before));
     assert_frame(&ha,[1.,0.,0.,1.]);
     assert_eq!(ha.dropped_events(),0);
     assert_eq!(hb.dropped_events(),0);
-    println!("PASS actual Scene atomic rollback and checked ID conversion");
-    println!("{}",json!({"status":"pass","scope":"headless fixture, actual Cavetto Scene and HostEvent, Rune draw-list and hit test, two independent local hosts; no production integration, GPUI pairing, physical GPU or JS runtime","assertion_groups":4,"node_rect_a_available":ha.node_rect(NodeId(2)).is_some(),"node_rect_b_available":hb.node_rect(NodeId(2)).is_some(),"layout_report_checked":true,"named_click_b_pass":named_click_b_pass,"coordinate_hit_and_miss_checked":true}));
+    println!("PASS actual Scene atomic rollback and lossless ID translation");
+    println!("{}",json!({"status":"pass","scope":"headless fixture, actual Cavetto Scene and HostEvent, lossless high-ID mapping, Rune draw-list and hit test, two independent local hosts; no production integration, GPUI pairing, physical GPU or JS runtime","assertion_groups":4,"lossless_high_id_round_trip_checked":true,"scene_root_id":ROOT,"scene_button_id":BUTTON,"node_rect_a_available":ha.node_rect(NodeId(2)).is_some(),"node_rect_b_available":hb.node_rect(NodeId(2)).is_some(),"layout_report_checked":true,"named_click_b_pass":named_click_b_pass,"coordinate_hit_and_miss_checked":true}));
 }
