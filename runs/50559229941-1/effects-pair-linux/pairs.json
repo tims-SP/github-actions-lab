@@ -1,0 +1,758 @@
+[
+  {
+    "n": 64,
+    "mode": "clip",
+    "rep": 0,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 0.788466,
+    "rune_ms": 1.168669,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    }
+  },
+  {
+    "n": 64,
+    "mode": "clip",
+    "rep": 1,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 0.8982539999999999,
+    "rune_ms": 1.235381,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    }
+  },
+  {
+    "n": 64,
+    "mode": "clip",
+    "rep": 2,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 0.771143,
+    "rune_ms": 1.218803,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    }
+  },
+  {
+    "n": 64,
+    "mode": "border",
+    "rep": 0,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.5130139999999999,
+    "rune_ms": 1.4519220000000002,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    }
+  },
+  {
+    "n": 64,
+    "mode": "border",
+    "rep": 1,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.360377,
+    "rune_ms": 1.4409199999999998,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    }
+  },
+  {
+    "n": 64,
+    "mode": "border",
+    "rep": 2,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.373126,
+    "rune_ms": 1.38815,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    }
+  },
+  {
+    "n": 64,
+    "mode": "alpha",
+    "rep": 0,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.3630120000000001,
+    "rune_ms": 2.106988,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    }
+  },
+  {
+    "n": 64,
+    "mode": "alpha",
+    "rep": 1,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.302922,
+    "rune_ms": 2.123199,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    }
+  },
+  {
+    "n": 64,
+    "mode": "alpha",
+    "rep": 2,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.3168799999999998,
+    "rune_ms": 2.089757,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    }
+  },
+  {
+    "n": 64,
+    "mode": "stack",
+    "rep": 0,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.019582,
+    "rune_ms": 2.118412,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    }
+  },
+  {
+    "n": 64,
+    "mode": "stack",
+    "rep": 1,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.050977,
+    "rune_ms": 2.148682,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    }
+  },
+  {
+    "n": 64,
+    "mode": "stack",
+    "rep": 2,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.069209,
+    "rune_ms": 2.1429670000000005,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    }
+  },
+  {
+    "n": 256,
+    "mode": "clip",
+    "rep": 0,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 0.91072,
+    "rune_ms": 1.2804460000000002,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    }
+  },
+  {
+    "n": 256,
+    "mode": "clip",
+    "rep": 1,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 0.977046,
+    "rune_ms": 1.278569,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    }
+  },
+  {
+    "n": 256,
+    "mode": "clip",
+    "rep": 2,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.030761,
+    "rune_ms": 1.307046,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    }
+  },
+  {
+    "n": 256,
+    "mode": "border",
+    "rep": 0,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.6975489999999998,
+    "rune_ms": 1.711728,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    }
+  },
+  {
+    "n": 256,
+    "mode": "border",
+    "rep": 1,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.657896,
+    "rune_ms": 1.7275219999999998,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    }
+  },
+  {
+    "n": 256,
+    "mode": "border",
+    "rep": 2,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.7466119999999998,
+    "rune_ms": 1.684267,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    }
+  },
+  {
+    "n": 256,
+    "mode": "alpha",
+    "rep": 0,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.668657,
+    "rune_ms": 2.506259,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    }
+  },
+  {
+    "n": 256,
+    "mode": "alpha",
+    "rep": 1,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.751075,
+    "rune_ms": 2.43693,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    }
+  },
+  {
+    "n": 256,
+    "mode": "alpha",
+    "rep": 2,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.785204,
+    "rune_ms": 2.50459,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    }
+  },
+  {
+    "n": 256,
+    "mode": "stack",
+    "rep": 0,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.449512,
+    "rune_ms": 2.508313,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    }
+  },
+  {
+    "n": 256,
+    "mode": "stack",
+    "rep": 1,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.402832,
+    "rune_ms": 2.569164,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    }
+  },
+  {
+    "n": 256,
+    "mode": "stack",
+    "rep": 2,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.44197,
+    "rune_ms": 2.514396,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    }
+  },
+  {
+    "n": 1024,
+    "mode": "clip",
+    "rep": 0,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.534025,
+    "rune_ms": 1.469077,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    }
+  },
+  {
+    "n": 1024,
+    "mode": "clip",
+    "rep": 1,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.467022,
+    "rune_ms": 1.461622,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    }
+  },
+  {
+    "n": 1024,
+    "mode": "clip",
+    "rep": 2,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.522732,
+    "rune_ms": 1.432926,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    }
+  },
+  {
+    "n": 1024,
+    "mode": "border",
+    "rep": 0,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 2.636765,
+    "rune_ms": 2.3581410000000003,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    }
+  },
+  {
+    "n": 1024,
+    "mode": "border",
+    "rep": 1,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 2.6372970000000002,
+    "rune_ms": 2.3532390000000003,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    }
+  },
+  {
+    "n": 1024,
+    "mode": "border",
+    "rep": 2,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 2.767131,
+    "rune_ms": 2.4038559999999998,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    }
+  },
+  {
+    "n": 1024,
+    "mode": "alpha",
+    "rep": 0,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 3.058557,
+    "rune_ms": 3.975135,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    }
+  },
+  {
+    "n": 1024,
+    "mode": "alpha",
+    "rep": 1,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 3.1686759999999996,
+    "rune_ms": 3.9314210000000003,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    }
+  },
+  {
+    "n": 1024,
+    "mode": "alpha",
+    "rep": 2,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 3.21432,
+    "rune_ms": 4.025608999999999,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    }
+  },
+  {
+    "n": 1024,
+    "mode": "stack",
+    "rep": 0,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 2.892317,
+    "rune_ms": 3.952178,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    }
+  },
+  {
+    "n": 1024,
+    "mode": "stack",
+    "rep": 1,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 2.9073399999999996,
+    "rune_ms": 4.013464,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    }
+  },
+  {
+    "n": 1024,
+    "mode": "stack",
+    "rep": 2,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 2.900261,
+    "rune_ms": 4.001003,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null
+    }
+  }
+]
