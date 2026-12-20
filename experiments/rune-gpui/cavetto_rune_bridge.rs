@@ -186,6 +186,30 @@ fn main() {
     } else {
         assert!(named_events.is_empty());
     }
+    // R22: inspect the actual runtime element keys and paths independently of
+    // HeadlessEmbed helpers. Keep the same feature set and original checks.
+    let inspected = hb.runtime().elements();
+    let selector_inventory: Vec<Value> = inspected.iter().map(|e| json!({
+        "key": e.key, "path": e.path, "rect": e.rect, "exiting": e.exiting,
+        "bare_key_lookup": e.key.as_deref().and_then(|k| hb.runtime().presented(k)).is_some(),
+        "full_path_lookup": hb.runtime().presented(&e.path).is_some()
+    })).collect();
+    eprintln!("R22 selector inventory: {}", json!(selector_inventory));
+    let matching: Vec<_> = inspected.iter().filter(|e| !e.exiting && same_rect(e.rect, rect_b)).collect();
+    let mut full_path_rect_matches = false;
+    let mut full_path_click_matches = false;
+    let mut full_path_click_diagnostic = String::from("no unique presented geometry");
+    if matching.len() == 1 {
+        let path = matching[0].path.clone();
+        full_path_rect_matches = hb.runtime().presented(&path)
+            .is_some_and(|(rect, _)| same_rect(rect, rect_b));
+        let clicked = hb.runtime_mut().try_click(&path);
+        let actual = hb.drain_events();
+        full_path_click_matches = clicked.is_ok()
+            && actual == vec![EmbedEvent::Press{id:NodeId(2),key:Some("b-button".into())}];
+        full_path_click_diagnostic = format!("path={path:?}, result={clicked:?}, events={actual:?}");
+    }
+    eprintln!("R22 full path diagnostic: {full_path_click_diagnostic}");
     assert!(ha.drain_events().is_empty());
     // Exercise the actual coordinate input path, including a miss; do not
     // synthesize an EmbedEvent or use the expected node ID as the event target.
@@ -240,5 +264,5 @@ fn main() {
     assert_eq!(ha.dropped_events(),0);
     assert_eq!(hb.dropped_events(),0);
     println!("PASS actual Scene atomic rollback and lossless ID translation");
-    println!("{}",json!({"status":"pass","scope":"headless fixture, actual Cavetto Scene and HostEvent, lossless high-ID mapping, Rune draw-list and hit test, two independent local hosts; no production integration, GPUI pairing, physical GPU or JS runtime","assertion_groups":4,"lossless_high_id_round_trip_checked":true,"scene_root_id":ROOT,"scene_button_id":BUTTON,"node_rect_a_available":ha.node_rect(NodeId(2)).is_some(),"node_rect_b_available":hb.node_rect(NodeId(2)).is_some(),"layout_report_checked":true,"named_click_b_pass":named_click_b_pass,"coordinate_hit_and_miss_checked":true}));
+    println!("{}",json!({"status":"pass","scope":"headless fixture, actual Cavetto Scene and HostEvent, lossless high-ID mapping, Rune draw-list and hit test, two independent local hosts; no production integration, GPUI pairing, physical GPU or JS runtime","assertion_groups":4,"lossless_high_id_round_trip_checked":true,"scene_root_id":ROOT,"scene_button_id":BUTTON,"node_rect_a_available":ha.node_rect(NodeId(2)).is_some(),"node_rect_b_available":hb.node_rect(NodeId(2)).is_some(),"layout_report_checked":true,"named_click_b_pass":named_click_b_pass,"coordinate_hit_and_miss_checked":true,"selector_inventory":selector_inventory,"full_path_rect_matches":full_path_rect_matches,"full_path_click_matches":full_path_click_matches,"full_path_click_diagnostic":full_path_click_diagnostic}));
 }
