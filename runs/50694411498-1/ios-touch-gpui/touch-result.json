@@ -1,0 +1,34 @@
+{
+  "engine": "gpui",
+  "status": "pass",
+  "stage": "complete",
+  "scope": "iPhone 16 Pro simulator, coordinate HID taps and localized pixel checks; distinct official apps; no exact text, physical GPU or paired performance claim",
+  "device": {
+    "lastBootedAt": "2026-12-20T23:33:45Z",
+    "dataPath": "/Users/runner/Library/Developer/CoreSimulator/Devices/30C6870E-AA68-44A7-B12E-03E531DF4DD1/data",
+    "dataPathSize": 925589504,
+    "logPath": "/Users/runner/Library/Logs/CoreSimulator/30C6870E-AA68-44A7-B12E-03E531DF4DD1",
+    "udid": "30C6870E-AA68-44A7-B12E-03E531DF4DD1",
+    "isAvailable": true,
+    "logPathSize": 241664,
+    "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro",
+    "state": "Booted",
+    "name": "iPhone 16 Pro"
+  },
+  "bundle": "dev.zed.gpui-ios-example",
+  "points": [
+    402,
+    874
+  ],
+  "launch_command_ms": 1458.8362499999903,
+  "baseline_changed_pixels": 0,
+  "tap_points": [
+    201,
+    448
+  ],
+  "first_changed_pixels": 4737,
+  "second_changed_pixels": 3648,
+  "first_button_changed_pixels": 4737,
+  "second_button_changed_pixels": 3648,
+  "roundtrip_button_changed_pixels": 2216
+}

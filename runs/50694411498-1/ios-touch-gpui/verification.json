@@ -1,0 +1,89 @@
+{
+  "engine": "gpui",
+  "suite": "ios",
+  "pin": {
+    "repo": "https://github.com/zed-industries/zed.git",
+    "sha": "610ea4b8de1c6e887f03563f067278002f41256e"
+  },
+  "runner": "macOS-15.8.3-arm64-arm-64bit",
+  "arch": "arm64",
+  "results": [
+    {
+      "name": "git-init",
+      "status": "pass",
+      "code": 0,
+      "seconds": 0.06698408400001199,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "git-fetch",
+      "status": "pass",
+      "code": 0,
+      "seconds": 3.0788970410000047,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "git-checkout",
+      "status": "pass",
+      "code": 0,
+      "seconds": 0.8242401669999992,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "rust-target",
+      "status": "pass",
+      "code": 0,
+      "seconds": 0.0628232500000081,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "sim-package",
+      "status": "pass",
+      "code": 0,
+      "seconds": 367.3578471249999,
+      "evidence_level": "simulator_build"
+    },
+    {
+      "name": "device-check",
+      "status": "pass",
+      "code": 0,
+      "seconds": 112.99252562499998,
+      "evidence_level": "cross_compile"
+    },
+    {
+      "name": "boot",
+      "status": "pass",
+      "code": 0,
+      "seconds": 3.19986966700003,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "bootstatus",
+      "status": "pass",
+      "code": 0,
+      "seconds": 56.028073457999994,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "install",
+      "status": "pass",
+      "code": 0,
+      "seconds": 24.97796804199993,
+      "evidence_level": "simulator_install"
+    },
+    {
+      "name": "launch",
+      "status": "pass",
+      "code": 0,
+      "seconds": 17.745733917000052,
+      "evidence_level": "simulator_launch"
+    },
+    {
+      "name": "screenshot",
+      "status": "pass",
+      "code": 0,
+      "seconds": 6.272965749999912,
+      "evidence_level": "screenshot_unreviewed"
+    }
+  ]
+}

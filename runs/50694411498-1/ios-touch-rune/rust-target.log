@@ -1,0 +1,3 @@
+['rustup', 'target', 'add', '--toolchain', '1.99.1', 'aarch64-apple-ios-sim', 'aarch64-apple-ios']
+info: component rust-std for target aarch64-apple-ios-sim is up to date
+info: component rust-std for target aarch64-apple-ios is up to date

@@ -1,0 +1,34 @@
+{
+  "engine": "rune",
+  "status": "pass",
+  "stage": "complete",
+  "scope": "iPhone 16 Pro simulator, coordinate HID taps and localized pixel checks; distinct official apps; no exact text, physical GPU or paired performance claim",
+  "device": {
+    "lastBootedAt": "2026-12-20T23:35:14Z",
+    "dataPath": "/Users/runner/Library/Developer/CoreSimulator/Devices/30C6870E-AA68-44A7-B12E-03E531DF4DD1/data",
+    "dataPathSize": 852201472,
+    "logPath": "/Users/runner/Library/Logs/CoreSimulator/30C6870E-AA68-44A7-B12E-03E531DF4DD1",
+    "udid": "30C6870E-AA68-44A7-B12E-03E531DF4DD1",
+    "isAvailable": true,
+    "logPathSize": 237568,
+    "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro",
+    "state": "Booted",
+    "name": "iPhone 16 Pro"
+  },
+  "bundle": "dev.rune.ios-hello",
+  "points": [
+    402,
+    874
+  ],
+  "launch_command_ms": 2244.7138330001053,
+  "baseline_changed_pixels": 0,
+  "tap_points": [
+    201,
+    454
+  ],
+  "first_changed_pixels": 14746,
+  "second_changed_pixels": 14597,
+  "first_button_changed_pixels": 10844,
+  "second_button_changed_pixels": 10844,
+  "roundtrip_button_changed_pixels": 0
+}

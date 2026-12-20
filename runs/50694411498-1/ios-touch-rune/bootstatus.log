@@ -1,0 +1,10 @@
+['xcrun', 'simctl', 'bootstatus', '30C6870E-AA68-44A7-B12E-03E531DF4DD1', '-b']
+Monitoring boot status for iPhone 16 Pro (30C6870E-AA68-44A7-B12E-03E531DF4DD1).
+[2026-12-20 23:36:08 +0000] Status=2, isTerminal=NO, Elapsed=00:54.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.appleaccount.migrator (AppleAccountMigrator.migrator)
+		Migration Elapsed:00:39 seconds
+
+[2026-12-20 23:36:17 +0000] Status=4294967295, isTerminal=YES, Elapsed=01:03.
+	Finished
+
