@@ -102,7 +102,15 @@ jobs:
                       console.log(JSON.stringify({ok:true, checks:['page clock'], scope:'independent upstream clock helper'}));
                       return;
                   }
-                  await page.goto(url);""")
+                  await page.goto(url);
+                  if (process.env.LAB_FONT_ONLY) {
+                      await page.waitForFunction(() => window.__proof?.submits > 0);
+                      await page.waitForFunction(() => performance.getEntriesByType('resource').filter(e => /\\\\/Inter-\\\\w+\\\\.ttf$/.test(e.name) && e.responseEnd > 0).length === 3);
+                      const fonts = await page.evaluate(() => performance.getEntriesByType('resource').filter(e => /\\\\/Inter-\\\\w+\\\\.ttf$/.test(e.name)).map(e => ({name:e.name,status:e.responseStatus ?? 200,transferSize:e.transferSize})));
+                      assert.deepEqual(fonts.map(f => f.status), [200,200,200]);
+                      console.log(JSON.stringify({ok:true,scope:'fresh main route, not image-proof route',fonts}));
+                      return;
+                  }""")
           replace("        const releaseSubmits = await page.evaluate(() => window.__proof.submits);", """        const releaseSubmits = await page.evaluate(() => window.__proof.submits);
                   console.log('release', JSON.stringify(await page.evaluate(() => ({...window.__proof, now:performance.now()}))));""")
           replace(".catch(() => assert.fail('touch release continues momentum'));", """.catch(async () => {
@@ -118,17 +126,25 @@ jobs:
                       console.log('font resources', JSON.stringify(await page.evaluate(() => performance.getEntriesByType('resource').map(e => ({name:e.name,responseEnd:e.responseEnd,status:e.responseStatus,transferSize:e.transferSize})))));
                       throw error;
                   }""")
+          replace("        assert.ok((await page.locator('textarea').inputValue()).length <= 1024, 'mirror is a sliding context');", """        console.log('mirror immediate', (await page.locator('textarea').inputValue()).length);
+                  if (process.env.LAB_MIRROR_WAIT) {
+                      await page.waitForFunction(() => document.querySelector('textarea')?.value.length <= 1024, undefined, {timeout:3000});
+                  }
+                  console.log('mirror at assert', (await page.locator('textarea').inputValue()).length);
+                  assert.ok((await page.locator('textarea').inputValue()).length <= 1024, 'mirror is a sliding context');""")
           pathlib.Path(sys.argv[1]).write_text(s)
           PY
             cp "$RUNNER_TEMP/rune-diagnostic/web-smoke.mjs" "$out/diagnostic/"
             node --check "$RUNNER_TEMP/rune-diagnostic/web-smoke.mjs"
-            for mode in full input clock; do
+            for mode in full input clock font mirror-wait; do
               mkdir -p "$out/diagnostic/$mode"
               set +e
               case "$mode" in
                 full) node "$RUNNER_TEMP/rune-diagnostic/web-smoke.mjs" target/web-proof-app "$out/diagnostic/$mode" 2>&1 | tee "$out/diagnostic/$mode/run.log";;
                 input) WEB_INPUT_ONLY=1 node "$RUNNER_TEMP/rune-diagnostic/web-smoke.mjs" target/web-proof-app "$out/diagnostic/$mode" 2>&1 | tee "$out/diagnostic/$mode/run.log";;
                 clock) LAB_CLOCK_ONLY=1 node "$RUNNER_TEMP/rune-diagnostic/web-smoke.mjs" target/web-proof-app "$out/diagnostic/$mode" 2>&1 | tee "$out/diagnostic/$mode/run.log";;
+                font) LAB_FONT_ONLY=1 node "$RUNNER_TEMP/rune-diagnostic/web-smoke.mjs" target/web-proof-app "$out/diagnostic/$mode" 2>&1 | tee "$out/diagnostic/$mode/run.log";;
+                mirror-wait) LAB_MIRROR_WAIT=1 node "$RUNNER_TEMP/rune-diagnostic/web-smoke.mjs" target/web-proof-app "$out/diagnostic/$mode" 2>&1 | tee "$out/diagnostic/$mode/run.log";;
               esac
               code=$?
               set -e
@@ -300,6 +316,46 @@ jobs:
             set -e
             printf '%s\n' "$sync_rc" > "$out/selection-sync/exit.txt"
             find "$RUNNER_TEMP/target/canvas-fallback-test" -type f -name input.png -exec cp '{}' "$out/selection-sync/" \; || true
+          fi
+          if [ "$rc" -ne 0 ]; then
+            # R28: isolate the two variables of R27's successful diagnostic.
+            # No upstream assertions are removed; repeat each variant twice.
+            mkdir -p "$out/factor"
+            python3 - "$RUNNER_TEMP" <<'PY'
+          import pathlib, sys
+          root = pathlib.Path(sys.argv[1])
+          source = pathlib.Path("test_canvas_fallback.mjs").read_text()
+          anchor = '    await insert("Hello ©");'
+          assert source.count(anchor) == 1
+          assert source.count("await delay(200);") > 0
+          focus = source.replace(anchor, '    await evaluate(\'document.querySelector("textarea").focus()\');\n' + anchor)
+          slow = source.replace("await delay(200);", "await delay(2000);")
+          for label, text in [("focus", focus), ("delay", slow)]:
+              (root / f"gpui-factor-{label}.mjs").write_text(text)
+          PY
+            for mode in focus delay; do
+              script="$RUNNER_TEMP/gpui-factor-$mode.mjs"
+              node --check "$script"
+              cp "$script" "$out/factor/"
+              for attempt in 1 2; do
+                dest="$out/factor/$mode-$attempt"
+                mkdir -p "$dest"
+                set +e
+                timeout 300 node "$script" http://127.0.0.1:8080 2>&1 | tee "$dest/run.log"
+                factor_rc=${PIPESTATUS[0]}
+                set -e
+                printf '%s\n' "$factor_rc" > "$dest/exit.txt"
+                # Capture the current trial's screenshot/browser log without mixing earlier trials.
+                if [ -d "$RUNNER_TEMP/target/canvas-fallback-test" ]; then
+                  latest=$(find "$RUNNER_TEMP/target/canvas-fallback-test" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort -n | tail -1)
+                  if [ -n "$latest" ]; then
+                    for f in chrome.log input.png; do
+                      test ! -f "$RUNNER_TEMP/target/canvas-fallback-test/$latest/$f" || cp "$RUNNER_TEMP/target/canvas-fallback-test/$latest/$f" "$dest/"
+                    done
+                  fi
+                fi
+              done
+            done
           fi
           test "$rc" -eq 0
           grep -q 'Canvas fallback checks passed' "$out/canvas-fallback.log"
