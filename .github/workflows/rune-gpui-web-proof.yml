@@ -66,7 +66,25 @@ jobs:
           export PLAYWRIGHT_MODULE="file://$RUNNER_TEMP/rune-web-test/node_modules/playwright/index.mjs"
           export CHROMIUM_PATH="$(command -v google-chrome)"
           export WEB_ENGINE=chromium
+          set +e
           node scripts/web-smoke.mjs target/web-proof-app "$out/screenshots" 2>&1 | tee "$out/web-smoke.log"
+          full_rc=${PIPESTATUS[0]}
+          set -e
+          printf '%s\n' "$full_rc" > "$out/upstream-full-exit.txt"
+          if [ "$full_rc" -ne 0 ]; then
+            # Rune exposes an independent input regression mode. Keep full failure,
+            # but collect separate input/image/clock evidence rather than masking it.
+            mkdir -p "$out/input-only"
+            set +e
+            WEB_INPUT_ONLY=1 node scripts/web-smoke.mjs target/web-proof-app "$out/input-only/screenshots" 2>&1 | tee "$out/input-only/run.log"
+            input_rc=${PIPESTATUS[0]}
+            set -e
+            printf '%s\n' "$input_rc" > "$out/input-only/exit.txt"
+            if [ "$input_rc" -eq 0 ] && grep -q '"inputRegressions":"passed"' "$out/input-only/run.log" && grep -q '"checks":\["page clock"\]' "$out/input-only/run.log"; then
+              printf '{"status":"pass","scope":"upstream WEB_INPUT_ONLY mode; full smoke remains failed"}\n' > "$out/input-only/result.json"
+            fi
+          fi
+          test "$full_rc" -eq 0
           grep -q '"idleSubmits":0' "$out/web-smoke.log"
           grep -q '"inputRegressions":"passed"' "$out/web-smoke.log"
           grep -q '"checks":\["page clock"\]' "$out/web-smoke.log"
@@ -86,7 +104,36 @@ jobs:
           cd upstream/crates/gpui_web/examples/hello_web
           cp ../../../../Cargo.lock Cargo.lock
           # Keep original gallery code, configuration, and upstream assertions.
-          trunk build --release 2>&1 | tee "$out/web-build.log"
+          # R25: lowercase trunk.toml was not auto-discovered on Linux.
+          # Use the upstream configuration explicitly, without editing upstream.
+          trunk --config trunk.toml build --release 2>&1 | tee "$out/web-build.log"
+          cp trunk.toml "$out/trunk.toml"
+          cp dist/index.html "$out/built-index.html"
+          test -s dist/hello-web.js
+          test -s dist/input.js
+          # The main binary must not be auto-started on /input; gallery.js imports the selected module.
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class Scripts(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.inside = False
+                  self.scripts = []
+              def handle_starttag(self, tag, attrs):
+                  if tag == "script":
+                      self.inside = True
+                      self.scripts.append(str(attrs))
+              def handle_endtag(self, tag):
+                  if tag == "script":
+                      self.inside = False
+              def handle_data(self, data):
+                  if self.inside:
+                      self.scripts.append(data)
+          p = Scripts()
+          p.feed(Path("dist/index.html").read_text())
+          assert not any("hello-web" in script for script in p.scripts), p.scripts
+          PY
           cp Cargo.lock "$out/Cargo.lock"
           find dist -type f -printf '%p %s\n' > "$out/web-files.txt"
           cat > "$RUNNER_TEMP/gpui-proof-server.py" <<'PY'
