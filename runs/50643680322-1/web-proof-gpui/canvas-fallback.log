@@ -1,0 +1,18 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'�🕸🕸' !== '🕸🕸🕸'
+
+    at file:///home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/gpui_web/examples/hello_web/test_canvas_fallback.mjs:165:12 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '�🕸🕸',
+  expected: '🕸🕸🕸',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

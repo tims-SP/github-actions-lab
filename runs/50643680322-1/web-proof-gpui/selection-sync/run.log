@@ -1,0 +1,32 @@
+insert before Hello © {"value":"","start":0,"end":0,"length":0,"focused":false}
+insert after {"value":"Hello ©","start":7,"end":7,"length":7,"focused":true}
+select before {"value":"Hello ©","start":7,"end":7,"length":7,"focused":true}
+select synced {"value":"Hello ©","start":0,"end":7,"length":7,"focused":true}
+insert before 😀😀😀 {"value":"Hello ©","start":0,"end":7,"length":7,"focused":true}
+insert after {"value":"😀😀😀","start":6,"end":6,"length":6,"focused":true}
+select before {"value":"😀😀😀","start":6,"end":6,"length":6,"focused":true}
+select synced {"value":"😀😀😀","start":0,"end":6,"length":6,"focused":true}
+select before {"value":"😀😀😀","start":6,"end":6,"length":6,"focused":true}
+select synced {"value":"😀😀😀","start":0,"end":6,"length":6,"focused":true}
+insert before 🕸🕸🕸 {"value":"😀😀😀","start":0,"end":6,"length":6,"focused":true}
+insert after {"value":"🕸🕸🕸","start":6,"end":6,"length":6,"focused":true}
+select before {"value":"🕸🕸🕸","start":6,"end":6,"length":6,"focused":true}
+select synced {"value":"�🕸🕸","start":0,"end":5,"length":5,"focused":true}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'�🕸🕸' !== '🕸🕸🕸'
+
+    at file:///home/runner/work/_temp/gpui-selection-sync.mjs:187:12 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '�🕸🕸',
+  expected: '🕸🕸🕸',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

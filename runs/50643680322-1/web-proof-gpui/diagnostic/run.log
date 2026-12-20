@@ -1,0 +1,4 @@
+before focus {"active":"TEXTAREA","platform":"Linux x86_64","focused":false,"canvas":1}
+after focus TEXTAREA
+emoji diagnostic {"active":"TEXTAREA","calls":[{"type":"measureText","text":"😀","font":"24px emoji","willReadFrequently":true},{"type":"fillText","text":"😀","font":"24px emoji","willReadFrequently":true}],"field":"😀😀😀"}
+Canvas fallback checks passed. Screenshot and browser log: /home/runner/work/_temp/target/canvas-fallback-test/1797781041642

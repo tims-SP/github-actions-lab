@@ -1,0 +1,6 @@
+{
+  "engine": "gpui",
+  "upstream_sha": "610ea4b8de1c6e887f03563f067278002f41256e",
+  "lab_sha": "037da98b7015b812a246ddf618b8c79ddfe024cb",
+  "scope": "upstream functional browser tests, different workloads, software GPU; no paired performance or physical device claim"
+}

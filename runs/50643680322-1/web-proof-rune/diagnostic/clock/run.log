@@ -1,0 +1,20 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+clock.runFor: Error: closure invoked recursively or after being dropped
+    at __wbg___wbindgen_throw_41e9ee4f547fc59a (http://127.0.0.1:45509/app.js?v=bafbb457e6a40331:271:19)
+    at http://127.0.0.1:45509/app_bg.wasm?v=f71359f796f0d6bf:wasm-function[43475]:0x14df6f1
+    at http://127.0.0.1:45509/app_bg.wasm?v=f71359f796f0d6bf:wasm-function[42965]:0x14de175
+    at http://127.0.0.1:45509/app_bg.wasm?v=f71359f796f0d6bf:wasm-function[38974]:0x14c7520
+    at wasm_bindgen_fd3fdff5ab30fa37___convert__closures_____invoke_______true_ (http://127.0.0.1:45509/app.js?v=bafbb457e6a40331:2321:10)
+    at real (http://127.0.0.1:45509/app.js?v=bafbb457e6a40331:2624:20)
+    at ClockController._callFirstTimer (eval at evaluate (:290:30), <anonymous>:279:20)
+    at ClockController._runTo (eval at evaluate (:290:30), <anonymous>:114:33)
+    at async eval (eval at evaluate (:290:30), <anonymous>:105:7)
+    at async ClockController._runWithDisabledRealTimeSync (eval at evaluate (:290:30), <anonymous>:178:7)
+    at clockSmoke (/home/runner/work/_temp/rune-diagnostic/web-clock-smoke.mjs:37:26)
+    at async main (/home/runner/work/_temp/rune-diagnostic/web-smoke.mjs:228:13)
+    at async file:///home/runner/work/_temp/rune-diagnostic/web-smoke.mjs:381:5
+
+Node.js v24.22.3
