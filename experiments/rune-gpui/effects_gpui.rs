@@ -5,7 +5,7 @@ use std::{time::Instant,fs};
 
 fn rect(scene:&mut Scene,x:f32,y:f32,w:f32,h:f32,clip:Bounds<ScaledPixels>,color:gpui::Hsla,border:f32){
     let bounds=Bounds::new(point(ScaledPixels(x),ScaledPixels(y)),size(ScaledPixels(w),ScaledPixels(h)));
-    scene.insert_primitive(Quad{order:0,border_style:BorderStyle::Solid,bounds,content_mask:ContentMask{bounds:clip},background:color.into(),border_color:gpui::green(),corner_radii:Corners::all(ScaledPixels(0.)),border_widths:Edges::all(ScaledPixels(border))});
+    scene.insert_primitive(Quad{order:0,border_style:BorderStyle::Solid,bounds,content_mask:ContentMask{bounds:clip},background:color.into(),border_color:gpui::hsla(1. / 3., 1., 0.5, 1.),corner_radii:Corners::all(ScaledPixels(0.)),border_widths:Edges::all(ScaledPixels(border))});
 }
 fn main() {
     env_logger::init();
@@ -29,7 +29,7 @@ fn main() {
             match mode.as_str(){
                 "clip"=>{let mask=Bounds::new(point(ScaledPixels(x+3.),ScaledPixels(y+2.)),size(ScaledPixels(w-6.),ScaledPixels(w-4.)));rect(&mut scene,x,y,w,w,mask,c,0.);}
                 "border"=>rect(&mut scene,x,y,w,w,full,c,2.),
-                "alpha"|"stack"=>{rect(&mut scene,x,y,w,w,full,c,0.);let overlay=Bounds::new(point(ScaledPixels(x+2.),ScaledPixels(y+2.)),size(ScaledPixels(w-4.),ScaledPixels(w-4.)));rect(&mut scene,x+2.,y+2.,w-4.,w-4.,overlay,gpui::green().opacity(if mode=="alpha"{0.5}else{1.}),0.);}
+                "alpha"|"stack"=>{rect(&mut scene,x,y,w,w,full,c,0.);let overlay=Bounds::new(point(ScaledPixels(x+2.),ScaledPixels(y+2.)),size(ScaledPixels(w-4.),ScaledPixels(w-4.)));rect(&mut scene,x+2.,y+2.,w-4.,w-4.,overlay,gpui::hsla(1. / 3., 1., 0.5, 1.).opacity(if mode=="alpha"{0.5}else{1.}),0.);}
                 _=>panic!("unknown mode")
             }
         }
