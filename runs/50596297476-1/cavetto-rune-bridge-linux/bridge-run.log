@@ -1,0 +1,22 @@
+node_rect=None; draw list count=1; expected fill=[0.0, 0.0, 1.0, 1.0]
+draw rect=[0.0, 0.0, 40.0, 30.0], fill=[0.0, 0.0, 0.99999994, 1.0]
+layout event LayoutRect { id: NodeId(2), key: Some("a-button"), rect: [0.0, 0.0, 40.0, 30.0], scale: 1.0 }
+node_rect=None; draw list count=1; expected fill=[0.0, 1.0, 0.0, 1.0]
+draw rect=[0.0, 0.0, 40.0, 30.0], fill=[0.0, 0.99999994, 0.0, 1.0]
+layout event LayoutRect { id: NodeId(2), key: Some("b-button"), rect: [0.0, 0.0, 40.0, 30.0], scale: 1.0 }
+node_rect=None; draw list count=1; expected fill=[0.0, 0.0, 1.0, 1.0]
+draw rect=[0.0, 0.0, 40.0, 30.0], fill=[0.0, 0.0, 0.99999994, 1.0]
+PASS initial scene translation and independent draw lists
+named click B=Err(NotFound { key: "embed:2" }); events=[]
+node_rect=None; draw list count=1; expected fill=[0.0, 0.0, 1.0, 1.0]
+draw rect=[0.0, 0.0, 40.0, 30.0], fill=[0.0, 0.0, 0.99999994, 1.0]
+PASS Rune hit event -> actual Cavetto target/bubble HostEvent; generation rejection
+node_rect=None; draw list count=1; expected fill=[1.0, 0.0, 0.0, 1.0]
+draw rect=[0.0, 0.0, 40.0, 30.0], fill=[0.99999994, 0.0, 0.0, 1.0]
+node_rect=None; draw list count=1; expected fill=[0.0, 1.0, 0.0, 1.0]
+draw rect=[0.0, 0.0, 40.0, 30.0], fill=[0.0, 0.99999994, 0.0, 1.0]
+PASS Scene commit -> immediate Rune patch; pending revision rejects input; surface B unchanged
+node_rect=None; draw list count=1; expected fill=[1.0, 0.0, 0.0, 1.0]
+draw rect=[0.0, 0.0, 40.0, 30.0], fill=[0.99999994, 0.0, 0.0, 1.0]
+PASS actual Scene atomic rollback and checked ID conversion
+{"assertion_groups":4,"coordinate_hit_and_miss_checked":true,"layout_report_checked":true,"named_click_b_pass":false,"node_rect_a_available":false,"node_rect_b_available":false,"scope":"headless fixture, actual Cavetto Scene and HostEvent, Rune draw-list and hit test, two independent local hosts; no production integration, GPUI pairing, physical GPU or JS runtime","status":"pass"}

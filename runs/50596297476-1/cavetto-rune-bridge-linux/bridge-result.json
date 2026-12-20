@@ -1,0 +1,10 @@
+{
+  "assertion_groups": 4,
+  "coordinate_hit_and_miss_checked": true,
+  "layout_report_checked": true,
+  "named_click_b_pass": false,
+  "node_rect_a_available": false,
+  "node_rect_b_available": false,
+  "scope": "headless fixture, actual Cavetto Scene and HostEvent, Rune draw-list and hit test, two independent local hosts; no production integration, GPUI pairing, physical GPU or JS runtime",
+  "status": "pass"
+}
