@@ -1,0 +1,3 @@
+initial geometry/color check
+store fill after patch: Some(Some(Hex("#ff0000"))); subtree version: Some(3)
+first-frame instance color: Some([0.99999994, 0.0, 0.0, 1.0])
