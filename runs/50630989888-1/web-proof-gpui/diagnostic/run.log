@@ -1,0 +1,21 @@
+before focus {"active":"TEXTAREA","platform":"Linux x86_64","focused":false,"canvas":2}
+after focus TEXTAREA
+emoji diagnostic {"active":"TEXTAREA","calls":[],"field":"Hello ©😀😀😀"}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Repeated emoji should share one atlas image
+
+0 !== 1
+
+    at file:///home/runner/work/_temp/gpui-diagnostic.mjs:160:12 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3
