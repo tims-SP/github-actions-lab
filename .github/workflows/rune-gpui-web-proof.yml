@@ -1,0 +1,176 @@
+name: Rune GPUI browser execution and input evidence
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rune-gpui-web-proof.yml'
+permissions:
+  contents: read
+concurrency:
+  group: rune-gpui-web-proof
+  cancel-in-progress: false
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [rune, gpui]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      CARGO_BUILD_JOBS: '2'
+      CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Checkout pinned source and record environment
+        shell: bash
+        env:
+          ENGINE: ${{ matrix.engine }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence upstream
+          repo=$(jq -r --arg e "$ENGINE" '.[$e].repo' experiments/rune-gpui/pins.json)
+          sha=$(jq -r --arg e "$ENGINE" '.[$e].sha' experiments/rune-gpui/pins.json)
+          git -C upstream init
+          git -C upstream fetch --depth=1 "$repo" "$sha"
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = "$sha"
+          cp experiments/rune-gpui/pins.json evidence/pins.json
+          jq -n --arg engine "$ENGINE" --arg sha "$sha" --arg lab "$GITHUB_SHA" '{engine:$engine, upstream_sha:$sha, lab_sha:$lab, scope:"upstream functional browser tests, different workloads, software GPU; no paired performance or physical device claim"}' > evidence/scope.json
+          google-chrome --version > evidence/chrome-version.txt
+          node --version > evidence/node-version.txt
+          lscpu > evidence/cpu.txt
+      - name: Rune WebAssembly build and actual Chromium functional proof
+        if: matrix.engine == 'rune'
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/evidence"
+          rust=$(jq -r '.rust' experiments/rune-gpui/pins.json)
+          rustup toolchain install "$rust" --profile minimal --target wasm32-unknown-unknown
+          export RUSTUP_TOOLCHAIN="$rust"
+          rustc -Vv > "$out/rustc.txt"
+          cd upstream
+          version=$(python3 -c 'import tomllib; print(next(p["version"] for p in tomllib.load(open("Cargo.lock","rb"))["package"] if p["name"]=="wasm-bindgen")))')
+          cargo install wasm-bindgen-cli --version "$version" --locked 2>&1 | tee "$out/wasm-bindgen-install.log"
+          wasm-bindgen --version > "$out/wasm-bindgen-version.txt"
+          bash scripts/web-build.sh web-hello --out target/web-proof-app 2>&1 | tee "$out/web-build.log"
+          cp Cargo.lock "$out/Cargo.lock"
+          find target/web-proof-app -type f -printf '%p %s\n' > "$out/web-files.txt"
+          npm install --prefix "$RUNNER_TEMP/rune-web-test" playwright@1.57.0 2>&1 | tee "$out/playwright-install.log"
+          export PLAYWRIGHT_MODULE="file://$RUNNER_TEMP/rune-web-test/node_modules/playwright/index.mjs"
+          export CHROMIUM_PATH="$(command -v google-chrome)"
+          export WEB_ENGINE=chromium
+          node scripts/web-smoke.mjs target/web-proof-app "$out/screenshots" 2>&1 | tee "$out/web-smoke.log"
+          grep -q '"idleSubmits":0' "$out/web-smoke.log"
+          grep -q '"inputRegressions":"passed"' "$out/web-smoke.log"
+          grep -q '"checks":\["page clock"\]' "$out/web-smoke.log"
+          printf '{"status":"pass","evidence_level":"browser_functional","idle_assertion":true,"input_assertion":true}\n' > "$out/result.json"
+      - name: GPUI WebAssembly gallery and Chromium text input proof
+        if: matrix.engine == 'gpui'
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/evidence"
+          # The pinned official example explicitly requires nightly build-std and shared memory.
+          rustup toolchain install nightly --profile minimal --component rust-src --target wasm32-unknown-unknown
+          export RUSTUP_TOOLCHAIN=nightly
+          rustc -Vv > "$out/rustc.txt"
+          cargo +nightly install trunk --locked 2>&1 | tee "$out/trunk-install.log"
+          trunk --version > "$out/trunk-version.txt"
+          cd upstream/crates/gpui_web/examples/hello_web
+          cp ../../../../Cargo.lock Cargo.lock
+          # Keep original gallery code, configuration, and upstream assertions.
+          trunk build --release 2>&1 | tee "$out/web-build.log"
+          cp Cargo.lock "$out/Cargo.lock"
+          find dist -type f -printf '%p %s\n' > "$out/web-files.txt"
+          cat > "$RUNNER_TEMP/gpui-proof-server.py" <<'PY'
+          from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          import os
+          class Handler(SimpleHTTPRequestHandler):
+              def end_headers(self):
+                  self.send_header("Cross-Origin-Opener-Policy", "same-origin")
+                  self.send_header("Cross-Origin-Embedder-Policy", "require-corp")
+                  super().end_headers()
+              def do_GET(self):
+                  path = urlsplit(self.path).path
+                  if not Path("." + path).exists() and "." not in Path(path).name:
+                      self.path = "/index.html"
+                  super().do_GET()
+          os.chdir("dist")
+          ThreadingHTTPServer(("127.0.0.1", 8080), Handler).serve_forever()
+          PY
+          python "$RUNNER_TEMP/gpui-proof-server.py" > "$out/server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do if curl -fsS http://127.0.0.1:8080/input > /dev/null; then break; fi; sleep 1; done
+          curl -fsS http://127.0.0.1:8080/input > /dev/null
+          cat > "$RUNNER_TEMP/gpui-chrome" <<'SH'
+          #!/bin/bash
+          exec google-chrome --enable-unsafe-webgpu --enable-unsafe-swiftshader --enable-features=Vulkan --use-vulkan=swiftshader --use-angle=swiftshader --use-webgpu-adapter=swiftshader --ignore-gpu-blocklist "$@"
+          SH
+          chmod +x "$RUNNER_TEMP/gpui-chrome"
+          export CHROME="$RUNNER_TEMP/gpui-chrome"
+          set +e
+          timeout 300 node test_canvas_fallback.mjs http://127.0.0.1:8080 2>&1 | tee "$out/canvas-fallback.log"
+          rc=${PIPESTATUS[0]}
+          set -e
+          if [ -d target/canvas-fallback-test ]; then
+            find target/canvas-fallback-test -maxdepth 2 -type f \( -name chrome.log -o -name input.png \) -exec cp '{}' "$out/" \;
+          fi
+          test "$rc" -eq 0
+          grep -q 'Canvas fallback checks passed' "$out/canvas-fallback.log"
+          test -s "$out/input.png"
+          printf '{"status":"pass","evidence_level":"browser_functional","input_and_fallback_assertions":true}\n' > "$out/result.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: web-proof-${{ matrix.engine }}
+          path: evidence/
+          if-no-files-found: warn
+  persist:
+    needs: browser
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: web-proof-*
+          path: incoming
+      - name: Archive evidence including failures
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.browser.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          mkdir -p incoming
+          printf '{"run_id":"%s","attempt":"%s","lab_sha":"%s","job_result":"%s"}\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$RESULT" > incoming/run.json
+          branch=bench/rune-gpui-results
+          git clone --depth 1 --branch "$branch" "https://github.com/$GITHUB_REPOSITORY.git" history
+          cd history
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          dest="runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for i in 1 2 3 4 5; do
+            git fetch --depth=1 origin "$branch"
+            git reset --hard FETCH_HEAD
+            test ! -e "$dest"
+            mkdir -p "$dest"
+            cp -a "$GITHUB_WORKSPACE/incoming/." "$dest/"
+            git add "$dest"
+            git commit -m "bench: archive browser functional evidence $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
