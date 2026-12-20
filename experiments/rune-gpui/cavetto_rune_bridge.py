@@ -1,4 +1,4 @@
-"""R19: build against actual pinned Cavetto Scene crate and unmodified Rune."""
+"""R21: isolate the public Rune headless feature for named-node inspection; compare to R20 lean build."""
 import json
 import shutil
 import subprocess
@@ -18,7 +18,7 @@ def main():
     base.OUT.mkdir(parents=True, exist_ok=True)
     base.write("bridge-scope.json", {
         "lab_sha": os.getenv("GITHUB_SHA"), "cavetto_sha": CAVETTO_SHA,
-        "pins": base.PINS, "scope": "actual Scene/HostEvent, headless Rune, narrow fixture subset; not production backend or paired benchmark"
+        "pins": base.PINS, "rune_features": ["full-runtime", "text-full", "retained-paint", "headless"], "default_features": False, "reference_run": 50601710084, "scope": "actual Scene/HostEvent, headless Rune, narrow fixture subset; not production backend or paired benchmark"
     })
     checkout(base.PINS["rune"]["repo"], base.PINS["rune"]["sha"], base.WORK/"rune")
     checkout("https://github.com/tims-SP/Cavetto.git", CAVETTO_SHA, base.WORK/"cavetto")
@@ -26,7 +26,7 @@ def main():
     (fixture/"src").mkdir(parents=True,exist_ok=True)
     (fixture/"Cargo.toml").write_text(
         '[package]\nname="cavetto-rune-bridge"\nversion="0.1.0"\nedition="2024"\n[dependencies]\n'
-        'rune={path="../rune/crates/rune",default-features=false,features=["full-runtime","text-full","retained-paint"]}\n'
+        'rune={path="../rune/crates/rune",default-features=false,features=["full-runtime","text-full","retained-paint","headless"]}\n'
         'rune-embed={path="../rune/crates/rune-embed"}\n'
         'cavetto-scene-mutation={path="../cavetto/crates/cavetto-scene-mutation"}\n'
         'serde_json="1"\n'+base.PROFILE, encoding="utf-8")
@@ -42,7 +42,11 @@ def main():
     assert p.returncode==0
     result=json.loads(output.strip().splitlines()[-1])
     assert result["status"]=="pass" and result["assertion_groups"]==4
+    result["rune_feature_variant"] = "lean-plus-headless"
+    result["reference_run"] = 50601710084
+    result["named_helpers_pass"] = all(result[k] for k in ("named_click_b_pass", "node_rect_a_available", "node_rect_b_available"))
     base.write("bridge-result.json",result)
+    print("R21 named helpers pass:", result["named_helpers_pass"], flush=True)
 
 if __name__=="__main__":
     main()
