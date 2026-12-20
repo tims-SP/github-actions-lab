@@ -1,0 +1,16 @@
+{
+  "pins": {
+    "rune": {
+      "repo": "https://github.com/anomalyco/rune.git",
+      "sha": "295c17c77be13f6477935de0b390af7b1debc760"
+    },
+    "gpui": {
+      "repo": "https://github.com/zed-industries/zed.git",
+      "sha": "610ea4b8de1c6e887f03563f067278002f41256e"
+    },
+    "rust": "1.99.1"
+  },
+  "lab_sha": "22a8ed6ddf8f16eac893e7873ff76960de952c8b",
+  "icd": "/usr/share/vulkan/icd.d/lvp_icd.json",
+  "scope": "Linux software Vulkan; 2/4/8 independent offscreen targets, 64 rectangles each, interleaved order, resize slot 0 and recreate slot 1 in churn; full pixel assertion on every rendered target including warmup; independent final oracle and cross-engine parity. GPUI headless context shares device; Rune explicitly shares Gpu with independent renderer/atlas/target. No native windows, cross-app composition or hardware GPU claim. Timings include readback, exclude oracle and file IO."
+}

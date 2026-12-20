@@ -1,0 +1,2 @@
+adapter: AdapterInfo { name: "llvmpipe (LLVM 20.1.2, 256 bits)", vendor: 65541, device: 0, device_type: Cpu, device_pci_bus_id: "", driver: "Vulkan", driver_info: "", backend: Vulkan, subgroup_min_size: 4, subgroup_max_size: 128, transient_saves_memory: None }
+initial_renderer_ms=162.310613
