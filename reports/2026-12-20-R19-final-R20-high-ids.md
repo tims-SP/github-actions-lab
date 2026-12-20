@@ -1,0 +1,10 @@
+# R19 coordinate bridge final / R20 high-bit identity probe
+2026-12-20. R19 lab commit 12c80bc203dfb3ffb8b5c9f54268830075163983; Cavetto d3570cc095b9d5b8c6c1c8ae689e320605c059a9; Rune 295c17c77be13f6477935de0b390af7b1debc760.
+
+## R19 actual evidence
+[CI run 50596297476](https://github.com/tims-SP/github-actions-lab/actions/runs/50596297476) completed success; [persisted raw result](../runs/50596297476-1/cavetto-rune-bridge-linux/bridge-result.json) and [runtime log](../runs/50596297476-1/cavetto-rune-bridge-linux/bridge-run.log) independently checked. Four assertion groups passed: actual Cavetto Scene to Rune draw list and layout events with two independent hosts; coordinate miss and real hit event mapped into actual Cavetto target/bubble dispatch and generation rejection; immediate color mutation plus revision gating and B unchanged; actual Scene rollback. Named helper remains FAILED: node_rect None in both hosts, try_click_node B NotFound embed:2 with zero events. The successful coordinate path does not make named helper pass. The pinned Rune headless helper uses NodeId::element_key(), and view.rs sets the same internal key independently of caller TreeSpec::key; caller key override alone is not supported as the explanation. Root cause unresolved.
+
+## R20 (not yet tested)
+Main commit dd7f3cc6de09ae94a5e283c582027ca2611da6d3 extends the same bridge fixture with an app-local bidirectional map (monotonic local IDs, no reuse in fixture lifetime). Two actual Cavetto IDs 4294967298 and 8589934594 share low 32 bits, but must map to distinct Rune IDs. Existing real hit and event bubble, color patch, rollback and independent host assertions are retained; actual event target is translated back via reverse map. Unknown local IDs and independent map state checked. Existing workflow path trigger is reused; no third-party code or Cavetto modified. This is not a production ID reclamation, multi-generation lifecycle, JS or GPU integration test. Named-helper failure remains independently recorded. R20 requires completed runtime evidence before any pass claim.
+
+Q12 is partial, no overall Q01–Q13 pass. No new aggregate framework score.
