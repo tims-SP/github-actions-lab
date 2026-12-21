@@ -1,0 +1,1462 @@
+{
+  "engine": "gpui",
+  "trial": 3,
+  "batch": "abba-early",
+  "wait_after_initial_s": 0.5,
+  "status": "pass",
+  "stages": [
+    {
+      "name": "expand",
+      "start": 40,
+      "target": 220,
+      "samples": [
+        {
+          "capture_begin_ms": 1.7550750000054904,
+          "capture_end_ms": 17.825207999976556,
+          "cpu_s": 0.08,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 33.01838400000179,
+          "capture_end_ms": 49.32098799997675,
+          "cpu_s": 0.08,
+          "size": [
+            320,
+            240
+          ],
+          "width": 51,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 64.50855499997488,
+          "capture_end_ms": 80.53836700003103,
+          "cpu_s": 0.08,
+          "size": [
+            320,
+            240
+          ],
+          "width": 75,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 95.7292430000507,
+          "capture_end_ms": 111.88013399998908,
+          "cpu_s": 0.08,
+          "size": [
+            320,
+            240
+          ],
+          "width": 101,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 127.07113800001935,
+          "capture_end_ms": 143.43928300002062,
+          "cpu_s": 0.09000000000000001,
+          "size": [
+            320,
+            240
+          ],
+          "width": 114,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 158.63021200004823,
+          "capture_end_ms": 174.86972200003947,
+          "cpu_s": 0.09000000000000001,
+          "size": [
+            320,
+            240
+          ],
+          "width": 137,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 190.06028900003002,
+          "capture_end_ms": 206.3618460000498,
+          "cpu_s": 0.09000000000000001,
+          "size": [
+            320,
+            240
+          ],
+          "width": 157,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 221.548136000024,
+          "capture_end_ms": 237.68299300002127,
+          "cpu_s": 0.1,
+          "size": [
+            320,
+            240
+          ],
+          "width": 172,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 252.86613799994484,
+          "capture_end_ms": 269.11466100000325,
+          "cpu_s": 0.1,
+          "size": [
+            320,
+            240
+          ],
+          "width": 185,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 284.3197739999823,
+          "capture_end_ms": 300.53477900003145,
+          "cpu_s": 0.1,
+          "size": [
+            320,
+            240
+          ],
+          "width": 194,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 315.7250629999453,
+          "capture_end_ms": 331.9923330000165,
+          "cpu_s": 0.1,
+          "size": [
+            320,
+            240
+          ],
+          "width": 201,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 347.1910770000477,
+          "capture_end_ms": 363.4163780000108,
+          "cpu_s": 0.11,
+          "size": [
+            320,
+            240
+          ],
+          "width": 206,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 378.6048759999403,
+          "capture_end_ms": 394.88565299996026,
+          "cpu_s": 0.11,
+          "size": [
+            320,
+            240
+          ],
+          "width": 210,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 410.0721519999979,
+          "capture_end_ms": 426.282805000028,
+          "cpu_s": 0.11,
+          "size": [
+            320,
+            240
+          ],
+          "width": 213,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 441.4722830000528,
+          "capture_end_ms": 457.68274499994277,
+          "cpu_s": 0.11,
+          "size": [
+            320,
+            240
+          ],
+          "width": 215,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 472.86735399995905,
+          "capture_end_ms": 489.0618250000216,
+          "cpu_s": 0.11,
+          "size": [
+            320,
+            240
+          ],
+          "width": 216,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 504.2555859999993,
+          "capture_end_ms": 520.5032000000074,
+          "cpu_s": 0.11,
+          "size": [
+            320,
+            240
+          ],
+          "width": 217,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 535.6773620000013,
+          "capture_end_ms": 551.7098819999546,
+          "cpu_s": 0.11,
+          "size": [
+            320,
+            240
+          ],
+          "width": 218,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 566.8870590000097,
+          "capture_end_ms": 582.9701640000167,
+          "cpu_s": 0.12,
+          "size": [
+            320,
+            240
+          ],
+          "width": 219,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 598.1704209999634,
+          "capture_end_ms": 614.2794139999523,
+          "cpu_s": 0.12,
+          "size": [
+            320,
+            240
+          ],
+          "width": 219,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 629.4613229999868,
+          "capture_end_ms": 645.5101020000029,
+          "cpu_s": 0.12,
+          "size": [
+            320,
+            240
+          ],
+          "width": 219,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 660.6795610000518,
+          "capture_end_ms": 676.7395709999846,
+          "cpu_s": 0.12,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 691.9178370000054,
+          "capture_end_ms": 708.0841649999456,
+          "cpu_s": 0.12,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 723.2710570000336,
+          "capture_end_ms": 739.3484640000452,
+          "cpu_s": 0.13,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 754.5192620000307,
+          "capture_end_ms": 770.8162070000526,
+          "cpu_s": 0.13,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 786.0244739999871,
+          "capture_end_ms": 802.3706310000307,
+          "cpu_s": 0.13,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 817.5887779999584,
+          "capture_end_ms": 833.6433219999435,
+          "cpu_s": 0.14,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 848.8271590000522,
+          "capture_end_ms": 864.9053729999423,
+          "cpu_s": 0.14,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 880.0589759999866,
+          "capture_end_ms": 896.1949649999497,
+          "cpu_s": 0.14,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 911.3837260000537,
+          "capture_end_ms": 927.5702259999434,
+          "cpu_s": 0.14,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 942.7511760000016,
+          "capture_end_ms": 958.82635199996,
+          "cpu_s": 0.14,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 974.0080149999812,
+          "capture_end_ms": 990.1485670000056,
+          "cpu_s": 0.14,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1005.3274800000054,
+          "capture_end_ms": 1021.3746450000372,
+          "cpu_s": 0.14,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1036.5548109999736,
+          "capture_end_ms": 1052.7914130000227,
+          "cpu_s": 0.14,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1067.9580089999945,
+          "capture_end_ms": 1084.18915499999,
+          "cpu_s": 0.14,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1099.3726550000247,
+          "capture_end_ms": 1115.604701000052,
+          "cpu_s": 0.14,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1130.79119300005,
+          "capture_end_ms": 1147.0261609999852,
+          "cpu_s": 0.14,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1162.2265439999637,
+          "capture_end_ms": 1178.4050700000535,
+          "cpu_s": 0.14,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1193.5953470000413,
+          "capture_end_ms": 1209.7691420000274,
+          "cpu_s": 0.14,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1224.9556169999778,
+          "capture_end_ms": 1241.0805419999633,
+          "cpu_s": 0.14,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1256.268488000046,
+          "capture_end_ms": 1272.4731810000094,
+          "cpu_s": 0.14,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1287.6594949999571,
+          "capture_end_ms": 1303.9260650000415,
+          "cpu_s": 0.14,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1319.1238699999985,
+          "capture_end_ms": 1335.2954140000293,
+          "cpu_s": 0.14,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1350.488753000036,
+          "capture_end_ms": 1366.6082920000235,
+          "cpu_s": 0.14,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1381.7804459999934,
+          "capture_end_ms": 1397.8700779999826,
+          "cpu_s": 0.14,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1413.0645630000345,
+          "capture_end_ms": 1429.5330930000318,
+          "cpu_s": 0.14,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1444.7104079999917,
+          "capture_end_ms": 1461.0128719999693,
+          "cpu_s": 0.14,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1476.2461139999914,
+          "capture_end_ms": 1492.5570880000123,
+          "cpu_s": 0.14,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1507.7477730000055,
+          "capture_end_ms": 1524.253712000018,
+          "cpu_s": 0.14,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1539.4481810000116,
+          "capture_end_ms": 1555.5490340000233,
+          "cpu_s": 0.14,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1570.7621799999743,
+          "capture_end_ms": 1586.9456949999403,
+          "cpu_s": 0.14,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1602.1685499999876,
+          "capture_end_ms": 1618.343565000032,
+          "cpu_s": 0.14,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1633.532098000046,
+          "capture_end_ms": 1649.743386999944,
+          "cpu_s": 0.14,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1664.938042000017,
+          "capture_end_ms": 1681.1064160000342,
+          "cpu_s": 0.14,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1696.3216279999642,
+          "capture_end_ms": 1712.482375000036,
+          "cpu_s": 0.14,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1727.6652860000468,
+          "capture_end_ms": 1743.8840999999456,
+          "cpu_s": 0.15,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1759.0509369999836,
+          "capture_end_ms": 1775.287669000022,
+          "cpu_s": 0.15,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1790.4811509999945,
+          "capture_end_ms": 1806.6768639999964,
+          "cpu_s": 0.15,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1821.854650999967,
+          "capture_end_ms": 1838.0103529999587,
+          "cpu_s": 0.15,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1853.2210879999411,
+          "capture_end_ms": 1869.4319109999924,
+          "cpu_s": 0.15,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1884.6200780000117,
+          "capture_end_ms": 1900.9327999999641,
+          "cpu_s": 0.15,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1916.155549999985,
+          "capture_end_ms": 1932.271951999951,
+          "cpu_s": 0.15,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1947.462320999989,
+          "capture_end_ms": 1963.6812080000254,
+          "cpu_s": 0.15,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1978.863838000052,
+          "capture_end_ms": 1994.993787999988,
+          "cpu_s": 0.15,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        }
+      ],
+      "cpu_before_s": 0.08,
+      "since_initial_ms": 506.3363470000013,
+      "input_return_ms": 1.752019000036853,
+      "event_observed_ms": 17.895435000014004,
+      "distinct_widths": 20,
+      "first_changed_capture_end_ms": 49.32098799997675,
+      "first_within_2px_capture_end_ms": 551.7098819999546,
+      "max_intermediate_plateau_ms": 0
+    },
+    {
+      "name": "contract",
+      "start": 220,
+      "target": 40,
+      "samples": [
+        {
+          "capture_begin_ms": 1.8259949999901437,
+          "capture_end_ms": 17.77758800005813,
+          "cpu_s": 0.15,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 32.95001900005445,
+          "capture_end_ms": 48.99615500005439,
+          "cpu_s": 0.15,
+          "size": [
+            320,
+            240
+          ],
+          "width": 217,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 64.18053100003362,
+          "capture_end_ms": 80.47053300003881,
+          "cpu_s": 0.16,
+          "size": [
+            320,
+            240
+          ],
+          "width": 198,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 95.64666500000385,
+          "capture_end_ms": 111.9601950000515,
+          "cpu_s": 0.16,
+          "size": [
+            320,
+            240
+          ],
+          "width": 172,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 127.13666600006945,
+          "capture_end_ms": 143.25566100001197,
+          "cpu_s": 0.16,
+          "size": [
+            320,
+            240
+          ],
+          "width": 146,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 158.44022200008112,
+          "capture_end_ms": 174.63033600006383,
+          "cpu_s": 0.16,
+          "size": [
+            320,
+            240
+          ],
+          "width": 123,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 189.82806600001823,
+          "capture_end_ms": 206.06378900004074,
+          "cpu_s": 0.16,
+          "size": [
+            320,
+            240
+          ],
+          "width": 103,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 221.28598599999805,
+          "capture_end_ms": 237.49972799998886,
+          "cpu_s": 0.16,
+          "size": [
+            320,
+            240
+          ],
+          "width": 88,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 252.69846399999096,
+          "capture_end_ms": 268.80405100007465,
+          "cpu_s": 0.16999999999999998,
+          "size": [
+            320,
+            240
+          ],
+          "width": 75,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 284.0013859999999,
+          "capture_end_ms": 300.3199390000191,
+          "cpu_s": 0.16999999999999998,
+          "size": [
+            320,
+            240
+          ],
+          "width": 66,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 315.52680700008295,
+          "capture_end_ms": 331.68242600004305,
+          "cpu_s": 0.16999999999999998,
+          "size": [
+            320,
+            240
+          ],
+          "width": 59,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 346.8786140000475,
+          "capture_end_ms": 363.1132709999747,
+          "cpu_s": 0.18,
+          "size": [
+            320,
+            240
+          ],
+          "width": 54,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 378.320641000073,
+          "capture_end_ms": 394.4639769999867,
+          "cpu_s": 0.18,
+          "size": [
+            320,
+            240
+          ],
+          "width": 50,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 409.6584700000676,
+          "capture_end_ms": 425.9714030000623,
+          "cpu_s": 0.18,
+          "size": [
+            320,
+            240
+          ],
+          "width": 47,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 441.1766270000044,
+          "capture_end_ms": 457.2915030000786,
+          "cpu_s": 0.18,
+          "size": [
+            320,
+            240
+          ],
+          "width": 45,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 472.49010500001987,
+          "capture_end_ms": 488.65058299998054,
+          "cpu_s": 0.18,
+          "size": [
+            320,
+            240
+          ],
+          "width": 44,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 503.842437000003,
+          "capture_end_ms": 520.2156320000313,
+          "cpu_s": 0.18,
+          "size": [
+            320,
+            240
+          ],
+          "width": 43,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 535.4469449999897,
+          "capture_end_ms": 551.7169639999793,
+          "cpu_s": 0.18,
+          "size": [
+            320,
+            240
+          ],
+          "width": 42,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 566.9757670000308,
+          "capture_end_ms": 583.0661590000545,
+          "cpu_s": 0.18,
+          "size": [
+            320,
+            240
+          ],
+          "width": 41,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 598.2763289999866,
+          "capture_end_ms": 614.4274660000519,
+          "cpu_s": 0.18,
+          "size": [
+            320,
+            240
+          ],
+          "width": 41,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 629.6265240000594,
+          "capture_end_ms": 645.8419130000266,
+          "cpu_s": 0.19,
+          "size": [
+            320,
+            240
+          ],
+          "width": 41,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 661.0339110000041,
+          "capture_end_ms": 677.2535759999982,
+          "cpu_s": 0.2,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 692.4441190000152,
+          "capture_end_ms": 708.5706490000803,
+          "cpu_s": 0.2,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 723.7581159999991,
+          "capture_end_ms": 739.8701020000544,
+          "cpu_s": 0.2,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 755.059244999984,
+          "capture_end_ms": 771.3136270000405,
+          "cpu_s": 0.2,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 786.524978999978,
+          "capture_end_ms": 802.8725059999715,
+          "cpu_s": 0.2,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 818.0617500000835,
+          "capture_end_ms": 834.4033170000102,
+          "cpu_s": 0.2,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 849.596484000017,
+          "capture_end_ms": 865.9018390000028,
+          "cpu_s": 0.2,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 881.1012030000711,
+          "capture_end_ms": 897.2692130000723,
+          "cpu_s": 0.2,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 912.4673170000506,
+          "capture_end_ms": 928.7759329999972,
+          "cpu_s": 0.2,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 943.9729800000123,
+          "capture_end_ms": 960.2061179999737,
+          "cpu_s": 0.21000000000000002,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 975.3981370000702,
+          "capture_end_ms": 991.6158050000377,
+          "cpu_s": 0.22000000000000003,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1006.8176020000692,
+          "capture_end_ms": 1023.0668369999876,
+          "cpu_s": 0.22000000000000003,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1038.2940729999746,
+          "capture_end_ms": 1054.4472930000666,
+          "cpu_s": 0.22000000000000003,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1069.6722750000163,
+          "capture_end_ms": 1086.0824950000278,
+          "cpu_s": 0.22000000000000003,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1101.3068629999907,
+          "capture_end_ms": 1117.4553140000398,
+          "cpu_s": 0.22000000000000003,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1132.6663690000487,
+          "capture_end_ms": 1148.8098300000047,
+          "cpu_s": 0.22000000000000003,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1163.9994509999951,
+          "capture_end_ms": 1180.1783629999818,
+          "cpu_s": 0.22000000000000003,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1195.3943360000494,
+          "capture_end_ms": 1211.5778690000525,
+          "cpu_s": 0.22000000000000003,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1226.7774850000706,
+          "capture_end_ms": 1242.8489239999863,
+          "cpu_s": 0.22000000000000003,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1258.0492280000044,
+          "capture_end_ms": 1274.2443670000512,
+          "cpu_s": 0.22000000000000003,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1289.465504000077,
+          "capture_end_ms": 1305.7439909999857,
+          "cpu_s": 0.22000000000000003,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1320.927341000015,
+          "capture_end_ms": 1337.1542260000524,
+          "cpu_s": 0.22000000000000003,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1352.3710169999958,
+          "capture_end_ms": 1368.649843000071,
+          "cpu_s": 0.22000000000000003,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1383.8576399999738,
+          "capture_end_ms": 1400.2460180000753,
+          "cpu_s": 0.22000000000000003,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1415.4432730000508,
+          "capture_end_ms": 1431.5769539999792,
+          "cpu_s": 0.22000000000000003,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1446.793408000076,
+          "capture_end_ms": 1463.174757000047,
+          "cpu_s": 0.22000000000000003,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1478.3741109999937,
+          "capture_end_ms": 1494.4626910000807,
+          "cpu_s": 0.22000000000000003,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1509.6636829999852,
+          "capture_end_ms": 1525.7058070000085,
+          "cpu_s": 0.22000000000000003,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1540.8740070000704,
+          "capture_end_ms": 1556.923164000068,
+          "cpu_s": 0.22000000000000003,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1572.1148490000587,
+          "capture_end_ms": 1588.3331300000236,
+          "cpu_s": 0.22000000000000003,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1603.5250260000566,
+          "capture_end_ms": 1619.7333320000098,
+          "cpu_s": 0.22000000000000003,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1634.9356550000493,
+          "capture_end_ms": 1651.179586000012,
+          "cpu_s": 0.22000000000000003,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1666.3628170000493,
+          "capture_end_ms": 1682.7012420000074,
+          "cpu_s": 0.22000000000000003,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1697.9202979999855,
+          "capture_end_ms": 1714.3104870000343,
+          "cpu_s": 0.22000000000000003,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1729.515001999971,
+          "capture_end_ms": 1745.6528139999818,
+          "cpu_s": 0.22000000000000003,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1760.8515120000447,
+          "capture_end_ms": 1776.9900060000055,
+          "cpu_s": 0.22000000000000003,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1792.2077750000653,
+          "capture_end_ms": 1808.692001000054,
+          "cpu_s": 0.22000000000000003,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1823.907835,
+          "capture_end_ms": 1840.077731000065,
+          "cpu_s": 0.22000000000000003,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1855.292770999995,
+          "capture_end_ms": 1871.666743999981,
+          "cpu_s": 0.22000000000000003,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1886.8836280000778,
+          "capture_end_ms": 1903.0457449999858,
+          "cpu_s": 0.22000000000000003,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1918.2649870000432,
+          "capture_end_ms": 1934.3871350000654,
+          "cpu_s": 0.22000000000000003,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1949.5698880000418,
+          "capture_end_ms": 1965.854764000028,
+          "cpu_s": 0.22000000000000003,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1981.036271999983,
+          "capture_end_ms": 1997.2958350000454,
+          "cpu_s": 0.22000000000000003,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        }
+      ],
+      "cpu_before_s": 0.15,
+      "since_initial_ms": 2517.2046899999714,
+      "input_return_ms": 1.8235320000030697,
+      "event_observed_ms": 17.83344299997225,
+      "distinct_widths": 20,
+      "first_changed_capture_end_ms": 48.99615500005439,
+      "first_within_2px_capture_end_ms": 551.7169639999793,
+      "max_intermediate_plateau_ms": 0
+    }
+  ],
+  "initial": {
+    "size": [
+      320,
+      240
+    ],
+    "width": 40,
+    "contiguous": true
+  },
+  "launch_to_initial_ms": 183.87319199996455,
+  "cpu_at_initial_s": 0.08,
+  "cpu_after_wait_s": 0.08,
+  "events": [
+    "true",
+    "false"
+  ]
+}
