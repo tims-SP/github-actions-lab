@@ -1,0 +1,282 @@
+name: Rune GPUI two native window isolation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rune-gpui-multiwindow.yml'
+permissions:
+  contents: read
+concurrency:
+  group: rune-gpui-multiwindow
+  cancel-in-progress: false
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [rune, gpui]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      CARGO_BUILD_JOBS: '2'
+      CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+      CARGO_INCREMENTAL: '0'
+      WGPU_BACKEND: vulkan
+      WGPU_ADAPTER_NAME: llvmpipe
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Native Linux prerequisites
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          sudo apt-get update
+          sudo apt-get install -y pkg-config clang libssl-dev libfontconfig1-dev libfreetype6-dev libx11-dev libxext-dev libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libvulkan1 mesa-vulkan-drivers vulkan-tools libasound2-dev libudev-dev libxcb1-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxinerama-dev libxi-dev libxcursor-dev libxrandr-dev libxkbfile-dev xvfb xauth xdotool imagemagick fonts-dejavu-core
+          python -m pip install pillow psutil
+          rustup toolchain install "$(jq -r .rust experiments/rune-gpui/pins.json)" --profile minimal
+          lscpu > evidence/cpu.txt
+          icd=$(find /usr/share/vulkan/icd.d -name '*lvp*.json' -print -quit)
+          test -n "$icd"
+          echo "VK_ICD_FILENAMES=$icd" >> "$GITHUB_ENV"
+          VK_ICD_FILENAMES="$icd" vulkaninfo --summary > evidence/vulkan.txt 2>&1
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: native-linux-v1-${{ matrix.engine }}-${{ hashFiles('experiments/rune-gpui/pins.json') }}
+      - name: Build same two-window Lab fixture on pinned public APIs
+        shell: bash
+        env:
+          ENGINE: ${{ matrix.engine }}
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/evidence"
+          rust=$(jq -r .rust experiments/rune-gpui/pins.json)
+          export RUSTUP_TOOLCHAIN="$rust"
+          rustc -Vv > "$out/rustc.txt"
+          cp experiments/rune-gpui/pins.json "$out/pins.json"
+          repo=$(jq -r --arg e "$ENGINE" '.[$e].repo' experiments/rune-gpui/pins.json)
+          sha=$(jq -r --arg e "$ENGINE" '.[$e].sha' experiments/rune-gpui/pins.json)
+          git init upstream
+          git -C upstream fetch --depth=1 "$repo" "$sha"
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = "$sha"
+          cd upstream
+          if [ "$ENGINE" = rune ]; then
+            mkdir -p examples/hello/src/bin
+            cat > examples/hello/src/bin/lab_multiwindow.rs <<'RS'
+          #![forbid(unsafe_code)]
+          use rune::{AppSpec, Color, Cx, El, Tx, WindowSpec, el};
+          struct State { id: &'static str, on: bool }
+          fn init() -> State { State { id: "A", on: false } }
+          fn view(s: &State, _: &mut Cx<State>) -> El {
+              let (r,g,b) = match (s.id,s.on) {
+                  ("A",false)=>(1.0,0.0,0.0), ("A",true)=>(0.0,1.0,0.0),
+                  (_,false)=>(0.0,0.0,1.0), (_,true)=>(1.0,1.0,0.0),
+              };
+              el().w_full().h_full().center()
+                  .fill(Color {r:0.05,g:0.05,b:0.05,a:1.0})
+                  .child(el().size(100.0,80.0).fill(Color {r,g,b,a:1.0})
+                      .key("toggle").hit().on_press(|s: &mut State, tx: &mut Tx| {
+                          s.on=!s.on; tx.instant(); eprintln!("LAB_EVENT {} {}",s.id,s.on);
+                      }))
+          }
+          fn main() {
+              rune::run_windows(|_| vec![
+                  WindowSpec::new("A",AppSpec::new("Lab A",(320.0,240.0),init,view))
+                      .state(State{id:"A",on:false}),
+                  WindowSpec::new("B",AppSpec::new("Lab B",(320.0,240.0),init,view))
+                      .state(State{id:"B",on:false}),
+              ]);
+          }
+          RS
+            cp examples/hello/src/bin/lab_multiwindow.rs "$out/fixture.rs"
+            cargo build --locked --release -p hello --bin lab_multiwindow 2>&1 | tee "$out/build.log"
+            realpath target/release/lab_multiwindow > "$out/executable.txt"
+          else
+            cat > crates/gpui/examples/lab_multiwindow.rs <<'RS'
+          use gpui::{App, Bounds, Context, Window, WindowBounds, WindowOptions, div, prelude::*, px, rgb, size};
+          use gpui_platform::application;
+          struct State { id: &'static str, on: bool }
+          impl Render for State {
+              fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+                  let color=match (self.id,self.on) {
+                      ("A",false)=>0xff0000, ("A",true)=>0x00ff00,
+                      (_,false)=>0x0000ff, (_,true)=>0xffff00,
+                  };
+                  div().size_full().flex().items_center().justify_center().bg(rgb(0x0d0d0d))
+                      .child(div().id("toggle").w(px(100.)).h(px(80.)).bg(rgb(color))
+                          .on_click(cx.listener(|s, _, _, cx| {
+                              s.on=!s.on; eprintln!("LAB_EVENT {} {}",s.id,s.on); cx.notify();
+                          })))
+              }
+          }
+          fn main() {
+              application().run(|cx: &mut App| {
+                  for id in ["A","B"] {
+                      let bounds=Bounds::centered(None,size(px(320.),px(240.)),cx);
+                      cx.open_window(WindowOptions{window_bounds:Some(WindowBounds::Windowed(bounds)),..Default::default()},
+                          |_,cx|cx.new(|_|State{id,on:false})).unwrap();
+                  }
+                  cx.activate(true);
+              });
+          }
+          RS
+            cp crates/gpui/examples/lab_multiwindow.rs "$out/fixture.rs"
+            cargo build --locked --release -p gpui --example lab_multiwindow 2>&1 | tee "$out/build.log"
+            realpath target/release/examples/lab_multiwindow > "$out/executable.txt"
+          fi
+          git diff --exit-code
+          cp Cargo.lock "$out/Cargo.lock"
+      - name: Two X11 windows, alternating input and exact color state
+        shell: bash
+        env:
+          ENGINE: ${{ matrix.engine }}
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/evidence"
+          cat > "$out/probe.py" <<'PY'
+          import json, os, pathlib, subprocess, sys, time
+          from PIL import Image
+          out=pathlib.Path(sys.argv[1])
+          engine=os.environ["ENGINE"]
+          def cmd(*args):
+              return subprocess.check_output(args,text=True,timeout=15).strip()
+          def visible():
+              try: return set(cmd("xdotool","search","--onlyvisible","--name",".*").splitlines())
+              except subprocess.CalledProcessError: return set()
+          def geometry(w):
+              return dict(s.split("=",1) for s in cmd("xdotool","getwindowgeometry","--shell",w).splitlines() if "=" in s)
+          def capture(w,name):
+              p=out/(name+".png")
+              subprocess.run(["import","-window",w,str(p)],check=True,timeout=15)
+              with Image.open(p) as im:
+                  im=im.convert("RGB")
+                  # 11x11 center patch, robust to border and minor color rounding.
+                  x,y=im.width//2,im.height//2
+                  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+                  return [round(sum(p[i] for p in pix)/len(pix)) for i in range(3)]
+          def match(actual,expected):
+              return max(abs(a-b) for a,b in zip(actual,expected))<=25
+          expected={"A":[[255,0,0],[0,255,0]],"B":[[0,0,255],[255,255,0]]}
+          before=visible()
+          log=(out/"native.log").open("w")
+          proc=subprocess.Popen([(out/"executable.txt").read_text().strip()],stdout=log,stderr=subprocess.STDOUT)
+          result={"engine":engine,"status":"fail","scope":"same two-window color-toggle fixture, actual X11 under Xvfb/software Vulkan; no physical GPU, cross-process security or performance claim","observations":[]}
+          try:
+              windows={}
+              deadline=time.monotonic()+45
+              while time.monotonic()<deadline:
+                  assert proc.poll() is None,("app exited",proc.returncode)
+                  candidates=[]
+                  for w in sorted(visible()-before):
+                      g=geometry(w)
+                      if 280<=int(g["WIDTH"])<=480 and 180<=int(g["HEIGHT"])<=360:
+                          candidates.append(w)
+                  if len(candidates)==2:
+                      for i,w in enumerate(candidates):
+                          cmd("xdotool","windowmove",w,str(80+480*i),"100")
+                      time.sleep(1)
+                      windows={}
+                      for i,w in enumerate(candidates):
+                          c=capture(w,"initial-"+str(i))
+                          for id in expected:
+                              if match(c,expected[id][0]): windows[id]=w
+                      if len(windows)==2: break
+                  time.sleep(.25)
+              assert len(windows)==2,("two distinct colored windows not found",windows)
+              result["windows"]={id:{"id":w,"geometry":geometry(w)} for id,w in windows.items()}
+              states={"A":0,"B":0}
+              def check(label):
+                  actual={}
+                  for id,w in windows.items():
+                      assert w in visible(),("window disappeared",id)
+                      actual[id]=capture(w,label+"-"+id)
+                  result["observations"].append({"step":label,"actual":actual,"expected":{id:expected[id][states[id]] for id in states}})
+                  (out/"result.json").write_text(json.dumps(result,indent=2))
+                  assert all(match(actual[id],expected[id][states[id]]) for id in states),result["observations"][-1]
+              check("baseline")
+              for i,id in enumerate(["A","B","A","B"]):
+                  w=windows[id]
+                  g=geometry(w)
+                  cmd("xdotool","windowfocus","--sync",w)
+                  cmd("xdotool","mousemove","--window",w,str(int(g["WIDTH"])//2),str(int(g["HEIGHT"])//2),"click","1")
+                  time.sleep(2)
+                  states[id]^=1
+                  check("click-"+str(i)+"-"+id)
+              log.flush()
+              events=[l.strip() for l in (out/"native.log").read_text(errors="replace").splitlines() if l.startswith("LAB_EVENT ")]
+              result["events"]=events
+              assert events==["LAB_EVENT A true","LAB_EVENT B true","LAB_EVENT A false","LAB_EVENT B false"],events
+              assert proc.poll() is None
+              result["status"]="pass"
+          except Exception as e:
+              result["error"]=repr(e)
+              raise
+          finally:
+              (out/"result.json").write_text(json.dumps(result,indent=2))
+              if proc.poll() is None:
+                  proc.terminate()
+                  try: proc.wait(timeout=5)
+                  except subprocess.TimeoutExpired:
+                      proc.kill(); proc.wait()
+              log.close()
+          PY
+          python -m py_compile "$out/probe.py"
+          unset WAYLAND_DISPLAY
+          export XDG_SESSION_TYPE=x11
+          export XDG_RUNTIME_DIR="$RUNNER_TEMP/xdg"
+          mkdir -p "$XDG_RUNTIME_DIR"
+          chmod 700 "$XDG_RUNTIME_DIR"
+          cd upstream
+          xvfb-run -a -s '-screen 0 1280x960x24 +extension RANDR' python "$out/probe.py" "$out" 2>&1 | tee "$out/probe.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: multiwindow-linux-${{ matrix.engine }}
+          path: evidence/
+          if-no-files-found: warn
+  persist:
+    needs: native
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: multiwindow-linux-*
+          path: incoming
+      - name: Append multiwindow evidence including failures
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.native.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          mkdir -p incoming
+          printf '{"run_id":"%s","attempt":"%s","lab_sha":"%s","job_result":"%s"}\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$RESULT" > incoming/run.json
+          branch=bench/rune-gpui-results
+          git clone --depth 1 --branch "$branch" "https://github.com/$GITHUB_REPOSITORY.git" history
+          cd history
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          dest="runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for i in 1 2 3 4 5; do
+            git fetch --depth=1 origin "$branch"
+            git reset --hard FETCH_HEAD
+            test ! -e "$dest"
+            mkdir -p "$dest"
+            cp -a "$GITHUB_WORKSPACE/incoming/." "$dest/"
+            git add "$dest"
+            git commit -m "bench: archive multiwindow evidence $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
