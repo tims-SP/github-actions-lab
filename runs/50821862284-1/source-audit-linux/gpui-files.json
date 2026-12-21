@@ -1,0 +1,2812 @@
+[
+  {
+    "lines": 141,
+    "nonblank_lines": 129,
+    "path": "crates/gpui/benches/focus_cleanup.rs",
+    "sha256": "e6b98a08fe04314d6d0c1a0068c8d8a7cef095588d8d79ffe788723b2d140ab4",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 47,
+    "nonblank_lines": 41,
+    "path": "crates/gpui/build.rs",
+    "sha256": "46e0767714a6601546a6ad74094db61495057abdc7d61e2d1b19d86d29ac500b",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 272,
+    "nonblank_lines": 260,
+    "path": "crates/gpui/examples/a11y.rs",
+    "sha256": "136308b44a36f7a0dbee5269b2434d8476cec42beb7f8b46e4e38e864d4cc805",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 47,
+    "nonblank_lines": 43,
+    "path": "crates/gpui/examples/active_state_bug.rs",
+    "sha256": "94230a37b899e1c56fe34ac249c081113a0a1446f568c6cf0372905a3816b9ae",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 207,
+    "nonblank_lines": 194,
+    "path": "crates/gpui/examples/anchor.rs",
+    "sha256": "5be423ce91b36db94857a8f7758f7f5967d0103b77941fa7bc7c5a64e3c4fe72",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 373,
+    "nonblank_lines": 353,
+    "path": "crates/gpui/examples/animation.rs",
+    "sha256": "0c36449cf96c897e0520cef592933e86759471108c77f53a00cda4e21969df4b",
+    "test_attribute_mentions": 1,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 494,
+    "nonblank_lines": 461,
+    "path": "crates/gpui/examples/data_table.rs",
+    "sha256": "da44c6782a63d7d5e6ef349612cb263a32e930ec1247aad9eff6bf712ec4e341",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 158,
+    "nonblank_lines": 142,
+    "path": "crates/gpui/examples/drag_drop.rs",
+    "sha256": "4011afde7c64fac2559b78918e6fdabdc563fe9f7591c74425d72da906dcc47a",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 44,
+    "nonblank_lines": 41,
+    "path": "crates/gpui/examples/example_support/fonts.rs",
+    "sha256": "150804a20e31ecf9d82c9ae7d47fdc9cb5b7bc4ea306ff1ab4199dd597a23051",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 235,
+    "nonblank_lines": 218,
+    "path": "crates/gpui/examples/focus_visible.rs",
+    "sha256": "533c5101ae1727d33b3b7c339efdb2e5dd4c1e1343d6b0ffaa8babc92a8f908b",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 62,
+    "nonblank_lines": 53,
+    "path": "crates/gpui/examples/gif_viewer.rs",
+    "sha256": "8051774dbf4cab1503ac5938a25932409c0701c66ba36d00b5e0ee11838b2a4c",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 278,
+    "nonblank_lines": 268,
+    "path": "crates/gpui/examples/gradient.rs",
+    "sha256": "620dbeccd4daa80f71cb1c67f1628508cb397e9aeb4b5a5d0abe0a2a45aad193",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 95,
+    "nonblank_lines": 85,
+    "path": "crates/gpui/examples/grid_layout.rs",
+    "sha256": "c82663a8c48340464f70f96dfa60135f4cd3b48670882b7bc23a9ca787fb261e",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 127,
+    "nonblank_lines": 120,
+    "path": "crates/gpui/examples/hello_world.rs",
+    "sha256": "7e9d145d93470b02ce5641290ed7b444776813de580fe1d613b45443cc890aa0",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 220,
+    "nonblank_lines": 200,
+    "path": "crates/gpui/examples/image/image.rs",
+    "sha256": "6c7ff2a1af12586cf754406b5879ced9cd93a179974e950f898dfe24e308275a",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 300,
+    "nonblank_lines": 269,
+    "path": "crates/gpui/examples/image_gallery.rs",
+    "sha256": "661ecbf91d9d20d147274a82bfe66e63f0f90f9c980b05881df79011820ff0f4",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 232,
+    "nonblank_lines": 209,
+    "path": "crates/gpui/examples/image_loading.rs",
+    "sha256": "1bbb69d71fcfc20f76cc677fc44b8ae611ec6e2bba1b769f5ad16a6bcd0818e4",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 912,
+    "nonblank_lines": 828,
+    "path": "crates/gpui/examples/input.rs",
+    "sha256": "0c2f9c60620f83896e78b24e46e0e3fadb5dcdcd712d470437e402406d178547",
+    "test_attribute_mentions": 3,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 101,
+    "nonblank_lines": 88,
+    "path": "crates/gpui/examples/layer_shell.rs",
+    "sha256": "c6d78b271eb00c26869e4e54f705c9dc3a9ab84636840e6b3413b6130d85cb33",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 176,
+    "nonblank_lines": 161,
+    "path": "crates/gpui/examples/list_example.rs",
+    "sha256": "536e2527e4469ffe3203778e24c3af875ec3b57f88708fc096094077b5e72203",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 87,
+    "nonblank_lines": 76,
+    "path": "crates/gpui/examples/mouse_pressure.rs",
+    "sha256": "c7edbfecdccafbcaf338bf1c0ec3d23282138a84445bac3008cb96f1cb9c6aba",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 160,
+    "nonblank_lines": 142,
+    "path": "crates/gpui/examples/move_entity_between_windows.rs",
+    "sha256": "1b633fa89cf9382197b855cfb133319268b6c86f5bbcfc98fc2140773dee0a2f",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 103,
+    "nonblank_lines": 91,
+    "path": "crates/gpui/examples/on_window_close_quit.rs",
+    "sha256": "b67e9242e1eca361e572cf8057e3cc2a2f7b9e790ecaae92f1e2ff0de305e8f6",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 195,
+    "nonblank_lines": 181,
+    "path": "crates/gpui/examples/opacity.rs",
+    "sha256": "dffb0dbb32ca28e113def0502688483ee91f04bd373420602f6c14ec444824f7",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 56,
+    "nonblank_lines": 45,
+    "path": "crates/gpui/examples/ownership_post.rs",
+    "sha256": "9f7fca12bd9109634722139e72640af5338f9358246870cac1242f1b49e89644",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 533,
+    "nonblank_lines": 498,
+    "path": "crates/gpui/examples/painting.rs",
+    "sha256": "cfae975dd27a063a16164ffc501bec7a3bbd65f25f13dae5fa33fbba3c9c1580",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 113,
+    "nonblank_lines": 102,
+    "path": "crates/gpui/examples/paths_bench.rs",
+    "sha256": "43be709ef01ed91e0dcdc900d315dc388e1dfd21f9b3d994a8dba681a40a2461",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 136,
+    "nonblank_lines": 128,
+    "path": "crates/gpui/examples/pattern.rs",
+    "sha256": "5aff341ee70f8cd2ae08d69d70690b88a7256cd68097fe665725e764cb4b294d",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 197,
+    "nonblank_lines": 186,
+    "path": "crates/gpui/examples/popover.rs",
+    "sha256": "ee87c93b159cddaa1ae913c39ccac39cd89653e3ca2a3b9b42263b970ecc56c7",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 78,
+    "nonblank_lines": 71,
+    "path": "crates/gpui/examples/scrollable.rs",
+    "sha256": "20074e207ce78efec9e7c11a6d2532227ce57a8d3c6b18055b0504e1457fdcb1",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 134,
+    "nonblank_lines": 116,
+    "path": "crates/gpui/examples/set_menus.rs",
+    "sha256": "4f2e8034e9eb3b9871f9330cd95c3fb82858c0b7cbe60ef89723be5e75a4644e",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 622,
+    "nonblank_lines": 607,
+    "path": "crates/gpui/examples/shadow.rs",
+    "sha256": "ef3b84f66ae520ba2b44e590d7284d7dbe4746ade50a4a6d1f300e4662546fd0",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 108,
+    "nonblank_lines": 97,
+    "path": "crates/gpui/examples/svg/svg.rs",
+    "sha256": "5ee96bdb68e3a076bbb5b1d0d2729b19317772289ed3121f8d620585af0d48c2",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 222,
+    "nonblank_lines": 205,
+    "path": "crates/gpui/examples/svg_animation.rs",
+    "sha256": "5e5514798f9019f22f7bbd7a8d26c7b3ff4a65e247f6300d21136324f2587439",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 155,
+    "nonblank_lines": 143,
+    "path": "crates/gpui/examples/system_notifications.rs",
+    "sha256": "498d896c196b705529ae79042a1888d60ad98a32b75249510f75a8f48198f130",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 220,
+    "nonblank_lines": 203,
+    "path": "crates/gpui/examples/tab_stop.rs",
+    "sha256": "be187a56c091ee0b609fa396cae4a13b49dcf98ff9e602d8caed3126de3f6a8e",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 561,
+    "nonblank_lines": 487,
+    "path": "crates/gpui/examples/testing.rs",
+    "sha256": "2b151a8c454bcd594005b94caeb6a929017595aefd17af2e0fbf0c9d2cfd5393",
+    "test_attribute_mentions": 7,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 432,
+    "nonblank_lines": 378,
+    "path": "crates/gpui/examples/text.rs",
+    "sha256": "3883e127027adf7b99a8c909eaba3cac4b31f1afd1f6591ab520918b3f9fa25e",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 117,
+    "nonblank_lines": 110,
+    "path": "crates/gpui/examples/text_layout.rs",
+    "sha256": "07e4ab7a1286374a21b5bc541ef327c3473cecf361d172f3d62401b473e6cbdd",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 144,
+    "nonblank_lines": 137,
+    "path": "crates/gpui/examples/text_wrapper.rs",
+    "sha256": "db28861bc1f606d125ab696d67f26b4bf69de8c7a4b3de42bc103dba1edc9481",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 309,
+    "nonblank_lines": 287,
+    "path": "crates/gpui/examples/toggle_headless.rs",
+    "sha256": "941a6571ad1a35311bc4ed3db5ef24b98baae6f69ca13b520c137b2278f22ab0",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 64,
+    "nonblank_lines": 55,
+    "path": "crates/gpui/examples/tree.rs",
+    "sha256": "217e1e750cdeb736c68ee5c7d45fa6a0f8e44fc222fbf78f1f24d39dcda6a278",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 71,
+    "nonblank_lines": 63,
+    "path": "crates/gpui/examples/uniform_list.rs",
+    "sha256": "939b065c2db96ce38400c0ea79a0dd74803aa27793698bb5d00f6652a58f4e3a",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 541,
+    "nonblank_lines": 485,
+    "path": "crates/gpui/examples/view_example/example_editor.rs",
+    "sha256": "9b593ee725767f08618a62d50a6556f1e73bf113bc436eb8e0c14f525ea7bd4c",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 121,
+    "nonblank_lines": 108,
+    "path": "crates/gpui/examples/view_example/example_input.rs",
+    "sha256": "18751cd2746a1c25e6b8af052b67dd4d382e70f97baebcad8eba34e6e55b2803",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 131,
+    "nonblank_lines": 108,
+    "path": "crates/gpui/examples/view_example/example_tests.rs",
+    "sha256": "799582680b19888a0258a865d2649bc9076ee18cad3b40568e2301be98c90492",
+    "test_attribute_mentions": 4,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 118,
+    "nonblank_lines": 106,
+    "path": "crates/gpui/examples/view_example/example_text_area.rs",
+    "sha256": "c852878e5b4c6c9006059ba2b4b88fbfe9cd737945a9a5234e0421b9f003b2a8",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 179,
+    "nonblank_lines": 159,
+    "path": "crates/gpui/examples/view_example/view_example_main.rs",
+    "sha256": "032a61e146623470cbf19a5aa565b623b075a7430e5ac87e69e10de447423bc9",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 355,
+    "nonblank_lines": 336,
+    "path": "crates/gpui/examples/window.rs",
+    "sha256": "791ec50ee1e824c224da8609ff72241518ddeb4a38b80fb50bc46498283dd1da",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 131,
+    "nonblank_lines": 120,
+    "path": "crates/gpui/examples/window_movable.rs",
+    "sha256": "b67243c58182b84f07fe531033d5cd140d1111d433e57a2c37de0dc1c34ae27c",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 246,
+    "nonblank_lines": 219,
+    "path": "crates/gpui/examples/window_positioning.rs",
+    "sha256": "7acb79916da3d0ae8fb3ecd8251ebd8896fb3a841be9a887e683fa3d61abf47c",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 252,
+    "nonblank_lines": 241,
+    "path": "crates/gpui/examples/window_shadow.rs",
+    "sha256": "2dd7cd7076b31bbdf2f83d11bc70b8a283e51902021df12bc879267b3d76eb41",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 295,
+    "nonblank_lines": 294,
+    "path": "crates/gpui/src/_accessibility.rs",
+    "sha256": "bcdeb209fa6309f5c507d9e8918235e75c18751c1985d0ebed632de643d7ea2e",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 140,
+    "nonblank_lines": 140,
+    "path": "crates/gpui/src/_ownership_and_data_flow.rs",
+    "sha256": "4edbde237dc322ceac8969028811fd30d87a8bd108475a642c4fb961b2770258",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 456,
+    "nonblank_lines": 414,
+    "path": "crates/gpui/src/action.rs",
+    "sha256": "d2f7236ab0d2085021391b3826f401865218a0e7790f759a7099d22f2ce7a4fa",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 3,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 4002,
+    "nonblank_lines": 3568,
+    "path": "crates/gpui/src/app.rs",
+    "sha256": "72d47c24735828a28b1b0104db684f96b8ad51fc33fa15e06afbda34771b4f59",
+    "test_attribute_mentions": 5,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 559,
+    "nonblank_lines": 504,
+    "path": "crates/gpui/src/app/async_context.rs",
+    "sha256": "ecf9c43fe3e0fc018694dbef1abc9b8a3d5de72d52529068e83da60e02dd0d74",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 1614,
+    "nonblank_lines": 1479,
+    "path": "crates/gpui/src/app/bench_context.rs",
+    "sha256": "2fe59222d05a2dead8cf3e12ed00f61e90362f7a04cadc468e1ef9b08f7c8e47",
+    "test_attribute_mentions": 6,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 938,
+    "nonblank_lines": 871,
+    "path": "crates/gpui/src/app/context.rs",
+    "sha256": "66f967fb132e67ab415ee2d05f09a9a953533d185dd6e13cfef5ce1015d1d090",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 1421,
+    "nonblank_lines": 1262,
+    "path": "crates/gpui/src/app/entity_map.rs",
+    "sha256": "1d715e3bade069c1b0df15c4ffb73f9272e411cd268b540311c23c3bd93d7fe9",
+    "test_attribute_mentions": 5,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 293,
+    "nonblank_lines": 258,
+    "path": "crates/gpui/src/app/headless_app_context.rs",
+    "sha256": "0025b8654b5f61be78f7ba16459a44c704f5c6ff4dc61b2652f2be0937fa01aa",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 647,
+    "nonblank_lines": 560,
+    "path": "crates/gpui/src/app/test_app.rs",
+    "sha256": "b911a8e2568554588ddad12ee890a40eb992494826d12a28f2e55ea7e5f264cf",
+    "test_attribute_mentions": 5,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 1562,
+    "nonblank_lines": 1385,
+    "path": "crates/gpui/src/app/test_context.rs",
+    "sha256": "a92b1bbbe96942bde4a9dcc75ec6cfce491b738c9c803d45015ddce253243452",
+    "test_attribute_mentions": 10,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 2
+  },
+  {
+    "lines": 485,
+    "nonblank_lines": 431,
+    "path": "crates/gpui/src/app/visual_test_context.rs",
+    "sha256": "726059d7f5f963210d97ab874f36a3fb273f0b8a05622389bbbc31a65cd64ea2",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 401,
+    "nonblank_lines": 351,
+    "path": "crates/gpui/src/arena.rs",
+    "sha256": "262e6403f8fa505592dddb674028f43c0e41beb1f51aa97e37c917215052580b",
+    "test_attribute_mentions": 7,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 12
+  },
+  {
+    "lines": 358,
+    "nonblank_lines": 310,
+    "path": "crates/gpui/src/asset_cache.rs",
+    "sha256": "cc1eb306523094d2d9a0e15538ce9a4fe29408288bd73e27781ea9a92c1b059e",
+    "test_attribute_mentions": 5,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 133,
+    "nonblank_lines": 113,
+    "path": "crates/gpui/src/assets.rs",
+    "sha256": "44e116678b8b351ecb7fb45a3163b58288d551fbc72049ddc7a8d255d589bcff",
+    "test_attribute_mentions": 1,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 65,
+    "nonblank_lines": 63,
+    "path": "crates/gpui/src/bench.rs",
+    "sha256": "5a4f4a9a2a6f2102fabd175c11eb2b9d6ebaa7062f92102c4f97016274a05b2d",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 500,
+    "nonblank_lines": 444,
+    "path": "crates/gpui/src/bounds_tree.rs",
+    "sha256": "450a00f08407bcb5e830b199b7734825eae2a26880197f0ffef9057cdf346bc0",
+    "test_attribute_mentions": 2,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 1
+  },
+  {
+    "lines": 1070,
+    "nonblank_lines": 951,
+    "path": "crates/gpui/src/color.rs",
+    "sha256": "4292aa1a2bbc56b653aaef0702726325f8efb93f16226320519e257c3ba8a839",
+    "test_attribute_mentions": 10,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 123,
+    "nonblank_lines": 109,
+    "path": "crates/gpui/src/colors.rs",
+    "sha256": "94b3e7a49d181ad1a2d4cd750ec06de6c773da0cd7ca7ad5e5681798846bafaf",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 428,
+    "nonblank_lines": 393,
+    "path": "crates/gpui/src/debug_overlay.rs",
+    "sha256": "c5bdef757b2ce28d4b1e584ba2dbaf988df106057bedab23c185b61451425cf4",
+    "test_attribute_mentions": 6,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 1000,
+    "nonblank_lines": 896,
+    "path": "crates/gpui/src/element.rs",
+    "sha256": "4318bbb9ffd65044b5187bfce2ca07a8ecf2f60461bd63f569dc305caf177d47",
+    "test_attribute_mentions": 3,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 571,
+    "nonblank_lines": 508,
+    "path": "crates/gpui/src/elements/anchored.rs",
+    "sha256": "8c9ad44d7d34292d75789df672c83545e7ea7bf35eff14f658c4e0402daa686e",
+    "test_attribute_mentions": 4,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 1021,
+    "nonblank_lines": 911,
+    "path": "crates/gpui/src/elements/animation.rs",
+    "sha256": "5b8c44bb372d14a144c825be12491829604b2c71843c63231a51b08ff6437278",
+    "test_attribute_mentions": 11,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 87,
+    "nonblank_lines": 77,
+    "path": "crates/gpui/src/elements/canvas.rs",
+    "sha256": "df0a482dd80561cfed49e81dd2fdc833f713c04460ce126851bf53d937779e3a",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 118,
+    "nonblank_lines": 106,
+    "path": "crates/gpui/src/elements/container_query.rs",
+    "sha256": "1be5939e214a94496ace448ee1dc0a0e115eb48f1051ff94b2272d2bc74b1676",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 311,
+    "nonblank_lines": 282,
+    "path": "crates/gpui/src/elements/deferred.rs",
+    "sha256": "5c8f45f0d119c44b4475b23ad59db8b82a7a44c61556b79b988d6dc928257b97",
+    "test_attribute_mentions": 2,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 5819,
+    "nonblank_lines": 5277,
+    "path": "crates/gpui/src/elements/div.rs",
+    "sha256": "85f4d0ab9cf607e3ace1fe84d24dfcf7a629de148249465de4dfcbbf568aae6b",
+    "test_attribute_mentions": 27,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 322,
+    "nonblank_lines": 285,
+    "path": "crates/gpui/src/elements/image_cache.rs",
+    "sha256": "cace59dd20431df327c4029f7e59d53cd234f4d3f7d75fa3d2654f08795f6609",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 910,
+    "nonblank_lines": 817,
+    "path": "crates/gpui/src/elements/img.rs",
+    "sha256": "0a35ee1fcfb5524c52641b38379f17e471e29b1da7e01b23e3aa81466c7fa5b1",
+    "test_attribute_mentions": 5,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 3884,
+    "nonblank_lines": 3443,
+    "path": "crates/gpui/src/elements/list.rs",
+    "sha256": "86eab775ace0e02a43fa4acfcfc2846ee3ab6c6d8453ed4808494b6dc08526a2",
+    "test_attribute_mentions": 41,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 27,
+    "nonblank_lines": 26,
+    "path": "crates/gpui/src/elements/mod.rs",
+    "sha256": "447ab5d960591744b9f193bbf9af562b5fbf9d8fd156e179584031e6f464d632",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 126,
+    "nonblank_lines": 114,
+    "path": "crates/gpui/src/elements/surface.rs",
+    "sha256": "f84325c9122b9ddb286fc1640b3d9419efbddcdcfd5d91d1eb215c5bda65ffe3",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 729,
+    "nonblank_lines": 660,
+    "path": "crates/gpui/src/elements/svg.rs",
+    "sha256": "2b769a2618a7d0fc00f9168d4a104b7b9d43e81d665ab2aac537e808dbd2fc49",
+    "test_attribute_mentions": 4,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 1312,
+    "nonblank_lines": 1189,
+    "path": "crates/gpui/src/elements/text.rs",
+    "sha256": "53f6eec09ee71846b8e516b9b42de469efc36e57144d7db49575c8e89e6deb2d",
+    "test_attribute_mentions": 2,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 928,
+    "nonblank_lines": 845,
+    "path": "crates/gpui/src/elements/uniform_list.rs",
+    "sha256": "8c17496d2f8bdff01cc64bc53a44dd69dcb1af8cb8f28d956cefc70b79790430",
+    "test_attribute_mentions": 2,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 626,
+    "nonblank_lines": 556,
+    "path": "crates/gpui/src/executor.rs",
+    "sha256": "b13aff39d4731ef657f9f91b4870f2bcf0bccc8433499ae6370ef1875ff00e12",
+    "test_attribute_mentions": 2,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 1
+  },
+  {
+    "lines": 4162,
+    "nonblank_lines": 3817,
+    "path": "crates/gpui/src/geometry.rs",
+    "sha256": "895d78320dbdfa353e9941ce3b78284cbdc6a4727a0359838720cc05d09e8c0b",
+    "test_attribute_mentions": 3,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 2331,
+    "nonblank_lines": 2152,
+    "path": "crates/gpui/src/gestures.rs",
+    "sha256": "7bd16e63297ddbf193660d0867846a11780acf7fdcb4168d95cba6806ac5e0a8",
+    "test_attribute_mentions": 37,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 75,
+    "nonblank_lines": 68,
+    "path": "crates/gpui/src/global.rs",
+    "sha256": "c52ddc647f712282a3a1f3629f864d0868966169fee7aff5f1f8d27e67f3f077",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 355,
+    "nonblank_lines": 312,
+    "path": "crates/gpui/src/gpui.rs",
+    "sha256": "05e066b0294e08febde9737ea32cb589f06c160df3e610432acecc093fed4060",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 248,
+    "nonblank_lines": 228,
+    "path": "crates/gpui/src/hot_reload.rs",
+    "sha256": "9f756bb1bc5c6e5dc9fd5000ea5812cc5440006166d54c8982c3bdea70062de9",
+    "test_attribute_mentions": 2,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 1
+  },
+  {
+    "lines": 611,
+    "nonblank_lines": 554,
+    "path": "crates/gpui/src/input.rs",
+    "sha256": "0cec4099126edf35806ede65a80c73ead8bf3db464c5a5cc02bae1f64f20130c",
+    "test_attribute_mentions": 2,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 271,
+    "nonblank_lines": 239,
+    "path": "crates/gpui/src/inspector.rs",
+    "sha256": "39a2790b992b2c354eccb4d60a7070e41628a86c5463d339f9c7b8fa250c1ede",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 998,
+    "nonblank_lines": 872,
+    "path": "crates/gpui/src/interactive.rs",
+    "sha256": "1f6eda4a1113e968c42cd19e6927f490c34b27c4e74e17a3fdb383e9dbb2bb34",
+    "test_attribute_mentions": 2,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 2200,
+    "nonblank_lines": 1963,
+    "path": "crates/gpui/src/key_dispatch.rs",
+    "sha256": "c1a77729ef0e7172fc526a7985623b651c2e39ea32626ee91ec200e3da724296",
+    "test_attribute_mentions": 25,
+    "test_path": false,
+    "todo_macro_mentions": 4,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 1143,
+    "nonblank_lines": 1007,
+    "path": "crates/gpui/src/keymap.rs",
+    "sha256": "0248bc25c4c5d34e46f7ce6ecbdab1d39c3fe8880c2ed75b7647c2dc4b8e88db",
+    "test_attribute_mentions": 24,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 166,
+    "nonblank_lines": 147,
+    "path": "crates/gpui/src/keymap/binding.rs",
+    "sha256": "537b9ef263b344e1a421d4fa5a8a1fdfdf49e31b0c7ab96d0bf0abaf669e6306",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 889,
+    "nonblank_lines": 798,
+    "path": "crates/gpui/src/keymap/context.rs",
+    "sha256": "6a5ff896e384a712ab0b62916e18d7ac41f34e0a2a204aaa532f5e8a1d339d8e",
+    "test_attribute_mentions": 11,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 577,
+    "nonblank_lines": 521,
+    "path": "crates/gpui/src/path_builder.rs",
+    "sha256": "8460e765368781c2b334708949c3ee574a438ceb575daa4f49076d951a0efac8",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 842,
+    "nonblank_lines": 776,
+    "path": "crates/gpui/src/path_winding.rs",
+    "sha256": "b094c5403b38f445b5384887e275d32fd1ca21ca6bf31aba49a04cf107ed1f5d",
+    "test_attribute_mentions": 5,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 4063,
+    "nonblank_lines": 3597,
+    "path": "crates/gpui/src/platform.rs",
+    "sha256": "cb0984e7d9f451781f860cf3d1a5e6d6ef9432d71c122cbbe479b235881ffd99",
+    "test_attribute_mentions": 22,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 1
+  },
+  {
+    "lines": 426,
+    "nonblank_lines": 366,
+    "path": "crates/gpui/src/platform/app_menu.rs",
+    "sha256": "c751e70bf50cf2366dad9d6b2a66fc3a8e9cd1547128173dbfc59520feb454cc",
+    "test_attribute_mentions": 2,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 41,
+    "nonblank_lines": 35,
+    "path": "crates/gpui/src/platform/keyboard.rs",
+    "sha256": "8de8d585f4238204fd14113abded703afa6bb0a532dacabdf400df8249390376",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 813,
+    "nonblank_lines": 733,
+    "path": "crates/gpui/src/platform/keystroke.rs",
+    "sha256": "a322d71bb2b3ae6c388b7c53a34ff490b146780030361e9cdc9d5cf482148cac",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 83,
+    "nonblank_lines": 72,
+    "path": "crates/gpui/src/platform/layer_shell.rs",
+    "sha256": "cdb4822c6589461045f09829640da3961e957d782c8e4763050b65701c90d305",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 49,
+    "nonblank_lines": 45,
+    "path": "crates/gpui/src/platform/platform_info.rs",
+    "sha256": "a01680ee1653b499c36ce5a49ce2a1d4377a380aa15d571ff8b36ec2181a96f0",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 134,
+    "nonblank_lines": 122,
+    "path": "crates/gpui/src/platform/popup.rs",
+    "sha256": "18a8aa2aaf3739c71d34233e7b2dabb4e902e5e27f9e1dcb362acd110478bb1a",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 325,
+    "nonblank_lines": 304,
+    "path": "crates/gpui/src/platform/scap_screen_capture.rs",
+    "sha256": "b6492678395e5a9a3335fd6babaa60192dc5b971efd32f896e33fb8fbbd7e484",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 12,
+    "nonblank_lines": 10,
+    "path": "crates/gpui/src/platform/test.rs",
+    "sha256": "52861874bfdd1433728d61bd7be3a40b1f8c27aae4e4cc9d31b311ef13bda994",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 148,
+    "nonblank_lines": 125,
+    "path": "crates/gpui/src/platform/test/dispatcher.rs",
+    "sha256": "dea03a78a0c64d486f2c5b7bc669ba281638a0f8ee53316a52993a0e5b5cabd0",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 44,
+    "nonblank_lines": 37,
+    "path": "crates/gpui/src/platform/test/display.rs",
+    "sha256": "f026713ec76569ea1402b6d1d4996636530d4f592245a0c97ac795d112f8debf",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 861,
+    "nonblank_lines": 749,
+    "path": "crates/gpui/src/platform/test/platform.rs",
+    "sha256": "100dfe035f117b92485f03188081e77cdf030ca31528ead51294299ef870fe7d",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 11,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 652,
+    "nonblank_lines": 562,
+    "path": "crates/gpui/src/platform/test/window.rs",
+    "sha256": "3a60d9c5bc0882b8cdc569dd46a7176d706d240422ff10fb7f3f9b63147a8983",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 6,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 744,
+    "nonblank_lines": 665,
+    "path": "crates/gpui/src/platform/threaded_dispatcher.rs",
+    "sha256": "aff57da6e74ddb0dbdb57f2c58b08236c1b78a4971e0c6d2f095f0746096f09c",
+    "test_attribute_mentions": 8,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 280,
+    "nonblank_lines": 216,
+    "path": "crates/gpui/src/platform/visual_test.rs",
+    "sha256": "93d2a650c42546b469916ac8f5c6727da04522de58f5da1c44e6c3dd1506227f",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 457,
+    "nonblank_lines": 405,
+    "path": "crates/gpui/src/platform_scheduler.rs",
+    "sha256": "db193099a1b790d8658e1f056b393bb03df5b97f2c89f60c0ebca7186bdc0a51",
+    "test_attribute_mentions": 6,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 9,
+    "nonblank_lines": 8,
+    "path": "crates/gpui/src/prelude.rs",
+    "sha256": "cbbef2e02b205044bb46dbe0e5353af35dfa466bcecb45078947994958ef133d",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 2226,
+    "nonblank_lines": 2015,
+    "path": "crates/gpui/src/profiler.rs",
+    "sha256": "ca0fd3ef36d6ddb7dfa418a0d6298152beb250267fbf6be599d5938d886e7367",
+    "test_attribute_mentions": 15,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 213,
+    "nonblank_lines": 186,
+    "path": "crates/gpui/src/profiler/actions.rs",
+    "sha256": "1907458a07d8370f19652fb60bb0bf1ef8ee8baf3e5fe4d04fc54f380e586d8f",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 1865,
+    "nonblank_lines": 1752,
+    "path": "crates/gpui/src/profiler/hang.rs",
+    "sha256": "1d32f5e43c0b61ddbd8083662ad3a129f67f66c9c607dd555c98c9cefa041c7e",
+    "test_attribute_mentions": 21,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 120,
+    "nonblank_lines": 110,
+    "path": "crates/gpui/src/profiler/hang/monitor.rs",
+    "sha256": "4000e36cea97480ee811dcf4c1839b0d8ca78fc61d885a38dd02f8c84030fa53",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 3544,
+    "nonblank_lines": 3262,
+    "path": "crates/gpui/src/profiler/journal.rs",
+    "sha256": "f3e4dd3ea6fbb101d1bd1a192345731629782cc42c91bae53caf99a0dc04d77f",
+    "test_attribute_mentions": 32,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 10
+  },
+  {
+    "lines": 541,
+    "nonblank_lines": 470,
+    "path": "crates/gpui/src/queue.rs",
+    "sha256": "222046376a0d51aea828546db4974b1ee58083e2230c8e6df2861ade5c99edeb",
+    "test_attribute_mentions": 3,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 2058,
+    "nonblank_lines": 1901,
+    "path": "crates/gpui/src/randomized_element_tree.rs",
+    "sha256": "b01f9293cba4f90f26ed2a3f1816aefb53e85db7e0a926260a2a80354187a7ae",
+    "test_attribute_mentions": 6,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 1271,
+    "nonblank_lines": 1179,
+    "path": "crates/gpui/src/scene.rs",
+    "sha256": "c3dce7f0f23d5443b85b38315d26c8e068d480eda67079b6772b87edad380df8",
+    "test_attribute_mentions": 2,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 67,
+    "nonblank_lines": 60,
+    "path": "crates/gpui/src/seeds.rs",
+    "sha256": "5ee929b48bf3f5b0fa6ba0dd99cb87371ba4dfcf0c09814494b3af3b4fd5971c",
+    "test_attribute_mentions": 2,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 25,
+    "nonblank_lines": 20,
+    "path": "crates/gpui/src/shared_uri.rs",
+    "sha256": "7a0a4feb3e290bb3f2c15fd4c8ee4c8ca3a9a5974e04ec084c4f8f0f3fc89248",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 830,
+    "nonblank_lines": 737,
+    "path": "crates/gpui/src/spring.rs",
+    "sha256": "1cdc32dc3fd2d2b8cbdc7809e51c276ced938592dd08083fe7cc063a02086663",
+    "test_attribute_mentions": 11,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 1529,
+    "nonblank_lines": 1379,
+    "path": "crates/gpui/src/style.rs",
+    "sha256": "27753a378e4b3a30f535f796a592d1f2191c0f77580c99436ed1bfcd7b6a8da9",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 904,
+    "nonblank_lines": 785,
+    "path": "crates/gpui/src/styled.rs",
+    "sha256": "94ecc23fb711e38ba674772cec54beee820d5cdafdc14de3bcfe101bf7ab984a",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 559,
+    "nonblank_lines": 490,
+    "path": "crates/gpui/src/subscription.rs",
+    "sha256": "5c5ed44c12bd0ed777ae5f22a583602258c3455882c222a68f03d53deb2ffb40",
+    "test_attribute_mentions": 8,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 888,
+    "nonblank_lines": 800,
+    "path": "crates/gpui/src/svg_renderer.rs",
+    "sha256": "2f963ca321144ba3a2a80fffd5967454f8a8f45574876b14f8210e13e51e610e",
+    "test_attribute_mentions": 12,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 501,
+    "nonblank_lines": 445,
+    "path": "crates/gpui/src/tab_stop.rs",
+    "sha256": "7f6b1a95a1781dfdd72998491d7f35911a804ba46270a4b1b853b10fe0f50cbe",
+    "test_attribute_mentions": 10,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 787,
+    "nonblank_lines": 713,
+    "path": "crates/gpui/src/taffy.rs",
+    "sha256": "48a3e432b8a28aaacca2ade807e3f69a80dec8eed9bc1e0e36be04edcfeb4f24",
+    "test_attribute_mentions": 1,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 1
+  },
+  {
+    "lines": 172,
+    "nonblank_lines": 160,
+    "path": "crates/gpui/src/test.rs",
+    "sha256": "205f9f481fe843470dca43972853f4d64b23ddd03ee9b26eebbf2a2508a9c65f",
+    "test_attribute_mentions": 2,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 1400,
+    "nonblank_lines": 1236,
+    "path": "crates/gpui/src/text_system.rs",
+    "sha256": "da9646a80df5b016ef39acc90c757b47f641a021bcc04aae1f608dbe35c62fc8",
+    "test_attribute_mentions": 4,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 21,
+    "nonblank_lines": 17,
+    "path": "crates/gpui/src/text_system/font_fallbacks.rs",
+    "sha256": "8451a6f069fe78c76da11377ee17b01aabd3c35aaa494fb329f2ae5a5bf9736f",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 163,
+    "nonblank_lines": 139,
+    "path": "crates/gpui/src/text_system/font_features.rs",
+    "sha256": "cfd2af26dc7e269393858f2d7ce272380f7253a7f5eaa3a9a1f3fab4338623fc",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 1873,
+    "nonblank_lines": 1769,
+    "path": "crates/gpui/src/text_system/line.rs",
+    "sha256": "fefe71f0883144ad5e38ae6b63bf8ff99f283b15b6b27753825297d20e25b282",
+    "test_attribute_mentions": 12,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 1075,
+    "nonblank_lines": 958,
+    "path": "crates/gpui/src/text_system/line_layout.rs",
+    "sha256": "79bc9f4779861ea7c0ff63f016dba0a7866623076b729f1b539d9bd92c2e6379",
+    "test_attribute_mentions": 10,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 2069,
+    "nonblank_lines": 1914,
+    "path": "crates/gpui/src/text_system/line_wrapper.rs",
+    "sha256": "8912c5d16dc00bbcc1f19f56c2f2f4e3b826aa244b4f7c04c62a3934b22f7c4f",
+    "test_attribute_mentions": 21,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 252,
+    "nonblank_lines": 221,
+    "path": "crates/gpui/src/util.rs",
+    "sha256": "04397f667bf5d890cce690b96441cd5b8f5eb0a5dd2942ce27b0314be38fa636",
+    "test_attribute_mentions": 4,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 667,
+    "nonblank_lines": 602,
+    "path": "crates/gpui/src/view.rs",
+    "sha256": "0992f511a5b78384a130eb7671672256bd2d9601040e115d524d29933283fe5a",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 10984,
+    "nonblank_lines": 10035,
+    "path": "crates/gpui/src/window.rs",
+    "sha256": "60835a2c16d09e02e508b582e9e49ae1c72d57e1c56614bae1121654f00621df",
+    "test_attribute_mentions": 43,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 2
+  },
+  {
+    "lines": 905,
+    "nonblank_lines": 806,
+    "path": "crates/gpui/src/window/a11y.rs",
+    "sha256": "1579b5772038313635feda4ad5c32a46f5bd843396268c8b573d68e7c57488b5",
+    "test_attribute_mentions": 13,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 330,
+    "nonblank_lines": 301,
+    "path": "crates/gpui/src/window/a11y/debug.rs",
+    "sha256": "2055ed9e63900a601a973191ff82ebbd91557178036826a4d2c04b09f5cf4dc2",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 232,
+    "nonblank_lines": 208,
+    "path": "crates/gpui/src/window/prompts.rs",
+    "sha256": "0d58ec14e8139af53b50f4ad67690f01959ed59ffafc4adb2cf522f3f6197164",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 55,
+    "nonblank_lines": 46,
+    "path": "crates/gpui/tests/action_macros.rs",
+    "sha256": "47b69024f403feb6cb63c9990a6993b8582856146f5a6ae16984714321956a84",
+    "test_attribute_mentions": 1,
+    "test_path": true,
+    "todo_macro_mentions": 5,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 222,
+    "nonblank_lines": 194,
+    "path": "crates/gpui_apple/build.rs",
+    "sha256": "05d75c1c75fdff435f6bc5f9a55c3dea2376b3080809b1a11d41d7bb2030f9e0",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 201,
+    "nonblank_lines": 166,
+    "path": "crates/gpui_apple/src/dispatcher.rs",
+    "sha256": "21ec54613d48cd3c419f2f694f75460d1019491c2406a7ed4dfa3374c84824cf",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 12
+  },
+  {
+    "lines": 104,
+    "nonblank_lines": 93,
+    "path": "crates/gpui_apple/src/display_link.rs",
+    "sha256": "7230f23601a50a518816dd7c71ecbcab723dfc6d57ed68f8671975d2098043b0",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 6
+  },
+  {
+    "lines": 47,
+    "nonblank_lines": 40,
+    "path": "crates/gpui_apple/src/gpui_apple.rs",
+    "sha256": "699d1bb1676ad55b8edca5020896b00c31c3de901a677227a102cdfcb5960563",
+    "test_attribute_mentions": 1,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 283,
+    "nonblank_lines": 268,
+    "path": "crates/gpui_apple/src/keychain.rs",
+    "sha256": "636ce5b08fe6e939dfef73fafc3be719b21b35da356a7d7053afe4dbf4d6f71c",
+    "test_attribute_mentions": 4,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 11
+  },
+  {
+    "lines": 572,
+    "nonblank_lines": 518,
+    "path": "crates/gpui_apple/src/metal_atlas.rs",
+    "sha256": "0889f2ff0ec3091bc0749ea629b4c87eab2c6253f84cb459693895a48dcb1e73",
+    "test_attribute_mentions": 6,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 3
+  },
+  {
+    "lines": 1842,
+    "nonblank_lines": 1710,
+    "path": "crates/gpui_apple/src/metal_renderer.rs",
+    "sha256": "295a474ee0137f572e7323f35954b8197a2b1f2c555ec7bd6a2ff355e0c5cd80",
+    "test_attribute_mentions": 3,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 31
+  },
+  {
+    "lines": 171,
+    "nonblank_lines": 156,
+    "path": "crates/gpui_apple/src/open_type.rs",
+    "sha256": "bc827c157fdce50125b158adb595b665d82f38b62fc6b3a9693c65abae640453",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 4
+  },
+  {
+    "lines": 182,
+    "nonblank_lines": 168,
+    "path": "crates/gpui_apple/src/process_info.rs",
+    "sha256": "533288f7707bfeaeea53f753d25c7af676235ebff57910bb79331f68492be139",
+    "test_attribute_mentions": 1,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 6
+  },
+  {
+    "lines": 1065,
+    "nonblank_lines": 968,
+    "path": "crates/gpui_apple/src/text_system.rs",
+    "sha256": "5f59742a4396eeec97b06ed8515967713c67f37b74996c8631495015515c0732",
+    "test_attribute_mentions": 6,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 13
+  },
+  {
+    "lines": 64,
+    "nonblank_lines": 59,
+    "path": "crates/gpui_ios/examples/ios.rs",
+    "sha256": "97b3eb2ed2b9773f6941191f47e17258d3fa02f8a27701952f839c9d7824b986",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 21,
+    "nonblank_lines": 18,
+    "path": "crates/gpui_ios/src/gpui_ios.rs",
+    "sha256": "1efca74c16865c50ad6e1c186d1fbdd319d4fba01a65698c3829d920bf56d4b2",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 58,
+    "nonblank_lines": 49,
+    "path": "crates/gpui_ios/src/ios.rs",
+    "sha256": "1cdd6670a417528fe25755ecc9a0f48c0c0b93c04bef1f035aa31d6d25f8105f",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 543,
+    "nonblank_lines": 493,
+    "path": "crates/gpui_ios/src/ios/application.rs",
+    "sha256": "5e8617de22fafb05f6302122c5368ac919557d4b379392f25739d1df23cc2b1c",
+    "test_attribute_mentions": 6,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 34
+  },
+  {
+    "lines": 97,
+    "nonblank_lines": 81,
+    "path": "crates/gpui_ios/src/ios/display.rs",
+    "sha256": "44095ae87cbe005dec3ee1ea89caf8bcaae07b1faff8cea3226cccbd1af0aa7a",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 2
+  },
+  {
+    "lines": 128,
+    "nonblank_lines": 119,
+    "path": "crates/gpui_ios/src/ios/events.rs",
+    "sha256": "df8a02b663d3f48be4c1a12bd55168577d4a9974fc64047173614f9f33050507",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 519,
+    "nonblank_lines": 441,
+    "path": "crates/gpui_ios/src/ios/platform.rs",
+    "sha256": "135249715462507ce1d3190759017821a5e0c719eed92ea96ddad80b47d08f85",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 12
+  },
+  {
+    "lines": 1111,
+    "nonblank_lines": 1041,
+    "path": "crates/gpui_ios/src/ios/text_input.rs",
+    "sha256": "2467725a8f81d93d4e472cb6dcf9b4c7c3c0e4f54e3f65644fa0d237a66aa890",
+    "test_attribute_mentions": 2,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 82
+  },
+  {
+    "lines": 1106,
+    "nonblank_lines": 966,
+    "path": "crates/gpui_ios/src/ios/window.rs",
+    "sha256": "1067dfeecaa94961c05f78219bb6b53f9848db589c5b202d98dbd993e5e9d1ae",
+    "test_attribute_mentions": 4,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 26
+  },
+  {
+    "lines": 59,
+    "nonblank_lines": 51,
+    "path": "crates/gpui_ios/tests/text_input.rs",
+    "sha256": "4fe86a20ead4bec0fcb0deca82c4ad458573d42c29e7879f6bd66692cc515fc2",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 4,
+    "nonblank_lines": 3,
+    "path": "crates/gpui_linux/src/gpui_linux.rs",
+    "sha256": "f250608a03f8465a0479c5a78800ed28c43c5354f909d5e25f427f588fe14507",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 54,
+    "nonblank_lines": 48,
+    "path": "crates/gpui_linux/src/linux.rs",
+    "sha256": "3c4b0d62f5252bea02ea070cb71b81cc6dd790902b59d9f57850231dd2d5a88c",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 371,
+    "nonblank_lines": 316,
+    "path": "crates/gpui_linux/src/linux/dispatcher.rs",
+    "sha256": "ad54b0169239a2e8fef273a2eff73b50fe565b954fc423b8a1b430b302822363",
+    "test_attribute_mentions": 1,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 3
+  },
+  {
+    "lines": 222,
+    "nonblank_lines": 194,
+    "path": "crates/gpui_linux/src/linux/display_connection.rs",
+    "sha256": "f42775d55eb9410f9e9d8ba0285fca4e7c4ea6669c7949910fb768b1d19ad189",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 47,
+    "nonblank_lines": 38,
+    "path": "crates/gpui_linux/src/linux/headless.rs",
+    "sha256": "eff630b013ffbf984f050970dc3c6c686bb2d85680bc364934be750a46b15666",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 208,
+    "nonblank_lines": 158,
+    "path": "crates/gpui_linux/src/linux/headless/window.rs",
+    "sha256": "b2c15ac54c42a8943a20be86df26e508411f2690aeb3a36f4a88506163dd1503",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 22,
+    "nonblank_lines": 18,
+    "path": "crates/gpui_linux/src/linux/keyboard.rs",
+    "sha256": "9d25b21ec5530c3e66e40196a924f12aa89cfe6075b5a769feff65dfcfde0a88",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 2212,
+    "nonblank_lines": 1998,
+    "path": "crates/gpui_linux/src/linux/platform.rs",
+    "sha256": "510f0e9b4d8fabd60c19ac76f8031f53da5571c1dd5b80fb060b7bc85935d4ac",
+    "test_attribute_mentions": 16,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 1
+  },
+  {
+    "lines": 265,
+    "nonblank_lines": 251,
+    "path": "crates/gpui_linux/src/linux/power.rs",
+    "sha256": "47259f7055c348b44267c8d3912759b6ff85bb3f256b17ec95f806f2cd6bb062",
+    "test_attribute_mentions": 2,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 154,
+    "nonblank_lines": 139,
+    "path": "crates/gpui_linux/src/linux/system_notifications.rs",
+    "sha256": "49030ee41edb842c996d32870c4d9846f12bd8a50f4a6db0bea9dc658329f1b5",
+    "test_attribute_mentions": 1,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 1,
+    "nonblank_lines": 1,
+    "path": "crates/gpui_linux/src/linux/text_system.rs",
+    "sha256": "afc6712696eed6749cc277b800cfb62690af9cbfe275961ad1df1c8d190d4028",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 42,
+    "nonblank_lines": 37,
+    "path": "crates/gpui_linux/src/linux/wayland.rs",
+    "sha256": "d8b52fcd37912d441ad1c9be3687422ccda2765e41ddc942b25400c89fd3cfe7",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 3436,
+    "nonblank_lines": 3144,
+    "path": "crates/gpui_linux/src/linux/wayland/client.rs",
+    "sha256": "8f8467b709a316fade5071204864af540598cbb226a1fc7d24ff6261c756366b",
+    "test_attribute_mentions": 10,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 5
+  },
+  {
+    "lines": 257,
+    "nonblank_lines": 217,
+    "path": "crates/gpui_linux/src/linux/wayland/clipboard.rs",
+    "sha256": "7dab6bf97638ed62a6f6ebb7d6f435c6663631ee759a48b69ca4037cbda54df1",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 2
+  },
+  {
+    "lines": 152,
+    "nonblank_lines": 135,
+    "path": "crates/gpui_linux/src/linux/wayland/cursor.rs",
+    "sha256": "1645dc1e70fe9bb766ee65ab78fa6590538a7a52125de4d86dde18a26004c821",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 77,
+    "nonblank_lines": 66,
+    "path": "crates/gpui_linux/src/linux/wayland/display.rs",
+    "sha256": "79253d4d1860ea5e36e733e35f820600e51a288c7504c2e731d4b86866dc1113",
+    "test_attribute_mentions": 1,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 26,
+    "nonblank_lines": 22,
+    "path": "crates/gpui_linux/src/linux/wayland/layer_shell.rs",
+    "sha256": "d3b341e348e5f871e6ec0bdb03ea69601f9755a1843cadf46bc07426aee0f9cc",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 38,
+    "nonblank_lines": 34,
+    "path": "crates/gpui_linux/src/linux/wayland/popup.rs",
+    "sha256": "d8afee747e08fb9166923d996597627a1d1fe3b502656f7dbd4453d7572f1011",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 169,
+    "nonblank_lines": 139,
+    "path": "crates/gpui_linux/src/linux/wayland/serial.rs",
+    "sha256": "fc066f931a7dd7ce91acedbed0756161f7a9917b9c67c2f4e722fb9f9551331c",
+    "test_attribute_mentions": 5,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 2627,
+    "nonblank_lines": 2342,
+    "path": "crates/gpui_linux/src/linux/wayland/window.rs",
+    "sha256": "cc37baf35bd5e1dafaec66567656fd43a79fd8ac12f1142a2a58e2213eef328c",
+    "test_attribute_mentions": 6,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 6
+  },
+  {
+    "lines": 13,
+    "nonblank_lines": 12,
+    "path": "crates/gpui_linux/src/linux/x11.rs",
+    "sha256": "df1e4f889ecaccf9ea9d7cc9f539fa4cdaac463998bbbd8367ff919f49e4ddf3",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 3215,
+    "nonblank_lines": 2928,
+    "path": "crates/gpui_linux/src/linux/x11/client.rs",
+    "sha256": "9312432f6a5cea2e816dea192395faf92fe8e88bc52d35e0eb13d090283fc6b4",
+    "test_attribute_mentions": 11,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 1
+  },
+  {
+    "lines": 1288,
+    "nonblank_lines": 1169,
+    "path": "crates/gpui_linux/src/linux/x11/clipboard.rs",
+    "sha256": "54c455e5c61ae78d9e574ad8c458aca3f5eba4967942960f79ce86a340056bac",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 56,
+    "nonblank_lines": 49,
+    "path": "crates/gpui_linux/src/linux/x11/display.rs",
+    "sha256": "d625c6aa288b8d302cd86f704a507c947d4b09d3d746d3004ea917fd6dbaaa35",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 154,
+    "nonblank_lines": 136,
+    "path": "crates/gpui_linux/src/linux/x11/event.rs",
+    "sha256": "6303b0fd823f7fd7bcdab70ec085b31705f1e82fc254c385a523df309462e5b5",
+    "test_attribute_mentions": 1,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 2099,
+    "nonblank_lines": 1880,
+    "path": "crates/gpui_linux/src/linux/x11/window.rs",
+    "sha256": "999751dc94cb609468bb4777e76609a377f9cabda4f2c6d7f92cb14d062b757c",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 6
+  },
+  {
+    "lines": 133,
+    "nonblank_lines": 120,
+    "path": "crates/gpui_linux/src/linux/x11/xim_handler.rs",
+    "sha256": "5a1f5b1a6a436a82c6bbbf9222a7470d537c5fac6b06da4e898aca497ee2adf2",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 192,
+    "nonblank_lines": 167,
+    "path": "crates/gpui_linux/src/linux/xdg_desktop_portal.rs",
+    "sha256": "2e3a8eb44718dbd31b21fc368ad2f5c2105b340ef04f7e002ee0029adb9f3cc1",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 182,
+    "nonblank_lines": 165,
+    "path": "crates/gpui_macos/src/display.rs",
+    "sha256": "eb232a1ab75d8199741e2cc800b21acc725eeddcf8883ff05baf2fcc5ce2d260",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 10
+  },
+  {
+    "lines": 712,
+    "nonblank_lines": 644,
+    "path": "crates/gpui_macos/src/display_link.rs",
+    "sha256": "e0aeb4a68a01158489f22dcdba679f28f359b3c2d8346f1213538e5428580285",
+    "test_attribute_mentions": 4,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 16
+  },
+  {
+    "lines": 579,
+    "nonblank_lines": 542,
+    "path": "crates/gpui_macos/src/events.rs",
+    "sha256": "dce8446c49d37f61ac2c23ceb0c5b5817a8fd1f3a71f2dba53e6d8efcbbe5c94",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 9
+  },
+  {
+    "lines": 126,
+    "nonblank_lines": 105,
+    "path": "crates/gpui_macos/src/gpui_macos.rs",
+    "sha256": "0c688b7ea3a133ff5538c936406a2827ccdbc4bb17500244a0bbf5aae748f89d",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 5
+  },
+  {
+    "lines": 1508,
+    "nonblank_lines": 1489,
+    "path": "crates/gpui_macos/src/keyboard.rs",
+    "sha256": "6a017f020ba10396e1ef827a036a6181644f2fe62d3ac4a7721781e2f08feeaa",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 1
+  },
+  {
+    "lines": 512,
+    "nonblank_lines": 431,
+    "path": "crates/gpui_macos/src/pasteboard.rs",
+    "sha256": "cb5079ced3a2a69e130c127a5c723228894d1b232c8d9c5ac4d35359b63c5292",
+    "test_attribute_mentions": 6,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 13
+  },
+  {
+    "lines": 1680,
+    "nonblank_lines": 1516,
+    "path": "crates/gpui_macos/src/platform.rs",
+    "sha256": "2901c18963a7bb77e3738bfa9acf568774bd5ebb33ec7af7dcfab193140aa76b",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 61
+  },
+  {
+    "lines": 291,
+    "nonblank_lines": 256,
+    "path": "crates/gpui_macos/src/screen_capture.rs",
+    "sha256": "996c4308d93aea1c809e27baa2ac42b18d038a677cfdd599e481abf5ad200d4b",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 16
+  },
+  {
+    "lines": 415,
+    "nonblank_lines": 382,
+    "path": "crates/gpui_macos/src/system_notifications.rs",
+    "sha256": "9a9b3b8741b7d4efc37223295d30f86b5933a347c4b5808076f6f43fc3c87e5f",
+    "test_attribute_mentions": 1,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 9
+  },
+  {
+    "lines": 4255,
+    "nonblank_lines": 3831,
+    "path": "crates/gpui_macos/src/window.rs",
+    "sha256": "3a948a8a4b97c53ff86e0b4f9d4999210d7c5c192b8b1ec106de76316c606bdd",
+    "test_attribute_mentions": 1,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 150
+  },
+  {
+    "lines": 36,
+    "nonblank_lines": 34,
+    "path": "crates/gpui_macos/src/window_appearance.rs",
+    "sha256": "c1ea31769bfd6b324339525b8ffec3be0f59a24495a7e491c1df66bd43db5b75",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 2
+  },
+  {
+    "lines": 304,
+    "nonblank_lines": 291,
+    "path": "crates/gpui_macros/src/bench.rs",
+    "sha256": "5580e8d1318f89d808f035eead7b840766b6286c425fe37f38d275e76a674405",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 211,
+    "nonblank_lines": 188,
+    "path": "crates/gpui_macros/src/derive_action.rs",
+    "sha256": "8f6457d55dca41367f6e31f0dafc29aacbad82d77f748a6aaa76a541aa212e46",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 119,
+    "nonblank_lines": 103,
+    "path": "crates/gpui_macros/src/derive_app_context.rs",
+    "sha256": "f2beef11817c789ccbe019c13d11c89670f4d9f975ee4800cb009eafb8cd950d",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 305,
+    "nonblank_lines": 267,
+    "path": "crates/gpui_macros/src/derive_inspector_reflection.rs",
+    "sha256": "b5e83bad5bab1046dcf9d072c7626b78fdcbf621c5e3addd472bcc7535e18a55",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 30,
+    "nonblank_lines": 25,
+    "path": "crates/gpui_macros/src/derive_into_element.rs",
+    "sha256": "50a2fe2c858e9f5fc9f9694d91485ed60fc4dc6fc1ca0e44f4f3011a5c8d7c66",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 21,
+    "nonblank_lines": 18,
+    "path": "crates/gpui_macros/src/derive_render.rs",
+    "sha256": "30d5987bdc0033a18789666004a123fb1674bde317a61ba283c9c9b4cc8504b3",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 73,
+    "nonblank_lines": 61,
+    "path": "crates/gpui_macros/src/derive_visual_context.rs",
+    "sha256": "3649dedd89ea8e329ddbc91c8db8b2a42167b4e9835f519d8387f30b63319365",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 331,
+    "nonblank_lines": 309,
+    "path": "crates/gpui_macros/src/gpui_macros.rs",
+    "sha256": "3fa61f05bb72dfac77efcbbb079923acb3ac9440fe6e42057bf94954f6ac8d3b",
+    "test_attribute_mentions": 19,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 273,
+    "nonblank_lines": 226,
+    "path": "crates/gpui_macros/src/property_test.rs",
+    "sha256": "e95231ea0c2f890f0edfbd51bbc82fd275a7289e95db22fb541842be9ac01fda",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 47,
+    "nonblank_lines": 42,
+    "path": "crates/gpui_macros/src/register_action.rs",
+    "sha256": "a68705da162f2944994396800f5b88e5046edc24fa525d3c5cffb723b43171b8",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 1417,
+    "nonblank_lines": 1311,
+    "path": "crates/gpui_macros/src/styles.rs",
+    "sha256": "5fbd5dac9b7cdc954860a018f6b6925e49c82b4dcfe29424ecea828d47a3ff40",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 347,
+    "nonblank_lines": 324,
+    "path": "crates/gpui_macros/src/test.rs",
+    "sha256": "ae926426be2f9fabb29fd4cc1496f9541f3d3f0278ed58bd2e52ca33ccb5dcbb",
+    "test_attribute_mentions": 2,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 13,
+    "nonblank_lines": 12,
+    "path": "crates/gpui_macros/tests/derive_context.rs",
+    "sha256": "5ab297be108b4df4c27f3d7e3face8a9be1eecd2567d366f0608714d4b9a7013",
+    "test_attribute_mentions": 1,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 133,
+    "nonblank_lines": 104,
+    "path": "crates/gpui_macros/tests/derive_inspector_reflection.rs",
+    "sha256": "acea844c426da87a57ace4780bc03cfbb61fc879d3d0c402649a3fcd9316ab51",
+    "test_attribute_mentions": 1,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 7,
+    "nonblank_lines": 6,
+    "path": "crates/gpui_macros/tests/render_test.rs",
+    "sha256": "d2460de4cfa37fd171c92ae18c9005e02a8ae394f5a612628cdba3c3b30c35ac",
+    "test_attribute_mentions": 1,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 264,
+    "nonblank_lines": 250,
+    "path": "crates/gpui_platform/benches/atlas_upload.rs",
+    "sha256": "a768880d85a8d33dc2034fbe9a989870e53096fea8eddea25573063afd5eace8",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 279,
+    "nonblank_lines": 261,
+    "path": "crates/gpui_platform/benches/inspector_render.rs",
+    "sha256": "fe2978276f855beec657e9eb5c39796d41387dac64a816049789d4d29c07f414",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 443,
+    "nonblank_lines": 421,
+    "path": "crates/gpui_platform/benches/primitives.rs",
+    "sha256": "eaf4a8afc0c969ca40a2505d8d9b22250081d64b58aa16fe119ee50b99fe4406",
+    "test_attribute_mentions": 1,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 1603,
+    "nonblank_lines": 1498,
+    "path": "crates/gpui_platform/benches/randomized_element_tree.rs",
+    "sha256": "597c1f055609d8d39ad09f2e9fe8839c7c2b9430aec73c60af5a6e2575d920c0",
+    "test_attribute_mentions": 1,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 231,
+    "nonblank_lines": 195,
+    "path": "crates/gpui_platform/src/gpui_platform.rs",
+    "sha256": "d9f9f29a11ed22efdd8cd260ff9582f53f9466064994340ff919be9ef706f075",
+    "test_attribute_mentions": 3,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 223,
+    "nonblank_lines": 188,
+    "path": "crates/gpui_shared_string/gpui_shared_string.rs",
+    "sha256": "6074fdfb10fd31305efcb5514ac29e12adb417090041dcdec88b89ec789ba339",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 100,
+    "nonblank_lines": 88,
+    "path": "crates/gpui_tokio/src/gpui_tokio.rs",
+    "sha256": "a2208f1fc88124855d66375f0d4b7def4a6c43e9d89b4cce0a5e0d93d4b188fa",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 141,
+    "nonblank_lines": 121,
+    "path": "crates/gpui_util/src/arc_cow.rs",
+    "sha256": "d10dea6ce77e8374a8cbe8b24eae50b6c571d9173b9278c7971a5d52143ac5bf",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 693,
+    "nonblank_lines": 613,
+    "path": "crates/gpui_util/src/lib.rs",
+    "sha256": "3436506bfc725c861cf1bbffc9ef89c200db34add9dabfd8ebf77a8e7a12983f",
+    "test_attribute_mentions": 2,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 3
+  },
+  {
+    "lines": 130,
+    "nonblank_lines": 124,
+    "path": "crates/gpui_web/examples/hello_web/dynamic_fonts.rs",
+    "sha256": "e69c63f9a0d6218bd9eeb15e4c48437015c096f01dd2934d2400bad0e4463466",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 117,
+    "nonblank_lines": 110,
+    "path": "crates/gpui_web/examples/hello_web/font_fallback_test.rs",
+    "sha256": "94f01025b26d17966930e4e1563f169e072d80e18a2fd78e61aff59b1cb3016f",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 50,
+    "nonblank_lines": 47,
+    "path": "crates/gpui_web/examples/hello_web/http_client_test.rs",
+    "sha256": "f83a7f6e55112d0d7a13aac16dabc0119f152779c782401372fa912666c9ca44",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 464,
+    "nonblank_lines": 425,
+    "path": "crates/gpui_web/examples/hello_web/main.rs",
+    "sha256": "f92b0ade326df06c343fe671ff014815ebee47c8e14d1113ccdebf7d1f25c67a",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 122,
+    "nonblank_lines": 111,
+    "path": "crates/gpui_web/examples/hello_web/queue_test.rs",
+    "sha256": "b254340a94f1fc0c0f25eec977a4a7ecad419c377b246f902f51ac0753a336f3",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 1
+  },
+  {
+    "lines": 490,
+    "nonblank_lines": 466,
+    "path": "crates/gpui_web/src/canvas_fallback.rs",
+    "sha256": "f23fef0d3b68fabe50dea4e32a63fa5b0bc0506f4e9e7e04ece8b563e05e20c4",
+    "test_attribute_mentions": 7,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 197,
+    "nonblank_lines": 187,
+    "path": "crates/gpui_web/src/canvas_text.rs",
+    "sha256": "da73053a7f087e78aefb873f23502189224e8572fc0de49d52689f049f0cbfb3",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 425,
+    "nonblank_lines": 379,
+    "path": "crates/gpui_web/src/dispatcher.rs",
+    "sha256": "a39e66001519eecfca060b1ef721113cac34ad5c07bbecbe46cbb6da97998278",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 107,
+    "nonblank_lines": 93,
+    "path": "crates/gpui_web/src/display.rs",
+    "sha256": "4ca631603993dba5125088911193d380908b4f5ac7cc89b21ef4c9136b9ad433",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 2
+  },
+  {
+    "lines": 1507,
+    "nonblank_lines": 1366,
+    "path": "crates/gpui_web/src/events.rs",
+    "sha256": "32c9e63039879fbd05e138736f8f37cf543661ad63a644ad44e9c2bb5c8f295d",
+    "test_attribute_mentions": 2,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 133,
+    "nonblank_lines": 120,
+    "path": "crates/gpui_web/src/glyph_cache.rs",
+    "sha256": "d9beafc7c2a8029171151249a4ecd13bf7419d1a22809abbf86d3e823b665793",
+    "test_attribute_mentions": 3,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 54,
+    "nonblank_lines": 50,
+    "path": "crates/gpui_web/src/gpui_web.rs",
+    "sha256": "51360d028a5f0e495557732e7e257ccfd5de960a17a9a57487aeaa8562b10979",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 312,
+    "nonblank_lines": 278,
+    "path": "crates/gpui_web/src/http_client.rs",
+    "sha256": "5d9e1594c1843b635acf9ae06f06fd4c17c1a08c6aea21193d6bc37cb1a28c2b",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 618,
+    "nonblank_lines": 580,
+    "path": "crates/gpui_web/src/ime_mirror.rs",
+    "sha256": "4061ebd319b5928c2a25f659c4f1db9adb193d5873bbbfeba36468ca2706895d",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 13,
+    "nonblank_lines": 10,
+    "path": "crates/gpui_web/src/keyboard.rs",
+    "sha256": "f13f68ea0aed387146d2ff95892bdd4f14b2e0a46231a2b06ea6c7e674e11a5d",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 45,
+    "nonblank_lines": 37,
+    "path": "crates/gpui_web/src/logging.rs",
+    "sha256": "2d464ead162a6eb83b8d22b435c83a557a8ad7c6776966ff92f3e2a82fdae1fb",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 846,
+    "nonblank_lines": 754,
+    "path": "crates/gpui_web/src/platform.rs",
+    "sha256": "b273d4b58c61902deb41c9e4193450a95627d1746bdb28d4e2f78403ad4a5a02",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 594,
+    "nonblank_lines": 563,
+    "path": "crates/gpui_web/src/run_replacements.rs",
+    "sha256": "c00a0f957f156b3744a90d3687f773de0a0e259c6c8beb1c86bd3f17614c3f43",
+    "test_attribute_mentions": 9,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 509,
+    "nonblank_lines": 478,
+    "path": "crates/gpui_web/src/text_system.rs",
+    "sha256": "50d2d9da4a628d4363264dee69ae7eb271655007ccd5ef1bfbdb88954315808f",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 135,
+    "nonblank_lines": 127,
+    "path": "crates/gpui_web/src/viewport.rs",
+    "sha256": "61ced38d635803890e5cb61e7fe49d8f05013ce17d64fd90ba1056fe4f01e05f",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 1054,
+    "nonblank_lines": 925,
+    "path": "crates/gpui_web/src/window.rs",
+    "sha256": "eda543e585912fcb012e2a3559d8fb2e9ad7570ba58746747af380d044085cb8",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 1
+  },
+  {
+    "lines": 104,
+    "nonblank_lines": 90,
+    "path": "crates/gpui_wgpu/benches/layout_line.rs",
+    "sha256": "635fda3c820ce35cdd7ac2e9c72f9aae3eba4cc9fd7c9e6325cc08fd2065f8ae",
+    "test_attribute_mentions": 0,
+    "test_path": true,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 1900,
+    "nonblank_lines": 1714,
+    "path": "crates/gpui_wgpu/src/cosmic_text_system.rs",
+    "sha256": "7d761c2867e509558b9e690462d5167227d12be91568319df4687239ad7a3106",
+    "test_attribute_mentions": 30,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 15,
+    "nonblank_lines": 14,
+    "path": "crates/gpui_wgpu/src/gpui_wgpu.rs",
+    "sha256": "b51033ac07d187c89c4079f208d3a557c6fff309b1cd403927ce8974e795afa0",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 568,
+    "nonblank_lines": 509,
+    "path": "crates/gpui_wgpu/src/wgpu_atlas.rs",
+    "sha256": "d5906ecffcbb3db5a9e235094965960399f4dadf5db4c0a5dc76233d40f50d0f",
+    "test_attribute_mentions": 5,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 844,
+    "nonblank_lines": 768,
+    "path": "crates/gpui_wgpu/src/wgpu_context.rs",
+    "sha256": "5fb0eef3614c21e02e6a56f0767bd9d3cb384e3c2f73599257e13823bb4fb756",
+    "test_attribute_mentions": 3,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 2887,
+    "nonblank_lines": 2677,
+    "path": "crates/gpui_wgpu/src/wgpu_renderer.rs",
+    "sha256": "2d237ad9032cea4469c809e87eb2f89c82f3ee66b5893a7a6254577992224257",
+    "test_attribute_mentions": 9,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 6
+  },
+  {
+    "lines": 232,
+    "nonblank_lines": 208,
+    "path": "crates/gpui_windows/build.rs",
+    "sha256": "c8090d2e5d9820f647da839ddaf69ccecf76d5401a5585861737899224630ece",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 394,
+    "nonblank_lines": 351,
+    "path": "crates/gpui_windows/src/clipboard.rs",
+    "sha256": "eb68368598663c85916328d03582435d923e2b6eeae87a7a365a386848b87bf9",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 20
+  },
+  {
+    "lines": 207,
+    "nonblank_lines": 184,
+    "path": "crates/gpui_windows/src/destination_list.rs",
+    "sha256": "2f9bfdb5e7fdfdb2f72e4e150683677538b38dc4087390e916df765fab46a6e4",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 10
+  },
+  {
+    "lines": 340,
+    "nonblank_lines": 307,
+    "path": "crates/gpui_windows/src/dialog.rs",
+    "sha256": "94f35e514b4f42ef96aa0a66934193a33534bd1536cc526e2be3547c745adb41",
+    "test_attribute_mentions": 6,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 12
+  },
+  {
+    "lines": 361,
+    "nonblank_lines": 316,
+    "path": "crates/gpui_windows/src/direct_manipulation.rs",
+    "sha256": "df30e9866c51ed03643fbe9c422837298e8fd5741b2f1b005f575505ae4e4acd",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 7
+  },
+  {
+    "lines": 2076,
+    "nonblank_lines": 1930,
+    "path": "crates/gpui_windows/src/direct_write.rs",
+    "sha256": "ecac3afb76ab93fef713464cca43ef4326e4674f717cf0c2fb50427075e175e9",
+    "test_attribute_mentions": 4,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 72
+  },
+  {
+    "lines": 420,
+    "nonblank_lines": 384,
+    "path": "crates/gpui_windows/src/directx_atlas.rs",
+    "sha256": "eff897707e3b8b4e549cd247725a6cee9c14b6a8188e32d32ad6360d693ce455",
+    "test_attribute_mentions": 1,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 4
+  },
+  {
+    "lines": 194,
+    "nonblank_lines": 184,
+    "path": "crates/gpui_windows/src/directx_devices.rs",
+    "sha256": "83372170f6225db45033473d118fc43708942ec9687467de09e2b5215c835cf1",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 6
+  },
+  {
+    "lines": 2081,
+    "nonblank_lines": 1905,
+    "path": "crates/gpui_windows/src/directx_renderer.rs",
+    "sha256": "74e341229b6b360bd2d7f732c2ef9a51a3765e17fda3d6c3d23085cd54567b05",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 58
+  },
+  {
+    "lines": 191,
+    "nonblank_lines": 170,
+    "path": "crates/gpui_windows/src/dispatcher.rs",
+    "sha256": "a24daa0105ceadc2a4d50f0d1afab5a4af441a6a1254412d9811a04095f8cdd4",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 12
+  },
+  {
+    "lines": 244,
+    "nonblank_lines": 222,
+    "path": "crates/gpui_windows/src/display.rs",
+    "sha256": "466c0c2a4e3e9b001f26681f9f992d7dcc4a930954749942b980f228c5c0b83f",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 11
+  },
+  {
+    "lines": 1844,
+    "nonblank_lines": 1668,
+    "path": "crates/gpui_windows/src/events.rs",
+    "sha256": "bd23d64389b2ef57f4aac9643d56df0c3be64adb28078984a9b38653b6c720bd",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 58
+  },
+  {
+    "lines": 43,
+    "nonblank_lines": 39,
+    "path": "crates/gpui_windows/src/gpui_windows.rs",
+    "sha256": "75343c98433a942fa1f4a700592e11361edb9a236a5523fd9a6327523b0c9b6a",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 371,
+    "nonblank_lines": 338,
+    "path": "crates/gpui_windows/src/keyboard.rs",
+    "sha256": "4e373ce1a3f23b6527b1abb3051b59c96d5cc2b0f777d4d4097dd27dd1673516",
+    "test_attribute_mentions": 1,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 4
+  },
+  {
+    "lines": 2027,
+    "nonblank_lines": 1838,
+    "path": "crates/gpui_windows/src/platform.rs",
+    "sha256": "47fe6ab8cf2b8b52e9f1a29558e6f1f669335adf1d27ae4ad1334ff681f09872",
+    "test_attribute_mentions": 4,
+    "test_path": false,
+    "todo_macro_mentions": 2,
+    "unsafe_word_mentions": 88
+  },
+  {
+    "lines": 198,
+    "nonblank_lines": 178,
+    "path": "crates/gpui_windows/src/system_notifications.rs",
+    "sha256": "d0159dbf6fd10622a5b106806ea2f57b3fe983eb6e2fc8635ab38bdf6529879d",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 0
+  },
+  {
+    "lines": 87,
+    "nonblank_lines": 75,
+    "path": "crates/gpui_windows/src/system_settings.rs",
+    "sha256": "a9d22571c2405f610d44b85d86fbcf0356f7cc6aeeffad269a534b42eeffbdd9",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 2
+  },
+  {
+    "lines": 191,
+    "nonblank_lines": 171,
+    "path": "crates/gpui_windows/src/util.rs",
+    "sha256": "e9bdd79c80149f7d60d2a35f4e86398343762a6c2549fd67de1de4de9ab65147",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 10
+  },
+  {
+    "lines": 119,
+    "nonblank_lines": 106,
+    "path": "crates/gpui_windows/src/vsync.rs",
+    "sha256": "01dd8a23fdf57877b34ca674e7d17b2a98bf2e578d2250b9c04efd23f3163cde",
+    "test_attribute_mentions": 2,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 3
+  },
+  {
+    "lines": 1742,
+    "nonblank_lines": 1581,
+    "path": "crates/gpui_windows/src/window.rs",
+    "sha256": "f57b35718272a6feb67a49fd7a044eea3785605ceb6bcefbd7fc5fa54c649ca9",
+    "test_attribute_mentions": 2,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 72
+  },
+  {
+    "lines": 53,
+    "nonblank_lines": 41,
+    "path": "crates/gpui_windows/src/wrapper.rs",
+    "sha256": "a17bfb94697904d650a0db4007880262256d06bf96cb00af387e73fde7536c8b",
+    "test_attribute_mentions": 0,
+    "test_path": false,
+    "todo_macro_mentions": 0,
+    "unsafe_word_mentions": 4
+  }
+]

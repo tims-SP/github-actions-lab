@@ -1,0 +1,3483 @@
+[
+  {
+    "edges": [
+      {
+        "alias": "accesskit",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "anyhow",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "async-task",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "backtrace",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "bitflags",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "collections",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "bench_metrics",
+        "kind": "dependencies",
+        "spec": {
+          "optional": true,
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "criterion",
+        "kind": "dependencies",
+        "spec": {
+          "optional": true,
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "derive_more",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "add",
+            "add_assign",
+            "mul",
+            "mul_assign",
+            "not"
+          ],
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "etagere",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "futures",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "futures-concurrency",
+        "kind": "dependencies",
+        "spec": {
+          "optional": true,
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "gpui_macros",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "gpui_shared_string",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "http_client",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "icu_segmenter",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "image",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "inventory",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "itertools",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "log",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "num_cpus",
+        "kind": "dependencies",
+        "spec": "1.13",
+        "target": "all"
+      },
+      {
+        "alias": "parking",
+        "kind": "dependencies",
+        "spec": "2.0.0",
+        "target": "all"
+      },
+      {
+        "alias": "parking_lot",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "postage",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "blocking"
+          ],
+          "optional": true,
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "proptest",
+        "kind": "dependencies",
+        "spec": {
+          "optional": true,
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "chrono",
+        "kind": "dependencies",
+        "spec": {
+          "default-features": true,
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "profiling",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "rand",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "small_rng",
+            "thread_rng"
+          ],
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "raw-window-handle",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "regex",
+        "kind": "dependencies",
+        "spec": {
+          "default-features": true,
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "refineable",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "scheduler",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "resvg",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "usvg",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "ttf-parser",
+        "kind": "dependencies",
+        "spec": "0.25",
+        "target": "all"
+      },
+      {
+        "alias": "schemars",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "derive"
+          ],
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "seahash",
+        "kind": "dependencies",
+        "spec": "4.1",
+        "target": "all"
+      },
+      {
+        "alias": "serde",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "derive"
+          ],
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "serde_json",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "slotmap",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "smallvec",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "stacksafe",
+        "kind": "dependencies",
+        "spec": {
+          "optional": true,
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "strum",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "sum_tree",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "taffy",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "std",
+            "taffy_tree",
+            "flexbox",
+            "grid",
+            "block_layout",
+            "float_layout",
+            "content_size"
+          ],
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "thiserror",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "unicode-segmentation",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "gpui_util",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "hdrhistogram",
+        "kind": "dependencies",
+        "spec": {
+          "optional": true,
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "waker-fn",
+        "kind": "dependencies",
+        "spec": "1.2.0",
+        "target": "all"
+      },
+      {
+        "alias": "lyon_path",
+        "kind": "dependencies",
+        "spec": "1.0.19",
+        "target": "all"
+      },
+      {
+        "alias": "pin-project",
+        "kind": "dependencies",
+        "spec": "1.1.10",
+        "target": "all"
+      },
+      {
+        "alias": "spin",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "tiny-skia-path",
+        "kind": "dependencies",
+        "spec": "0.12",
+        "target": "all"
+      },
+      {
+        "alias": "url",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "uuid",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "v4"
+          ],
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "web-time",
+        "kind": "dependencies",
+        "spec": {
+          "optional": true,
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "heapless",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "backtrace",
+        "kind": "dev-dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "collections",
+        "kind": "dev-dependencies",
+        "spec": {
+          "features": [
+            "test-support"
+          ],
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "env_logger",
+        "kind": "dev-dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "futures-concurrency",
+        "kind": "dev-dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "postage",
+        "kind": "dev-dependencies",
+        "spec": {
+          "features": [
+            "blocking"
+          ],
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "web-time",
+        "kind": "dev-dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "gpui_platform",
+        "kind": "dev-dependencies",
+        "spec": {
+          "features": [
+            "font-kit",
+            "wayland",
+            "x11"
+          ],
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "gpui_util",
+        "kind": "dev-dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "lyon_extra",
+        "kind": "dev-dependencies",
+        "spec": "1.1.0",
+        "target": "all"
+      },
+      {
+        "alias": "rand",
+        "kind": "dev-dependencies",
+        "spec": {
+          "default-features": true,
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "scheduler",
+        "kind": "dev-dependencies",
+        "spec": {
+          "features": [
+            "test-support"
+          ],
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "util_macros",
+        "kind": "dev-dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "embed-resource",
+        "kind": "build-dependencies",
+        "spec": {
+          "optional": true,
+          "version": "3.0"
+        },
+        "target": "all"
+      },
+      {
+        "alias": "async-channel",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+      },
+      {
+        "alias": "async-channel",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "std"
+          ],
+          "workspace": true
+        },
+        "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+      },
+      {
+        "alias": "pollster",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(not(target_family = \"wasm\"))"
+      },
+      {
+        "alias": "http_client",
+        "kind": "dev-dependencies",
+        "spec": {
+          "features": [
+            "test-support"
+          ],
+          "workspace": true
+        },
+        "target": "cfg(not(target_family = \"wasm\"))"
+      },
+      {
+        "alias": "proptest",
+        "kind": "dev-dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(not(target_family = \"wasm\"))"
+      },
+      {
+        "alias": "reqwest_client",
+        "kind": "dev-dependencies",
+        "spec": {
+          "features": [
+            "test-support"
+          ],
+          "workspace": true
+        },
+        "target": "cfg(not(target_family = \"wasm\"))"
+      },
+      {
+        "alias": "async-tungstenite",
+        "kind": "dependencies",
+        "spec": {
+          "optional": true,
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"linux\", target_os = \"windows\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "dioxus-cli-config",
+        "kind": "dependencies",
+        "spec": {
+          "optional": true,
+          "version": "=0.7.10"
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"linux\", target_os = \"windows\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "dioxus-devtools-types",
+        "kind": "dependencies",
+        "spec": {
+          "optional": true,
+          "version": "=0.7.10"
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"linux\", target_os = \"windows\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "smol",
+        "kind": "dependencies",
+        "spec": {
+          "optional": true,
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"linux\", target_os = \"windows\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "subsecond",
+        "kind": "dependencies",
+        "spec": {
+          "optional": true,
+          "version": "=0.7.10"
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"linux\", target_os = \"windows\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "getrandom",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "wasm_js"
+          ],
+          "version": "0.3.4"
+        },
+        "target": "cfg(target_family = \"wasm\")"
+      },
+      {
+        "alias": "uuid",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "js"
+          ],
+          "workspace": true
+        },
+        "target": "cfg(target_family = \"wasm\")"
+      },
+      {
+        "alias": "gpui_web",
+        "kind": "dev-dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_family = \"wasm\")"
+      },
+      {
+        "alias": "wasm-bindgen",
+        "kind": "dev-dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_family = \"wasm\")"
+      },
+      {
+        "alias": "web-sys",
+        "kind": "dev-dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_family = \"wasm\")"
+      },
+      {
+        "alias": "objc2-core-foundation",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "objc2-core-video",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "CVPixelBuffer"
+          ],
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "log",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "objc2",
+        "kind": "dependencies",
+        "spec": {
+          "optional": true,
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "objc2-metal",
+        "kind": "dependencies",
+        "spec": {
+          "optional": true,
+          "version": "0.3"
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "scap",
+        "kind": "dependencies",
+        "spec": {
+          "optional": true,
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\", target_os = \"windows\"))"
+      },
+      {
+        "alias": "libc",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"android\"))"
+      },
+      {
+        "alias": "windows",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "Win32_System_Power",
+            "Win32_System_RemoteDesktop",
+            "Win32_System_WindowsProgramming"
+          ],
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"windows\")"
+      }
+    ],
+    "features": {
+      "bench": [
+        "bench-support"
+      ],
+      "bench-support": [
+        "profiler",
+        "dep:criterion",
+        "dep:bench_metrics"
+      ],
+      "default": [
+        "font-kit",
+        "wayland",
+        "x11",
+        "windows-manifest"
+      ],
+      "font-kit": [],
+      "hot-reload": [
+        "dep:async-tungstenite",
+        "dep:dioxus-cli-config",
+        "dep:dioxus-devtools-types",
+        "dep:smol",
+        "dep:subsecond"
+      ],
+      "inspector": [
+        "gpui_macros/inspector"
+      ],
+      "leak-detection": [],
+      "profiler": [
+        "dep:hdrhistogram"
+      ],
+      "screen-capture": [
+        "scap"
+      ],
+      "stacker": [
+        "dep:stacksafe"
+      ],
+      "test-support": [
+        "bench_metrics?/test-support",
+        "collections/test-support",
+        "http_client/test-support",
+        "wayland",
+        "x11",
+        "proptest",
+        "dep:futures-concurrency",
+        "dep:postage",
+        "dep:web-time"
+      ],
+      "wayland": [],
+      "windows-manifest": [
+        "dep:embed-resource"
+      ],
+      "x11": [
+        "scap?/x11"
+      ]
+    },
+    "lib": {
+      "path": "src/gpui.rs"
+    },
+    "lints": {
+      "workspace": true
+    },
+    "package": "gpui",
+    "path": "crates/gpui/Cargo.toml"
+  },
+  {
+    "edges": [
+      {
+        "alias": "gpui",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "anyhow",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "async-task",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "block2",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "collections",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "core-foundation",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "core-foundation-sys",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "core-graphics",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "core-text",
+        "kind": "dependencies",
+        "spec": {
+          "optional": true,
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "dispatch2",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "block2"
+          ],
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "etagere",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "futures",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "font-kit",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "source"
+          ],
+          "optional": true,
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "gpui_util",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "image",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "libc",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "log",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "mach2",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "objc2",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "objc2-core-foundation",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "std",
+            "CFData",
+            "CFDictionary",
+            "CFString",
+            "CFNumber",
+            "CFBase",
+            "CFCGTypes"
+          ],
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "objc2-core-graphics",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "CGColorSpace"
+          ],
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "objc2-core-text",
+        "kind": "dependencies",
+        "spec": {
+          "optional": true,
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "objc2-core-video",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "CVPixelBuffer",
+            "CVMetalTexture",
+            "CVMetalTextureCache",
+            "CVReturn",
+            "objc2",
+            "objc2-metal"
+          ],
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "objc2-metal",
+        "kind": "dependencies",
+        "spec": {
+          "default-features": false,
+          "features": [
+            "std",
+            "block2",
+            "dispatch2",
+            "MTLAllocation",
+            "MTLBlitCommandEncoder",
+            "MTLBuffer",
+            "MTLCommandBuffer",
+            "MTLCommandEncoder",
+            "MTLCommandQueue",
+            "MTLDepthStencil",
+            "MTLDevice",
+            "MTLDrawable",
+            "MTLLibrary",
+            "MTLPixelFormat",
+            "MTLRenderCommandEncoder",
+            "MTLRenderPass",
+            "MTLRenderPipeline",
+            "MTLResource",
+            "MTLTexture",
+            "MTLTypes"
+          ],
+          "version": "0.3.2"
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "objc2-foundation",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "NSThread",
+            "NSNotification",
+            "NSOperation",
+            "NSProcessInfo",
+            "block2"
+          ],
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "objc2-quartz-core",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "objc2-core-foundation",
+            "objc2-core-graphics",
+            "objc2-metal"
+          ],
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "objc2-security",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "parking_lot",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "pathfinder_geometry",
+        "kind": "dependencies",
+        "spec": {
+          "optional": true,
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "smallvec",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "thiserror",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "gpui",
+        "kind": "dev-dependencies",
+        "spec": {
+          "features": [
+            "test-support"
+          ],
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "objc2-core-video",
+        "kind": "dev-dependencies",
+        "spec": {
+          "features": [
+            "CVBase"
+          ],
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+      },
+      {
+        "alias": "cbindgen",
+        "kind": "build-dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+      }
+    ],
+    "features": {
+      "bench-support": [
+        "gpui/bench-support"
+      ],
+      "default": [],
+      "font-kit": [
+        "dep:font-kit",
+        "dep:core-text",
+        "dep:objc2-core-text",
+        "dep:pathfinder_geometry"
+      ],
+      "runtime_shaders": [],
+      "test-support": [
+        "gpui/test-support"
+      ]
+    },
+    "lib": {
+      "doctest": false,
+      "path": "src/gpui_apple.rs"
+    },
+    "lints": {
+      "workspace": true
+    },
+    "package": "gpui_apple",
+    "path": "crates/gpui_apple/Cargo.toml"
+  },
+  {
+    "edges": [
+      {
+        "alias": "anyhow",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"ios\")"
+      },
+      {
+        "alias": "block2",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"ios\")"
+      },
+      {
+        "alias": "futures",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"ios\")"
+      },
+      {
+        "alias": "gpui",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"ios\")"
+      },
+      {
+        "alias": "gpui_apple",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "font-kit"
+          ],
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"ios\")"
+      },
+      {
+        "alias": "log",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"ios\")"
+      },
+      {
+        "alias": "objc2",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"ios\")"
+      },
+      {
+        "alias": "objc2-foundation",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "NSThread",
+            "NSOperation",
+            "NSUserActivity",
+            "block2"
+          ],
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"ios\")"
+      },
+      {
+        "alias": "objc2-ui-kit",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"ios\")"
+      },
+      {
+        "alias": "objc2-quartz-core",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "CADisplayLink"
+          ],
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"ios\")"
+      },
+      {
+        "alias": "objc2-core-foundation",
+        "kind": "dependencies",
+        "spec": {
+          "default-features": true,
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"ios\")"
+      },
+      {
+        "alias": "parking_lot",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"ios\")"
+      },
+      {
+        "alias": "raw-window-handle",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"ios\")"
+      },
+      {
+        "alias": "uuid",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "v5"
+          ],
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"ios\")"
+      },
+      {
+        "alias": "gpui_platform",
+        "kind": "dev-dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"ios\")"
+      },
+      {
+        "alias": "objc2-ui-kit",
+        "kind": "dev-dependencies",
+        "spec": {
+          "features": [
+            "UIConversationContext"
+          ],
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"ios\")"
+      },
+      {
+        "alias": "slotmap",
+        "kind": "dev-dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"ios\")"
+      }
+    ],
+    "features": {
+      "runtime_shaders": [
+        "gpui_apple/runtime_shaders"
+      ]
+    },
+    "lib": {
+      "crate-type": [
+        "staticlib",
+        "rlib"
+      ],
+      "doctest": false,
+      "path": "src/gpui_ios.rs"
+    },
+    "lints": {
+      "workspace": true
+    },
+    "package": "gpui_ios",
+    "path": "crates/gpui_ios/Cargo.toml"
+  },
+  {
+    "edges": [
+      {
+        "alias": "accesskit",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "accesskit_unix",
+        "kind": "dependencies",
+        "spec": {
+          "optional": true,
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "anyhow",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "bytemuck",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "collections",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "futures",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "gpui",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "gpui_util",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "gpui_wgpu",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "font-kit"
+          ],
+          "optional": true,
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "http_client",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "libc",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "log",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "parking_lot",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "smallvec",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "smol",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "strum",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "url",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "uuid",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "oo7",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "async-std",
+            "native_crypto"
+          ],
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "calloop",
+        "kind": "dependencies",
+        "spec": "0.14.3",
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "notify-rust",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "raw-window-handle",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "ashpd",
+        "kind": "dependencies",
+        "spec": {
+          "optional": true,
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "filedescriptor",
+        "kind": "dependencies",
+        "spec": {
+          "optional": true,
+          "version": "0.8.2"
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "open",
+        "kind": "dependencies",
+        "spec": {
+          "optional": true,
+          "version": "5.2.0"
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "xkbcommon",
+        "kind": "dependencies",
+        "spec": {
+          "optional": true,
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "scap",
+        "kind": "dependencies",
+        "spec": {
+          "optional": true,
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "calloop-wayland-source",
+        "kind": "dependencies",
+        "spec": {
+          "optional": true,
+          "version": "0.4.1"
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "wayland-backend",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "client_system",
+            "dlopen",
+            "log"
+          ],
+          "optional": true,
+          "version": "0.3.15"
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "wayland-client",
+        "kind": "dependencies",
+        "spec": {
+          "optional": true,
+          "version": "0.31.11"
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "wayland-cursor",
+        "kind": "dependencies",
+        "spec": {
+          "optional": true,
+          "version": "0.31.11"
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "wayland-protocols",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "client",
+            "staging",
+            "unstable"
+          ],
+          "optional": true,
+          "version": "0.32.9"
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "wayland-protocols-plasma",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "client"
+          ],
+          "optional": true,
+          "version": "0.3.9"
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "wayland-protocols-wlr",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "client"
+          ],
+          "optional": true,
+          "version": "0.3.9"
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "as-raw-xcb-connection",
+        "kind": "dependencies",
+        "spec": {
+          "optional": true,
+          "version": "1"
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "x11rb",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "allow-unsafe-code",
+            "xkb",
+            "randr",
+            "xinput",
+            "cursor",
+            "resource_manager",
+            "sync",
+            "dri3"
+          ],
+          "optional": true,
+          "version": "0.13.1"
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "xim",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "x11rb-xcb",
+            "x11rb-client"
+          ],
+          "git": "https://github.com/zed-industries/xim-rs.git",
+          "optional": true,
+          "package": "zed-xim",
+          "rev": "16f35a2c881b815a2b6cdfd6687988e84f8447d8",
+          "version": "0.4.0-zed"
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "gpui",
+        "kind": "dev-dependencies",
+        "spec": {
+          "features": [
+            "test-support"
+          ],
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      }
+    ],
+    "features": {
+      "default": [
+        "wayland",
+        "x11"
+      ],
+      "screen-capture": [
+        "gpui/screen-capture",
+        "scap"
+      ],
+      "test-support": [
+        "gpui/test-support"
+      ],
+      "wayland": [
+        "dep:accesskit_unix",
+        "gpui_wgpu",
+        "ashpd/wayland",
+        "calloop-wayland-source",
+        "wayland-backend",
+        "wayland-client",
+        "wayland-cursor",
+        "wayland-protocols",
+        "wayland-protocols-plasma",
+        "wayland-protocols-wlr",
+        "filedescriptor",
+        "xkbcommon/wayland",
+        "open",
+        "gpui/wayland",
+        "uuid/v5"
+      ],
+      "x11": [
+        "dep:accesskit_unix",
+        "gpui_wgpu",
+        "ashpd",
+        "as-raw-xcb-connection",
+        "x11rb",
+        "xkbcommon/x11",
+        "xim",
+        "filedescriptor",
+        "open",
+        "scap?/x11"
+      ]
+    },
+    "lib": {
+      "doctest": false,
+      "path": "src/gpui_linux.rs"
+    },
+    "lints": {
+      "workspace": true
+    },
+    "package": "gpui_linux",
+    "path": "crates/gpui_linux/Cargo.toml"
+  },
+  {
+    "edges": [
+      {
+        "alias": "gpui",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "accesskit",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "accesskit_macos",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "anyhow",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "block2",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "collections",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "core-foundation",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "core-foundation-sys",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "core-graphics",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "ctor",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "dispatch2",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "block2",
+            "objc2"
+          ],
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "foreign-types",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "futures",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "gpui_apple",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "gpui_util",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "image",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "itertools",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "log",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "objc2",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "objc2-app-kit",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "objc2-uniform-type-identifiers"
+          ],
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "objc2-core-graphics",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "CGColor",
+            "objc2"
+          ],
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "objc2-core-media",
+        "kind": "dependencies",
+        "spec": {
+          "optional": true,
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "objc2-core-video",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "CVHostTime"
+          ],
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "objc2-foundation",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "objc2-quartz-core",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "objc2-screen-capture-kit",
+        "kind": "dependencies",
+        "spec": {
+          "optional": true,
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "objc2-uniform-type-identifiers",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "objc2-user-notifications",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "parking_lot",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "raw-window-handle",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "scheduler",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "semver",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "serde_json",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "smallvec",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "strum",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "uuid",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "gpui",
+        "kind": "dev-dependencies",
+        "spec": {
+          "features": [
+            "test-support"
+          ],
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "gpui_apple",
+        "kind": "dev-dependencies",
+        "spec": {
+          "features": [
+            "test-support"
+          ],
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      }
+    ],
+    "features": {
+      "bench-support": [
+        "gpui/bench-support",
+        "gpui_apple/bench-support"
+      ],
+      "default": [
+        "gpui/default"
+      ],
+      "font-kit": [
+        "gpui_apple/font-kit"
+      ],
+      "runtime_shaders": [
+        "gpui_apple/runtime_shaders"
+      ],
+      "screen-capture": [
+        "gpui/screen-capture",
+        "dep:objc2-core-media",
+        "dep:objc2-screen-capture-kit"
+      ],
+      "test-support": [
+        "gpui/test-support",
+        "gpui_apple/test-support"
+      ]
+    },
+    "lib": {
+      "doctest": false,
+      "path": "src/gpui_macos.rs"
+    },
+    "lints": {
+      "workspace": true
+    },
+    "package": "gpui_macos",
+    "path": "crates/gpui_macos/Cargo.toml"
+  },
+  {
+    "edges": [
+      {
+        "alias": "heck",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "proc-macro2",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "quote",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "syn",
+        "kind": "dependencies",
+        "spec": {
+          "default-features": true,
+          "features": [
+            "full",
+            "extra-traits",
+            "visit-mut"
+          ],
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "gpui",
+        "kind": "dev-dependencies",
+        "spec": {
+          "features": [
+            "inspector"
+          ],
+          "workspace": true
+        },
+        "target": "all"
+      }
+    ],
+    "features": {
+      "inspector": []
+    },
+    "lib": {
+      "doctest": true,
+      "path": "src/gpui_macros.rs",
+      "proc-macro": true,
+      "test": false
+    },
+    "lints": {
+      "workspace": true
+    },
+    "package": "gpui_macros",
+    "path": "crates/gpui_macros/Cargo.toml"
+  },
+  {
+    "edges": [
+      {
+        "alias": "anyhow",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "gpui",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "bench_metrics",
+        "kind": "dev-dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "criterion",
+        "kind": "dev-dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "gpui_macos",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"macos\")"
+      },
+      {
+        "alias": "gpui_ios",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"ios\")"
+      },
+      {
+        "alias": "gpui_windows",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"windows\")"
+      },
+      {
+        "alias": "gpui",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "windows-manifest"
+          ],
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"windows\")"
+      },
+      {
+        "alias": "gpui_linux",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(all(any(target_os = \"linux\", target_os = \"freebsd\"), not(target_env = \"ohos\")))"
+      },
+      {
+        "alias": "gpui_wgpu",
+        "kind": "dependencies",
+        "spec": {
+          "optional": true,
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"linux\")"
+      },
+      {
+        "alias": "gpui_web",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_family = \"wasm\")"
+      },
+      {
+        "alias": "console_error_panic_hook",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_family = \"wasm\")"
+      }
+    ],
+    "features": {
+      "bench-support": [
+        "gpui/bench-support",
+        "gpui_macos/bench-support",
+        "gpui_wgpu/bench-support"
+      ],
+      "default": [
+        "multithreaded"
+      ],
+      "font-kit": [
+        "gpui_macos/font-kit"
+      ],
+      "inspector": [
+        "gpui/inspector"
+      ],
+      "multithreaded": [
+        "gpui_web/multithreaded"
+      ],
+      "runtime_shaders": [
+        "gpui_macos/runtime_shaders",
+        "gpui_ios/runtime_shaders"
+      ],
+      "screen-capture": [
+        "gpui/screen-capture",
+        "gpui_macos/screen-capture",
+        "gpui_windows/screen-capture",
+        "gpui_linux/screen-capture"
+      ],
+      "test-support": [
+        "gpui/test-support",
+        "gpui_macos/test-support",
+        "gpui_windows/test-support",
+        "gpui_wgpu/test-support"
+      ],
+      "wayland": [
+        "gpui_linux/wayland"
+      ],
+      "x11": [
+        "gpui_linux/x11"
+      ]
+    },
+    "lib": {
+      "doctest": false,
+      "path": "src/gpui_platform.rs"
+    },
+    "lints": {
+      "workspace": true
+    },
+    "package": "gpui_platform",
+    "path": "crates/gpui_platform/Cargo.toml"
+  },
+  {
+    "edges": [
+      {
+        "alias": "schemars",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "serde",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "smol_str",
+        "kind": "dependencies",
+        "spec": {
+          "default-features": false,
+          "features": [
+            "serde"
+          ],
+          "version": "0.3.6"
+        },
+        "target": "all"
+      }
+    ],
+    "features": {},
+    "lib": {
+      "doctest": false,
+      "path": "gpui_shared_string.rs",
+      "test": false
+    },
+    "lints": {
+      "workspace": true
+    },
+    "package": "gpui_shared_string",
+    "path": "crates/gpui_shared_string/Cargo.toml"
+  },
+  {
+    "edges": [
+      {
+        "alias": "anyhow",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "gpui",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "gpui_util",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "tokio",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "rt-multi-thread"
+          ],
+          "workspace": true
+        },
+        "target": "all"
+      }
+    ],
+    "features": {},
+    "lib": {
+      "doctest": false,
+      "path": "src/gpui_tokio.rs",
+      "test": false
+    },
+    "lints": {
+      "workspace": true
+    },
+    "package": "gpui_tokio",
+    "path": "crates/gpui_tokio/Cargo.toml"
+  },
+  {
+    "edges": [
+      {
+        "alias": "log",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "serde"
+          ],
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "anyhow",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "which",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"windows\")"
+      }
+    ],
+    "features": {},
+    "lib": {
+      "doctest": false
+    },
+    "lints": {
+      "workspace": true
+    },
+    "package": "gpui_util",
+    "path": "crates/gpui_util/Cargo.toml"
+  },
+  {
+    "edges": [
+      {
+        "alias": "unicode-properties",
+        "kind": "dependencies",
+        "spec": "=0.1.3",
+        "target": "all"
+      },
+      {
+        "alias": "unicode-script",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "unicode-segmentation",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "anyhow",
+        "kind": "dev-dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "gpui",
+        "kind": "dev-dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "smallvec",
+        "kind": "dev-dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "gpui",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_family = \"wasm\")"
+      },
+      {
+        "alias": "scheduler",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_family = \"wasm\")"
+      },
+      {
+        "alias": "parking_lot",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "nightly"
+          ],
+          "workspace": true
+        },
+        "target": "cfg(target_family = \"wasm\")"
+      },
+      {
+        "alias": "gpui_wgpu",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_family = \"wasm\")"
+      },
+      {
+        "alias": "http_client",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_family = \"wasm\")"
+      },
+      {
+        "alias": "anyhow",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_family = \"wasm\")"
+      },
+      {
+        "alias": "async-channel",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_family = \"wasm\")"
+      },
+      {
+        "alias": "futures",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_family = \"wasm\")"
+      },
+      {
+        "alias": "log",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_family = \"wasm\")"
+      },
+      {
+        "alias": "uuid",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_family = \"wasm\")"
+      },
+      {
+        "alias": "wasm-bindgen",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_family = \"wasm\")"
+      },
+      {
+        "alias": "wasm-bindgen-futures",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_family = \"wasm\")"
+      },
+      {
+        "alias": "web-time",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_family = \"wasm\")"
+      },
+      {
+        "alias": "console_error_panic_hook",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_family = \"wasm\")"
+      },
+      {
+        "alias": "js-sys",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_family = \"wasm\")"
+      },
+      {
+        "alias": "raw-window-handle",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_family = \"wasm\")"
+      },
+      {
+        "alias": "smallvec",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_family = \"wasm\")"
+      },
+      {
+        "alias": "wasm_thread",
+        "kind": "dependencies",
+        "spec": {
+          "optional": true,
+          "workspace": true
+        },
+        "target": "cfg(target_family = \"wasm\")"
+      },
+      {
+        "alias": "web-sys",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "console",
+            "Blob",
+            "Clipboard",
+            "ClipboardEvent",
+            "ClipboardItem",
+            "CompositionEvent",
+            "CssStyleDeclaration",
+            "DataTransfer",
+            "DataTransferItem",
+            "DataTransferItemList",
+            "Document",
+            "DomRect",
+            "DragEvent",
+            "Element",
+            "EventTarget",
+            "File",
+            "FocusOptions",
+            "HtmlCanvasElement",
+            "HtmlElement",
+            "HtmlTextAreaElement",
+            "IdleDeadline",
+            "IdleRequestOptions",
+            "ImageData",
+            "InputEvent",
+            "KeyboardEvent",
+            "Location",
+            "MediaQueryList",
+            "MouseEvent",
+            "Navigator",
+            "OffscreenCanvas",
+            "OffscreenCanvasRenderingContext2d",
+            "PointerEvent",
+            "ReadableStream",
+            "ReadableStreamDefaultReader",
+            "ReadableStreamReadResult",
+            "ResizeObserver",
+            "ResizeObserverBoxOptions",
+            "ResizeObserverEntry",
+            "ResizeObserverSize",
+            "ResizeObserverOptions",
+            "Screen",
+            "Storage",
+            "TextMetrics",
+            "VisualViewport",
+            "Headers",
+            "Request",
+            "RequestCredentials",
+            "RequestInit",
+            "RequestRedirect",
+            "Response",
+            "WheelEvent",
+            "Window"
+          ],
+          "workspace": true
+        },
+        "target": "cfg(target_family = \"wasm\")"
+      }
+    ],
+    "features": {
+      "default": [
+        "multithreaded"
+      ],
+      "multithreaded": [
+        "dep:wasm_thread",
+        "scheduler/wasm-threads"
+      ]
+    },
+    "lib": {
+      "doctest": false,
+      "path": "src/gpui_web.rs"
+    },
+    "lints": {
+      "workspace": true
+    },
+    "package": "gpui_web",
+    "path": "crates/gpui_web/Cargo.toml"
+  },
+  {
+    "edges": [
+      {
+        "alias": "anyhow",
+        "kind": "dependencies",
+        "spec": "1",
+        "target": "all"
+      },
+      {
+        "alias": "futures",
+        "kind": "dependencies",
+        "spec": "0.3",
+        "target": "all"
+      },
+      {
+        "alias": "gpui",
+        "kind": "dependencies",
+        "spec": {
+          "path": "../../../gpui"
+        },
+        "target": "all"
+      },
+      {
+        "alias": "gpui_platform",
+        "kind": "dependencies",
+        "spec": {
+          "path": "../../../gpui_platform"
+        },
+        "target": "all"
+      },
+      {
+        "alias": "gpui_util",
+        "kind": "dependencies",
+        "spec": {
+          "path": "../../../gpui_util"
+        },
+        "target": "all"
+      },
+      {
+        "alias": "gpui_web",
+        "kind": "dependencies",
+        "spec": {
+          "path": "../.."
+        },
+        "target": "all"
+      },
+      {
+        "alias": "http_client",
+        "kind": "dependencies",
+        "spec": {
+          "path": "../../../http_client"
+        },
+        "target": "all"
+      },
+      {
+        "alias": "unicode-segmentation",
+        "kind": "dependencies",
+        "spec": "1",
+        "target": "all"
+      },
+      {
+        "alias": "wasm-bindgen",
+        "kind": "dependencies",
+        "spec": "0.2",
+        "target": "all"
+      },
+      {
+        "alias": "wasm-bindgen-futures",
+        "kind": "dependencies",
+        "spec": "0.4",
+        "target": "all"
+      },
+      {
+        "alias": "wasm_thread",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "es_modules"
+          ],
+          "git": "https://github.com/zed-industries/wasm_thread",
+          "rev": "0cf96c7708dfb97ccf3da50347e25edcf75d6937"
+        },
+        "target": "all"
+      },
+      {
+        "alias": "web-sys",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "console",
+            "Location",
+            "Window"
+          ],
+          "version": "0.3"
+        },
+        "target": "all"
+      },
+      {
+        "alias": "web-time",
+        "kind": "dependencies",
+        "spec": "1",
+        "target": "all"
+      }
+    ],
+    "features": {},
+    "lib": {},
+    "lints": {},
+    "package": "hello_web",
+    "path": "crates/gpui_web/examples/hello_web/Cargo.toml"
+  },
+  {
+    "edges": [
+      {
+        "alias": "gpui",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "anyhow",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "bytemuck",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "collections",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "cosmic-text",
+        "kind": "dependencies",
+        "spec": "0.19.0",
+        "target": "all"
+      },
+      {
+        "alias": "etagere",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "itertools",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "image",
+        "kind": "dependencies",
+        "spec": {
+          "optional": true,
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "log",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "parking_lot",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "profiling",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "raw-window-handle",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "smallvec",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "swash",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "unicode-bidi",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "unicode-segmentation",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "gpui_util",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "font-kit",
+        "kind": "dependencies",
+        "spec": {
+          "optional": true,
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "criterion",
+        "kind": "dev-dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "gpui",
+        "kind": "dev-dependencies",
+        "spec": {
+          "features": [
+            "bench-support"
+          ],
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "image",
+        "kind": "dev-dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "all"
+      },
+      {
+        "alias": "naga",
+        "kind": "dev-dependencies",
+        "spec": {
+          "features": [
+            "wgsl-in"
+          ],
+          "git": "https://github.com/gfx-rs/wgpu",
+          "rev": "cddb2f5d80dc0009b2ef6767635140cacf90a007"
+        },
+        "target": "all"
+      },
+      {
+        "alias": "wgpu",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "std",
+            "metal",
+            "gles",
+            "vulkan",
+            "wgsl",
+            "webgpu"
+          ],
+          "workspace": true
+        },
+        "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+      },
+      {
+        "alias": "wgpu",
+        "kind": "dependencies",
+        "spec": {
+          "default-features": true,
+          "workspace": true
+        },
+        "target": "cfg(not(any(target_os = \"linux\", target_os = \"freebsd\")))"
+      },
+      {
+        "alias": "js-sys",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_family = \"wasm\")"
+      },
+      {
+        "alias": "web-sys",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "HtmlCanvasElement"
+          ],
+          "workspace": true
+        },
+        "target": "cfg(target_family = \"wasm\")"
+      },
+      {
+        "alias": "wgpu",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "webgl"
+          ],
+          "workspace": true
+        },
+        "target": "cfg(target_family = \"wasm\")"
+      }
+    ],
+    "features": {
+      "bench-support": [
+        "gpui/bench-support",
+        "dep:image"
+      ],
+      "default": [],
+      "font-kit": [
+        "dep:font-kit"
+      ],
+      "test-support": [
+        "gpui/test-support",
+        "dep:image"
+      ]
+    },
+    "lib": {
+      "doctest": false,
+      "path": "src/gpui_wgpu.rs"
+    },
+    "lints": {
+      "workspace": true
+    },
+    "package": "gpui_wgpu",
+    "path": "crates/gpui_wgpu/Cargo.toml"
+  },
+  {
+    "edges": [
+      {
+        "alias": "accesskit",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"windows\")"
+      },
+      {
+        "alias": "accesskit_windows",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"windows\")"
+      },
+      {
+        "alias": "anyhow",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"windows\")"
+      },
+      {
+        "alias": "collections",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"windows\")"
+      },
+      {
+        "alias": "dunce",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"windows\")"
+      },
+      {
+        "alias": "etagere",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"windows\")"
+      },
+      {
+        "alias": "futures",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"windows\")"
+      },
+      {
+        "alias": "gpui",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"windows\")"
+      },
+      {
+        "alias": "gpui_util",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"windows\")"
+      },
+      {
+        "alias": "image",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"windows\")"
+      },
+      {
+        "alias": "itertools",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"windows\")"
+      },
+      {
+        "alias": "log",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"windows\")"
+      },
+      {
+        "alias": "parking_lot",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"windows\")"
+      },
+      {
+        "alias": "rand",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"windows\")"
+      },
+      {
+        "alias": "raw-window-handle",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"windows\")"
+      },
+      {
+        "alias": "scheduler",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"windows\")"
+      },
+      {
+        "alias": "smallvec",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"windows\")"
+      },
+      {
+        "alias": "uuid",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "v5"
+          ],
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"windows\")"
+      },
+      {
+        "alias": "windows",
+        "kind": "dependencies",
+        "spec": {
+          "features": [
+            "Data_Xml_Dom",
+            "UI_Notifications",
+            "UI_ViewManagement",
+            "Wdk_System_SystemServices",
+            "Win32_Graphics_Direct3D11",
+            "Win32_Graphics_Direct3D_Fxc",
+            "Win32_Graphics_DirectComposition",
+            "Win32_Graphics_DirectManipulation",
+            "Win32_Graphics_DirectWrite",
+            "Win32_Graphics_Dwm",
+            "Win32_Graphics_Dxgi_Common",
+            "Win32_Graphics_Hlsl",
+            "Win32_Media",
+            "Win32_Security_Credentials",
+            "Win32_Storage_Packaging_Appx",
+            "Win32_System_DataExchange",
+            "Win32_System_Diagnostics_Debug",
+            "Win32_System_Memory",
+            "Win32_System_Performance",
+            "Win32_System_StationsAndDesktops",
+            "Win32_System_SystemInformation",
+            "Win32_System_SystemServices",
+            "Win32_UI_Controls",
+            "Win32_UI_HiDpi",
+            "Win32_UI_Input_Ime",
+            "Win32_UI_Input_Pointer"
+          ],
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"windows\")"
+      },
+      {
+        "alias": "windows-core",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"windows\")"
+      },
+      {
+        "alias": "windows-numerics",
+        "kind": "dependencies",
+        "spec": "0.3",
+        "target": "cfg(target_os = \"windows\")"
+      },
+      {
+        "alias": "windows-registry",
+        "kind": "dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"windows\")"
+      },
+      {
+        "alias": "scap",
+        "kind": "dependencies",
+        "spec": {
+          "optional": true,
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"windows\")"
+      },
+      {
+        "alias": "windows-registry",
+        "kind": "build-dependencies",
+        "spec": {
+          "workspace": true
+        },
+        "target": "cfg(target_os = \"windows\")"
+      }
+    ],
+    "features": {
+      "default": [
+        "gpui/default"
+      ],
+      "screen-capture": [
+        "gpui/screen-capture",
+        "scap"
+      ],
+      "test-support": [
+        "gpui/test-support"
+      ]
+    },
+    "lib": {
+      "doctest": false,
+      "path": "src/gpui_windows.rs"
+    },
+    "lints": {
+      "workspace": true
+    },
+    "package": "gpui_windows",
+    "path": "crates/gpui_windows/Cargo.toml"
+  }
+]

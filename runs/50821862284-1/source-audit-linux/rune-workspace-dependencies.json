@@ -1,0 +1,336 @@
+{
+  "bytemuck": {
+    "features": [
+      "min_const_generics"
+    ],
+    "version": "1.25"
+  },
+  "js-sys": "0.3",
+  "libc": "0.2.191",
+  "procwatch": {
+    "path": "crates/procwatch"
+  },
+  "psychoscript": {
+    "default-features": false,
+    "git": "https://github.com/anomalyco/psychoscript",
+    "rev": "8e22e3f360341c831c7483b6fa3589da310fd180"
+  },
+  "raw-window-handle": "0.6",
+  "rune": {
+    "default-features": false,
+    "path": "crates/rune"
+  },
+  "rune-a11y": {
+    "path": "crates/rune-a11y"
+  },
+  "rune-alloc": {
+    "path": "crates/rune-alloc"
+  },
+  "rune-audio": {
+    "path": "crates/rune-audio"
+  },
+  "rune-avif-parse": {
+    "path": "crates/rune-avif-parse"
+  },
+  "rune-base64": {
+    "path": "crates/rune-base64"
+  },
+  "rune-brotli": {
+    "default-features": false,
+    "path": "crates/rune-brotli"
+  },
+  "rune-codecs": {
+    "path": "crates/rune-codecs"
+  },
+  "rune-core": {
+    "default-features": false,
+    "path": "crates/rune-core"
+  },
+  "rune-cpu-boot": {
+    "path": "crates/rune-cpu-boot"
+  },
+  "rune-dbus": {
+    "path": "crates/rune-dbus"
+  },
+  "rune-deflate": {
+    "path": "crates/rune-deflate"
+  },
+  "rune-devtools": {
+    "default-features": false,
+    "path": "crates/rune-devtools"
+  },
+  "rune-edit": {
+    "default-features": false,
+    "path": "crates/rune-edit"
+  },
+  "rune-el": {
+    "default-features": false,
+    "path": "crates/rune-el"
+  },
+  "rune-embed": {
+    "path": "crates/rune-embed"
+  },
+  "rune-exr": {
+    "path": "crates/rune-exr"
+  },
+  "rune-font": {
+    "default-features": false,
+    "path": "crates/rune-font"
+  },
+  "rune-fs-watch": {
+    "path": "crates/rune-fs-watch"
+  },
+  "rune-fx": {
+    "path": "crates/rune-fx"
+  },
+  "rune-gpu": {
+    "default-features": false,
+    "path": "crates/rune-gpu"
+  },
+  "rune-headless": {
+    "path": "crates/rune-headless"
+  },
+  "rune-highlights": {
+    "path": "crates/rune-highlights"
+  },
+  "rune-host": {
+    "default-features": false,
+    "path": "crates/rune-host"
+  },
+  "rune-http": {
+    "path": "crates/rune-http"
+  },
+  "rune-hunspell": {
+    "path": "crates/rune-hunspell"
+  },
+  "rune-image": {
+    "default-features": false,
+    "path": "crates/rune-image"
+  },
+  "rune-jpeg": {
+    "path": "crates/rune-jpeg"
+  },
+  "rune-json": {
+    "path": "crates/rune-json"
+  },
+  "rune-justify": {
+    "path": "crates/rune-justify"
+  },
+  "rune-kit": {
+    "default-features": false,
+    "path": "crates/rune-kit"
+  },
+  "rune-kit-core": {
+    "default-features": false,
+    "path": "crates/rune-kit-core"
+  },
+  "rune-knobs": {
+    "path": "crates/rune-knobs"
+  },
+  "rune-layout": {
+    "default-features": false,
+    "features": [
+      "block-layout"
+    ],
+    "path": "crates/rune-layout"
+  },
+  "rune-libm": {
+    "path": "crates/rune-libm"
+  },
+  "rune-light": {
+    "path": "crates/rune-light"
+  },
+  "rune-log": {
+    "path": "crates/rune-log"
+  },
+  "rune-markdown": {
+    "path": "crates/rune-markdown"
+  },
+  "rune-media-av": {
+    "default-features": false,
+    "path": "crates/rune-media-av"
+  },
+  "rune-media-surface": {
+    "default-features": false,
+    "path": "crates/rune-media-surface"
+  },
+  "rune-mermaid": {
+    "path": "crates/rune-mermaid"
+  },
+  "rune-motion": {
+    "path": "crates/rune-motion"
+  },
+  "rune-notify": {
+    "path": "crates/rune-notify"
+  },
+  "rune-objc": {
+    "path": "crates/rune-objc"
+  },
+  "rune-paint": {
+    "path": "crates/rune-paint"
+  },
+  "rune-patch": {
+    "path": "crates/rune-patch"
+  },
+  "rune-perf": {
+    "path": "crates/rune-perf"
+  },
+  "rune-perf-monitor": {
+    "path": "crates/rune-perf-monitor"
+  },
+  "rune-present": {
+    "default-features": false,
+    "path": "crates/rune-present"
+  },
+  "rune-preview": {
+    "path": "crates/rune-preview"
+  },
+  "rune-psychoscript": {
+    "path": "crates/rune-psychoscript"
+  },
+  "rune-rand": {
+    "path": "crates/rune-rand"
+  },
+  "rune-ref": {
+    "path": "crates/rune-ref"
+  },
+  "rune-register": {
+    "path": "crates/rune-register"
+  },
+  "rune-render-core": {
+    "default-features": false,
+    "path": "crates/rune-render-core"
+  },
+  "rune-render-fx": {
+    "default-features": false,
+    "path": "crates/rune-render-fx"
+  },
+  "rune-runtime": {
+    "default-features": false,
+    "path": "crates/rune-runtime"
+  },
+  "rune-runtime-a11y": {
+    "default-features": false,
+    "path": "crates/rune-runtime-a11y"
+  },
+  "rune-runtime-paint": {
+    "default-features": false,
+    "path": "crates/rune-runtime-paint"
+  },
+  "rune-sha": {
+    "path": "crates/rune-sha"
+  },
+  "rune-shape": {
+    "path": "crates/rune-shape"
+  },
+  "rune-shell": {
+    "default-features": false,
+    "path": "crates/rune-shell"
+  },
+  "rune-speech": {
+    "path": "crates/rune-speech"
+  },
+  "rune-spell": {
+    "default-features": false,
+    "path": "crates/rune-spell"
+  },
+  "rune-split-macro": {
+    "path": "crates/rune-split-macro"
+  },
+  "rune-staging": {
+    "path": "crates/rune-staging"
+  },
+  "rune-svg": {
+    "default-features": false,
+    "path": "crates/rune-svg"
+  },
+  "rune-text": {
+    "default-features": false,
+    "path": "crates/rune-text"
+  },
+  "rune-text-fonts": {
+    "default-features": false,
+    "path": "crates/rune-text-fonts"
+  },
+  "rune-text-raster": {
+    "default-features": false,
+    "path": "crates/rune-text-raster"
+  },
+  "rune-text-types": {
+    "path": "crates/rune-text-types"
+  },
+  "rune-theme-opencode": {
+    "path": "themes/opencode"
+  },
+  "rune-time": {
+    "path": "crates/rune-time"
+  },
+  "rune-toml": {
+    "path": "crates/rune-toml"
+  },
+  "rune-transfer": {
+    "default-features": false,
+    "path": "crates/rune-transfer"
+  },
+  "rune-unicode": {
+    "path": "crates/rune-unicode"
+  },
+  "rune-unix": {
+    "path": "crates/rune-unix"
+  },
+  "rune-update": {
+    "default-features": false,
+    "path": "crates/rune-update"
+  },
+  "rune-url": {
+    "path": "crates/rune-url"
+  },
+  "rune-vector": {
+    "default-features": false,
+    "path": "crates/rune-vector"
+  },
+  "rune-vk-ffi": {
+    "path": "crates/rune-vk-ffi"
+  },
+  "rune-wayland": {
+    "default-features": false,
+    "path": "crates/rune-wayland"
+  },
+  "rune-webp": {
+    "path": "crates/rune-webp"
+  },
+  "rune-wgsl": {
+    "path": "crates/rune-wgsl"
+  },
+  "rune-wgsl-gpu": {
+    "default-features": false,
+    "path": "crates/rune-wgsl-gpu"
+  },
+  "rune-win-com": {
+    "path": "crates/rune-win-com"
+  },
+  "rune-win32": {
+    "path": "crates/rune-win32"
+  },
+  "rune-window": {
+    "default-features": false,
+    "path": "crates/rune-window"
+  },
+  "rune-x11": {
+    "path": "crates/rune-x11"
+  },
+  "rune-xkb": {
+    "path": "crates/rune-xkb"
+  },
+  "rune-zstd": {
+    "path": "crates/rune-zstd"
+  },
+  "serde": "1",
+  "serde_json": "1",
+  "wasm-bindgen": "0.2",
+  "wasmi": {
+    "default-features": false,
+    "version": "1.1"
+  },
+  "web-sys": "0.3"
+}

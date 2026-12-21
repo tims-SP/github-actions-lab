@@ -1,0 +1,594 @@
+{
+  "engines": {
+    "gpui": {
+      "explicit_dependency_kinds": {
+        "build-dependencies": 3,
+        "dependencies": 299,
+        "dev-dependencies": 36
+      },
+      "largest_rust_files": [
+        {
+          "lines": 10984,
+          "nonblank_lines": 10035,
+          "path": "crates/gpui/src/window.rs",
+          "sha256": "60835a2c16d09e02e508b582e9e49ae1c72d57e1c56614bae1121654f00621df",
+          "test_attribute_mentions": 43,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 2
+        },
+        {
+          "lines": 5819,
+          "nonblank_lines": 5277,
+          "path": "crates/gpui/src/elements/div.rs",
+          "sha256": "85f4d0ab9cf607e3ace1fe84d24dfcf7a629de148249465de4dfcbbf568aae6b",
+          "test_attribute_mentions": 27,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 0
+        },
+        {
+          "lines": 4255,
+          "nonblank_lines": 3831,
+          "path": "crates/gpui_macos/src/window.rs",
+          "sha256": "3a948a8a4b97c53ff86e0b4f9d4999210d7c5c192b8b1ec106de76316c606bdd",
+          "test_attribute_mentions": 1,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 150
+        },
+        {
+          "lines": 4162,
+          "nonblank_lines": 3817,
+          "path": "crates/gpui/src/geometry.rs",
+          "sha256": "895d78320dbdfa353e9941ce3b78284cbdc6a4727a0359838720cc05d09e8c0b",
+          "test_attribute_mentions": 3,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 0
+        },
+        {
+          "lines": 4063,
+          "nonblank_lines": 3597,
+          "path": "crates/gpui/src/platform.rs",
+          "sha256": "cb0984e7d9f451781f860cf3d1a5e6d6ef9432d71c122cbbe479b235881ffd99",
+          "test_attribute_mentions": 22,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 1
+        },
+        {
+          "lines": 4002,
+          "nonblank_lines": 3568,
+          "path": "crates/gpui/src/app.rs",
+          "sha256": "72d47c24735828a28b1b0104db684f96b8ad51fc33fa15e06afbda34771b4f59",
+          "test_attribute_mentions": 5,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 0
+        },
+        {
+          "lines": 3884,
+          "nonblank_lines": 3443,
+          "path": "crates/gpui/src/elements/list.rs",
+          "sha256": "86eab775ace0e02a43fa4acfcfc2846ee3ab6c6d8453ed4808494b6dc08526a2",
+          "test_attribute_mentions": 41,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 0
+        },
+        {
+          "lines": 3544,
+          "nonblank_lines": 3262,
+          "path": "crates/gpui/src/profiler/journal.rs",
+          "sha256": "f3e4dd3ea6fbb101d1bd1a192345731629782cc42c91bae53caf99a0dc04d77f",
+          "test_attribute_mentions": 32,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 10
+        },
+        {
+          "lines": 3436,
+          "nonblank_lines": 3144,
+          "path": "crates/gpui_linux/src/linux/wayland/client.rs",
+          "sha256": "8f8467b709a316fade5071204864af540598cbb226a1fc7d24ff6261c756366b",
+          "test_attribute_mentions": 10,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 5
+        },
+        {
+          "lines": 3215,
+          "nonblank_lines": 2928,
+          "path": "crates/gpui_linux/src/linux/x11/client.rs",
+          "sha256": "9312432f6a5cea2e816dea192395faf92fe8e88bc52d35e0eb13d090283fc6b4",
+          "test_attribute_mentions": 11,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 1
+        },
+        {
+          "lines": 2887,
+          "nonblank_lines": 2677,
+          "path": "crates/gpui_wgpu/src/wgpu_renderer.rs",
+          "sha256": "2d237ad9032cea4469c809e87eb2f89c82f3ee66b5893a7a6254577992224257",
+          "test_attribute_mentions": 9,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 6
+        },
+        {
+          "lines": 2627,
+          "nonblank_lines": 2342,
+          "path": "crates/gpui_linux/src/linux/wayland/window.rs",
+          "sha256": "cc37baf35bd5e1dafaec66567656fd43a79fd8ac12f1142a2a58e2213eef328c",
+          "test_attribute_mentions": 6,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 6
+        },
+        {
+          "lines": 2331,
+          "nonblank_lines": 2152,
+          "path": "crates/gpui/src/gestures.rs",
+          "sha256": "7bd16e63297ddbf193660d0867846a11780acf7fdcb4168d95cba6806ac5e0a8",
+          "test_attribute_mentions": 37,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 0
+        },
+        {
+          "lines": 2226,
+          "nonblank_lines": 2015,
+          "path": "crates/gpui/src/profiler.rs",
+          "sha256": "ca0fd3ef36d6ddb7dfa418a0d6298152beb250267fbf6be599d5938d886e7367",
+          "test_attribute_mentions": 15,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 0
+        },
+        {
+          "lines": 2212,
+          "nonblank_lines": 1998,
+          "path": "crates/gpui_linux/src/linux/platform.rs",
+          "sha256": "510f0e9b4d8fabd60c19ac76f8031f53da5571c1dd5b80fb060b7bc85935d4ac",
+          "test_attribute_mentions": 16,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 1
+        },
+        {
+          "lines": 2200,
+          "nonblank_lines": 1963,
+          "path": "crates/gpui/src/key_dispatch.rs",
+          "sha256": "c1a77729ef0e7172fc526a7985623b651c2e39ea32626ee91ec200e3da724296",
+          "test_attribute_mentions": 25,
+          "test_path": false,
+          "todo_macro_mentions": 4,
+          "unsafe_word_mentions": 0
+        },
+        {
+          "lines": 2099,
+          "nonblank_lines": 1880,
+          "path": "crates/gpui_linux/src/linux/x11/window.rs",
+          "sha256": "999751dc94cb609468bb4777e76609a377f9cabda4f2c6d7f92cb14d062b757c",
+          "test_attribute_mentions": 0,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 6
+        },
+        {
+          "lines": 2081,
+          "nonblank_lines": 1905,
+          "path": "crates/gpui_windows/src/directx_renderer.rs",
+          "sha256": "74e341229b6b360bd2d7f732c2ef9a51a3765e17fda3d6c3d23085cd54567b05",
+          "test_attribute_mentions": 0,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 58
+        },
+        {
+          "lines": 2076,
+          "nonblank_lines": 1930,
+          "path": "crates/gpui_windows/src/direct_write.rs",
+          "sha256": "ecac3afb76ab93fef713464cca43ef4326e4674f717cf0c2fb50427075e175e9",
+          "test_attribute_mentions": 4,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 72
+        },
+        {
+          "lines": 2069,
+          "nonblank_lines": 1914,
+          "path": "crates/gpui/src/text_system/line_wrapper.rs",
+          "sha256": "8912c5d16dc00bbcc1f19f56c2f2f4e3b826aa244b4f7c04c62a3934b22f7c4f",
+          "test_attribute_mentions": 21,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 0
+        }
+      ],
+      "manifest_count": 14,
+      "nonblank_rust_lines": 161441,
+      "root_docs": [
+        {
+          "path": "README.md",
+          "sha256": "0a1b8417d31d53dfd6b4f1c5cc1a1a6f7ae6d3ac044bdb1938bd49cbd09d8198"
+        },
+        {
+          "path": "AGENTS.md",
+          "sha256": "b38eca75b68ce751dc399a3a8e08f5443827802c298aa4c0b8960e40649f70be"
+        },
+        {
+          "path": "Cargo.toml",
+          "sha256": "bd89cc0c6912f4b739872c5876499131be07f90e6c18b0ce27f8389d0b877fbe"
+        }
+      ],
+      "rust_file_count": 281,
+      "rust_lines": 178316,
+      "scope": [
+        "crates/gpui",
+        "crates/gpui_apple",
+        "crates/gpui_ios",
+        "crates/gpui_linux",
+        "crates/gpui_macos",
+        "crates/gpui_macros",
+        "crates/gpui_platform",
+        "crates/gpui_shared_string",
+        "crates/gpui_tokio",
+        "crates/gpui_util",
+        "crates/gpui_web",
+        "crates/gpui_wgpu",
+        "crates/gpui_windows"
+      ],
+      "sha": "610ea4b8de1c6e887f03563f067278002f41256e",
+      "test_attribute_mentions": 780,
+      "test_path_files": 71,
+      "unsafe_word_mentions": 1055
+    },
+    "rune": {
+      "explicit_dependency_kinds": {
+        "dependencies": 567,
+        "dev-dependencies": 93
+      },
+      "largest_rust_files": [
+        {
+          "lines": 4539,
+          "nonblank_lines": 4534,
+          "path": "crates/rune/src/runtime.rs",
+          "sha256": "5d88fb2ff83d2deec7c71f35273e4902764901c17ad980a5b978582529ac7bd5",
+          "test_attribute_mentions": 0,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 0
+        },
+        {
+          "lines": 3542,
+          "nonblank_lines": 3540,
+          "path": "crates/rune/src/platform.rs",
+          "sha256": "bd4a9ec97307665a4f305879a3e73adf9c9b077f751f90175230b3270ff99e09",
+          "test_attribute_mentions": 0,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 0
+        },
+        {
+          "lines": 2721,
+          "nonblank_lines": 2720,
+          "path": "crates/rune/src/window/mod.rs",
+          "sha256": "21e3e5b4692493cd2fa7f9872fc3be1a29be39b9f5715322cd176721c6d6999c",
+          "test_attribute_mentions": 0,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 0
+        },
+        {
+          "lines": 1618,
+          "nonblank_lines": 1511,
+          "path": "crates/rune/src/runtime/paint/shift/rigid_tests.rs",
+          "sha256": "995270aef0f5b3412484c6e2cae742fb203a59a012ddd0fdf28bb90525c08560",
+          "test_attribute_mentions": 14,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 0
+        },
+        {
+          "lines": 1444,
+          "nonblank_lines": 1347,
+          "path": "crates/rune-psychoscript/src/vm_tests.rs",
+          "sha256": "65880ecf8999f3acdde15835bc5500ec28b9f1366a1c05162f483be2edf89a05",
+          "test_attribute_mentions": 22,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 0
+        },
+        {
+          "lines": 1443,
+          "nonblank_lines": 1282,
+          "path": "crates/rune-host/src/app/shell_hooks.rs",
+          "sha256": "695b23538ce5be1934122792da899c1377df6802c83f153e9f4f9bd69d5192d1",
+          "test_attribute_mentions": 0,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 0
+        },
+        {
+          "lines": 1370,
+          "nonblank_lines": 1283,
+          "path": "crates/rune-gpu/src/dx12/sync/mod.rs",
+          "sha256": "60e5fd2f6519bff7634f729a4465572023e157d0801d36c59d4eb837f68f94ac",
+          "test_attribute_mentions": 0,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 10
+        },
+        {
+          "lines": 1327,
+          "nonblank_lines": 1287,
+          "path": "crates/rune-runtime-paint/src/runtime/paint/retained/passthrough.rs",
+          "sha256": "b012b3b359d582df207761c52a9228d1f6bfea5083fb1ab0cf4abb547a925954",
+          "test_attribute_mentions": 0,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 0
+        },
+        {
+          "lines": 1319,
+          "nonblank_lines": 1241,
+          "path": "crates/rune-text/src/layout/shape/pre_trak.rs",
+          "sha256": "e388f0fe519ed58be370754d7c983eb23efd083728d38530e1c1f0cf8cb26a38",
+          "test_attribute_mentions": 6,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 0
+        },
+        {
+          "lines": 1281,
+          "nonblank_lines": 1201,
+          "path": "crates/rune-text/src/engine/analyze.rs",
+          "sha256": "77bb75140bab88252ee59c3e4ea4ee0f7599145a6705aa41e91555d10eaa9cc5",
+          "test_attribute_mentions": 5,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 0
+        },
+        {
+          "lines": 1274,
+          "nonblank_lines": 1207,
+          "path": "crates/rune-perf-monitor/src/ui/waterfall_tests.rs",
+          "sha256": "8afbdce6e7f8c53c77bedb401895437af431971185d9ec3b4d6e4540a5278289",
+          "test_attribute_mentions": 8,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 0
+        },
+        {
+          "lines": 1235,
+          "nonblank_lines": 1115,
+          "path": "crates/rune-el/src/el/rare/mod.rs",
+          "sha256": "1640fe1f2468585a511c49cabe661e067a9fe1f44390f5afedbb449796589be0",
+          "test_attribute_mentions": 7,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 0
+        },
+        {
+          "lines": 1218,
+          "nonblank_lines": 1130,
+          "path": "crates/rune/src/open_path_tests.rs",
+          "sha256": "2fd0e0759218cacc023227769b35402473fadc82b04a01c2b3097af05a734881",
+          "test_attribute_mentions": 31,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 0
+        },
+        {
+          "lines": 1199,
+          "nonblank_lines": 1090,
+          "path": "crates/rune-a11y/src/windows/context.rs",
+          "sha256": "b7f95ff0034c338cb8fb88e29c024f7d873ce328ebb626d41375fd31f5247062",
+          "test_attribute_mentions": 3,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 3
+        },
+        {
+          "lines": 1186,
+          "nonblank_lines": 1171,
+          "path": "crates/rune/src/lib.rs",
+          "sha256": "0d10be04ef296cd6dcd831e256ac4db3f349738c68b0a96067173a731d2c5b56",
+          "test_attribute_mentions": 1,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 4
+        },
+        {
+          "lines": 1147,
+          "nonblank_lines": 1039,
+          "path": "crates/rune/src/runtime/commit/apply_fast_tests.rs",
+          "sha256": "377836b824a9655fbe36efe806714feea6140f9c37b8ebbb785d766ec6fa75b3",
+          "test_attribute_mentions": 16,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 0
+        },
+        {
+          "lines": 1144,
+          "nonblank_lines": 1072,
+          "path": "crates/rune/src/runtime/commit/memo_reuse/parked_row_tests.rs",
+          "sha256": "1d189f2f664beef7be5d3de77ed6f32f91ce66286bb8e8e557fd872535cae8c6",
+          "test_attribute_mentions": 10,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 0
+        },
+        {
+          "lines": 1139,
+          "nonblank_lines": 1051,
+          "path": "crates/rune-host/src/window/host/shell_hooks.rs",
+          "sha256": "67a96a46189bb20c0acf2b92de24f6c07bf56f9a614de48ce69d4442c49f9048",
+          "test_attribute_mentions": 0,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 0
+        },
+        {
+          "lines": 1138,
+          "nonblank_lines": 1036,
+          "path": "crates/rune-render-core/src/lib.rs",
+          "sha256": "8c25d46c889900fc6d2f44ecc613aaf0da245ba411a2b84a9a1e0144ac6cf9d1",
+          "test_attribute_mentions": 0,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 0
+        },
+        {
+          "lines": 1127,
+          "nonblank_lines": 1070,
+          "path": "crates/rune-gpu/src/dx12/pipeline/bind_group.rs",
+          "sha256": "b6495f5706d860c66e62661482c4ffe5e029a107e163951f10fae9d8ce248d06",
+          "test_attribute_mentions": 3,
+          "test_path": false,
+          "todo_macro_mentions": 0,
+          "unsafe_word_mentions": 7
+        }
+      ],
+      "manifest_count": 95,
+      "nonblank_rust_lines": 4190935,
+      "root_docs": [
+        {
+          "path": "README.md",
+          "sha256": "77db6b2fc678ad4d3f6344fb26f82d5cfe9da7b681632728a356d566199f86dc"
+        },
+        {
+          "path": "AGENTS.md",
+          "sha256": "4fc20bd27eaf9b8c8b93219072d1f074a4db5bb05abf2bfb134fae012a37d68a"
+        },
+        {
+          "path": "PLAN.md",
+          "sha256": "7465ee54496f931a9a080d7cda4e5da0058c5e48306722819cbcb3d3237247bd"
+        },
+        {
+          "path": "Cargo.toml",
+          "sha256": "c87e410b2236b04733abb9354799797372c951989f19c876cc0357c459fbd0c3"
+        }
+      ],
+      "rust_file_count": 10493,
+      "rust_lines": 4522423,
+      "scope": [
+        "crates/rune-a11y",
+        "crates/rune-alloc",
+        "crates/rune-audio",
+        "crates/rune-avif-parse",
+        "crates/rune-base64",
+        "crates/rune-brotli",
+        "crates/rune-cli",
+        "crates/rune-codecs",
+        "crates/rune-core",
+        "crates/rune-cpu-boot",
+        "crates/rune-dbus",
+        "crates/rune-deflate",
+        "crates/rune-devtools",
+        "crates/rune-dylib",
+        "crates/rune-edit",
+        "crates/rune-el",
+        "crates/rune-embed",
+        "crates/rune-engine-dylib",
+        "crates/rune-exr",
+        "crates/rune-font",
+        "crates/rune-fs-watch",
+        "crates/rune-fx",
+        "crates/rune-gpu",
+        "crates/rune-headless",
+        "crates/rune-highlights",
+        "crates/rune-host",
+        "crates/rune-http",
+        "crates/rune-hunspell",
+        "crates/rune-i18n",
+        "crates/rune-image",
+        "crates/rune-jpeg",
+        "crates/rune-json",
+        "crates/rune-justify",
+        "crates/rune-kit-core",
+        "crates/rune-kit",
+        "crates/rune-knobs",
+        "crates/rune-layout",
+        "crates/rune-libm",
+        "crates/rune-light",
+        "crates/rune-log",
+        "crates/rune-mac",
+        "crates/rune-markdown",
+        "crates/rune-media-av",
+        "crates/rune-media-surface",
+        "crates/rune-mermaid",
+        "crates/rune-motion",
+        "crates/rune-notify",
+        "crates/rune-objc",
+        "crates/rune-paint",
+        "crates/rune-patch",
+        "crates/rune-perf-monitor",
+        "crates/rune-perf",
+        "crates/rune-present",
+        "crates/rune-preview",
+        "crates/rune-psychoscript",
+        "crates/rune-rand",
+        "crates/rune-ref",
+        "crates/rune-register",
+        "crates/rune-render-core",
+        "crates/rune-render-fx",
+        "crates/rune-runtime-a11y",
+        "crates/rune-runtime-paint",
+        "crates/rune-runtime",
+        "crates/rune-sha",
+        "crates/rune-shape",
+        "crates/rune-shell",
+        "crates/rune-speech",
+        "crates/rune-spell",
+        "crates/rune-split-macro",
+        "crates/rune-staging",
+        "crates/rune-svg",
+        "crates/rune-text-fonts",
+        "crates/rune-text-raster",
+        "crates/rune-text-types",
+        "crates/rune-text",
+        "crates/rune-time",
+        "crates/rune-toml",
+        "crates/rune-transfer",
+        "crates/rune-unicode",
+        "crates/rune-unix",
+        "crates/rune-update",
+        "crates/rune-url",
+        "crates/rune-vector",
+        "crates/rune-vk-ffi",
+        "crates/rune-wayland",
+        "crates/rune-webp",
+        "crates/rune-wgsl-gpu",
+        "crates/rune-wgsl",
+        "crates/rune-win-com",
+        "crates/rune-win32",
+        "crates/rune-window",
+        "crates/rune-x11",
+        "crates/rune-xkb",
+        "crates/rune-zstd",
+        "crates/rune"
+      ],
+      "sha": "295c17c77be13f6477935de0b390af7b1debc760",
+      "test_attribute_mentions": 30646,
+      "test_path_files": 802,
+      "unsafe_word_mentions": 20952
+    }
+  },
+  "lab_sha": "99dd350fbe58fc5b20ef6b40baf9d1dfe757555d",
+  "pins": {
+    "gpui": {
+      "repo": "https://github.com/zed-industries/zed.git",
+      "sha": "610ea4b8de1c6e887f03563f067278002f41256e"
+    },
+    "rune": {
+      "repo": "https://github.com/anomalyco/rune.git",
+      "sha": "295c17c77be13f6477935de0b390af7b1debc760"
+    },
+    "rust": "1.99.1"
+  },
+  "scope": "named crate families, tracked Rust and Cargo manifests; excludes other workspace crates, resolved graph, clippy and runtime tests; lexical indicators are not quality scores"
+}
