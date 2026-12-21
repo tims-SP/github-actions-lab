@@ -1,0 +1,140 @@
+name: Rune GPUI pinned source architecture inventory
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rune-gpui-source-audit.yml'
+permissions:
+  contents: read
+concurrency:
+  group: rune-gpui-source-audit
+  cancel-in-progress: false
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Inventory pinned source and explicit dependency edges
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          python - <<'PY'
+          import json, os, pathlib, re, subprocess, tomllib, hashlib
+          from collections import Counter
+          pins=json.loads(pathlib.Path('experiments/rune-gpui/pins.json').read_text())
+          out=pathlib.Path('evidence')
+          def cmd(*a,cwd=None):
+              return subprocess.check_output(a,cwd=cwd,text=True).strip()
+          def write(name,data):
+              (out/name).write_text(json.dumps(data,indent=2,sort_keys=True)+'\n')
+          results={}
+          for engine in ('rune','gpui'):
+              root=pathlib.Path('source-'+engine).resolve()
+              root.mkdir()
+              cmd('git','init',cwd=root)
+              cmd('git','remote','add','origin',pins[engine]['repo'],cwd=root)
+              cmd('git','fetch','--depth=1','--filter=blob:none','origin',pins[engine]['sha'],cwd=root)
+              sha=cmd('git','rev-parse','FETCH_HEAD',cwd=root)
+              assert sha==pins[engine]['sha']
+              # Compare named framework crate families; explicitly exclude editor/application crates.
+              dirs=cmd('git','ls-tree','--name-only',sha+':crates',cwd=root).splitlines()
+              selected=['crates/'+d for d in dirs if d==engine or d.startswith(engine+'-') or d.startswith(engine+'_')]
+              assert 'crates/'+engine in selected
+              cmd('git','sparse-checkout','init','--cone',cwd=root)
+              cmd('git','sparse-checkout','set',*selected,cwd=root)
+              cmd('git','checkout','--detach',sha,cwd=root)
+              assert cmd('git','rev-parse','HEAD',cwd=root)==sha
+              tracked=cmd('git','ls-files',*selected,cwd=root).splitlines()
+              manifests=[]
+              files=[]
+              docs=[]
+              for name in tracked:
+                  path=root/name
+                  if not path.is_file(): continue
+                  if name.endswith('/Cargo.toml'):
+                      data=tomllib.loads(path.read_text())
+                      package=data.get('package',{})
+                      if not package: continue
+                      edges=[]
+                      def collect(tables,where):
+                          for kind in ('dependencies','dev-dependencies','build-dependencies'):
+                              for alias,spec in tables.get(kind,{}).items():
+                                  edges.append({'kind':kind,'target':where,'alias':alias,'spec':spec})
+                      collect(data,'all')
+                      for target,tables in data.get('target',{}).items(): collect(tables,target)
+                      manifests.append({'path':name,'package':package.get('name'),'edges':edges,'features':data.get('features',{}),'lib':data.get('lib',{}),'lints':data.get('lints',{})})
+                  if name.endswith('.rs'):
+                      raw=path.read_bytes()
+                      s=raw.decode('utf-8',errors='replace')
+                      # Textual indicators only: includes comments, strings and macros; not syntax or safety analysis.
+                      files.append({'path':name,'sha256':hashlib.sha256(raw).hexdigest(),'lines':len(s.splitlines()),'nonblank_lines':sum(bool(l.strip()) for l in s.splitlines()),'unsafe_word_mentions':len(re.findall(r'\bunsafe\b',s)),'test_attribute_mentions':len(re.findall(r'#\s*\[\s*(?:[\w]+::)*test\b',s)),'todo_macro_mentions':len(re.findall(r'\b(?:todo|unimplemented)!\s*\(',s)),'test_path':any(part in ('tests','test','benches','examples') for part in pathlib.PurePosixPath(name).parts)})
+              for name in ('README.md','AGENTS.md','PLAN.md','Cargo.toml'):
+                  path=root/name
+                  if path.is_file():
+                      raw=path.read_bytes()
+                      (out/(engine+'-root-'+name)).write_bytes(raw)
+                      docs.append({'path':name,'sha256':hashlib.sha256(raw).hexdigest()})
+              # Preserve actual crate documentation and explicit workspace dependency specs.
+              workspace=tomllib.loads((root/'Cargo.toml').read_text()).get('workspace',{})
+              assert manifests and files
+              packages={x['package'] for x in manifests}
+              summary={'sha':sha,'scope':selected,'manifest_count':len(manifests),'rust_file_count':len(files),'rust_lines':sum(f['lines'] for f in files),'nonblank_rust_lines':sum(f['nonblank_lines'] for f in files),'test_path_files':sum(f['test_path'] for f in files),'unsafe_word_mentions':sum(f['unsafe_word_mentions'] for f in files),'test_attribute_mentions':sum(f['test_attribute_mentions'] for f in files),'largest_rust_files':sorted(files,key=lambda f:f['lines'],reverse=True)[:20],'explicit_dependency_kinds':dict(Counter(e['kind'] for m in manifests for e in m['edges'])),'root_docs':docs}
+              write(engine+'-files.json',files)
+              write(engine+'-manifests.json',manifests)
+              write(engine+'-workspace-dependencies.json',workspace.get('dependencies',{}))
+              results[engine]=summary
+              print(engine,sha,len(manifests),len(files),summary['rust_lines'])
+          write('summary.json',{'lab_sha':os.getenv('GITHUB_SHA'),'pins':pins,'scope':'named crate families, tracked Rust and Cargo manifests; excludes other workspace crates, resolved graph, clippy and runtime tests; lexical indicators are not quality scores','engines':results})
+          assert set(results)=={'rune','gpui'}
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: source-audit-linux
+          path: evidence/
+          if-no-files-found: error
+  persist:
+    needs: inventory
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: source-audit-*
+          path: incoming
+      - name: Archive evidence independently
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.inventory.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          mkdir -p incoming
+          printf '{"run_id":"%s","attempt":"%s","lab_sha":"%s","job_result":"%s"}\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$RESULT" > incoming/run.json
+          branch=bench/rune-gpui-results
+          git clone --depth 1 --branch "$branch" "https://github.com/$GITHUB_REPOSITORY.git" history
+          cd history
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          dest="runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for i in 1 2 3 4 5; do
+            git fetch --depth=1 origin "$branch"
+            git reset --hard FETCH_HEAD
+            test ! -e "$dest"
+            mkdir -p "$dest"
+            cp -a "$GITHUB_WORKSPACE/incoming/." "$dest/"
+            git add "$dest"
+            git commit -m "bench: archive source audit $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
