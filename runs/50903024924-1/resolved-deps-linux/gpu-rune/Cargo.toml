@@ -1,0 +1,13 @@
+[package]
+name="gpu-rune"
+version="0.1.0"
+edition="2024"
+[dependencies]
+rune={path="../rune/crates/rune",default-features=false,features=["headless","text-full","wgsl-compiler","retained-paint"]}
+bytemuck="1"
+[profile.release]
+opt-level=3
+lto=false
+codegen-units=16
+debug=false
+incremental=false

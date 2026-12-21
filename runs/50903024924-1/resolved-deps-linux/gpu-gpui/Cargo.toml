@@ -1,0 +1,14 @@
+[package]
+name="gpu-gpui"
+version="0.1.0"
+edition="2024"
+[dependencies]
+gpui={path="../gpui/crates/gpui",default-features=false,features=["bench-support"]}
+gpui_wgpu={path="../gpui/crates/gpui_wgpu",features=["bench-support"]}
+env_logger="0.11"
+[profile.release]
+opt-level=3
+lto=false
+codegen-units=16
+debug=false
+incremental=false

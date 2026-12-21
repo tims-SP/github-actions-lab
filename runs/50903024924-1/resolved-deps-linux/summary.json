@@ -1,0 +1,150 @@
+[
+  {
+    "fixture": "gpu-gpui",
+    "status": "pass",
+    "lock_sha256": "591feea5f83b057a5ece659b91f9f2f8dc3cd7c1c768d254da5998fc2c3b5a43",
+    "packages_excluding_fixture": 363,
+    "sources": {
+      "git": 9,
+      "path": 14,
+      "registry": 340
+    },
+    "unique_dependency_edges": 862,
+    "typed_edges": 862,
+    "multi_version_names": {
+      "font-types": [
+        "0.11.0",
+        "0.12.7"
+      ],
+      "fontdb": [
+        "0.23.0",
+        "0.24.0"
+      ],
+      "harfrust": [
+        "0.12.0",
+        "0.5.0"
+      ],
+      "hashbrown": [
+        "0.16.1",
+        "0.17.1"
+      ],
+      "itertools": [
+        "0.13.0",
+        "0.14.0"
+      ],
+      "pastey": [
+        "0.1.1",
+        "0.2.3"
+      ],
+      "read-fonts": [
+        "0.37.0",
+        "0.41.0"
+      ],
+      "roxmltree": [
+        "0.20.0",
+        "0.21.2"
+      ],
+      "rustc-hash": [
+        "1.1.0",
+        "2.1.3"
+      ],
+      "skrifa": [
+        "0.40.0",
+        "0.44.0"
+      ],
+      "spin": [
+        "0.10.0",
+        "0.9.8"
+      ],
+      "syn": [
+        "2.0.117",
+        "3.0.3"
+      ]
+    }
+  },
+  {
+    "fixture": "gpu-rune",
+    "status": "pass",
+    "lock_sha256": "5069f29b32636b40abed5d49d16d37d05ce688e475126b476e5735b9bd8c3c22",
+    "packages_excluding_fixture": 45,
+    "sources": {
+      "path": 42,
+      "registry": 3
+    },
+    "unique_dependency_edges": 244,
+    "typed_edges": 244,
+    "multi_version_names": {}
+  },
+  {
+    "fixture": "text-gpui",
+    "status": "pass",
+    "lock_sha256": "9d132cc004088473456101eb0ae2d59388d1797dcdf9adb16469fbda40d5a88c",
+    "packages_excluding_fixture": 322,
+    "sources": {
+      "git": 9,
+      "path": 13,
+      "registry": 300
+    },
+    "unique_dependency_edges": 781,
+    "typed_edges": 781,
+    "multi_version_names": {
+      "font-types": [
+        "0.11.0",
+        "0.12.7"
+      ],
+      "fontdb": [
+        "0.23.0",
+        "0.24.0"
+      ],
+      "harfrust": [
+        "0.12.0",
+        "0.5.0"
+      ],
+      "hashbrown": [
+        "0.16.1",
+        "0.17.1"
+      ],
+      "pastey": [
+        "0.1.1",
+        "0.2.3"
+      ],
+      "read-fonts": [
+        "0.37.0",
+        "0.41.0"
+      ],
+      "roxmltree": [
+        "0.20.0",
+        "0.21.2"
+      ],
+      "rustc-hash": [
+        "1.1.0",
+        "2.1.3"
+      ],
+      "skrifa": [
+        "0.40.0",
+        "0.44.0"
+      ],
+      "spin": [
+        "0.10.0",
+        "0.9.8"
+      ],
+      "syn": [
+        "2.0.117",
+        "3.0.3"
+      ]
+    }
+  },
+  {
+    "fixture": "text-rune",
+    "status": "pass",
+    "lock_sha256": "f0a0dbf5d18a6c4c429e766a6a025e7f4065ded4f62cd41b33f3dfd2a3950299",
+    "packages_excluding_fixture": 39,
+    "sources": {
+      "path": 36,
+      "registry": 3
+    },
+    "unique_dependency_edges": 209,
+    "typed_edges": 209,
+    "multi_version_names": {}
+  }
+]
