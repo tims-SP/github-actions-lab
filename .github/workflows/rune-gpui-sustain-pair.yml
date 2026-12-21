@@ -16,7 +16,7 @@ concurrency:
 jobs:
   paired:
     runs-on: ubuntu-24.04
-    timeout-minutes: 70
+    timeout-minutes: 100
     env:
       CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
       CARGO_INCREMENTAL: '0'
@@ -53,6 +53,7 @@ jobs:
             engine-work/gpu-rune/target
           key: sustain-pair-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('experiments/rune-gpui/pins.json') }}-${{ hashFiles('experiments/rune-gpui/sustain_*.rs','experiments/rune-gpui/sustain_pair.py') }}
           restore-keys: |
+            sustain-pair-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('experiments/rune-gpui/pins.json') }}-
             layer-pair-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('experiments/rune-gpui/pins.json') }}-
             clip-pair-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('experiments/rune-gpui/pins.json') }}-
             rounded-pair-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('experiments/rune-gpui/pins.json') }}-

@@ -18,7 +18,8 @@ fn main() {
     let cell=512/cols;
     let mut gpu=WgpuHeadlessRenderer::new().expect("headless GPUI renderer");
     let target=size(DevicePixels(512),DevicePixels(512));
-    let mut frames=Vec::new();
+    let mut frames=std::io::BufWriter::new(fs::File::create(&a[4]).unwrap());
+    let mut measured_start=Instant::now();
     let mut deadline=Instant::now();
     for f in 0..runs+3 {
         let t=Instant::now();
@@ -50,13 +51,14 @@ fn main() {
         assert_eq!(image.dimensions(),(512,512));
         let last=image.into_raw();
         if f>=3 {
-            if f==3 {deadline=Instant::now();}
+            if f==3 {measured_start=Instant::now(); deadline=measured_start;}
+            let elapsed_ms=measured_start.elapsed().as_secs_f64()*1000.;
             let mut h=DefaultHasher::new();last.hash(&mut h);let digest=h.finish();
-            if (f-3)%600<2 || f>=runs+1 {frames.extend_from_slice(&last);}
-            println!("{{\"frame\":{f},\"build_ms\":{build},\"render_readback_ms\":{render},\"hash\":\"{digest:016x}\"}}");
+            if (f-3)%3600<2 || f>=runs+1 {std::io::Write::write_all(&mut frames,&last).unwrap();}
+            println!("{{\"frame\":{f},\"build_ms\":{build},\"render_readback_ms\":{render},\"hash\":\"{digest:016x}\",\"elapsed_ms\":{elapsed_ms}}}");
             deadline+=Duration::from_nanos(16_666_667);
             if let Some(wait)=deadline.checked_duration_since(Instant::now()){std::thread::sleep(wait);}
         }
     }
-    fs::write(&a[4],frames).unwrap();
+    std::io::Write::flush(&mut frames).unwrap();
 }
