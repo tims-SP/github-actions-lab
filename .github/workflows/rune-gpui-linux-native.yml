@@ -17,7 +17,7 @@ jobs:
       matrix:
         engine: [rune, gpui]
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 150
     env:
       CARGO_BUILD_JOBS: '2'
       CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
@@ -171,9 +171,71 @@ jobs:
                   if len(samples)<11:
                       time.sleep(1)
               result["idle_cpu_one_core_percent"]=100*(samples[-1]["cpu_seconds"]-samples[0]["cpu_seconds"])/(samples[-1]["monotonic"]-samples[0]["monotonic"])
+              # Q11: bounded native session; keep original launch/input/idle checks.
+              # Different official examples: no paired speed or physical power claim.
+              result["native_short_probe"]="pass"
+              result["soak_status"]="running"
+              (out/"result.json").write_text(json.dumps(result,indent=2))
+              soak_start=time.monotonic()
+              soak_samples=[]
+              cycles=[]
+              def sample_soak():
+                  assert proc.poll() is None, ("app exited",proc.returncode)
+                  assert window in visible(), "window disappeared"
+                  cpu=p.cpu_times()
+                  row={"elapsed_s":time.monotonic()-soak_start,
+                       "cpu_seconds":cpu.user+cpu.system,
+                       "rss_bytes":p.memory_info().rss,
+                       "threads":p.num_threads()}
+                  soak_samples.append(row)
+                  with (out/"soak-samples.jsonl").open("a") as stream:
+                      stream.write(json.dumps(row)+"\n")
+              for i in range(60):
+                  deadline=soak_start+(i+1)*30
+                  sample_soak()
+                  a=capture(window,f"soak-{i:02d}-before")
+                  if engine=="rune":
+                      cmd("xdotool","mousemove","--window",window,str(x),str(y),"click","1")
+                      time.sleep(2)
+                      b=capture(window,f"soak-{i:02d}-after")
+                      cmd("xdotool","click","1")
+                      time.sleep(2)
+                      c=capture(window,f"soak-{i:02d}-restored")
+                      row={"cycle":i,"first_delta":delta(a,b),"second_delta":delta(b,c),"roundtrip_delta":delta(a,c)}
+                  else:
+                      cmd("xdotool","key","--clearmodifiers","ctrl+a")
+                      cmd("xdotool","type","--clearmodifiers","--delay","30","WWWWWWWWWWWW"+str(i))
+                      time.sleep(2)
+                      b=capture(window,f"soak-{i:02d}-after")
+                      cmd("xdotool","key","--clearmodifiers","ctrl+a")
+                      cmd("xdotool","type","--clearmodifiers","--delay","30","iiiiiiiiiiii"+str(i))
+                      time.sleep(2)
+                      c=capture(window,f"soak-{i:02d}-second")
+                      row={"cycle":i,"first_delta":delta(a,b),"second_delta":delta(b,c)}
+                  cycles.append(row)
+                  with (out/"soak-cycles.jsonl").open("a") as stream:
+                      stream.write(json.dumps(row)+"\n")
+                  assert row["first_delta"]>60 and row["second_delta"]>60,row
+                  if engine=="rune":
+                      assert row["roundtrip_delta"]<row["first_delta"]*.2,row
+                  sample_soak()
+                  while time.monotonic()<deadline:
+                      time.sleep(min(5,max(0,deadline-time.monotonic())))
+                      sample_soak()
+              sample_soak()
+              result["soak_status"]="pass"
+              result["soak"]={"elapsed_s":soak_samples[-1]["elapsed_s"],
+                  "cycles":len(cycles),"sample_count":len(soak_samples),
+                  "rss_first_bytes":soak_samples[0]["rss_bytes"],
+                  "rss_last_bytes":soak_samples[-1]["rss_bytes"],
+                  "rss_peak_bytes":max(s["rss_bytes"] for s in soak_samples),
+                  "cpu_seconds":soak_samples[-1]["cpu_seconds"]-soak_samples[0]["cpu_seconds"],
+                  "scope":"30-minute native X11 input/idle session, software Vulkan; no energy measurement, leak proof, or paired performance claim"}
               result["status"]="pass"
           except Exception as e:
               result["error"]=repr(e)
+              if result.get("soak_status")=="running":
+                  result["soak_status"]="failed"
               raise
           finally:
               (out/"result.json").write_text(json.dumps(result,indent=2))
