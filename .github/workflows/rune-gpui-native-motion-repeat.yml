@@ -1,0 +1,337 @@
+name: Rune GPUI native spring stall reproduction
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rune-gpui-native-motion-repeat.yml'
+permissions:
+  contents: read
+concurrency:
+  group: rune-gpui-native-motion-repeat
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      CARGO_BUILD_JOBS: '2'
+      CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+      CARGO_INCREMENTAL: '0'
+      WGPU_BACKEND: vulkan
+      WGPU_ADAPTER_NAME: llvmpipe
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Native Linux prerequisites
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          sudo apt-get update
+          sudo apt-get install -y pkg-config clang libssl-dev libfontconfig1-dev libfreetype6-dev libx11-dev libxext-dev libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libvulkan1 mesa-vulkan-drivers vulkan-tools libasound2-dev libudev-dev libxcb1-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxinerama-dev libxi-dev libxcursor-dev libxrandr-dev libxkbfile-dev xvfb xauth xdotool imagemagick fonts-dejavu-core
+          python -m pip install pillow psutil
+          rustup toolchain install "$(jq -r .rust experiments/rune-gpui/pins.json)" --profile minimal
+          lscpu > evidence/cpu.txt
+          icd=$(find /usr/share/vulkan/icd.d -name '*lvp*.json' -print -quit)
+          test -n "$icd"
+          echo "VK_ICD_FILENAMES=$icd" >> "$GITHUB_ENV"
+          VK_ICD_FILENAMES="$icd" vulkaninfo --summary > evidence/vulkan.txt 2>&1
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: native-paired-linux-v1-${{ hashFiles('experiments/rune-gpui/pins.json') }}
+      - name: Build rune native motion fixture on pinned public APIs
+        shell: bash
+        env:
+          ENGINE: rune
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/evidence/$ENGINE"
+          mkdir -p "$out"
+          rust=$(jq -r .rust experiments/rune-gpui/pins.json)
+          export RUSTUP_TOOLCHAIN="$rust"
+          rustc -Vv > "$out/rustc.txt"
+          cp experiments/rune-gpui/pins.json "$out/pins.json"
+          repo=$(jq -r --arg e "$ENGINE" '.[$e].repo' experiments/rune-gpui/pins.json)
+          sha=$(jq -r --arg e "$ENGINE" '.[$e].sha' experiments/rune-gpui/pins.json)
+          git init upstream
+          git -C upstream fetch --depth=1 "$repo" "$sha"
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = "$sha"
+          cd upstream
+          if [ "$ENGINE" = rune ]; then
+            mkdir -p examples/hello/src/bin
+            cat > examples/hello/src/bin/lab_native_motion.rs <<'RS'
+          #![forbid(unsafe_code)]
+          use rune::{AppSpec,Color,Cx,El,Tx,Spring,WindowSpec,el};
+          struct State { on: bool }
+          fn init()->State {State{on:false}}
+          fn view(s:&State,_:&mut Cx<State>)->El {
+              el().w_full().h_full().center().fill(Color{r:0.05,g:0.05,b:0.05,a:1.})
+                  .key("root").hit().on_press(|s:&mut State,_:&mut Tx|{s.on=!s.on;eprintln!("LAB_EVENT {}",s.on);})
+                  .child(el().key("bar").w(if s.on{220.}else{40.}).h(60.)
+                      .fill(Color{r:1.,g:0.,b:0.,a:1.}).motion(Spring::new(0.5,0.)))
+          }
+          fn main(){rune::run_windows(|_|vec![WindowSpec::new("A",AppSpec::new("Lab Native Motion",(320.,240.),init,view))]);}
+          RS
+            cp examples/hello/src/bin/lab_native_motion.rs "$out/fixture.rs"
+            cargo build --locked --release -p hello --bin lab_native_motion 2>&1 | tee "$out/build.log"
+            realpath target/release/lab_native_motion > "$out/executable.txt"
+          else
+            cat > crates/gpui/examples/lab_native_motion.rs <<'RS'
+          use gpui::{App,Bounds,Context,Render,Window,WindowBounds,WindowOptions,AnimationExt,SpringAnimation,SpringConfig,div,prelude::*,px,rgb,size};
+          use gpui_platform::application;
+          struct State{on:bool}
+          impl Render for State{
+              fn render(&mut self,_:&mut Window,cx:&mut Context<Self>)->impl IntoElement{
+                  let omega=std::f32::consts::TAU/0.5;
+                  let cfg=SpringConfig::new(omega*omega,2.*omega,1.);
+                  div().id("root").size_full().flex().items_center().justify_center().bg(rgb(0x0d0d0d))
+                      .on_click(cx.listener(|s,_,_,cx|{s.on=!s.on;eprintln!("LAB_EVENT {}",s.on);cx.notify();}))
+                      .child(div().flex_none().h(px(60.)).bg(rgb(0xff0000))
+                          .with_spring("bar",SpringAnimation::new(cfg).to(if self.on{220.}else{40.}).with_epsilon(0.01),|el,w|el.w(px(w))))
+              }
+          }
+          fn main(){application().run(|cx:&mut App|{
+              let bounds=Bounds::centered(None,size(px(320.),px(240.)),cx);
+              cx.open_window(WindowOptions{window_bounds:Some(WindowBounds::Windowed(bounds)),..Default::default()},
+                  |_,cx|cx.new(|_|State{on:false})).unwrap();cx.activate(true);
+          });}
+          RS
+            cp crates/gpui/examples/lab_native_motion.rs "$out/fixture.rs"
+            cargo build --locked --release -p gpui --example lab_native_motion 2>&1 | tee "$out/build.log"
+            realpath target/release/examples/lab_native_motion > "$out/executable.txt"
+          fi
+          git diff --exit-code
+          cp Cargo.lock "$out/Cargo.lock"
+          mkdir -p "$RUNNER_TEMP/lab-paired/$ENGINE"
+          cp "$(cat "$out/executable.txt")" "$RUNNER_TEMP/lab-paired/$ENGINE/app"
+          printf '%s\n' "$RUNNER_TEMP/lab-paired/$ENGINE/app" > "$out/executable.txt"
+          cd "$GITHUB_WORKSPACE"
+          rm -rf upstream
+      - name: Build gpui native motion fixture on pinned public APIs
+        shell: bash
+        env:
+          ENGINE: gpui
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/evidence/$ENGINE"
+          mkdir -p "$out"
+          rust=$(jq -r .rust experiments/rune-gpui/pins.json)
+          export RUSTUP_TOOLCHAIN="$rust"
+          rustc -Vv > "$out/rustc.txt"
+          cp experiments/rune-gpui/pins.json "$out/pins.json"
+          repo=$(jq -r --arg e "$ENGINE" '.[$e].repo' experiments/rune-gpui/pins.json)
+          sha=$(jq -r --arg e "$ENGINE" '.[$e].sha' experiments/rune-gpui/pins.json)
+          git init upstream
+          git -C upstream fetch --depth=1 "$repo" "$sha"
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = "$sha"
+          cd upstream
+          if [ "$ENGINE" = rune ]; then
+            mkdir -p examples/hello/src/bin
+            cat > examples/hello/src/bin/lab_native_motion.rs <<'RS'
+          #![forbid(unsafe_code)]
+          use rune::{AppSpec,Color,Cx,El,Tx,Spring,WindowSpec,el};
+          struct State { on: bool }
+          fn init()->State {State{on:false}}
+          fn view(s:&State,_:&mut Cx<State>)->El {
+              el().w_full().h_full().center().fill(Color{r:0.05,g:0.05,b:0.05,a:1.})
+                  .key("root").hit().on_press(|s:&mut State,_:&mut Tx|{s.on=!s.on;eprintln!("LAB_EVENT {}",s.on);})
+                  .child(el().key("bar").w(if s.on{220.}else{40.}).h(60.)
+                      .fill(Color{r:1.,g:0.,b:0.,a:1.}).motion(Spring::new(0.5,0.)))
+          }
+          fn main(){rune::run_windows(|_|vec![WindowSpec::new("A",AppSpec::new("Lab Native Motion",(320.,240.),init,view))]);}
+          RS
+            cp examples/hello/src/bin/lab_native_motion.rs "$out/fixture.rs"
+            cargo build --locked --release -p hello --bin lab_native_motion 2>&1 | tee "$out/build.log"
+            realpath target/release/lab_native_motion > "$out/executable.txt"
+          else
+            cat > crates/gpui/examples/lab_native_motion.rs <<'RS'
+          use gpui::{App,Bounds,Context,Render,Window,WindowBounds,WindowOptions,AnimationExt,SpringAnimation,SpringConfig,div,prelude::*,px,rgb,size};
+          use gpui_platform::application;
+          struct State{on:bool}
+          impl Render for State{
+              fn render(&mut self,_:&mut Window,cx:&mut Context<Self>)->impl IntoElement{
+                  let omega=std::f32::consts::TAU/0.5;
+                  let cfg=SpringConfig::new(omega*omega,2.*omega,1.);
+                  div().id("root").size_full().flex().items_center().justify_center().bg(rgb(0x0d0d0d))
+                      .on_click(cx.listener(|s,_,_,cx|{s.on=!s.on;eprintln!("LAB_EVENT {}",s.on);cx.notify();}))
+                      .child(div().flex_none().h(px(60.)).bg(rgb(0xff0000))
+                          .with_spring("bar",SpringAnimation::new(cfg).to(if self.on{220.}else{40.}).with_epsilon(0.01),|el,w|el.w(px(w))))
+              }
+          }
+          fn main(){application().run(|cx:&mut App|{
+              let bounds=Bounds::centered(None,size(px(320.),px(240.)),cx);
+              cx.open_window(WindowOptions{window_bounds:Some(WindowBounds::Windowed(bounds)),..Default::default()},
+                  |_,cx|cx.new(|_|State{on:false})).unwrap();cx.activate(true);
+          });}
+          RS
+            cp crates/gpui/examples/lab_native_motion.rs "$out/fixture.rs"
+            cargo build --locked --release -p gpui --example lab_native_motion 2>&1 | tee "$out/build.log"
+            realpath target/release/examples/lab_native_motion > "$out/executable.txt"
+          fi
+          git diff --exit-code
+          cp Cargo.lock "$out/Cargo.lock"
+          mkdir -p "$RUNNER_TEMP/lab-paired/$ENGINE"
+          cp "$(cat "$out/executable.txt")" "$RUNNER_TEMP/lab-paired/$ENGINE/app"
+          printf '%s\n' "$RUNNER_TEMP/lab-paired/$ENGINE/app" > "$out/executable.txt"
+          cd "$GITHUB_WORKSPACE"
+          rm -rf upstream
+      - name: Exercise actual native spring click and screenshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/evidence"
+          cat > "$out/native_motion_probe.py" <<'PY'
+          import json,pathlib,subprocess,sys,time,re
+          from PIL import Image
+          out=pathlib.Path(sys.argv[1])
+          def cmd(*args):
+              return subprocess.check_output(args,text=True,timeout=20).strip()
+          def visible():
+              try:return set(cmd("xdotool","search","--onlyvisible","--name",".*").splitlines())
+              except subprocess.CalledProcessError:return set()
+          def geom(w):
+              return dict(s.split("=",1) for s in cmd("xdotool","getwindowgeometry","--shell",w).splitlines() if "=" in s)
+          def capture(w,p):
+              subprocess.run(["import","-window",w,str(p)],check=True,timeout=20)
+              with Image.open(p) as im:
+                  im=im.convert("RGB")
+                  ww,hh=im.size
+                  xs=[x for x in range(ww) if (lambda c:c[0]>=230 and c[1]<=25 and c[2]<=25)(im.getpixel((x,hh//2)))]
+                  return {"size":[ww,hh],"width":len(xs),"contiguous":bool(xs) and xs[-1]-xs[0]+1==len(xs)}
+          def trial(engine, trial_id):
+              path=out/engine/f"native-motion-{trial_id:02}"
+              path.mkdir()
+              result={"engine":engine,"trial":trial_id,"status":"fail","stages":[]}
+              proc=None
+              try:
+                  before=visible()
+                  with (path/"native.log").open("w") as log:
+                      proc=subprocess.Popen([(out/engine/"executable.txt").read_text().strip()],stdout=log,stderr=subprocess.STDOUT,cwd=path)
+                      until=time.monotonic()+45
+                      w=None
+                      while time.monotonic()<until:
+                          assert proc.poll() is None,"process exited before readiness"
+                          for candidate in sorted(visible()-before):
+                              g=geom(candidate)
+                              if 280<=int(g["WIDTH"])<=480 and 200<=int(g["HEIGHT"])<=340:
+                                  w=candidate
+                                  break
+                          if w:
+                              info=capture(w,path/"initial.png")
+                              if info["contiguous"] and abs(info["width"]-40)<=2:break
+                          time.sleep(.15)
+                      else:raise AssertionError("initial bar not ready")
+                      result["initial"]=info
+                      time.sleep(0.5)
+                      g=geom(w)
+                      cmd("xdotool","windowfocus",w)
+                      cmd("xdotool","mousemove","--window",w,str(int(g["WIDTH"])//2),str(int(g["HEIGHT"])//2))
+                      for name,start,target in [("expand",40,220),("contract",220,40)]:
+                          stage={"name":name,"start":start,"target":target,"samples":[]}
+                          result["stages"].append(stage)
+                          t0=time.monotonic()
+                          cmd("xdotool","click","--delay","0","1")
+                          stage["input_return_ms"]=(time.monotonic()-t0)*1000
+                          while time.monotonic()-t0<2.0:
+                              assert proc.poll() is None,"process exited"
+                              idx=len(stage["samples"])
+                              t1=time.monotonic()
+                              info=capture(w,path/f"{name}-{idx:03}.png")
+                              stage["samples"].append({"capture_begin_ms":(t1-t0)*1000,"capture_end_ms":(time.monotonic()-t0)*1000,**info})
+                              time.sleep(.015)
+                          widths=[s["width"] for s in stage["samples"]]
+                          assert all(s["contiguous"] for s in stage["samples"]),"bar not contiguous"
+                          assert len(set(x for x in widths if 45<x<215))>=2,("no multiple intermediate widths",widths)
+                          assert all(abs(x-target)<=2 for x in widths[-3:]) and len(widths)>=3,("did not settle",widths)
+                          stage["distinct_widths"]=len(set(widths))
+                          stage["first_within_2px_capture_end_ms"]=next(s["capture_end_ms"] for s in stage["samples"] if abs(s["width"]-target)<=2)
+                          streak=[]
+                          for s in stage["samples"]:
+                              if abs(s["width"]-target)<=2 or abs(s["width"]-start)<=2:
+                                  if len(streak)>1: stage.setdefault("intermediate_plateaus",[]).append({"width":streak[0]["width"],"span_ms":streak[-1]["capture_begin_ms"]-streak[0]["capture_begin_ms"]})
+                                  streak=[]
+                              elif streak and s["width"]!=streak[-1]["width"]:
+                                  if len(streak)>1: stage.setdefault("intermediate_plateaus",[]).append({"width":streak[0]["width"],"span_ms":streak[-1]["capture_begin_ms"]-streak[0]["capture_begin_ms"]})
+                                  streak=[s]
+                              else: streak.append(s)
+                          stage["max_intermediate_plateau_ms"]=max((p["span_ms"] for p in stage.get("intermediate_plateaus",[])),default=0)
+                          (path/"result.json").write_text(json.dumps(result,indent=2))
+                      events=re.findall(r"LAB_EVENT (true|false)",(path/"native.log").read_text(errors="replace"))
+                      result["events"]=events
+                      assert events==["true","false"],events
+                      result["status"]="pass"
+              except Exception as e:
+                  result["error"]=repr(e)
+              finally:
+                  if proc is not None and proc.poll() is None:
+                      proc.terminate()
+                      try:proc.wait(timeout=5)
+                      except subprocess.TimeoutExpired:proc.kill();proc.wait()
+                  (path/"result.json").write_text(json.dumps(result,indent=2))
+              return result
+          results=[]
+          for trial_id,engine in enumerate(["rune","gpui","gpui","rune","gpui","rune","rune","gpui"],1):
+              results.append(trial(engine,trial_id))
+              (out/"native-motion.json").write_text(json.dumps({"scope":"actual X11 click and screenshot width progression; native spring expand/contract, 4 fresh processes per engine, ABBA BAAB; intermediate plateau observation only, not presentation timing or frame rate","results":results},indent=2))
+          assert all(r["status"]=="pass" for r in results),"native motion assertion failed"
+          PY
+          python -m py_compile "$out/native_motion_probe.py"
+          unset WAYLAND_DISPLAY
+          export XDG_SESSION_TYPE=x11
+          export XDG_RUNTIME_DIR="$RUNNER_TEMP/xdg"
+          mkdir -p "$XDG_RUNTIME_DIR"
+          chmod 700 "$XDG_RUNTIME_DIR"
+          xvfb-run -a -s '-screen 0 1280x960x24 +extension RANDR' python "$out/native_motion_probe.py" "$out" 2>&1 | tee "$out/native-motion-probe.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-motion-repeat-linux
+          path: evidence/
+          if-no-files-found: warn
+  persist:
+    needs: native
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: native-motion-repeat-linux
+          path: incoming
+      - name: Append native spring click evidence including failures
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.native.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          mkdir -p incoming
+          printf '{"run_id":"%s","attempt":"%s","lab_sha":"%s","job_result":"%s"}\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$RESULT" > incoming/run.json
+          branch=bench/rune-gpui-results
+          git clone --depth 1 --branch "$branch" "https://github.com/$GITHUB_REPOSITORY.git" history
+          cd history
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          dest="runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for i in 1 2 3 4 5; do
+            git fetch --depth=1 origin "$branch"
+            git reset --hard FETCH_HEAD
+            test ! -e "$dest"
+            mkdir -p "$dest"
+            cp -a "$GITHUB_WORKSPACE/incoming/." "$dest/"
+            git add "$dest"
+            git commit -m "bench: archive repeated native spring stall evidence $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
