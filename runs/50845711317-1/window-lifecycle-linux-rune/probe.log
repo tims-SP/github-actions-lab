@@ -1,0 +1,33 @@
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+Traceback (most recent call last):
+  File "/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py", line 101, in <module>
+    assert match(old_rgb,[13,13,13]),("stale center not background",id,old_rgb)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('stale center not background', 'A', [63, 63, 63])

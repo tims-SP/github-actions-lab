@@ -1,0 +1,201 @@
+{
+  "engine": "rune",
+  "status": "fail",
+  "scope": "same two-window color-toggle fixture, native X11 resize, stale-hit rejection, WM_DELETE_WINDOW and surviving input under Xvfb; software rendering or CPU fallback, no physical GPU, cross-process security or performance claim",
+  "observations": [
+    {
+      "step": "baseline",
+      "actual": {
+        "A": [
+          255,
+          0,
+          0
+        ],
+        "B": [
+          0,
+          0,
+          255
+        ]
+      },
+      "expected": {
+        "A": [
+          255,
+          0,
+          0
+        ],
+        "B": [
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "step": "click-0-A",
+      "actual": {
+        "A": [
+          0,
+          255,
+          0
+        ],
+        "B": [
+          0,
+          0,
+          255
+        ]
+      },
+      "expected": {
+        "A": [
+          0,
+          255,
+          0
+        ],
+        "B": [
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "step": "click-1-B",
+      "actual": {
+        "A": [
+          0,
+          255,
+          0
+        ],
+        "B": [
+          255,
+          255,
+          0
+        ]
+      },
+      "expected": {
+        "A": [
+          0,
+          255,
+          0
+        ],
+        "B": [
+          255,
+          255,
+          0
+        ]
+      }
+    },
+    {
+      "step": "click-2-A",
+      "actual": {
+        "A": [
+          255,
+          0,
+          0
+        ],
+        "B": [
+          255,
+          255,
+          0
+        ]
+      },
+      "expected": {
+        "A": [
+          255,
+          0,
+          0
+        ],
+        "B": [
+          255,
+          255,
+          0
+        ]
+      }
+    },
+    {
+      "step": "click-3-B",
+      "actual": {
+        "A": [
+          255,
+          0,
+          0
+        ],
+        "B": [
+          0,
+          0,
+          255
+        ]
+      },
+      "expected": {
+        "A": [
+          255,
+          0,
+          0
+        ],
+        "B": [
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "step": "resize-A",
+      "actual": {
+        "A": [
+          255,
+          0,
+          0
+        ],
+        "B": [
+          0,
+          0,
+          255
+        ]
+      },
+      "expected": {
+        "A": [
+          255,
+          0,
+          0
+        ],
+        "B": [
+          0,
+          0,
+          255
+        ]
+      }
+    }
+  ],
+  "windows": {
+    "A": {
+      "id": "4194305",
+      "geometry": {
+        "WINDOW": "4194305",
+        "X": "80",
+        "Y": "100",
+        "WIDTH": "320",
+        "HEIGHT": "240",
+        "SCREEN": "0"
+      }
+    },
+    "B": {
+      "id": "4194312",
+      "geometry": {
+        "WINDOW": "4194312",
+        "X": "560",
+        "Y": "100",
+        "WIDTH": "320",
+        "HEIGHT": "240",
+        "SCREEN": "0"
+      }
+    }
+  },
+  "events": [
+    "LAB_EVENT A true",
+    "LAB_EVENT B true",
+    "LAB_EVENT A false",
+    "LAB_EVENT B false"
+  ],
+  "resize": [],
+  "error": "AssertionError(('stale center not background', 'A', [63, 63, 63]))"
+}
