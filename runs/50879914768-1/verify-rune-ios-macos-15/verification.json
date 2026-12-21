@@ -1,0 +1,89 @@
+{
+  "engine": "rune",
+  "suite": "ios",
+  "pin": {
+    "repo": "https://github.com/anomalyco/rune.git",
+    "sha": "295c17c77be13f6477935de0b390af7b1debc760"
+  },
+  "runner": "macOS-15.8.3-arm64-arm-64bit",
+  "arch": "arm64",
+  "results": [
+    {
+      "name": "git-init",
+      "status": "pass",
+      "code": 0,
+      "seconds": 0.017358667000003436,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "git-fetch",
+      "status": "pass",
+      "code": 0,
+      "seconds": 13.175483166000006,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "git-checkout",
+      "status": "pass",
+      "code": 0,
+      "seconds": 2.868239250000002,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "rust-target",
+      "status": "pass",
+      "code": 0,
+      "seconds": 4.337654125,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "sim-package",
+      "status": "pass",
+      "code": 0,
+      "seconds": 441.15570791700003,
+      "evidence_level": "simulator_build"
+    },
+    {
+      "name": "device-check",
+      "status": "pass",
+      "code": 0,
+      "seconds": 63.73645775,
+      "evidence_level": "cross_compile"
+    },
+    {
+      "name": "boot",
+      "status": "pass",
+      "code": 0,
+      "seconds": 3.1344687919998933,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "bootstatus",
+      "status": "pass",
+      "code": 0,
+      "seconds": 60.90183579200004,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "install",
+      "status": "pass",
+      "code": 0,
+      "seconds": 28.194139084000085,
+      "evidence_level": "simulator_install"
+    },
+    {
+      "name": "launch",
+      "status": "pass",
+      "code": 0,
+      "seconds": 14.027219291999927,
+      "evidence_level": "simulator_launch"
+    },
+    {
+      "name": "screenshot",
+      "status": "pass",
+      "code": 0,
+      "seconds": 30.869681333000017,
+      "evidence_level": "screenshot_unreviewed"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "engine": "rune",
+  "suite": "core",
+  "pin": {
+    "repo": "https://github.com/anomalyco/rune.git",
+    "sha": "295c17c77be13f6477935de0b390af7b1debc760"
+  },
+  "runner": "Windows-2025Server-10.0.26100-SP0",
+  "arch": "AMD64",
+  "results": [
+    {
+      "name": "git-init",
+      "status": "pass",
+      "code": 0,
+      "seconds": 0.06200000000001182,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "git-fetch",
+      "status": "pass",
+      "code": 0,
+      "seconds": 5.7970000000000255,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "git-checkout",
+      "status": "pass",
+      "code": 0,
+      "seconds": 5.796999999999969,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "motion",
+      "status": "pass",
+      "code": 0,
+      "seconds": 78.90699999999998,
+      "evidence_level": "upstream_test"
+    },
+    {
+      "name": "text",
+      "status": "failed",
+      "code": 101,
+      "seconds": 510.578,
+      "evidence_level": "upstream_test"
+    },
+    {
+      "name": "media",
+      "status": "failed",
+      "code": 101,
+      "seconds": 289.35900000000015,
+      "evidence_level": "upstream_test"
+    },
+    {
+      "name": "embed",
+      "status": "failed",
+      "code": 101,
+      "seconds": 572.531,
+      "evidence_level": "upstream_test"
+    },
+    {
+      "name": "gpu",
+      "status": "failed",
+      "code": 101,
+      "seconds": 139.39099999999985,
+      "evidence_level": "upstream_test"
+    }
+  ]
+}

@@ -1,0 +1,429 @@
+['cargo', '+1.99.1', 'test', '--locked', '--release', '-j', '2', '--no-fail-fast', '-p', 'rune-motion']
+    Updating crates.io index
+    Updating git repository `https://github.com/anomalyco/psychoscript`
+   Compiling rune-alloc v0.1.0 (/Users/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-alloc)
+   Compiling rune-motion v0.1.0 (/Users/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-motion)
+    Finished `release` profile [optimized] target(s) in 55.26s
+     Running unittests src/lib.rs (target/release/deps/rune_motion-04ca02b5a3d97ca2)
+
+running 208 tests
+test carry::tests::each_item_is_reported_by_exactly_one_frame ... ok
+test clock::tests::a_manual_clock_never_reads_host_time ... ok
+test clock::tests::manual_clock_steps_pauses_scales_seeks_and_converts ... ok
+test clock::tests::display_clock_step_panics_with_guidance - should panic ... ok
+test clock::tests::manual_steps_are_exact ... ok
+test clock::tests::manual_clock_rejects_infinite_rate - should panic ... ok
+test clock::tests::manual_rejects_infinite_rate - should panic ... ok
+test clock::tests::scale_reanchors_without_a_jump ... ok
+test clock::tests::seeks_and_pauses_hold_until_a_frame_anchors_them ... ok
+test easing::tests::bezier_is_monotone_in_x_and_solves_exactly ... ok
+test easing::tests::css_bezier_known_values ... ok
+test easing::tests::eval_is_the_slope_free_half_of_eval_with_slope ... ok
+test easing::tests::piecewise_flat_segment_end_cases ... ok
+test easing::tests::piecewise_linear ... ok
+test easing::tests::steps_follow_css ... ok
+test gesture::tests::fling_commits_handles_flicks_veto_fraction_and_non_finite ... ok
+test gesture::tests::projection_matches_uikit ... ok
+test gesture::tests::rubber_band_is_sublinear_and_odd ... ok
+test gesture::tests::tracker_ignores_non_finite_and_handles_reset_and_2d ... ok
+test gesture::tests::tracker_recovers_constant_velocity ... ok
+test layer::bench::bench_layer_kinds ... ignored
+test looping::tests::a_delayed_loop_shifts_and_advances_its_start ... ok
+test looping::tests::a_finished_sequence_stays_done_when_enabled_again ... ok
+test looping::tests::a_linear_slide_sweeps_at_a_constant_speed_and_holds_its_midpoint_reduced ... ok
+test looping::tests::a_sequence_blends_translate_and_rotate_and_only_moving_ones_report_motion ... ok
+test looping::tests::a_sequence_that_ran_out_while_cooled_rests_instead_of_replaying ... ok
+test looping::tests::clock_pause_scale_step_and_seek_match_reference ... ok
+test looping::tests::conic_angle_and_dash_phase_pacing_retime_and_finite_times ... ok
+test looping::tests::cooling_keeps_phase_and_settles ... ok
+test looping::tests::cycle_preserves_wall_phase_stops_still_and_cadence ... ok
+test looping::tests::delay_has_one_wake_and_no_active_frames ... ok
+test looping::tests::enabling_a_cooled_sequence_carries_on_from_its_presented_phase ... ok
+test looping::tests::enabling_leaves_a_looping_tracks_phase_alone ... ok
+test looping::tests::essential_builder_defaults_off_and_survives_fps_and_easing ... ok
+test looping::tests::finite_follow_clock_advances_and_retime_with_times_at_uses_start ... ok
+test looping::tests::essential_tracks_sample_as_if_motion_were_not_reduced ... ok
+test looping::tests::finite_slide_plays_n_periods_and_rests_at_end_pose ... ok
+test looping::tests::reduced_motion_lands_a_finite_slide_unless_it_is_essential ... ok
+test looping::tests::phase_continuity_and_clock_sampling ... ok
+test looping::tests::held_still_waits_for_the_cooling_envelope_on_kinds_that_use_it ... ok
+test looping::tests::repeating_sequence_wraps_holds_first_pose_reduced_cools_and_retimes_smoothly ... ok
+test looping::tests::rotation_fps_paces_interval_normalizes_preserves_phase_and_keeps_default ... ok
+test looping::tests::releasing_sequence_returns_to_neutral_rest_when_not_playing_and_leaves_default_unchanged ... ok
+test looping::tests::rotation_method_samples_continuous_paced_reduced_essential_and_disabled_tracks ... ok
+test looping::tests::scale_loop_pulses_paces_cools_and_respects_reduced_motion ... ok
+test looping::tests::sequence_delays_interpolates_holds_and_finishes_without_restarting ... ok
+test looping::tests::set_enabled_snap_lands_amplitude_immediately_without_cooling_tail ... ok
+test looping::tests::shadow_sequence_repeating_release_hold_fps_and_reduced_motion ... ok
+test looping::tests::slide_fps_paces_normalizes_preserves_easing_phase_and_times ... ok
+test looping::tests::slide_sweeps_wraps_holds_midpoint_reduced_and_cools_to_rest ... ok
+test looping::tests::slide_piecewise_dwell_remaining_handles_lead_mid_wrap_delay_retime_and_cooling ... ok
+test math::tests::exp_matches_std ... ok
+test numerical_tests::choreo_and_phase_animator_sanitize_non_finite_delays_and_holds ... ok
+test numerical_tests::cycle_normalizes_non_finite_fps_and_samples_safely_on_degenerate_periods ... ok
+test numerical_tests::delay_rebase_and_shift_ignore_non_finite_offsets ... ok
+test numerical_tests::infinite_and_degenerate_tweens_hermites_decays_and_springs_settle_cleanly ... ok
+test math::tests::sin_cos_match_std ... ok
+test numerical_tests::non_finite_curve_durations_are_instant_and_unblock_cue_arrived ... ok
+test numerical_tests::loop_track_sanitizes_non_finite_now_and_large_cycle_ratios ... ok
+test numerical_tests::piecewise_and_cubic_easings_never_panic_or_emit_nan_on_malformed_inputs ... ok
+test numerical_tests::oklab_unpremul_and_cube_overflow_never_emit_nan ... ok
+test numerical_tests::pixel_scale_eps_snap_and_gesture_helpers_guard_non_finite_and_extremes ... ok
+test numerical_tests::sin_cos_wide_angles_and_clocks_stay_bounded_and_finite ... ok
+test numerical_tests::velocity_tracker_and_rubber_band_clamp_guard_non_finite_and_order ... ok
+test playback::tests::loop_and_ping_pong_forward_and_reverse ... ok
+test playback::tests::non_finite_timestamps_and_overflowing_wrap_stay_finite ... ok
+test playback::tests::once_forward_and_mid_flight_reverse_and_pause_resume ... ok
+test playback::tests::playback_builders_normalize_and_hash_canonically ... ok
+test playback::tests::reduced_motion_pauses_automatic_play_but_honors_explicit_seeks_and_optional_snap ... ok
+test playback::tests::transitions_from_auto_and_explicit_seek_and_zero_speed_or_duration ... ok
+test rate::tests::anim_rate_defaults_normalizes_and_computes_steps ... ok
+test scene::compact::edge_tests::active_lane_compaction_preserves_external_choreography_and_track_ids ... ok
+test scene::compact::edge_tests::animate_completion_token_and_velocity_impulse_work_after_base_track_retirement ... ok
+test scene::compact::edge_tests::dead_settled_event_never_aliases_compacted_or_reallocated_track ... ok
+test scene::compact::edge_tests::direct_store_mut_remove_prunes_stale_hot_slot_while_animating ... ok
+test numerical_tests::scene_unmount_preserves_post_order_and_handles_deep_active_chains ... ok
+test scene::compact::edge_tests::direct_store_mut_set_pixel_scale_re_presents_without_presented_scale_drift ... ok
+test scene::compact::edge_tests::idle_compaction_prunes_stale_cold_and_presence_opacity_handles_after_slot_reuse ... ok
+test scene::compact::edge_tests::hot_track_slab_alloc_retire_and_live_compact_parity ... ok
+test scene::compact::edge_tests::shrink_to_live_preserves_unread_changed_and_paint_changed_then_shrinks_after_clean_frame ... ok
+test scene::compact::edge_tests::sparse_reveal_anchor_and_ride_vertical_remap_across_shrink_to_live ... ok
+test scene::compact::edge_tests::transparent_red_fill_guard_prevents_drift_and_dead_set_touched_keeps_compact_idempotent ... ok
+test scene::compact::edge_tests::visual_table_default_zero_alloc_dedup_overflow_and_compaction ... ok
+test scene::compact::tests::active_store_compaction_runs_while_spring_animates_with_zero_discontinuity ... ok
+test scene::compact::tests::cold_tracks_round_trip_and_remap_across_node_and_store_compaction ... ok
+test scene::compact::tests::node_and_track_id_packing_size_locks ... ok
+test scene::compact::tests::presence_slot_enter_land_exit_revive_and_slab_compact_transitions ... ok
+test scene::compact::tests::presented_reconstructs_bit_exact_across_transforms_visuals_mask_blur_draw_and_in_flow ... ok
+test scene::compact::tests::scene_estimated_bytes_tracks_growth_and_shrink_to_live ... ok
+test scene::compact::tests::settled_at_base_tracks_retire_and_idle_out_buffer_shrinks_to_256 ... ok
+test scene::compact::tests::shrink_to_live_bounds_active_out_capacity_and_compacts_at_one_point_five_x ... ok
+test scene::compact::tests::shrink_to_live_compacts_unmounted_nodes_and_tracks_preserving_live_state ... ok
+test scene::compact::edge_tests::overflow_transition_migration_preserves_landed_presence_across_overflow_and_table ... ok
+test scene::compact::tests::sparse_path_lifecycle_allocates_only_while_travelling_and_clears_on_exit ... ok
+test scene::compact::tests::track_id_generation_starts_at_one_and_wraps_nonzero ... ok
+test scene::compact::tests::shrink_to_live_is_loop_safe_while_animating_and_remaps_moved_slots_and_paths ... ok
+test scene::frame::tests::counter_slide_cancels_bit_identically_across_binade_boundaries ... ok
+test scene::frame::tests::exact_rect_preserves_unquantized_shown_rect ... ok
+test scene::frame::tests::exact_scroll_pose_and_exact_rest_with_y_f64_match_individual_queries ... ok
+test scene::frame::tests::paint_changed_omits_unmoved_children_on_parent_size_only_resize ... ok
+test scene::frame::tests::present_dirty_matches_full_walk_across_clean_paint_only_cascade_present_and_compact ... ok
+test scene::frame::tests::rest_omits_same_grid_cell_deltas_while_preserving_exact_rest_and_multi_cell_motion ... ok
+test scene::frame::tests::rest_uses_last_presented_pixel_scale_and_snaps_fractional_targets ... ok
+test scene::frame::tests::shrink_to_live_with_many_live_nodes_preserves_order_and_is_idempotent ... ok
+test scene::index_tests::resting_root_negative_zero_normalizes_to_positive_zero_bit_identically ... ok
+test scene::index_tests::resting_world_pose_and_child_world_pose_match_eager_across_deep_chains_and_promoted_parents ... ok
+test scene::index_tests::scene_index_dense_sparse_updates_removes_and_exact_heap_bytes ... ok
+test scene::index_tests::scene_index_interleaved_sparse_even_and_dense_odd_ids_promote_geometrically ... ok
+test scene::index_tests::scene_index_promotes_sparse_keys_when_dense_grows_and_demotes_high_keys_on_shrink ... ok
+test scene::index_tests::scene_shrink_to_live_demotes_surviving_high_node_id_in_active_and_resting_trees ... ok
+test scene::layout::tests::active_non_animating_node_instant_frame_keeps_zero_tracks ... ok
+test scene::layout::tests::bfs_order_interleaves_cascaded_left_child_before_pending_right_cousin ... ok
+test scene::layout::tests::edge_lane_roundtrip_ulp_parity_at_large_origin_and_fractional_size ... ok
+test scene::layout::tests::instant_frame_cancels_active_spring_immediately ... ok
+test scene::layout::tests::instant_frame_updates_1000_resting_nodes_in_place_with_zero_tracks_and_bit_identical_poses ... ok
+test scene::layout::tests::match_geometry_completion_fires_once_at_settle_normal_and_reduced_motion ... ok
+test scene::layout::tests::mid_flight_set_frame_with_identical_target_preserves_completion_and_edges ... ok
+test scene::layout::tests::mixed_active_sibling_emits_before_resting_grandchildren_and_size_only_cascade_matches_eager ... ok
+test scene::layout::tests::resting_instant_move_then_spring_animates_smoothly_from_new_frame ... ok
+test scene::layout::tests::resting_parent_size_only_resize_and_move_preserve_paint_changed_parity ... ok
+test scene::layout::tests::scattered_resting_updates_and_scale_change_match_eager_bfs_order ... ok
+test scene::layout::tests::store_mut_live_spring_cancelled_by_instant_set_frame_to_current_frame ... ok
+test scene::phase::tests::fade_last_edge_inputs_never_produce_nan_or_divide_by_zero ... ok
+test scene::phase::tests::faded_retires_a_roll_exit_once_its_window_has_closed ... ok
+test scene::phase::tests::lerp_fx_is_exact_at_both_ends ... ok
+test scene::phase::tests::move_edge_fade_last_stays_opaque_across_travel_and_fades_at_end ... ok
+test scene::phase::tests::reduced_sample_keeps_a_stationary_crossfade_whole ... ok
+test scene::phase::tests::roll_exit_mid_entrance_keeps_opacity_continuous ... ok
+test scene::phase::tests::roll_revive_mid_exit_keeps_opacity_continuous ... ok
+test scene::phase::tests::scene_move_edge_fade_last_keeps_exit_opaque_until_leaving_footprint ... ok
+test scene::phase::tests::split_presence_exit_and_revive_keep_spatial_and_effects_continuous ... ok
+test scene::presence::tests::a_child_under_a_removed_parent_roots_instead_of_panicking ... ok
+test scene::presence::tests::child_mounting_under_exiting_parent_rides_exit_even_with_own_entrance ... ok
+test scene::presence::tests::child_offset_reveal_and_delay_play_under_entering_parent ... ok
+test scene::presence::tests::child_scale_entrance_plays_under_entering_fading_parent_without_doubling_fade ... ok
+test scene::presence::tests::child_scale_keeps_its_fade_under_non_fading_entering_parent ... ok
+test scene::presence::tests::insert_resting_child_matches_insert_delayed_bit_for_bit ... ok
+test scene::presence::tests::plain_children_ride_entering_parent_and_nested_exit_unmounts_subtree ... ok
+test scene::presence::tests::presence_blur_never_drops_for_any_count_entrance_exit_or_swap ... ok
+test scene::presence::tests::presence_gen_tracks_presence_and_stays_constant_on_steady_steps ... ok
+test scene::presence::tests::reduced_motion_is_the_only_path_that_drops_presence_blur_and_compacts_slab ... ok
+test scene::presence::tests::reduced_motion_suppresses_child_spatial_entrance_without_doubling_fade ... ok
+test scene::presence::tests::scaled_child_under_fading_ancestor_compacts_presence_slab_after_landing ... ok
+test scene::props::tests::is_pose_settled_distinguishes_settled_active_from_moving_or_riding ... ok
+test scene::props::tests::is_resting_at_tracks_presence_frame_and_active_animations ... ok
+test scene::resting::present::present_tests::active_size_only_cascade_skips_new_resting_while_emitting_enter_and_animated_layout ... ok
+test scene::resting::present::present_tests::newly_mounted_resting_subtree_under_pending_parent_skips_emit_and_matches_pose ... ok
+test scene::resting::promote::promote_tests::promote_and_present_resting_subtree_preserves_bfs_order_and_poses_past_inline_cap ... ok
+test scene::resting::promote::promote_tests::promote_and_present_resting_subtree_reuses_work_queue_and_trims_on_shrink_to_live ... ok
+test scene::resting::promote::promote_tests::promote_resting_matches_eager_for_inline_and_spilled_chains ... ok
+test scene::resting::query::resting_query_tests::animate_offset_axes_and_trailing_rebase_handle_direct_store_mut_set_remove_and_velocity ... ok
+test scene::resting::query::resting_query_tests::animate_offset_axes_flushes_due_delayed_segment_before_sampling_velocity ... ok
+test scene::resting::query::resting_query_tests::mixed_active_roots_resting_children_and_scale_change_match_eager_bfs_order ... ok
+test scene::resting::query::resting_query_tests::mixed_sibling_and_root_promotion_preserves_eager_bfs_order ... ok
+test scene::resting::query::resting_query_tests::presented_resting_with_parent_origin_matches_presented_bit_for_bit ... ok
+test scene::resting::query::resting_query_tests::presented_stationary_top_down_preserves_f64_active_origin_and_fails_closed ... ok
+test scene::resting::query::resting_query_tests::remove_track_then_snap_or_set_to_base_re_presents_with_matching_dirty_scope ... ok
+test scene::resting::query::resting_query_tests::replaced_store_colliding_track_id_invalidates_cache_for_different_owner ... ok
+test scene::resting::query::resting_query_tests::self_only_fill_radius_and_stationary_origin_springs_keep_resting_children_unpromoted ... ok
+test scene::resting::query::resting_query_tests::sparse_resting_sibling_resize_preserves_exact_order_across_monotonic_and_recycled_slots ... ok
+test scene::resting::tests::enabling_motion_trace_materializes_all_resting_nodes ... ok
+test scene::resting::tests::instant_frame_and_land_frame_preserve_pre_present_pose_and_emit_changed ... ok
+test scene::resting::tests::parent_instant_size_only_resize_keeps_resting_children_unmaterialized ... ok
+test scene::resting::tests::pending_store_mut_frame_is_overridden_by_land_frame_and_instant_set_frame ... ok
+test scene::resting::tests::pixel_scale_change_emits_changed_and_paint_changed_for_resting_nodes ... ok
+test scene::resting::tests::quarter_octave_resting_and_index_growth_caps_at_163840_for_150k_nodes ... ok
+test scene::resting::tests::resting_bfs_scratch_reuses_capacity_across_resizes_and_trims_on_shrink_to_live ... ok
+test scene::resting::tests::resting_epoch_wraparound_preserves_presented_state ... ok
+test scene::resting::tests::resting_mixed_sparse_scratch_and_detached_roots_match_eager_and_trim_cleanly ... ok
+test scene::resting::tests::resting_node_promotes_lazily_on_frame_2_and_animates_without_jump ... ok
+test scene::resting::tests::resting_presence_exit_match_geometry_and_direct_store_mutation_work_identically ... ok
+test scene::resting::tests::set_transition_preserves_prior_insertion_effect_on_resting_node ... ok
+test scene::resting::tests::static_tree_2000_nodes_stays_unmaterialized_and_matches_eager_bit_for_bit ... ok
+test scene::resting::tests::unmount_resting_subtree_and_shrink_to_live_reclaim_storage_idempotently ... ok
+test scene::travel::tests::shortest_angle_delta_and_blend_rotation_guard_overflow_and_non_finite ... ok
+test snap::tests::stationary_bottom_edge_never_moves ... ok
+test spring_tests::curve_and_anim_is_instant_covers_none_instant_and_zero_duration ... ok
+test spring_tests::decay_helpers_match_analytic_exponential_coast ... ok
+test spring_tests::fx_write_chunks_and_tails_distinguish_lengths_and_positions ... ok
+test spring_tests::spring_track_matches_spring_sample_and_preserves_retarget_velocity ... ok
+test store::started::tests::a_delayed_start_holds_its_first_pose_for_the_delay_and_running_motion_keeps_time ... ok
+test store::typed::tests::dormant_settled_tracks_fast_out_active_queries_while_preserving_read_values ... ok
+test store::typed::tests::empty_store_fast_outs_match_populated_then_cleared_store ... ok
+test store::typed::tests::idle_shrink_to_live_preserves_live_external_and_phase_animator_track_ids ... ok
+test store::typed::tests::pre_compaction_dead_track_ids_never_alias_survivors_or_fresh_allocations ... ok
+test store::typed::tests::release_flushes_due_sanitizes_bounds_sets_logical_end_and_clears_scene_owned ... ok
+test store::typed::tests::settled_mode_is_not_held_and_tick_updates_t_held_after_apply_due_and_unfreeze ... ok
+test store::typed::tests::sub_clocks_reclaim_on_shrink_and_infinite_delay_or_nan_time_never_corrupt_store ... ok
+test store::typed::tests::touch_log_preserves_settled_and_set_touches_across_ticks_and_overflows_cleanly ... ok
+test store::typed::tests::typed_readers_reject_mismatched_lane_counts ... ok
+test trace::tests::animated_exit_prunes_on_final_frame_and_remount_allocates_fresh_id ... ok
+test trace::tests::keyed_churn_prunes_maps_and_never_reuses_retired_ids ... ok
+test trace::tests::non_finite_values_and_non_positive_hz_emit_finite_json_numbers ... ok
+test trace::tests::unmounting_an_untraced_node_does_not_allocate_or_emit_a_phantom_id ... ok
+test transition::tests::a_fade_window_without_a_fade_shows_nothing ... ok
+test transition::tests::combined_guards_zero_times_non_finite_against_nan ... ok
+test transition::tests::fade_last_sets_removal_window_and_clamps_edge_inputs ... ok
+test transition::tests::kit_rules_normalizes_non_finite_fields_before_clamping ... ok
+test transition::tests::kit_rules_repairs_an_invalid_opacity_window ... ok
+test value::tests::achromatic_and_extended_range_round_trip_without_clipping ... ok
+test value::tests::affine_rotates_about_anchor ... ok
+test value::tests::oklab_neutral_axis_matches_l_cubed_without_signed_zero_drift ... ok
+test value::tests::oklab_round_trips ... ok
+test value::tests::premul_oklab_lanes_handle_encoded_srgb_alpha_zero_and_overshoot ... ok
+test value::tests::rect_lanes_are_edges ... ok
+test value::tests::tuples_and_arrays ... ok
+test numerical_tests::keyframes_cap_repeats_and_stop_cubic_wrapping_on_final_pass ... ok
+test scene::compact::tests::transition_interning_deduplicates_compacts_and_handles_overflow ... ok
+
+test result: ok. 207 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests/alloc.rs (target/release/deps/alloc-4f66d6692c3dcb9b)
+
+running 2 tests
+test scene_frame_allocates_nothing_while_animating ... ok
+test store_tick_allocates_nothing_in_steady_state ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests/integration/main.rs (target/release/deps/integration-3e685d7a053b64ca)
+
+running 177 tests
+test cascade::a_child_fill_presents_the_child_alone ... ok
+test cascade::a_moving_parent_carries_its_children ... ok
+test cascade::a_fill_beside_a_move_still_presents_the_subtree ... ok
+test cascade::a_parent_fill_or_radius_presents_the_parent_alone ... ok
+test choreo::a_once_phase_animator_waits_for_rest_and_stops_on_its_last_phase ... ok
+test choreo::a_cue_on_a_frozen_step_waits_and_scaled_steps_keep_one_clock ... ok
+test choreo::a_phase_started_frozen_advances_after_resuming ... ok
+test choreo::choreography_first_use_handles_completion_delay_impulse_and_frozen_clock ... ok
+test cascade::subtree_props_present_the_children_with_the_parent ... ok
+test choreo::choreography_first_use_syncs_scene_across_properties_and_follow_up_steps ... ok
+test choreo::choreography_stagger_cascades_items ... ok
+test choreo::phase_animator_and_reduced_motion_keyframes_first_use_sync_scene ... ok
+test choreo::phase_animator_cycles_and_holds_under_reduced_motion ... ok
+test choreo::seeded_store_track_survives_idle_shrink_to_live_and_springs_mid_flight ... ok
+test choreo::sequence_starts_on_arrival_not_on_physical_rest ... ok
+test choreo::stagger_delays_ripple_from_the_origin ... ok
+test enter_delay::a_node_clock_stretches_the_delay ... ok
+test enter_delay::a_visible_insertion_effect_fades_out_from_where_it_waits ... ok
+test enter_delay::a_staggered_list_of_five_enters_in_order ... ok
+test enter_delay::entering_now_lands_a_waiting_entrance ... ok
+test enter_delay::holds_the_insertion_effect_then_moves_every_part_together ... ok
+test enter_delay::only_waiting_isnt_running ... ok
+test enter_delay::removed_while_waiting_unseen_goes_at_once ... ok
+test enter_delay::reduce_motion_keeps_the_delay_and_only_fades ... ok
+test exit_delay::holds_whole_then_matches_plain_remove_frame_for_frame ... ok
+test exit_delay::node_clock_stretches_the_exit_delay ... ok
+test exit_delay::non_positive_and_non_finite_delays_start_immediately ... ok
+test exit_delay::only_waiting_reports_waiting_until_and_clears_when_exit_starts ... ok
+test exit_delay::reduce_motion_keeps_delay_and_only_fades ... ok
+test exit_delay::reinsert_while_waiting_cancels_exit_cleanly ... ok
+test exit_delay::removing_while_entering_ignores_exit_delay ... ok
+test exit_delay::split_opacity_motion_honors_exit_delay_and_cancels_on_reinsert ... ok
+test exit_delay::staggered_list_of_five_leaves_in_order ... ok
+test phase_walk::a_child_that_started_travelling_first_lands_the_frame_after_its_parent ... ok
+test phase_walk::matched_geometry_onto_an_exit_keeps_the_look_it_was_leaving_from ... ok
+test phase_walk::walk_instant_presence ... ok
+test phase_walk::walk_held_entrances ... ok
+test presence_draw::an_entrance_removed_mid_flight_keeps_its_drawing ... ok
+test presence_draw::an_entrance_turned_round_twice_keeps_its_drawing ... ok
+test presence_draw::an_exit_from_an_entrance_that_never_played_revives_with_its_drawing ... ok
+test proportional::animated_value_and_retarget_match_store ... ok
+test proportional::asymmetric_enter_leave_delayed_pulse_and_unchanged_target_noop ... ok
+test proportional::ease_in_late_reversal_never_overshoots_and_ext_preserves_velocity_policy ... ok
+test proportional::ease_out_mid_flight_reversal_matches_css_reversing_factor_and_is_monotonic ... ok
+test proportional::linear_mid_flight_reversal_scales_duration_proportionally ... ok
+test proportional::multilane_color_and_default_tween_regression ... ok
+test proportional::multiple_rapid_flips_track_css_reversing_shortening_factor ... ok
+test proportional::overshoot_clamps_to_duration_and_same_timestamp_reversal_is_instant ... ok
+test proportional::partial_farther_and_same_direction_retargets ... ok
+test proportional::reduced_motion_policy_is_respected ... ok
+test proportional::scene_and_non_tween_blend_proportional_behave_cleanly ... ok
+test proportional::start_from_rest_runs_full_duration ... ok
+test proportional::zero_negative_and_nan_durations_land_instantly_without_nan ... ok
+test quality::jittered_sampling_and_retarget_audit_stay_bounded ... ok
+test reduced_easing::anim_defaults_do_not_preserve_reduced_easing ... ok
+test reduced_easing::default_prop_class_reduce_is_unchanged ... ok
+test reduced_easing::easing_is_monotonic_unit_accepts_smooth_unit_curves_and_rejects_overshoot_steps_and_dips ... ok
+test reduced_easing::effect_is_opacity_only_classification ... ok
+test reduced_easing::issue_3912_opacity_only_entrance_keeps_opt_in_easing_under_reduce_motion ... ok
+test reduced_easing::reduce_preserving_easing_caps_duration_guards_easing_and_reduces_other_classes ... ok
+test reduced_easing::scene_asymmetric_reenter_revive_and_normal_mode ... ok
+test reduced_easing::scene_caps_long_duration_keeps_short_duration_and_supports_delay_and_partial_opacity ... ok
+test reduced_easing::scene_rejects_opt_in_easing_for_non_opacity_transitions_exits_overshoot_and_match_geometry ... ok
+test reduced_easing::store_opacity_preserves_monotonic_easing_and_piecewise_while_leaving_defaults_intact ... ok
+test rest_within::already_within_threshold_snaps_on_first_tick_and_emits_events ... ok
+test rest_within::anim_defaults_leave_rest_within_none_and_sanitize_invalid_values ... ok
+test rest_within::animated_value_honors_and_retargets_with_rest_within ... ok
+test rest_within::coarser_threshold_settles_earlier_at_exact_target_with_zero_velocity ... ok
+test rest_within::critical_and_overdamped_launched_past_target_wait_for_peak_and_tail ... ok
+test rest_within::decay_rest_within_settles_at_position_threshold ... ok
+test rest_within::delayed_animation_preserves_rest_within_when_due ... ok
+test rest_within::delayed_default_animation_still_uses_updated_pixel_scale ... ok
+test rest_within::extreme_f32_max_threshold_does_not_overflow_velocity_or_produce_nan ... ok
+test rest_within::invalid_thresholds_including_direct_field_writes_match_default ... ok
+test rest_within::overdamped_already_within_threshold_snaps_immediately ... ok
+test rest_within::scene_layout_anim_honors_rest_within ... ok
+test rest_within::tighter_threshold_settles_later_than_default ... ok
+test rest_within::underdamped_overdamped_and_decay_honor_rest_within ... ok
+test rest_within::underdamped_rest_within_does_not_snap_early_on_zero_crossing_or_overshoot ... ok
+test scene::a_bottom_riding_child_stays_pinned_while_parent_grows_upward ... ok
+test scene::a_child_mounted_after_its_parent_visibly_arrives_enters_on_its_own ... ok
+test scene::a_child_mounted_late_in_its_parents_entrance_enters_on_its_own ... ok
+test scene::a_frozen_ancestor_holds_screen_travel_without_frames ... ok
+test scene::a_key_that_returns_mid_exit_on_an_initial_mount_lands_at_rest ... ok
+test scene::a_key_that_returns_mid_exit_revives_without_a_jump ... ok
+test scene::a_node_without_a_presence_track_still_fades_out ... ok
+test scene::a_settled_track_set_to_its_value_stays_clean ... ok
+test scene::a_static_node_keeps_no_tracks_and_an_unchanged_commit_leaves_it_clean ... ok
+test scene::a_trailing_child_rests_where_its_parent_does ... ok
+test scene::an_entrance_that_changes_nothing_lands_at_once ... ok
+test scene::an_exit_unmounts_once_it_fades_out_of_sight ... ok
+test scene::an_initial_mount_revive_lands_motion_toward_the_same_frame_and_screen_travel ... ok
+test scene::blur_replace_enters_and_exits_and_never_unmounts_visible ... ok
+test scene::chained_between_ticks_rematches_in_scrolled_view_do_not_compound_drift ... ok
+test scene::children_ride_their_parent_in_and_out ... ok
+test scene::exiting_tracks_nodes_leaving_across_exit_revive_unmount_and_slot_reuse ... ok
+test scene::first_mount_does_not_animate ... ok
+test scene::flags_mark_intent_for_motion_lint ... ok
+test scene::flight_rematched_between_ticks_in_scrolled_view_starts_at_drawn_rect ... ok
+test scene::instant_frame_lands_an_unchanged_target_mid_flight ... ok
+test scene::match_geometry_accounts_for_own_offset_on_source_target_and_rematch ... ok
+test scene::match_geometry_blends_own_rotation_along_shortest_arc_and_rematches ... ok
+test scene::matched_geometry_morphs_one_surface ... ok
+test scene::pixel_scale_resnaps_settled_nodes_without_retargeting ... ok
+test scene::reduced_motion_instant_match_geometry_and_zero_tween_transition_add_no_fade ... ok
+test scene::reduced_motion_swaps_travel_for_a_short_fade ... ok
+test scene::scale_stays_above_point_nine_unless_a_small_glyph_opts_in ... ok
+test scene::screen_travel_preserves_own_offset_on_entry_and_exit ... ok
+test scene::screen_travel_takes_one_straight_path ... ok
+test scene::stationary_edges_never_move_and_width_leads ... ok
+test scene::trace_writes_motion_lint_jsonl ... ok
+test scene::transition_motion_drives_enter_exit_revive_and_respects_reduced_motion ... ok
+test siblings::sibling_order_matches_reference_after_removal_and_slot_reuse ... ok
+test spring::animated_retarget_golden ... ok
+test spring::animated_value_retargets_keeping_velocity ... ok
+test phase_walk::walk_entrances_and_exits ... ok
+test spring::critically_damped_from_rest_never_overshoots ... ok
+test spring::css_linear_export ... ok
+test spring::extreme_overdamped_spring_converges_monotonically_without_stalling ... ok
+test spring::extreme_short_duration_sampling_never_produces_nan ... ok
+test spring::fallible_constructors_match_valid_inputs_and_const_eval ... ok
+test spring::fallible_constructors_reject_invalid_and_extreme_inputs ... ok
+test spring::from_motion_panics_on_invalid_bounce - should panic ... ok
+test spring::from_motion_panics_on_invalid_duration - should panic ... ok
+test spring::from_omega_zeta_panics_on_infinite_zeta - should panic ... ok
+test spring::from_omega_zeta_panics_on_period_overflow - should panic ... ok
+test spring::from_response_panics_on_invalid_damping_fraction - should panic ... ok
+test spring::from_response_panics_on_invalid_response - should panic ... ok
+test spring::from_stiffness_damping_panics_on_infinite_stiffness - should panic ... ok
+test spring::from_stiffness_damping_panics_on_negative_stiffness_and_mass - should panic ... ok
+test spring::from_stiffness_damping_panics_on_tiny_stiffness_period_overflow - should panic ... ok
+test spring::kit_tokens_match_kit_motion_json ... ok
+test spring::new_panics_on_invalid_bounce - should panic ... ok
+test spring::new_panics_on_invalid_duration - should panic ... ok
+test spring::settle_time_bounds_the_whole_tail ... ok
+test spring::swiftui_parameter_mapping ... ok
+test spring::the_none_spring_is_an_instant_curve_everywhere_a_spring_converts ... ok
+test store::a_due_delayed_start_keeps_its_immediate_wake_until_ticked ... ok
+test store::a_fling_whose_bound_rounds_onto_its_asymptote_still_lands_on_it ... ok
+test store::a_removed_track_leaves_touched_even_when_its_slot_is_reused ... ok
+test store::additive_collapse_respects_class_eps_and_pixel_scale ... ok
+test store::additive_other_collapse_and_under_cap_stack_stay_c1_continuous ... ok
+test store::additive_springs_equal_merged_springs ... ok
+test store::delays_hold_then_start_exactly_and_newer_animations_cancel_them ... ok
+test store::empty_keyframes_are_a_no_op ... ok
+test store::fling_into_a_bound_hands_off_velocity_smoothly ... ok
+test spring::closed_form_matches_ode_integration_in_every_regime ... ok
+test store::is_lane_animating_tracks_individual_lanes_and_delays ... ok
+test store::keyframes_hit_values_and_keep_velocity_through_cubics ... ok
+test store::multi_lane_values_share_timing ... ok
+test store::node_time_scale_holds_slows_and_resumes_in_place ... ok
+test phase_walk::walk_visible_entrances_that_never_played ... ok
+test store::reduced_motion_leaves_zero_duration_curves_and_keyframes_instant ... ok
+test store::reduced_motion_maps_by_property_class ... ok
+test store::removing_an_animating_track_completes_it_unfinished ... ok
+test store::removing_and_reusing_tracks_is_generational ... ok
+test store::retune_respring_keeps_position_and_velocity ... ok
+test store::rubber_band_then_spring_back ... ok
+test store::set_is_immediate_and_first_animate_doesnt_animate ... ok
+test store::settle_and_completion_events ... ok
+test store::still_and_huge_flings_settle_on_or_inside_their_bounds ... ok
+test store::swapped_bounds_release_as_ordered_ones ... ok
+test store::unchanged_target_keeps_the_trajectory ... ok
+test transition_opacity_motion::clear_transition_opacity_motion_and_insert_delayed_and_compact ... ok
+test transition_opacity_motion::default_without_opacity_motion_creates_no_extra_track_and_matches_spatial ... ok
+test transition_opacity_motion::enter_opacity_and_blur_follow_fast_ease_while_spatial_spring_overshoots ... ok
+test transition_opacity_motion::enter_waits_for_slow_opacity_after_fast_spatial_settles ... ok
+test transition_opacity_motion::exit_fast_opacity_retires_once_invisible_without_waiting_for_invisible_spatial_tail ... ok
+test transition_opacity_motion::exit_instant_spatial_with_delayed_opacity_waits_for_both ... ok
+test transition_opacity_motion::exit_waits_when_spatial_settles_before_opacity ... ok
+test transition_opacity_motion::mid_entrance_exit_and_mid_exit_revive_on_scene_are_continuous ... ok
+test transition_opacity_motion::opacity_window_and_fade_last_sample_effects_track ... ok
+test transition_opacity_motion::reduced_motion_suppresses_spatial_and_caps_opacity_curve ... ok
+test transition_opacity_motion::spatial_reveal_and_draw_stay_on_spatial_curve ... ok
+test transition_opacity_motion::transition_struct_literal_remains_unchanged ... ok
+test store::flings_at_their_bound_settle_finite_for_every_rounding ... ok
+test store::randomized_retargets_are_c1_continuous ... ok
+
+test result: ok. 177 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+   Doc-tests rune_motion
+
+running 11 tests
+test crates/rune-motion/src/looping.rs - looping::LoopSpec::essential (line 113) ... ok
+test crates/rune-motion/src/lib.rs - (line 18) ... ok
+test crates/rune-motion/src/looping.rs - looping::LoopTrack::held_still (line 345) ... ok
+test crates/rune-motion/src/looping.rs - looping::LoopTrack::is_finite (line 384) ... ok
+test crates/rune-motion/src/looping.rs - looping::LoopSpec::fps (line 161) ... ok
+test crates/rune-motion/src/looping.rs - looping::LoopTrack::retime_with_times (line 441) ... ok
+test crates/rune-motion/src/looping.rs - looping::LoopTrack::times (line 373) ... ok
+test crates/rune-motion/src/scene/presence.rs - scene::presence::Scene::set_transition_motion (line 425) ... ok
+test crates/rune-motion/src/sequence.rs - sequence::Sequence::release (line 80) ... ok
+test crates/rune-motion/src/looping.rs - looping::LoopTrack::with_times (line 313) ... ok
+test crates/rune-motion/src/sequence.rs - sequence::Sequence::repeating (line 104) ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+all doctests ran in 1.08s; merged doctests compilation took 1.06s

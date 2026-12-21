@@ -1,0 +1,47 @@
+{
+  "engine": "rune",
+  "suite": "audit",
+  "pin": {
+    "repo": "https://github.com/anomalyco/rune.git",
+    "sha": "295c17c77be13f6477935de0b390af7b1debc760"
+  },
+  "runner": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "arch": "x86_64",
+  "results": [
+    {
+      "name": "git-init",
+      "status": "pass",
+      "code": 0,
+      "seconds": 0.003982802999985324,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "git-fetch",
+      "status": "pass",
+      "code": 0,
+      "seconds": 12.196276297999987,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "git-checkout",
+      "status": "pass",
+      "code": 0,
+      "seconds": 1.2676673949999895,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "metadata",
+      "status": "pass",
+      "code": 0,
+      "seconds": 0.06428448200000503,
+      "evidence_level": "source_metadata"
+    },
+    {
+      "name": "clippy",
+      "status": "pass",
+      "code": 0,
+      "seconds": 44.13707857700001,
+      "evidence_level": "static_analysis"
+    }
+  ]
+}

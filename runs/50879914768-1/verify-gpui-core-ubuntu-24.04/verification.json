@@ -1,0 +1,40 @@
+{
+  "engine": "gpui",
+  "suite": "core",
+  "pin": {
+    "repo": "https://github.com/zed-industries/zed.git",
+    "sha": "610ea4b8de1c6e887f03563f067278002f41256e"
+  },
+  "runner": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "arch": "x86_64",
+  "results": [
+    {
+      "name": "git-init",
+      "status": "pass",
+      "code": 0,
+      "seconds": 0.00405195400003322,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "git-fetch",
+      "status": "pass",
+      "code": 0,
+      "seconds": 2.8708423079999648,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "git-checkout",
+      "status": "pass",
+      "code": 0,
+      "seconds": 0.4652938130000166,
+      "evidence_level": "environment"
+    },
+    {
+      "name": "gpui-lib",
+      "status": "pass",
+      "code": 0,
+      "seconds": 695.0818952679999,
+      "evidence_level": "upstream_test"
+    }
+  ]
+}

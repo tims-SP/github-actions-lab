@@ -1,0 +1,1420 @@
+['cargo', '+1.99.1', 'test', '--locked', '--release', '-j', '2', '--no-fail-fast', '-p', 'rune-media-surface', '-p', 'rune-media-av']
+ Downloading crates ...
+  Downloaded raw-window-handle v0.6.2
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+  --> crates/rune-core/src/hosted_surface.rs:32:14
+   |
+32 |             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |cur| {
+   |              ^^^^^^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+help: replace the use of the deprecated method
+   |
+32 -             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |cur| {
+32 +             .try_update(Ordering::Relaxed, Ordering::Relaxed, |cur| {
+   |
+
+warning: `rune-core` (lib) generated 1 warning (run `cargo fix --lib -p rune-core` to apply 1 suggestion)
+   Compiling rune-objc v0.1.0 (/Users/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-objc)
+   Compiling raw-window-handle v0.6.2
+   Compiling rune-vector v0.0.1 (/Users/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-vector)
+   Compiling rune-gpu v0.0.1 (/Users/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-gpu)
+   Compiling rune-wgsl v0.0.1 (/Users/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-wgsl)
+warning: unused import: `msl_fn_name`
+ --> crates/rune-wgsl/src/msl/helpers.rs:9:35
+  |
+9 | pub(super) use super::ptr_ident::{msl_fn_name, msl_ident};
+  |                                   ^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: type `MslHelperNames` is more private than the item `MslWriter::names`
+   --> crates/rune-wgsl/src/msl/mod.rs:164:5
+    |
+164 |     pub(super) names: MslHelperNames,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ field `MslWriter::names` is reachable at visibility `pub(crate)`
+    |
+note: but type `MslHelperNames` is only usable at visibility `pub(in crate::msl)`
+   --> crates/rune-wgsl/src/msl/ext_sizes.rs:23:1
+    |
+ 23 | pub(super) struct MslHelperNames {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = note: `#[warn(private_interfaces)]` on by default
+
+warning: associated function `from_attachments` is never used
+  --> crates/rune-gpu/src/bundle/check.rs:60:19
+   |
+33 | impl PassContext {
+   | ---------------- associated function in this implementation
+...
+60 |     pub(crate) fn from_attachments(
+   |                   ^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `rune-wgsl` (lib) generated 2 warnings (run `cargo fix --lib -p rune-wgsl` to apply 1 suggestion)
+   Compiling rune-staging v0.0.1 (/Users/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-staging)
+   Compiling rune-wgsl-gpu v0.0.1 (/Users/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-wgsl-gpu)
+   Compiling rune-image v0.0.1 (/Users/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-image)
+   Compiling rune-media-surface v0.0.1 (/Users/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-media-surface)
+warning: `rune-gpu` (lib) generated 1 warning
+   Compiling rune-media-av v0.0.1 (/Users/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-media-av)
+warning: unused imports: `TextTrackRegistry`, `TextTrackSpec`, `TrackReplaceOutcome`, and `join_active_cues`
+  --> crates/rune-media-av/src/video/text_track/mod.rs:28:5
+   |
+28 |     TextTrackRegistry, TextTrackSpec, TrackReplaceOutcome, join_active_cues,
+   |     ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `TextTrackSpec`
+   --> crates/rune-media-av/src/video/web/state.rs:180:24
+    |
+180 |     TextTrackRegistry, TextTrackSpec, TrackReplaceOutcome, join_active_cues,
+    |                        ^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `0` is never read
+   --> crates/rune-media-av/src/audio/watcher/mod.rs:177:15
+    |
+177 |     CoreAudio(macos::CoreAudioWatcher),
+    |     --------- ^^^^^^^^^^^^^^^^^^^^^^^
+    |     |
+    |     field in this variant
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+    |
+177 -     CoreAudio(macos::CoreAudioWatcher),
+177 +     CoreAudio(()),
+    |
+
+warning: fields `delegate` and `queue` are never read
+   --> crates/rune-media-av/src/screen/apple/stream.rs:397:5
+    |
+395 | struct LiveStream {
+    |        ---------- fields in this struct
+396 |     stream: SendObjc,
+397 |     delegate: SendObjc,
+    |     ^^^^^^^^
+398 |     queue: SerialQueue,
+    |     ^^^^^
+
+warning: calls to `std::mem::drop` with a value that implements `Copy` does nothing
+   --> crates/rune-media-av/src/recorder/container.rs:130:9
+    |
+130 |         drop(write!(tmp_name, ".{pid}.{seq}.{nonce:016x}.tmp"));
+    |         ^^^^^-------------------------------------------------^
+    |              |
+    |              argument has type `Result<(), std::fmt::Error>`
+    |
+    = note: `#[warn(dropping_copy_types)]` on by default
+help: use `let _ = ...` to ignore the expression or result
+    |
+130 -         drop(write!(tmp_name, ".{pid}.{seq}.{nonce:016x}.tmp"));
+130 +         let _ = write!(tmp_name, ".{pid}.{seq}.{nonce:016x}.tmp");
+    |
+
+warning: `rune-media-av` (lib) generated 4 warnings (run `cargo fix --lib -p rune-media-av` to apply 1 suggestion)
+warning: `rune-media-av` (lib test) generated 4 warnings (3 duplicates) (run `cargo fix --lib -p rune-media-av --tests` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 2m 27s
+     Running unittests src/lib.rs (target/release/deps/rune_media_av-f2b50d7fbb43ab68)
+
+running 799 tests
+test audio::buffer_tests::capacity_bounds_clamp_duration_and_enforce_16_mib_cap ... ok
+test audio::buffer_tests::push_reports_full_partial_unaligned_and_format_mismatch ... ok
+test audio::buffer_tests::gain_and_mute_are_exact_at_full_scale_zero_and_fractional_for_both_formats ... ok
+test audio::buffer_tests::ring_wrap_around_preserves_exact_fifo_order ... ok
+test audio::buffer_tests::tail_rewind_replays_exact_unheard_frames_ahead_of_ring_with_new_gain ... ok
+test audio::clip::bounds_tests::bounds_validation_covers_valid_and_invalid_ranges ... ok
+test audio::clip::bounds_tests::awaiting_flush_ignores_stale_nonzero_frame_index_until_zero ... ok
+test audio::clip::bounds_tests::channel_adaptation_handles_upmix_downmix_and_padding ... ok
+test audio::clip::bounds_tests::disabling_loop_mid_body_plays_outro_tail_to_clean_eof ... ok
+test audio::clip::bounds_tests::draining_rate_change_rebases_active_gain_fade_without_snapping ... ok
+test audio::clip::bounds_tests::gain_envelope_preserves_unheard_history_across_retarget_and_rollback ... ok
+test audio::clip::bounds_tests::gain_envelope_ramping_and_rollback_determinism ... ok
+test audio::clip::bounds_tests::intro_plus_sub_range_loop_wraps_sample_accurately_across_prime_quanta ... ok
+test audio::clip::bounds_tests::large_stream_frame_offsets_have_zero_drift ... ok
+test audio::clip::bounds_tests::live_rebase_rate_preserves_sub_frame_phase_and_rollback ... ok
+test audio::clip::bounds_tests::one_shot_playback_emits_partial_tail_before_eof ... ok
+test audio::clip::bounds_tests::rapid_live_rate_changes_never_evict_unheard_segments ... ok
+test audio::clip::bounds_tests::rate_cross_seam_linear_interpolation_across_intro_loop_and_outro ... ok
+test audio::clip::bounds_tests::rate_half_one_point_five_and_double_render_exact_counts_and_samples ... ok
+test audio::clip::bounds_tests::rational_resampling_44100_to_48000_emits_exact_160_frames_without_slip ... ok
+test audio::clip::bounds_tests::resampled_loop_interpolates_across_loop_seam_and_handles_rate_change ... ok
+test audio::clip::bounds_tests::seeking_into_outro_plays_to_end_even_when_looping ... ok
+test audio::clip::bounds_tests::single_frame_and_ultra_short_loops_wrap_many_times_in_one_quantum ... ok
+test audio::clip::bounds_tests::tightening_loop_end_below_active_playhead_folds_into_new_loop ... ok
+test audio::clip::decode_tests::itunsmpb_and_mp4_trim_parsing_and_application ... ok
+test audio::clip::decode_tests::non_wav_fails_clearly_when_decoders_disabled ... ok
+test audio::clip::decode_tests::decodes_silence_wav_fixture_even_without_default_features ... ok
+test audio::clip::decode_tests::pcm_constructors_validate_sanitize_and_slice ... ok
+test audio::clip::decode_tests::reorders_multichannel_vorbis_and_aac_to_smpte ... ok
+test audio::clip::decode_tests::sanitizes_and_clamps_decoded_pcm_to_unit_range ... ok
+test audio::clip::decode_tests::wav_decoder_rejects_malformed_inputs ... ok
+test audio::clip::decode_tests::wav_decoder_supports_pcm_float_extensible_and_odd_chunks ... ok
+test audio::clip::decode_tests::wav_decoder_tolerates_truncated_and_streaming_data_chunks ... ok
+test audio::clip::gain_tests::exponential_ramp_hits_geometric_midpoint_and_exact_zero_endpoints ... ok
+test audio::clip::gain_tests::heard_gain_preserves_prior_audible_value_at_zero_duration_transition_boundary ... ok
+test audio::clip::gain_tests::muted_playback_advances_volume_ramps_silently_in_both_directions ... ok
+test audio::clip::gain_tests::pause_rollback_and_draining_rate_rebase_preserve_exact_curve_continuity ... ok
+test audio::clip::gain_tests::rapid_volume_retargets_while_muted_bulk_zero_and_unmute_at_exact_curve_level ... ok
+test audio::clip::gain_tests::player_exponential_target_and_gain_accessors_smoke ... ok
+test audio::clip::gain_tests::target_curve_follows_rc_decay_and_settles_to_exact_target ... ok
+test audio::clip::tests::native::device_rebind_with_format_negotiation_keeps_loop_continuous ... ok
+test audio::clip::tests::native::drop_is_non_blocking_and_has_no_reference_cycle ... ok
+test audio::clip::tests::native::disabling_loop_mid_stream_plays_outro_and_ends ... ok
+test audio::clip::tests::native::gapless_intro_and_sub_range_loop_under_partial_writes_and_underrun ... ok
+test audio::clip::tests::native::in_flight_write_across_set_rate_and_set_volume_never_skips_samples_or_ramps ... ok
+test audio::clip::tests::native::clip_player_interruption_seek_and_draining_controls_keep_hold ... ok
+test audio::clip::tests::native::pause_rollback_and_seek_preserve_exact_sample_positions ... ok
+test audio::clip::tests::native::paused_zero_snap_followed_by_play_and_immediate_fade_in_ramps_from_zero ... ok
+test audio::clip::tests::native::one_shot_finishes_cleanly_without_underrun_and_restarts_on_play ... ok
+test audio::clip::tests::silent_clip_player_smoke ... ok
+test audio::coreaudio_pool_tests::ios_default_pool_uses_eight_buffers_with_fast_two_buffer_start ... ok
+test audio::coreaudio_pool_tests::ios_explicit_target_latency_clamps_buffer_count_between_three_and_eight ... ok
+test audio::coreaudio_pool_tests::macos_pool_plan_keeps_three_buffers_and_two_buffer_start_for_default_and_explicit_latency ... ok
+test audio::coreaudio_pool_tests::pool_constants_preserve_macos_triple_buffer_and_ios_eight_buffer_bounds ... ok
+test audio::coreaudio_tests::coreaudio_tail_decays_smoothly_across_short_clip_steady_drain_and_flush ... ok
+test audio::coreaudio_tests::hardware_tail_frames_accounts_for_mixer_hal_safety_and_latencies_with_ceiling ... ok
+test audio::coreaudio_tests::ios_iphone_48khz_1024_frame_timing_pool_plan_and_tail_prevent_starvation ... ok
+test audio::coreaudio_tests::layout_invariants_match_coreaudio_c_abi ... ok
+test audio::clip::tests::native::gain_ramp_pre_play_snap_live_declick_ramped_and_rollback ... ok
+test audio::coreaudio_tests::multi_buffer_list_mut_preserves_provenance_for_trailing_entries ... ok
+test audio::coreaudio_tests::multi_buffer_list_preserves_full_allocation_provenance ... ok
+test audio::coreaudio_tests::null_and_unaligned_pointers_are_rejected ... ok
+test audio::coreaudio_tests::number_buffers_overflow_is_rejected ... ok
+test audio::coreaudio_tests::pool_plan_floors_default_10ms_pull_mode_above_512_frame_hal_cycle ... ok
+test audio::coreaudio_tests::pool_plan_scales_hal_slice_and_adds_lookahead_when_resampling ... ok
+test audio::coreaudio_tests::pre_start_pause_and_rebind_replay_all_staged_frames ... ok
+test audio::coreaudio_tests::short_byte_buffers_for_declared_count_are_rejected ... ok
+test audio::clip::tests::native::set_rate_end_to_end_live_rebase_and_draining_restart ... ok
+test audio::coreaudio_tests::single_buffer_list_parses_exact_and_with_trailing_bytes ... ok
+test audio::coreaudio_tests::total_channels_saturates_to_u16_max_without_u32_overflow ... ok
+test audio::coreaudio_tests::truncated_headers_are_rejected ... ok
+test audio::coreaudio_tests::zero_buffer_header_only_allocation_is_empty_and_sound ... ok
+test audio::input::linux_tests::alsa_hint_filtering_excludes_outputs_and_null_and_uses_first_description_line ... ok
+test audio::input::linux_tests::classify_open_failure_distinguishes_missing_explicit_device_from_generic_open_error ... ok
+test audio::input::linux_tests::pulse_default_pointing_to_monitor_leaves_no_false_default ... ok
+test audio::input::linux_tests::pulse_device_param_and_resolved_id_handle_default_aliases_and_explicit_sources ... ok
+test audio::input::linux_tests::pulse_sources_exclude_monitors_and_mark_default_first ... ok
+test audio::input::linux_tests::select_linux_devices_prefers_pulse_avoids_alsa_noise_when_only_monitors_and_falls_back_cleanly ... ok
+test audio::input::macos::tests::callback_flag_guard_resets_thread_local_on_panic_and_scratch_reuses_capacity ... ok
+test audio::input::macos::tests::enqueue_error_reason_respects_status_and_stop_flags ... ok
+test audio::input::macos::tests::leak_unless_taken_drops_when_taken_and_leaks_otherwise ... ok
+test audio::input::macos::tests::property_change_rules_and_weak_listener_context ... ok
+test audio::input::ring_tests::chunk_rms_peak_handles_silence_signal_clipping_and_non_finite ... ok
+test audio::input::ring_tests::decode_f32_le_into_handles_unaligned_and_trailing_bytes ... ok
+test audio::input::ring_tests::ring_drops_oldest_frames_under_backpressure ... ok
+test audio::input::ring_tests::ring_fifo_and_wraparound_preserve_order ... ok
+test audio::input::ring_tests::ring_maintains_stereo_frame_alignment_and_bounds_capacity ... ok
+test audio::input::ring_tests::ring_push_larger_than_capacity_keeps_newest_tail ... ok
+test audio::input::tests::buffer_duration_is_builder_order_independent_and_saturates_extreme_durations ... ok
+test audio::input::tests::callback_runs_outside_locks_and_can_stop_without_deadlock ... ok
+test audio::input::tests::config_validation_rejects_out_of_range_parameters ... ok
+test audio::input::tests::device_normalization_cleans_dedupes_and_sorts_default_first ... ok
+test audio::input::tests::list_audio_input_devices_is_safe_and_normalized ... ok
+test audio::input::tests::push_captured_catches_panics_in_callback_and_waker_without_losing_samples ... ok
+test audio::input::tests::recorder_device_id_builder_preserves_existing_api ... ok
+test audio::input::tests::silent_stream_lifecycle_and_idempotent_stop ... ok
+test audio::input::tests::synthetic_disconnect_and_drop_teardown ... ok
+test audio::input::tests::synthetic_stream_delivers_samples_backpressure_and_meters ... ok
+test audio::input::web_tests::classify_web_input_error_maps_dom_exceptions ... ok
+test audio::input::web_tests::open_async_rejects_invalid_config_and_list_async_returns_ok_off_web ... ok
+test audio::input::web_tests::parse_web_input_devices_filters_audioinput_and_marks_default ... ok
+test audio::input::web_tests::pcm_converter_downmixes_upmixes_and_sanitizes ... ok
+test audio::input::web_tests::pcm_converter_resamples_across_chunk_boundaries_without_drift ... ok
+test audio::input::web_tests::worklet_processor_script_registers_expected_name ... ok
+test audio::input::web_tests::worklet_script_and_resume_state_enforce_bounds_and_first_wins ... ok
+test audio::coreaudio_tests::simulated_512_frame_hal_cycles_play_default_clip_player_without_underrun_or_tail_clip ... ok
+test audio::interruption_tests::continuous_pull_callback_explicit_finish_interruption_ends_at_exact_boundary ... ok
+test audio::interruption_tests::interruption_should_resume_rebinds_losslessly_with_frozen_clock ... ok
+test audio::interruption_tests::interruption_hold_refuses_then_reclaims_on_explicit_play ... ok
+test audio::interruption_tests::pull_mode_mid_draining_interruption_rebinds_without_dropping_tail ... ok
+test audio::interruption_tests::rapid_interruption_begin_and_end_before_worker_polls_emits_both_events ... ok
+test audio::machine_tests::device_lost_is_terminal_and_emits_once ... ok
+test audio::machine_tests::draining_stall_timer_bounds_stuck_device_latency ... ok
+test audio::machine_tests::flush_while_playing_preserves_playing_and_suppresses_spurious_underrun ... ok
+test audio::machine_tests::frames_duration_conversions_are_exact ... ok
+test audio::machine_tests::heard_clock_interpolates_smoothly_and_never_moves_backward_or_past_written ... ok
+test audio::machine_tests::interruption_freezes_clock_preserves_unheard_and_resumes_in_place ... ok
+test audio::machine_tests::interruption_mid_draining_and_inactive_phases ... ok
+test audio::machine_tests::interruption_pause_flush_and_finish_preserve_invariants ... ok
+test audio::machine_tests::interruption_rebind_rewinds_unheard_and_orders_device_changed_before_resumed ... ok
+test audio::machine_tests::lifecycle_paused_playing_draining_ended_and_flush_reset ... ok
+test audio::machine_tests::pause_during_draining_resumes_draining_and_flush_cancels_drain ... ok
+test audio::machine_tests::pause_snaps_clock_rewinds_exact_unheard_tail_and_resumes_monotonically ... ok
+test audio::machine_tests::play_immediately_after_pause_still_flushes_and_rewinds_before_writing ... ok
+test audio::machine_tests::pre_start_staged_frames_do_not_extrapolate_heard_before_playback_progress ... ok
+test audio::machine_tests::underrun_is_edge_triggered_and_rearms_after_recovery ... ok
+test audio::mixer::tests::mix_block_crosses_u64_max_without_dropping_frames_events_or_gain_ramps ... ok
+test audio::mixer::tests::mixer_validates_errors_and_integrates_with_silent_audio_output ... ok
+test audio::mixer::tests::multi_track_mixer_sums_dialogue_music_and_reference_sample_exact ... ok
+test audio::mixer::tests::scheduled_solo_and_mute_events_switch_at_exact_sample_boundaries ... ok
+test audio::mixer::tests::solo_overrides_mute_soft_clip_gain_ramp_and_track_removal ... ok
+test audio::mixer::tests::stereo_pan_track_offset_chunking_and_output_limiters_behave_cleanly ... ok
+test audio::mixer::tests::unity_gain_no_limiter_sanitizes_overflowed_track_sums_and_caps_initial_event_alloc ... ok
+test audio::output_devices_tests::fake_audio_devices_guard_restores_previous_on_drop_and_panic ... ok
+test audio::output_devices_tests::fake_audio_devices_lists_sync_and_async_and_restores_on_uninstall ... ok
+test audio::output_devices_tests::fake_audio_devices_open_selects_default_or_explicit_and_rejects_missing ... ok
+test audio::output_devices_tests::linux_output_filtering_and_error_classification ... ok
+test audio::output_devices_tests::list_audio_output_devices_is_safe_and_normalized ... ok
+test audio::output_devices_tests::normalize_output_devices_deduplicates_clamps_and_sorts_default_first ... ok
+test audio::output_devices_tests::parse_web_output_devices_filters_audiooutput_and_marks_default ... ok
+test audio::interruption_tests::pause_and_mid_draining_interruption_preserve_unheard_audio ... ok
+test audio::output_devices_tests::pinned_stream_reports_device_lost_instead_of_rebinding ... ok
+test audio::output_devices_tests::player_supports_output_device_matches_target_capabilities ... ok
+test audio::render_tests::drop_is_non_blocking_while_sink_write_is_blocked ... ok
+test audio::render_tests::encode_rendered_f32_scales_mutes_sanitizes_and_quantizes ... ok
+test audio::render_tests::open_falls_back_to_silent_when_headless_and_still_validates_spec ... ok
+test audio::render_tests::pull_callback_can_query_audio_output_without_deadlock ... ok
+test audio::render_tests::pull_mode_flush_during_pause_rewind_keeps_cursor_clean ... ok
+test audio::render_tests::pull_mode_pause_rolls_back_to_heard_and_flush_resets_cursor ... ok
+test audio::render_tests::pull_mode_rejects_pushes_allocates_no_ring_and_tracks_partial_and_zero_acceptance ... ok
+test audio::render_tests::pull_mode_skips_callback_when_available_zero_and_handles_panic_and_finish ... ok
+test audio::coreaudio_tests::macos_live_clip_player_default_pull_mode_drains_cleanly ... ok
+test audio::render_tests::render_state_advances_only_on_confirmed_acceptance_and_rolls_back ... ok
+test audio::render_tests::target_latency_clamps_and_resolves_low_latency_pull_quantum ... ok
+test audio::render_tests::transparent_rebind_in_pull_mode_negotiates_new_format_and_rolls_back ... ok
+test audio::render_tests::transparent_rebind_in_push_mode_rewinds_unheard_and_failure_falls_back_to_device_lost ... ok
+test audio::render_tests::zero_render_after_concurrent_pause_or_flush_skips_flush_pending ... ok
+test audio::scrub::tests::jkl_shuttle_state_machine_transitions_and_mute_flags ... ok
+test audio::scrub::tests::pcm_window_streamer_audio_reads_and_cursor_never_block_under_contention ... ok
+test audio::scrub::tests::pcm_window_streamer_fetches_bounded_windows_without_full_file_decode ... ok
+test audio::scrub::tests::shuttle_2x_preserves_pitch_and_4x_8x_are_muted ... ok
+test audio::scrub::tests::shuttle_handles_empty_source_boundaries_and_declick_pause_smoothly ... ok
+test audio::scrub::tests::single_frame_scrub_blips_emit_audible_click_free_snippets_without_full_decode ... ok
+test audio::scrub::tests::streaming_pcm_ring_enforces_bounds_and_rolls_forward_and_backward ... ok
+test audio::scrub::tests::streaming_pcm_ring_rejects_invalid_configs_and_huge_sizes ... ok
+test audio::scrub::transport::transport_parity_tests::reverse_unit_and_ola_preserve_distinct_channel_order_and_short_read_padding ... ok
+test audio::render_tests::rebind_with_format_change_in_push_mode_does_not_emit_spurious_underrun ... ok
+test audio::output_devices_tests::pinned_stream_disconnects_before_play_and_while_paused ... ok
+test audio::tests::backpressure_underrun_single_wake_recovery_and_non_blocking_drain ... ok
+test audio::tests::dropping_last_audio_output_inside_waker_exits_worker_without_self_join_panic ... ok
+test audio::tests::flush_resets_clock_and_device_lost_exits_worker ... ok
+test audio::tests::open_returns_unsupported_and_validates_spec_ranges ... ok
+test audio::tests::idle_paused_and_ended_outputs_perform_zero_wakeups ... ok
+test audio::tests::pause_flushes_rewinds_exact_tail_and_resumes_monotonically_with_new_volume ... ok
+test audio::tests::play_while_playing_invokes_sink_resume_and_rebinds ... ok
+test audio::tests::open_silent_works_with_real_clock_and_replaced_waker_drops_outside_lock ... ok
+test audio::tests::post_buffer_volume_and_mute_apply_immediately_with_2_4_seconds_queued ... ok
+test audio::wasapi_tests::classify_wasapi_hresult_distinguishes_invalidation_service_loss_and_missing_endpoint ... ok
+test audio::wasapi_tests::format_mismatch_rejected_without_touching_destination ... ok
+test audio::wasapi_tests::ieee_float_constructor_validates_channel_bounds ... ok
+test audio::wasapi_tests::null_pointer_rejected_for_non_empty_write ... ok
+test audio::wasapi_tests::overflow_and_isize_max_bounds_are_rejected ... ok
+test audio::wasapi_tests::source_length_mismatch_rejected_without_touching_destination ... ok
+test audio::wasapi_tests::writes_exact_samples_into_uninitialized_and_unaligned_destinations ... ok
+test audio::wasapi_tests::writes_multichannel_and_i16_byte_buffers_exact_length ... ok
+test audio::wasapi_tests::zero_frames_rejected_without_touching_destination ... ok
+test audio::watcher::tests::device_snapshot_ignores_reordering_and_emits_exact_deltas ... ok
+test audio::watcher::tests::fake_watcher_drop_stops_notifications_and_prunes_slot ... ok
+test audio::watcher::tests::fake_watcher_receives_input_add_remove_and_default_change_events ... ok
+test audio::watcher::tests::fake_watcher_receives_output_add_remove_and_default_change_events ... ok
+test audio::watcher::tests::fake_watcher_reentrant_drop_from_waker_does_not_deadlock ... ok
+test audio::watcher::tests::fake_watcher_set_lists_emit_only_on_change_and_queue_bounds_to_max_events ... ok
+test audio::watcher::tests::fake_watcher_set_waker_wakes_immediately_for_unread_events_and_allows_reentrant_reads ... ok
+test audio::watcher::tests::headless_mode_without_fake_opens_silent_watcher ... ok
+test audio::watcher::tests::pulse_subscription_classification_filters_volume_changes ... ok
+test audio::watcher::tests::wake_dispatcher_close_does_not_deadlock_while_waker_waits_on_caller_lock ... ok
+test audio::watcher::tests::wake_dispatcher_reentrant_close_from_waker_does_not_deadlock ... ok
+test audio::waveform::tests::off_thread_waveform_job_streams_chunks_wakes_and_supports_cancellation ... ok
+test audio::waveform::tests::streaming_beat_detector_localizes_pulse_train_and_ignores_silence ... ok
+test audio::waveform::tests::waveform_job_clone_keeps_worker_alive_and_dropping_last_handle_cancels_worker ... ok
+test audio::waveform::tests::waveform_mipmap_pyramid_preserves_exact_min_max_and_weighted_rms_across_levels ... ok
+test camera::native_tests::allows_shared_texture_requires_both_luids_known_and_equal ... ok
+test camera::native_tests::linux_appsink_caps_orders_exact_then_relaxed_then_presets_then_unconstrained ... ok
+test camera::native_tests::linux_device_path_validation_accepts_only_canonical_video_nodes ... ok
+test camera::native_tests::linux_gst_error_classification_and_capture_state_ordering ... ok
+test camera::native_tests::linux_source_selection_prefers_v4l2_and_falls_back_to_pipewire_only_when_unspecified ... ok
+test camera::native_tests::linux_teardown_state_is_idempotent_and_never_drains_quarantined_buffers ... ok
+test camera::native_tests::mf_color_rotation_and_hresult_classification ... ok
+test camera::native_tests::mf_ratio_pack_unpack_round_trips ... ok
+test camera::native_tests::rank_media_type_breaks_resolution_ties_toward_covering_size_and_handles_ntsc_fps ... ok
+test camera::native_tests::rank_media_type_prefers_exact_match_then_closest_size_and_fps ... ok
+test camera::native_tests::rank_media_type_prefers_higher_fps_when_fps_omitted_and_handles_single_axis ... ok
+test camera::native_tests::unpack_cpu_frame_handles_bottom_up_nv12_and_rejects_out_of_bounds ... ok
+test camera::native_tests::unpack_cpu_frame_handles_nv12_yuy2_rgb32_and_negative_stride ... ok
+test camera::tests::apple_and_web_capture_helpers ... ok
+test camera::tests::apple_permission_callback_invokes_once_and_catches_panic ... ok
+test camera::tests::apple_status_position_and_usage_description_helpers ... ok
+test camera::tests::camera_config_defaults_builders_and_validation ... ok
+test camera::tests::camera_types_are_send_sync_and_errors_format_cleanly ... ok
+test camera::tests::capture_state_publishes_error_before_stopped_flag ... ok
+test camera::tests::fake_camera_errors_initial_frame_flag_and_headless_fallback ... ok
+test camera::tests::fake_camera_guard_overrides_nests_and_restores_on_drop ... ok
+test camera::tests::fake_camera_guard_restores_on_panic_unwind ... ok
+test camera::tests::fake_camera_permission_resolution_and_shared_clones ... ok
+test camera::tests::fake_camera_start_frames_cloning_stop_and_drop ... ok
+test camera::tests::linux_sysfs_and_v4l2_helpers_skip_metadata_nodes ... ok
+test camera::tests::mic_permission_reexports_media_permission_and_variants ... ok
+test camera::tests::normalize_camera_devices_cleans_dedups_picks_single_default_and_sorts ... ok
+test camera::tests::normalize_camera_devices_leaves_all_non_default_when_none_flagged ... ok
+test camera::tests::web_permission_and_device_parsing_helpers ... ok
+test clock::tests::mode_guards_and_error_reporting ... ok
+test clock::tests::realtime_drops_video_frames_under_load_without_drifting_audio ... ok
+test clock::tests::realtime_syncs_directly_from_audio_position_and_anchors ... ok
+test clock::tests::realtime_ten_minutes_ntsc_23_976_audio_slaved_drift_free ... ok
+test clock::tests::realtime_ten_minutes_ntsc_29_97_audio_slaved_drift_free ... ok
+test clock::tests::stepped_barrier_records_failures_without_hanging ... ok
+test clock::tests::stepped_barrier_rejects_stale_tokens_after_new_seek_or_rate_change ... ok
+test clock::tests::stepped_barrier_waits_for_decoders_images_and_fonts ... ok
+test clock::tests::stepped_zero_to_n_to_zero_round_trip_is_bit_identical ... ok
+test frame::ring_tests::backpressure_preemption_cancellation_and_ticket_drop_accounting ... ok
+test frame::ring_tests::eviction_callback_runs_outside_cache_lock_without_deadlock ... ok
+test frame::ring_tests::lru_eviction_respects_frame_count_byte_budgets_and_recency ... ok
+test frame::ring_tests::multi_shot_scrubbing_keeps_memory_flat_and_warms_adjacent_clips ... ok
+test frame::ring_tests::warmup_plan_and_timeline_clip_guard_extreme_windows_negative_preroll_and_inverted_bounds ... ok
+test grade::cpu::tests::precomputed_blur_matches_naive_reference_within_ieee754_parity ... ok
+test grade::cpu_tests::asc_cdl_matches_spec_and_clamps_negative_before_power ... ok
+test grade::cpu_tests::blur_primary_cdl_and_chain_sanitize_extreme_and_non_finite_values ... ok
+test grade::cpu_tests::film_grain_is_deterministic_seed_sensitive_and_enveloped ... ok
+test grade::cpu_tests::pass_chain_ordering_and_identity_bypass ... ok
+test grade::cpu_tests::primary_grade_identity_and_controls ... ok
+test grade::cpu_tests::rgba_image_f32_rejects_oversized_dimensions_and_guards_mutated_public_fields ... ok
+test grade::cpu_tests::separable_gaussian_blur_preserves_constants_and_conserves_energy ... ok
+test grade::cpu_tests::wipe_composite_modes_and_swap_accuracy ... ok
+test grade::dxbc_archive_tests::grade_dxbc_archive_and_table_are_valid_and_sorted ... ok
+test audio::tests::silent_backend_paced_by_fake_clock_advances_and_drains_end_to_end ... ok
+test audio::tests::concurrent_push_and_position_reads_stay_monotonic_within_timeout ... ok
+test grade::gpu_tests::gpu_custom_pass_caches_by_shader_and_defines_not_uniforms ... ok
+test grade::gpu_tests::gpu_single_turn_external_surface_and_rgba8_fallback ... ok
+test grade::lut_tests::content_hash_is_deterministic_and_sensitive ... ok
+test grade::lut_tests::custom_domain_scales_input_correctly ... ok
+test grade::lut_tests::f16_conversion_round_trips_normals_subnormals_and_extremes ... ok
+test grade::lut_tests::identity_lut_is_exact_for_trilinear_and_tetrahedral ... ok
+test grade::lut_tests::lut3d_sample_clamps_non_finite_coordinates_cleanly ... ok
+test grade::lut_tests::pack_rgba16f_clamps_out_of_f16_range_to_finite_max ... ok
+test grade::lut_tests::parse_cube_accepts_input_range_shorthand ... ok
+test grade::lut_tests::parse_cube_rejects_invalid_headers_and_bounds ... ok
+test grade::lut_tests::parse_cube_rejects_oversized_input ... ok
+test grade::lut_tests::parse_cube_valid_with_comments_title_and_domain ... ok
+test grade::lut_tests::tetrahedral_and_trilinear_cover_all_six_simplices_on_affine_transform ... ok
+test grade::lut_tests::wide_domain_and_extreme_entries_sample_without_f32_overflow ... ok
+test grade::pool_tests::ping_pong_pool_reuses_slots_across_frames_with_zero_churn ... ok
+test grade::pool_tests::pipeline_key_ignores_uniforms_and_canonicalizes_defines ... ok
+test grade::pool_tests::pool_enforces_byte_budget_and_resizes_without_invalidating_live_slots ... ok
+test grade::pool_tests::pool_prunes_stale_idle_textures_after_max_idle_frames ... ok
+test grade::runner::binds::tests::bounded_cache_reuses_hits_and_evicts_least_recently_used ... ok
+test grade::runner::binds::tests::bounded_cache_separates_lut_generations_and_evicts_stale_views ... ok
+test grade::runner::binds::tests::coupled_eviction_removes_dependent_dual_binds_and_releases_handles ... ok
+test grade::gpu_tests::gpu_pass_ordering_uniform_updates_and_pool_reuse_without_rebuilds ... ok
+test grade::gpu_tests::gpu_cpu_parity_for_primary_cdl_lut_grain_blur_and_wipe ... ok
+test grade::runner::binds::tests::seen_once_bypasses_32_distinct_one_shot_frames_and_promotes_repeats ... ok
+test grade::spv_archive_tests::grade_spv_archive_and_table_are_valid_and_sorted ... ok
+test recorder::control::tests::a_device_recording_pauses_resumes_and_hands_its_session_to_stop ... ok
+test recorder::control::tests::a_permission_answer_after_cancel_opens_nothing ... ok
+test recorder::control::tests::a_start_while_starting_changes_nothing ... ok
+test recorder::control::tests::an_input_opened_for_a_gone_attempt_is_cancelled ... ok
+test recorder::control::tests::an_interruption_while_the_device_finishes_returns_what_it_saved ... ok
+test grade::runner::binds::tests::gpu_grade_runner_caches_plane_views_and_bind_groups_across_ring_frames ... ok
+test recorder::control::tests::stale_reports_change_nothing ... ok
+test recorder::control::tests::stopped_device_path_override_replaces_initial_path ... ok
+test recorder::control::tests::stopping_reads_as_the_phase_it_left ... ok
+test recorder::control::tests::frames_at_meter_to_advance_and_transition_guard_non_finite_and_extreme_values ... ok
+test recorder::controls_tests::config_production_control_defaults_builders_and_frame_limits ... ok
+test grade::runner::binds::tests::gpu_grade_runner_bypasses_32_distinct_one_shot_imports_and_cascades_lut_eviction ... ok
+test recorder::controls_tests::cancelling_private_recording_preserves_existing_destination ... ok
+test recorder::controls_tests::private_file_enforces_0o600_on_unix_without_truncating_or_following_symlinks ... ok
+test recorder::controls_tests::pcm_max_duration_truncates_partial_stereo_buffer_and_auto_stops_in_memory ... ok
+test recorder::controls_tests::to_memory_and_fake_max_duration_write_no_files_and_clamp_exactly ... ok
+test recorder::controls_tests::typed_recorder_error_accessor_covers_categories_and_concurrent_stop_race ... ok
+test recorder::fake::tests::parse_wav_confines_extensible_header_to_fmt_chunk_and_sanitizes_nonfinite_samples ... ok
+test recorder::fake::tests::parse_wav_rejects_excessive_sample_rate_and_wav_header_saturates ... ok
+test recorder::format_tests::control_state_machine_rejects_stop_when_idle_and_double_start ... ok
+test recorder::format_tests::opus_head_vint_and_webm_container_framing_match_specification ... ok
+test recorder::controls_tests::require_device_suppresses_implicit_fake_fallback_and_surfaces_typed_error ... ok
+test recorder::format_tests::pcm_input_error_mapping_and_recorder_thread_drop_safety ... ok
+test recorder::format_tests::record_format_extensions_mimes_and_path_inference ... ok
+test recorder::format_tests::recorder_config_validation_rejects_out_of_range_and_accepts_valid ... ok
+test recorder::format_tests::resample_interleaved_preserves_length_ratio_and_channels ... ok
+test recorder::format_tests::wav_header_and_file_writer_round_trip_mono_and_stereo ... ok
+test recorder::format_tests::web_mime_negotiation_error_classification_and_metering_helpers ... ok
+test recorder::macos::tests::permission_callback_catches_panic_and_survives_poisoned_mutex ... ok
+test recorder::meter::tests::raw_level_clamps_bounds_and_ignores_empty_or_invalid_blocks ... ok
+test recorder::meter::tests::raw_level_starts_silent_and_drops_immediately_without_release_tail ... ok
+test recorder::meter::tests::raw_level_tracks_push_db_without_smoothing ... ok
+test recorder::tests::a_known_sine_reads_its_known_peak_and_rms ... ok
+test recorder::tests::a_new_runtime_restarts_elapsed_from_its_own_clock ... ok
+test recorder::tests::a_recording_starts_pauses_resumes_and_stops ... ok
+test recorder::tests::a_restarted_recorder_is_followed_once ... ok
+test recorder::tests::a_second_stop_while_the_device_finishes_changes_nothing ... ok
+test recorder::tests::a_stale_failure_leaves_the_current_session ... ok
+test recorder::tests::an_aac_recorder_on_a_fake_microphone_writes_wav_beside_its_path ... ok
+test recorder::tests::an_unplugged_microphone_keeps_what_was_captured ... ok
+test recorder::tests::an_unwritable_path_fails_to_start ... ok
+test recorder::tests::async_stopped_completion_populates_recording_and_invokes_pending_callback ... ok
+test recorder::tests::cancel_deletes_the_file_of_a_recording_in_progress ... ok
+test recorder::tests::cancelling_a_pending_start_keeps_an_earlier_file ... ok
+test recorder::tests::device_metered_publishes_raw_level_and_ignores_stale_attempts ... ok
+test recorder::tests::dropping_the_last_handle_keeps_the_recording ... ok
+test recorder::tests::finishing_on_the_recorder_thread_doesnt_wait_on_itself ... ok
+test recorder::tests::frame_rate_never_moves_a_sample_level_or_unplug ... ok
+test recorder::tests::interrupted_with_path_preserves_finalized_blob_url ... ok
+test recorder::tests::levels_pack_into_one_word ... ok
+test recorder::tests::raw_level_and_live_raw_level_drop_immediately_with_fake_microphone ... ok
+test recorder::tests::starting_without_permission_fails_clearly ... ok
+test recorder::tests::stop_async_and_recording_deliver_finalized_recording ... ok
+test recorder::tests::stopping_writes_a_wav_of_the_recorded_length ... ok
+test recorder::tests::the_format_decides_the_file_extension ... ok
+test recorder::tests::the_macos_recorder_builds_without_capturing ... ok
+test recorder::tests::the_meter_rises_fast_and_falls_slowly ... ok
+test recorder::tests::the_waker_hears_state_changes_not_progress ... ok
+test recorder::tests::unplug_after_level_and_meter_guard_non_finite_and_zero_rate ... ok
+test recorder::tests::wav_and_sample_inputs_record_their_samples ... ok
+test recorder::tests::wav_files_parse_formats_and_reject_others ... ok
+test remote::cache_tests::coalesce_spans_merges_adjacent_and_splits_oversized ... ok
+test remote::cache_tests::disk_spill_promotes_evicted_chunks_and_enforces_disk_budget ... ok
+test remote::cache_tests::disk_spill_rejects_tampered_size_and_non_regular_files ... ok
+test remote::cache_tests::lru_cache_enforces_memory_byte_and_chunk_budgets ... ok
+test remote::cache_tests::seek_coalescer_plans_sequential_lookahead_and_invalidates_on_seek ... ok
+test remote::protocol_tests::byte_range_format_parse_and_bounds ... ok
+test remote::protocol_tests::content_range_strict_parsing ... ok
+test remote::protocol_tests::retry_after_clamping_and_mime_inference ... ok
+test remote::protocol_tests::validates_206_partial_truncated_200_and_416_responses ... ok
+test remote::protocol_tests::validators_handle_strong_vs_weak_etag_and_detect_mutation ... ok
+test remote::stream_tests::cancellation_aborts_read_immediately ... ok
+test remote::stream_tests::cross_origin_redirect_strips_authorization_and_blocks_ssrf_redirect ... ok
+test remote::stream_tests::etag_mutation_mid_stream_invalidates_cache_and_fails_cleanly ... ok
+test remote::stream_tests::fetch_request_sets_max_body_bytes_cap_for_head_and_range_gets ... ok
+test remote::stream_tests::full_200_fallback_respects_size_ceiling_and_populates_cache ... ok
+test remote::stream_tests::head_405_falls_back_to_bytes_0_0_probe ... ok
+test remote::stream_tests::offline_allows_cached_stale_reads_and_recovers_on_probe_reconnect ... ok
+test remote::stream_tests::partial_read_retries_truncated_and_server_capped_206_responses ... ok
+test remote::stream_tests::range_scrubbing_hits_chunk_cache_with_zero_local_file_copy ... ok
+test remote::stream_tests::simulated_30s_network_drop_transitions_reconnecting_offline_and_recovers ... ok
+test remote::url_tests::blocks_ssrf_loopback_private_link_local_metadata_and_obfuscated_ips ... ok
+test remote::url_tests::header_validation_blocks_crlf_and_reserved_headers_and_debug_redacts_secrets ... ok
+test remote::url_tests::host_allowlist_restricts_targets ... ok
+test remote::url_tests::local_dev_policy_allows_localhost_but_still_blocks_non_http_and_userinfo ... ok
+test remote::url_tests::parses_valid_http_and_https_urls_and_strips_fragment ... ok
+test remote::url_tests::redirect_guard_enforces_hops_loops_downgrade_ssrf_and_credential_stripping ... ok
+test remote::url_tests::rejects_disallowed_schemes_and_malformed_urls ... ok
+test screen::linux_tests::linux_appsink_caps_prefers_rgb_dmabuf_and_skips_invalid_modifiers ... ok
+test screen::linux_tests::linux_exact_sender_and_request_namespace_filtering ... ok
+test screen::linux_tests::linux_extract_first_stream_node_id ... ok
+test screen::linux_tests::linux_handle_tokens_are_unique_and_valid_path_elements ... ok
+test screen::linux_tests::linux_min_frame_interval_nanos_bounds ... ok
+test screen::linux_tests::linux_portal_owner_lost_and_dbus_error_classification ... ok
+test screen::linux_tests::linux_request_path_formats_and_validates ... ok
+test screen::linux_tests::linux_response_code_mapping ... ok
+test screen::linux_tests::linux_select_cursor_mode_only_picks_advertised_modes ... ok
+test screen::linux_tests::linux_select_source_types_masks_advertised_bits ... ok
+test screen::linux_tests::linux_session_handle_validation ... ok
+test screen::linux_tests::linux_teardown_quarantined_and_stopped_are_idempotent ... ok
+test screen::linux_tests::linux_validate_start_rejects_source_and_explicit_window_exclusions ... ok
+test screen::tests::apple_and_web_pure_helpers ... ok
+test screen::tests::fake_guard_nesting_and_unwind_restore_previous ... ok
+test screen::tests::fake_list_filtering_exclusion_and_thumbnails ... ok
+test screen::tests::fake_permission_resolution_sticks_and_blocks_start ... ok
+test screen::tests::fake_start_frames_stop_drop_and_exclude_window_numbers ... ok
+test screen::tests::fake_system_picker_and_config_validation ... ok
+test screen::tests::fake_thumbnail_respects_max_size_bounds ... ok
+test screen::tests::normalize_sources_deduplicates_cleans_and_sorts ... ok
+test screen::tests::types_are_send_sync_and_reuse_media_permission ... ok
+test screen::windows_tests::windows_app_name_and_geometry_helpers ... ok
+test screen::windows_tests::windows_display_capture_rejects_exclude_window_numbers ... ok
+test screen::windows_tests::windows_filter_eligibility_rules ... ok
+test screen::windows_tests::windows_recreate_failure_counter_is_bounded ... ok
+test screen::windows_tests::windows_shared_texture_requires_matching_adapter_luid ... ok
+test screen::windows_tests::windows_source_id_roundtrip_and_rejection ... ok
+test screen::windows_tests::windows_thumbnail_sizing_and_pixel_conversion ... ok
+test screen::windows_tests::windows_wgc_crop_pacing_and_hresult_classification ... ok
+test thumbnail::cache_tests::exact_insert_replaces_preview_and_eviction_drops_outside_lock ... ok
+test thumbnail::cache_tests::lru_eviction_enforces_entry_and_byte_caps_and_respects_recency ... ok
+test thumbnail::gop_tests::gop_index_from_fractional_ntsc_frame_rate_stays_exact ... ok
+test thumbnail::gop_tests::gop_index_normalizes_and_binary_searches_enclosing_keyframes ... ok
+test thumbnail::gop_tests::plan_gop_batches_groups_unsorted_and_duplicate_timestamps_into_single_passes ... ok
+test thumbnail::gop_tests::unknown_gop_index_groups_by_fallback_window_and_orders_for_viewport ... ok
+test thumbnail::pool_tests::cache_reuse_and_idle_decoder_pooling_avoid_redundant_seeks ... ok
+test thumbnail::pool_tests::dropping_last_pool_handle_shuts_down_workers_and_releases_decoders ... ok
+test thumbnail::pool_tests::panicking_decoder_and_callback_settle_batch_without_leaking_workers ... ok
+test thumbnail::pool_tests::shared_keyframe_preview_charges_cache_once_per_gop ... ok
+test thumbnail::pool_tests::shot_change_global_generation_and_shutdown_cancel_cleanly_with_bounded_memory ... ok
+test thumbnail::pool_tests::shutdown_and_checkin_decoder_race_drops_in_flight_session_without_leak ... ok
+test thumbnail::pool_tests::single_pass_gop_batching_preserves_slot_order_geometry_and_progressive_callbacks ... ok
+test thumbnail::pool_tests::six_take_shot_grid_decodes_fast_in_parallel_without_redundant_seeks ... ok
+test thumbnail::pool_tests::timeline_zoom_replace_scope_cancels_stale_batch_mid_gop ... ok
+test thumbnail::pool_tests::wait_waits_for_callbacks_and_drops_worker_batch_state ... ok
+test thumbnail::sizing_tests::fit_square_preserves_clean_aperture_16_9_aspect ... ok
+test thumbnail::sizing_tests::fixed_height_and_fixed_width_clamp_extreme_aspects_proportionally ... ok
+test thumbnail::sizing_tests::non_square_sample_aspect_ratio_is_preserved ... ok
+test thumbnail::sizing_tests::rotation_swaps_axes_for_portrait_thumbnails ... ok
+test thumbnail::sizing_tests::upscale_guard_even_alignment_and_validation ... ok
+test video::android::hls_tests::cross_origin_redirect_strips_auth_cookie_and_proxy_authorization_only ... ok
+test video::android::hls_tests::hls_engine_avoids_zero_speed_params_supports_background_pause_and_idempotent_close ... ok
+test video::android::hls_tests::hls_engine_defers_ready_on_zero_size_prepared_until_video_size_changed ... ok
+test video::android::hls_tests::hls_engine_handles_mid_stream_abr_resize_and_rejects_oversized_frames ... ok
+test video::android::hls_tests::hls_fallback_triggers_only_for_non_m3u8_http_urls_after_extractor_io_error ... ok
+test video::android::hls_tests::hls_manifest_detection_handles_bom_mime_and_rejects_html_json_and_mp4 ... ok
+test video::android::hls_tests::hls_url_detection_handles_extensions_queries_fragments_and_local_paths ... ok
+test video::android::hls_tests::live_hls_duration_maps_non_positive_ms_to_zero_us_and_infinity_meta ... ok
+test video::android::hls_tests::redirect_sanitizer_enforces_hop_limit_schemes_no_downgrade_and_cross_origin ... ok
+test video::android::tests::color_info_mapping_covers_bt601_bt709_bt2020_and_hdr_transfers ... ok
+test video::android::tests::dimension_limit_and_buffer_bounds_guards_reject_corrupt_headers ... ok
+test video::android::tests::jni_session_state_machine_transitions_are_deterministic_and_close_is_idempotent ... ok
+test video::android::tests::pts_sync_clamping_duration_fps_and_orientation_helpers ... ok
+test video::android::tests::run_android_turn_drives_video_lifecycle_rotation_seek_loop_and_error_teardown ... ok
+test video::android::tests::source_and_header_validation_accepts_content_http_file_and_stream_and_rejects_unsafe_inputs ... ok
+test video::android::tests::yuv420_888_full_range_bt601_primaries_match_expected_rgb ... ok
+test video::android::tests::yuv420_888_i420_planar_padded_strides_converts_colors_accurately ... ok
+test video::android::tests::yuv420_888_nv12_and_nv21_semi_planar_with_arbitrary_strides_match_i420 ... ok
+test video::clock_tests::player_set_rate_clamps_extreme_positive_values_and_ignores_invalid ... ok
+test video::linux::audio_sink::tests::candidates_prefer_pulse_for_pulse_names_and_alsa_for_alsa_pcm_names ... ok
+test video::linux::audio_sink::tests::normalize_maps_default_and_blank_to_none_and_strips_nuls ... ok
+test video::linux::audio_sink::tests::run_linux_turn_forwards_initial_and_updated_output_device ... ok
+test video::linux::audio_sink::tests::selector_falls_back_in_order_and_reports_factories_on_failure ... ok
+test video::linux::autoplug_tests::audio_caps_media_type_matches_only_audio_prefix ... ok
+test video::linux::autoplug_tests::autoplug_continue_skips_only_non_empty_all_audio_caps ... ok
+test video::linux::autoplug_tests::prefers_playbin_for_known_gpu_or_video_only ... ok
+test video::linux::autoplug_tests::select_stream_video_only_excludes_only_pure_audio_streams ... ok
+test video::linux::autoplug_tests::signal_element_type_allowlists_reject_unrelated_elements ... ok
+test video::linux::dmabuf_tests::active_playback_and_playing_seek_downgrade_use_sample_queue_and_gate_async_done ... ok
+test video::linux::dmabuf_tests::autoplug_sort_orders_candidate_decoders_per_pipeline_preserving_software_fallback_and_stability ... ok
+test video::linux::dmabuf_tests::build_appsink_caps_handles_explicit_modifiers_linear_and_fallbacks ... ok
+test video::linux::dmabuf_tests::cpu_fallback_unpacks_p010_bgrx_and_rgbx_cleanly ... ok
+test video::linux::dmabuf_tests::dmabuf_fallback_downgrades_invalid_dma_drm_and_nonlinear_buffers_without_cpu_mapping ... ok
+test video::linux::dmabuf_tests::dmabuf_lifecycle_quarantines_incomplete_gpu_reads_and_downgrades_on_import_error_or_pressure ... ok
+test video::linux::dmabuf_tests::linux_media_host_delivers_dmabuf_and_bytes_tracks_presented_time_and_handles_push_failure ... ok
+test video::linux::dmabuf_tests::parse_drm_format_caps_parses_explicit_and_legacy_and_rejects_invalid ... ok
+test video::linux::dmabuf_tests::playbin_flags_matrix_matches_kind_headless_and_video_only ... ok
+test video::linux::dmabuf_tests::playsink_element_name_filter_excludes_only_playsink_children ... ok
+test video::linux::dmabuf_tests::preroll_retries_after_dmabuf_downgrade_persists_pending_state_and_fails_on_reseek_error ... ok
+test video::linux::dmabuf_tests::run_linux_turn_missing_file_starts_worker_without_ui_thread_fs_error ... ok
+test video::linux::dmabuf_tests::score_decoder_factory_matches_hybrid_nvidia_intel_amd_and_software_topologies ... ok
+test video::linux::lifecycle::lifecycle_tests::clear_drops_backing_stream_while_signal_closure_clones_stay_alive ... ok
+test video::linux::lifecycle::lifecycle_tests::retain_unstopped_keeps_quarantined_and_late_samples_alive ... ok
+test video::linux::pause_tests::async_done_finishes_preroll_only_when_expected ... ok
+test video::linux::pause_tests::live_video_frame_kept_only_when_playing_or_seeking ... ok
+test video::linux::pause_tests::pause_drops_queued_frame_only_when_idle_and_unheld ... ok
+test video::linux::pause_tests::pause_respects_first_frame_latch_until_cleared ... ok
+test video::linux::pool_tests::external_frame_transition_bumps_generation_drains_idle_and_discards_stale_frames ... ok
+test video::linux::pool_tests::native_surface_recycles_only_after_last_video_frame_handle_drops_and_on_error ... ok
+test video::linux::pool_tests::pool_caps_bound_plane_count_and_total_bytes ... ok
+test video::linux::pool_tests::pooled_unpack_is_byte_exact_for_bgra_bgrx_rgba_rgbx_p010_and_odd_nv12 ... ok
+test video::linux::pool_tests::resolution_shrink_oversize_threshold_clear_close_and_error_isolation ... ok
+test video::linux::pool_tests::steady_state_reuse_preserves_pointer_and_capacity_across_frames_and_stride_changes ... ok
+test video::linux::tests::audio_only_playback_transitions_without_video_frames ... ok
+test video::linux::tests::caps_format_framerate_and_colorimetry_negotiation ... ok
+test video::linux::tests::hold_first_frame_expiry_into_muted_undrawn_wait_sets_undrawn_and_wakes_on_pull ... ok
+test video::linux::tests::hold_first_frame_preserves_pts0_at_start_and_loop_restart_with_bounded_timeout ... ok
+test video::linux::tests::hold_first_frame_stays_held_after_take_frame_until_gpu_submit_clears_it ... ok
+test video::linux::tests::linux_pts0_frame_preserved_across_initial_start_and_loop_restart ... ok
+test video::linux::tests::looping_restarts_from_zero_on_eos_and_bumps_generation ... ok
+test video::linux::tests::missing_library_and_runtime_errors_fail_cleanly_and_stop_worker ... ok
+test video::linux::tests::muted_and_silent_undrawn_video_pauses_parks_and_resumes_when_pulled ... ok
+test video::linux::tests::paused_video_waits_3s_then_parks_to_null_waits_forever_and_unparks_on_resume_or_seek ... ok
+test video::linux::tests::redundant_window_wake_suppressed_when_frame_already_queued_or_undrawn ... ok
+test video::linux::tests::run_linux_turn_notes_pulled_only_for_video_pull_not_drive ... ok
+test video::linux::tests::source_validation_uri_encoding_and_diagnostics ... ok
+test video::linux::tests::unmuted_audible_undrawn_video_drops_samples_and_audio_never_auto_pauses ... ok
+test video::linux::tests::unpack_bgra_rgba_and_nv12_frames_with_strides_and_odd_fallback ... ok
+test video::linux::tests::video_state_transitions_play_pause_seek_step_rate_mute_volume_eos ... ok
+test video::macos::pip_state::tests::acknowledged_stop_suppresses_retry_and_timeout_recycle ... ok
+test video::macos::pip_state::tests::can_enter_gate_rejects_audio_headless_failed_and_unsupported ... ok
+test video::macos::pip_state::tests::cancel_during_starting_never_flickers_active_and_stops_on_did_start ... ok
+test video::macos::pip_state::tests::eviction_guard_protects_only_pinned_pip_phases ... ok
+test video::macos::pip_state::tests::failed_to_start_and_user_close_and_detach_transitions ... ok
+test video::macos::pip_state::tests::full_lifecycle_start_stop_and_non_optimistic_active_state ... ok
+test video::macos::pip_state::tests::macos_pip_delegate_registers_selectors_and_distinct_kvo_contexts ... ok
+test video::macos::pip_state::tests::pip_pause_syncs_control_and_stays_paused_on_inline_pull ... ok
+test video::macos::pip_state::tests::pip_playback_sync_preserves_playing_buffering_seeks_ends_and_pending_edits ... ok
+test video::macos::pip_state::tests::pip_slot_and_layer_bounds_helpers ... ok
+test video::macos::pip_state::tests::request_while_preparing_starts_once_possible_or_cancels_cleanly ... ok
+test video::macos::pip_state::tests::stall_tracker_never_kills_player_during_or_right_after_pip ... ok
+test video::macos::pip_state::tests::unacknowledged_stop_allows_retry_and_recycles_on_timeout ... ok
+test video::macos::playback::tests::classify_detects_genuine_end_via_notification_or_tail_position ... ok
+test video::macos::playback::tests::classify_never_treats_waiting_or_frame_zero_pause_as_ended ... ok
+test video::macos::playback::tests::floor_query_selection_backward_seek_early_unlock_and_preroll_cap ... ok
+test video::macos::playback::tests::frozen_local_video_signals_recreate_after_stall_delay_even_when_waiting_or_playing ... ok
+test video::macos::playback::tests::issue_4176_resume_handoff_negative_preroll_and_paused_kept_kick ... ok
+test video::macos::playback::tests::issue_4221_exact_seek_while_playing_holds_target_through_preroll_without_recreating ... ok
+test video::macos::playback::tests::issue_4221_negative_crossing_and_lagging_current_never_step_backwards ... ok
+test video::macos::playback::tests::resume_retry_is_throttled ... ok
+test video::macos::playback::tests::second_player_does_not_restart_loop_on_frame_zero_while_first_stays_paused ... ok
+test video::macos::playback::tests::seek_done_retries_cancelled_and_short_exact_seeks_and_accepts_keyframe_seeks ... ok
+test video::macos::playback::tests::seek_on_create_then_play_holds_target_suppresses_frame_zero_and_retries_short_landing ... ok
+test video::macos::playback::tests::stall_tracker_nudges_recreates_with_cap_and_ignores_remote_buffering ... ok
+test recorder::controls_tests::pcm_max_duration_excludes_paused_samples_and_handles_zero_frame_cap ... ok
+test video::macos::reader::tests::non_iosurface_bt709_bgra_converts_to_srgb_pixels ... ok
+IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+test video::macos::reader::tests::rotated_clip_gpu::rotated_clip_buffers_draw_upright_like_its_poster ... ok
+test video::macos::reader::tests::rotated_clip_gpu::rotated_clip_on_metal ... ok
+test recorder::format_tests::pcm_driver_records_pauses_resumes_stops_cancels_and_handles_device_loss ... ok
+test video::macos::reader::tests::sequential_play_and_direct_seek_land_on_same_exact_pts_across_loops_and_rates ... ok
+test video::macos::reader::tests::same_frame_cache_invalidates_when_drawn_size_grows ... ok
+test video::macos::reader::tests::sequential_reader_matches_image_generator_srgb_pixels ... ok
+test video::macos::stream::tests::a_known_extension_wins_over_a_contradicting_mime_type ... ok
+test video::macos::stream::tests::container_extensions_map_to_avfoundation_utis ... ok
+test video::macos::stream::tests::mime_types_fill_in_when_the_extension_is_unknown ... ok
+test video::macos::tests::audio_registry_prunes_dead_weaks_on_push_and_keeps_live_clips ... ok
+test video::macos::reader::tests::rotated_clip_virtual_reader_preserves_orient_and_drawn_scale ... ok
+test video::macos::tests::evictable_and_keeping_self_cover_resume_seeks_and_scroll_dwell ... ok
+test video::macos::tests::fail_poster_job_resets_busy_records_error_and_wakes_windows ... ok
+test video::macos::tests::cgimage_wide_gamut_preserves_display_p3_in_rgba_and_bgra ... ok
+test video::macos::tests::poster_pool_bounds_concurrent_workers_and_exits_when_drained ... ok
+test video::macos::tests::poster_pool_handles_spawn_failure_without_panicking ... ok
+test video::macos::tests::poster_pool_preserves_fifo_order_with_single_worker ... ok
+test video::macos::tests::poster_pool_prunes_dead_jobs_before_running ... ok
+test video::nv12::tests::pq_and_hlg_p010_thumbnails_tone_map_monotonically_to_sdr ... ok
+test video::nv12::tests::rejects_invalid_orient_and_overflowing_rgba_dimensions ... ok
+test video::nv12::tests::rgba16f_pos_inf_1x1_wide_gamut_converts_to_white ... ok
+test video::nv12::tests::rgbx_and_bgrx_convert_to_opaque_rgba_ignoring_x_byte ... ok
+test video::nv12::tests::tone_map_bt2390_and_rgba16f_handle_inf_and_nan_without_black_inversion ... ok
+test video::nv12::tests::upright_fast_paths_match_oriented_paths_across_formats_and_odd_sizes ... ok
+test video::pcm::tests::decodes_from_every_unaligned_offset ... ok
+test video::pcm::tests::decodes_interleaved_samples_in_order ... ok
+test video::pcm::tests::empty_buffer_decodes_to_no_samples ... ok
+test video::pcm::tests::preserves_sample_bits ... ok
+test video::pcm::tests::trailing_partial_sample_is_dropped ... ok
+test video::macos::tests::poster_job_keeps_stream_delegate_alive_past_metadata_reads ... ok
+test video::phases::tests::a_hold_ends_when_playback_moves_on_and_a_frame_does_not_end_it ... ok
+test video::phases::tests::a_failing_poster_or_frame_stops_the_clip_like_the_old_flags ... ok
+test video::phases::tests::a_playing_headless_clip_ends_loops_and_rewinds_like_the_old_flags ... FAILED
+test video::macos::reader::tests::sequential_reader_scales_to_drawn_size_and_grows_only_on_expansion ... ok
+test video::phases::tests::a_seek_lands_with_a_frame_or_for_audio_at_its_position ... ok
+test video::phases::tests::a_seek_that_never_lands_expires ... ok
+test video::phases::tests::a_loading_player_times_out_like_the_old_flags ... ok
+test video::phases::tests::is_seeking_handles_same_frame_paused_seek_expiry_audio_and_failure ... ok
+test video::phases::tests::is_seeking_tracks_paused_poster_seek_until_poster_lands ... ok
+test video::phases::tests::meta_frame_helpers_handle_unknown_and_nonfinite_durations ... ok
+test video::phases::tests::observe_and_open_sanitize_nonfinite_negative_zero_and_infinite_durations ... ok
+test video::phases::tests::output_device_applies_on_change_skips_unchanged_and_resets_to_none ... ok
+test video::phases::tests::output_device_default_emits_nothing ... ok
+test video::phases::tests::output_device_reapplies_after_player_drop_and_recreate ... ok
+test video::phases::tests::output_device_reapplies_when_generation_wraps_to_zero ... ok
+test video::phases::tests::poster::a_late_poster_error_leaves_a_working_player_playing ... ok
+test video::phases::tests::poster::a_poster_after_a_failed_one_keeps_surface_empty_without_placeholder ... ok
+test video::phases::tests::poster::a_poster_error_overtaken_by_a_seek_waits_for_the_new_time ... ok
+test video::phases::tests::poster::a_poster_for_an_older_paused_seek_neither_shows_nor_fails ... ok
+test video::phases::tests::poster::a_poster_frame_overtaken_by_a_seek_does_not_show_before_the_new_time ... ok
+test video::phases::tests::poster::a_request_from_before_a_player_does_not_answer_the_one_after_it ... ok
+test video::phases::tests::poster::a_seek_past_the_end_still_shows_the_poster_its_length_clamps_to ... ok
+test video::phases::tests::poster::a_superseded_poster_keeps_the_clips_frame_timing ... ok
+test video::phases::tests::poster::an_audio_load_error_after_another_open_changes_nothing ... ok
+test video::phases::tests::poster::an_audio_load_error_before_another_open_fails_the_clip ... ok
+test video::phases::tests::poster::an_audio_load_failure_fails_the_clip ... ok
+test video::phases::tests::poster::late_poster_answers_in_any_order_match_the_fenced_flags ... ok
+test video::phases::tests::poster::overlapping_requests_either_side_of_a_player_answer_for_themselves ... ok
+test video::phases::tests::poster::paused_seeks_answer_for_their_own_requests ... ok
+test video::phases::tests::poster::posters_for_repeated_seeks_to_one_time_all_show ... ok
+test video::phases::tests::every_report_in_any_order_matches_the_old_flags ... ok
+test video::phases::tests::seek_fast_passes_exact_false_and_exact_seek_passes_exact_true ... ok
+test video::phases::tests::step_tests::poster_actual_time_sets_presented_time_and_audio_stays_none ... ok
+test video::phases::tests::step_tests::presented_time_tracks_frame_pts_distinct_from_paused_seek_target_and_survives_parking ... ok
+test video::phases::tests::step_tests::seek_play_interruption_and_timeout_during_snap_cancel_stale_attempt ... ok
+test video::phases::tests::step_tests::step_after_exact_seek_snaps_once_then_steps_directly_with_no_extra_frame ... ok
+test video::phases::tests::step_tests::step_clamps_at_clip_ends_without_seeking_and_step_zero_only_pauses ... ok
+test video::phases::tests::step_tests::step_on_ready_player_pauses_uses_step_by_and_falls_back_when_unsupported ... ok
+test video::phases::tests::step_tests::step_while_already_seeking_steps_from_in_flight_target_and_uses_exact_seek ... ok
+test video::phases::tests::step_tests::step_works_on_poster_and_parked_clips_and_ignores_audio_and_failed ... ok
+test video::phases::tests::step_tests::vfr_clip_steps_via_snap_then_native_step_by_without_assuming_constant_frame_duration ... ok
+test video::phases::tests::the_handle_and_the_headless_clock_match_the_old_flags ... FAILED
+test video::phases::tests::the_newest_seek_replaces_an_earlier_one ... ok
+test video::playback_gate_tests::concurrent_register_and_enable_runs_hook_strictly_once ... ok
+test video::playback_gate_tests::enable_before_register_runs_hook_strictly_once ... ok
+test video::playback_gate_tests::register_before_enable_runs_hook_strictly_once ... ok
+test video::playout::tests::declick_ramp_on_start_resume_and_set_gain_bounds_sample_steps ... ok
+test video::playout::tests::device_change_reopen_preserves_unplayed_samples_and_fades_in_smoothly ... ok
+test video::playout::tests::drift_smooths_before_nudging_and_learns_start_bias_during_settle_only ... ok
+test video::playout::tests::feed_playout_and_drift_guard_non_finite_timestamps_samples_and_bias ... ok
+test video::playout::tests::heard_wait_and_drift_handle_zero_negative_and_nonfinite_rates_and_offsets ... ok
+test video::playout::tests::heard_wait_uses_audio_clock_with_qpc_extrapolation_and_falls_back_when_invalid ... ok
+test video::playout::tests::pause_and_resume_preserves_exact_unheard_samples_with_zero_skip ... ok
+test video::playout::tests::retention_prunes_old_chunks_and_ahead_samples_ignores_retained_tail ... ok
+test video::playout::tests::sanitize_gain_clamps_and_rejects_non_finite_values ... ok
+test video::playout::tests::seek_flush_discards_stale_audio_and_bumps_flush_generation ... ok
+test video::playout::tests::underrun_and_discontinuity_jump_fade_smoothly_without_cliffs ... ok
+test video::probe_tests::cicp_primaries_classify_wide_gamut_and_standard ... ok
+test video::probe_tests::default_media_info_is_empty_srgb ... ok
+test video::probe_tests::from_meta_normalizes_duration_frame_and_size ... ok
+test video::probe_tests::macos_missing_directory_remote_file_url_and_corrupt_files_fail ... ok
+test video::probe_tests::macos_probes_synthetic_wav_concurrently_on_worker_threads ... ok
+test video::probe_tests::macos_unsupported_extensions_fail_immediately ... ok
+test video::probe_tests::probe_media_accepts_all_media_source_conversions ... ok
+test video::source_tests::custom_byte_stream_reads_through_and_propagates_errors ... ok
+test video::source_tests::from_bytes_reads_ranges_and_stops_at_eof ... ok
+test video::source_tests::looks_like_hls_url_matches_m3u8_paths_and_rejects_non_hls ... ok
+test video::source_tests::media_stream_identity_is_shared_by_clones_only ... ok
+test video::source_tests::video_only_player_and_media_request_stay_muted_with_no_sound ... ok
+test video::tests::a_clip_dropped_during_a_parking_pass_is_destroyed_outside_the_lock ... ok
+test video::tests::a_replaced_waker_is_dropped_outside_the_slots_lock ... ok
+test video::tests::a_seek_before_the_clip_opens_is_clamped_when_it_does ... ok
+test video::tests::a_waker_set_after_a_failure_hears_it_once ... ok
+test video::tests::a_warm_parking_pass_keeps_its_buffers_capacity ... ok
+test video::tests::audio_starts_unmuted_with_no_size ... ok
+test video::tests::display_positions_loop_or_end ... ok
+test video::tests::extensions_come_from_the_last_path_segment ... ok
+test video::tests::frame_duration_and_presented_time_handle_unopened_unknown_audio_and_failure ... ok
+test video::tests::frames_snap_to_whole_frames_inside_the_clip ... ok
+test video::tests::handle_edits_are_shared_and_validated ... ok
+test video::tests::headless_audio_opens_on_read_and_holds_time ... ok
+test video::tests::headless_audio_opens_with_request_headers ... ok
+test video::phases::tests::a_ready_player_seeks_ends_and_parks_like_the_old_flags ... ok
+test video::tests::headless_step_and_presented_time_walk_every_frame_of_real_mp4_and_clamp ... ok
+test video::tests::new_videos_are_muted_paused_and_loading ... ok
+test video::tests::no_frame_and_failed_video_leave_surface_empty_without_grey_placeholder ... ok
+test video::tests::only_formats_no_build_reads_fail_at_once ... ok
+test video::tests::output_device_defaults_to_none_and_round_trips_across_clones ... ok
+test video::tests::parking_never_releases_a_playing_clip ... ok
+test video::tests::picture_in_picture_is_disabled_in_headless_and_stub_targets ... ok
+test video::tests::playing_after_the_end_restarts_from_zero ... ok
+test video::tests::preload_decodes_the_first_frame_before_anything_draws_it ... ok
+test video::tests::requests_carry_headers_without_printing_their_values ... ok
+test video::tests::seek_fast_records_keyframe_seek_clamps_inputs_and_preserves_state ... ok
+test video::tests::sources_tell_urls_from_paths ... ok
+test video::tests::starting_second_video_drains_other_parked_videos_only ... ok
+test video::tests::state_follows_open_play_end_and_failure ... ok
+test video::tests::the_last_handle_or_element_frees_the_player ... ok
+test video::tests::the_waker_hears_each_state_change_once ... ok
+test video::tests::virtual_time_loops_rates_and_seeks ... ok
+test video::tests::webm_video_fails_at_once ... ok
+test video::text_track::tests::count_webvtt_cues_matches_native_limits_and_skips_ignored_blocks ... ok
+test video::text_track::tests::cue_getters_do_not_swallow_transitions_before_settle ... ok
+test video::text_track::tests::data_urls_base64_file_urls_and_local_paths ... ok
+test video::text_track::tests::failed_player_rejects_adds_and_replaces_and_virtual_clock_advances_cues ... ok
+test video::text_track::tests::header_validation_and_empty_tracks ... ok
+test video::text_track::tests::overlapping_nested_cues_and_next_boundary_lookup ... ok
+test video::text_track::tests::parses_bom_metadata_note_style_region_and_line_endings ... ok
+test video::text_track::tests::player_seeks_forward_backward_and_wakes_only_on_cue_changes ... ok
+test video::text_track::tests::player_track_selection_replace_remove_clear_and_monotonic_ids ... ok
+test video::text_track::tests::preserves_unmatched_open_angle_brackets_across_multiline_utf8 ... ok
+test video::text_track::tests::skips_malformed_cues_cleanly_and_enforces_limits ... ok
+test video::text_track::tests::strips_inline_tags_and_decodes_entities_without_double_decoding ... ok
+test video::tests::headless_step_after_exact_seek_uses_presented_frame_across_whole_frame_width ... ok
+test video::thumbnails::unwind_tests::panicking_decoder_and_waker_settle_batch_and_preserve_workers ... ok
+test video::thumbnails_tests::ascending_decode_order_slot_mapping_and_duplicate_coalescing ... ok
+test video::thumbnails::tests::wait_does_not_return_before_completion_waker_finishes ... ok
+test video::thumbnails_tests::cancelled_queued_batches_prune_on_enqueue_while_uncancelled_keep_fifo ... ok
+test video::thumbnails_tests::drop_to_cancel_mid_batch_frees_decoder_and_preserves_cloned_thumbnail ... ok
+test video::thumbnails_tests::explicit_cancel_settles_remaining_slots_and_unblocks_wait ... ok
+test video::thumbnails_tests::nv12_applies_all_eight_orient_transforms ... ok
+test video::thumbnails_tests::edge_cases_empty_non_finite_max_size_headers_and_errors ... ok
+test video::thumbnails_tests::p010_and_bt2020_thumbnail_conversion_and_truncation ... ok
+test video::thumbnails_tests::progressive_waking_waker_catch_up_and_silent_once_done ... ok
+test video::thumbnails_tests::nv12_color_conversions_match_video_wgsl_equations ... ok
+test video::thumbnails_tests::real_audio_only_missing_and_headers_fail_cleanly_without_blank_images ... ok
+test video::thumbnails_tests::real_mp4_quadrants_rot90_decodes_upright_with_four_distinct_quadrants ... ok
+test video::thumbnails_tests::rgba16float_thumbnail_encodes_linear_and_rejects_truncated ... ok
+test video::thumbnails_tests::thumbnail_preserves_display_p3_gamut_and_clamps_to_rgba ... FAILED
+test video::thumbnails_tests::worker_pool_caps_concurrent_decoders_at_four_under_twenty_batches ... ok
+test video::virtual_plan::tests::drawn_cap_requested_max_side_clamps_and_handles_uncapped ... ok
+test video::virtual_plan::tests::drawn_size_cap_only_reconfigures_when_size_grows ... ok
+test video::virtual_plan::tests::lookahead_without_sample_durations_and_vfr_hold_retry_work_exactly ... ok
+test video::virtual_plan::tests::seek_loop_and_rate_land_on_exact_frames_matching_direct_seeks ... ok
+test video::virtual_plan::tests::sequential_forward_stepping_decodes_one_frame_at_a_time_with_single_open ... ok
+test video::web::custom_tests::attach_guard_clears_attaching_on_drop_and_respects_disarm_and_closed ... ok
+test video::web::custom_tests::attach_guard_clears_attaching_when_attach_panics ... ok
+test video::web::custom_tests::create_for_custom_skips_builder_when_slot_is_not_pending ... ok
+test video::web::custom_tests::custom_source_live_infinity_duration_maps_to_none_and_pre_create_failure_closes_slot ... ok
+test video::web::custom_tests::custom_source_slot_close_and_drop_skip_uninvoked_callback ... ok
+test video::web::custom_tests::custom_source_slot_is_default_without_callback_bound_and_single_shot ... ok
+test video::web::custom_tests::custom_source_turn_defers_attach_supports_vod_controls_and_runs_cleanup_on_failure ... ok
+test video::web::custom_tests::panic_during_create_preserves_pending_attach_and_never_drops_under_lock ... ok
+test video::web::custom_tests::reentrant_drive_during_attach_suppresses_prime_play ... ok
+test video::web::custom_tests::uninvoked_attach_drops_after_both_mutexes_release ... ok
+test video::web::media_stream_tests::effective_duration_and_cross_origin_for_live_stream ... ok
+test video::web::media_stream_tests::evaluate_stream_ended_tracks_video_and_stream_liveness ... ok
+test video::web::media_stream_tests::live_stream_ends_while_paused_loading_and_before_element_creation ... ok
+test video::web::media_stream_tests::live_stream_lifecycle_nan_duration_no_op_controls_and_non_restartable_end ... ok
+test video::web::media_stream_tests::paused_live_stream_polls_liveness_and_ends_on_programmatic_track_termination ... ok
+test video::web::media_stream_tests::rejected_audio_only_stream_fails_immediately_without_creating_element ... ok
+test video::web::media_stream_tests::validate_initial_stream_tracks_rejects_audio_only_empty_and_ended_streams ... ok
+test video::web::media_stream_tests::validate_media_stream_probe_rejects_non_streams_and_accepts_valid ... ok
+test video::web::pre_enable_tests::pre_enable_audio_preload_is_ignored ... ok
+test video::web::pre_enable_tests::pre_enable_video_preload_and_play_deduplicate_into_single_drive ... ok
+test video::web::pre_enable_tests::pre_enable_video_preload_queues_drains_and_clears_flag ... ok
+test video::web::pre_enable_tests::pre_enable_video_queue_deduplicates_prunes_and_drains_on_enable ... ok
+test video::web::tests::audio_cross_origin_kind_support_and_autoplay_blocked_clear_on_controls ... ok
+test video::web::tests::audio_lifecycle_primes_play_while_loading_and_handles_errors ... ok
+test video::web::tests::autoplay_blocked_before_metadata_stays_loading_then_lands_in_ready ... ok
+test video::web::tests::classify_and_apply_play_errors ... ok
+test video::web::tests::desired_track_mode_truth_table_and_strings ... ok
+test video::web::tests::frame_upload_tracker_skips_redundant_uploads_when_paused_or_unchanged ... ok
+test video::web::tests::js_element_access_classification_and_lazy_creation ... ok
+test video::web::tests::map_media_error_covers_html5_codes_and_appends_details ... ok
+test video::web::tests::non_web_player_text_tracks_and_pip_are_clean_no_ops ... ok
+test video::web::tests::parse_metadata_handles_video_audio_and_invalid_values ... ok
+test video::web::tests::pip_access_classification_and_event_state_transitions ... ok
+test video::web::tests::pip_native_captions_mode_transitions ... ok
+test video::web::tests::text_track_registry_add_select_replace_remove_and_clear ... ok
+test video::web::tests::validate_source_accepts_urls_and_relative_assets_and_rejects_headers_and_local_paths ... ok
+test video::web::tests::validate_track_url_accepts_web_urls_and_rejects_local_paths ... ok
+test video::web::tests::video_lifecycle_play_pause_seek_loop_end_and_zero_paused_uploads ... ok
+test video::web::tests::video_paused_before_metadata_transitions_to_ready_and_attaches_idle ... ok
+test video::web::tests::video_played_before_surface_loads_and_attaches_cleanly ... ok
+test video::win_audio_endpoint::tests::dead_endpoint_invalidation_never_retries_immediately_and_backs_off_boundedly ... ok
+test video::win_audio_endpoint::tests::device_notification_wakes_backoff_promptly_while_rate_limiting_flaps ... ok
+test video::win_audio_endpoint::tests::disconnected_discard_rejects_non_finite_clock_without_dropping_samples ... ok
+test video::win_audio_endpoint::tests::disconnected_discard_updates_epoch_and_watermark_and_recovers_without_burst ... ok
+test video::win_audio_endpoint::tests::flush_resets_watermark_and_bumps_epoch_across_seek ... ok
+test video::win_audio_endpoint::tests::healthy_device_switch_reopens_once_immediately_and_resets_after_healthy_start ... ok
+test video::win_audio_endpoint::tests::hresult_classification_maps_invalidation_service_loss_and_missing_endpoint ... ok
+test video::win_audio_endpoint::tests::initial_missing_endpoint_starts_detached_in_backoff_and_attaches_cleanly_on_arrival ... ok
+test video::win_audio_endpoint::tests::shutdown_skips_fade_sleep_on_broken_changed_or_degraded_endpoint ... ok
+test video::win_audio_endpoint::tests::stalled_full_buffer_wait_timeouts_escalate_to_invalidation_and_reset_on_write ... ok
+test video::win_audio_endpoint::tests::transient_render_and_null_buffer_errors_wait_cancelably_and_escalate ... ok
+test video::win_audio_endpoint::tests::zero_free_before_start_waits_cancelably_and_escalates_instead_of_spinning ... ok
+test video::win_audio_endpoint::tests::zombie_endpoint_that_opens_and_faults_before_start_still_advances_backoff ... ok
+test video::win_machine::mf_tests::anchor_when_handles_tiny_nonfinite_and_out_of_range_inputs_without_panicking ... ok
+test video::win_machine::mf_tests::mf_aperture_clamps_out_of_range_offsets_without_underflow_and_preserves_even_crop ... ok
+test video::win_machine::mf_tests::mf_audio_rate_duration_ticks_and_even_layer_size_bounds ... ok
+test video::win_machine::mf_tests::mf_coded_size_par_and_seek_ticks_reject_oversized_and_clamp_extreme_inputs ... ok
+test video::win_machine::mf_tests::mf_nv12_luma_rows_checks_pitch_and_buffer_length_before_raw_slice_reads ... ok
+test video::win_machine::mf_tests::mf_picture_color_maps_range_matrix_and_display_referred_transfer ... ok
+test video::win_machine::mf_tests::mf_picture_color_matches_dcomp_g22_brightness_across_shader_and_cpu_paths ... ok
+test video::win_machine::tests::a_clip_opens_where_it_was_parked ... ok
+test video::win_machine::tests::a_failed_clip_stays_failed ... ok
+test video::win_machine::tests::a_pause_stops_the_clock_at_the_picture_on_screen ... ok
+test video::win_machine::tests::a_paused_seek_the_decoder_ends_with_no_picture_holds_there ... ok
+test video::win_machine::tests::a_playing_seek_the_decoder_ends_with_no_picture_ends_where_it_was_asked_to_stand ... ok
+test video::win_machine::tests::a_released_decoder_parks_the_clip_at_its_picture ... ok
+test video::win_machine::tests::a_seek_while_parked_forgets_the_picture_and_opens_at_the_target ... ok
+test video::win_machine::tests::a_seek_while_paused_or_ended_waits_for_its_picture_paused ... ok
+test video::win_machine::tests::a_seek_while_playing_stops_the_clock_and_plays_on_from_the_target ... ok
+test video::win_machine::tests::a_stall_holds_the_clock_until_the_next_picture ... ok
+test video::win_machine::tests::a_synced_clock_updates_a_playing_clip_without_emitting_effects ... ok
+test video::win_machine::tests::a_synced_clock_with_a_different_rate_or_outside_playing_is_ignored ... ok
+test video::win_machine::tests::seek_fast_propagates_exact_false_and_tracks_is_seeking_until_shown ... ok
+test video::win_machine::tests::step_always_pauses_and_issues_exact_seek_across_every_phase ... ok
+test video::win_machine::tests::the_first_picture_holds_on_a_paused_clip ... ok
+test video::win_machine::tests::the_first_picture_starts_the_clock_of_a_playing_clip ... ok
+test video::win_machine::tests::the_last_picture_ends_a_playing_clip ... ok
+test voice::machine_tests::device_change_mid_stream_debounces_and_rebuilds_after_settle ... ok
+test voice::machine_tests::device_change_while_stopped_is_ignored ... ok
+test voice::machine_tests::going_to_the_background_keeps_a_call_running ... ok
+test voice::machine_tests::interruption_pauses_and_resumes_when_should_resume_is_true ... ok
+test voice::machine_tests::interruption_stays_stopped_when_should_resume_is_false ... ok
+test voice::machine_tests::interruption_while_stopped_is_ignored ... ok
+test voice::machine_tests::media_server_reset_rebuilds_immediately_and_emits_event ... ok
+test voice::machine_tests::media_server_reset_while_stopped_or_interrupted_disposes_unit ... ok
+test voice::machine_tests::stale_start_succeeded_after_stop_is_ignored ... ok
+test voice::machine_tests::start_and_stop_lifecycle ... ok
+test voice::machine_tests::start_failure_enters_failed_and_explicit_start_retries ... ok
+test voice::ring_tests::capacity_rounds_up_to_power_of_two ... ok
+test voice::ring_tests::clear_consumer_skips_queued_frames ... ok
+test voice::ring_tests::clear_producer_drops_queued_frames_and_reclaims_capacity_immediately ... ok
+test voice::ring_tests::concurrent_clear_producer_and_pop_never_corrupts_or_duplicates ... ok
+test voice::ring_tests::concurrent_spsc_preserves_monotonic_sequence ... ok
+test voice::ring_tests::push_drop_oldest_keeps_freshest_frames_and_counts_drops ... ok
+test voice::ring_tests::push_pop_stereo_frame_alignment ... ok
+test voice::ring_tests::push_pop_wraparound_mono ... ok
+test voice::ring_tests::stream_rings_stereo_drop_oldest_preserves_channel_pairing ... ok
+test voice::tests::concurrent_fake_drain_speaker_never_duplicates_or_double_counts ... ok
+test voice::tests::concurrent_fake_full_duplex_push_mic_and_drain_speaker_never_deadlock ... ok
+test voice::tests::concurrent_fake_push_mic_overflow_and_muted_preserve_accounting ... ok
+test voice::tests::concurrent_fake_push_mic_serializes_stereo_chunks_without_loss_or_tearing ... ok
+test video::thumbnails_tests::real_mp4_rgbw_exact_downscale_keyframe_and_clamping ... ok
+test voice::tests::macos_open_and_drop_while_stopped_never_prompts_or_blocks ... ok
+test voice::tests::macos_vpio_component_is_registered_and_preflight_allows_unbundled_binary ... ok
+test voice::tests::fake_device_change_interruption_reset_and_background_transitions ... ok
+test voice::tests::open_fake_starts_stopped_allows_prequeue_and_tracks_played_frames ... ok
+test voice::tests::spec_validation_rejects_out_of_range_rate_and_channels ... ok
+test voice::tests::mute_zeroes_captured_samples_and_syncs_echo_cancellation ... ok
+test voice::tests::stereo_push_rejects_unaligned_and_full_buffers ... ok
+test windows_state::tests::audio_skip_exhaustive_walk_matches_dev_exactly ... ok
+test windows_state::tests::decode_policy_helpers_preserve_scheduling_and_drain_math ... ok
+test windows_state::tests::eos_phase_exhaustive_walk_matches_reference ... ok
+test windows_state::tests::landing_exhaustive_walk_matches_dev_exactly ... ok
+test windows_state::tests::layer_channel_exhaustive_walk_matches_reference_and_preserves_invariants ... ok
+test windows_state::tests::layer_flush_clears_shown_and_presented_while_keeping_live_surface_or_refusal ... ok
+test windows_state::tests::stream_track_and_clip_done_match_dev_for_every_combination ... ok
+test voice::tests::start_failure_reports_failed_state_and_recovers_on_retry ... ok
+test video::phases::tests::posters_and_players_race_like_the_old_flags ... ok
+
+failures:
+
+---- video::phases::tests::a_playing_headless_clip_ends_loops_and_rewinds_like_the_old_flags stdout ----
+
+thread 'video::phases::tests::a_playing_headless_clip_ends_loops_and_rewinds_like_the_old_flags' (39955) panicked at crates/rune-media-av/src/video/phases_tests.rs:465:9:
+assertion `left == right` failed: after [Open, Play, Play, Play, Play, Play, Seek(0.3), Clock(0.0)]
+  left: View { state: Playing, playing: true, ended: false, drawn: false, anchor: Some((0.0, 0.3)), rate: 1.0, seek: None, time: 0.3, duration: Some(1.0), size: Some((64, 36)), generation: 1, frame_id: 0, poster: 0, fence: 0, player: false, ready: false, created: None, player_muted: false, player_rate: 0.0, settle: Still, shown: None, live: false, log: [] }
+ right: View { state: Playing, playing: true, ended: false, drawn: false, anchor: Some((0.0, 0.3)), rate: 1.0, seek: None, time: 0.3, duration: Some(1.0), size: Some((64, 36)), generation: 1, frame_id: 0, poster: 0, fence: 0, player: false, ready: false, created: None, player_muted: false, player_rate: 0.0, settle: Still, shown: None, live: false, log: [] }
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: core::panicking::assert_failed_inner
+   3: core::panicking::assert_failed::<rune_media_av::video::phases::tests::View, rune_media_av::video::phases::tests::View>
+   4: rune_media_av::video::phases::tests::descend
+   5: rune_media_av::video::phases::tests::descend
+   6: rune_media_av::video::phases::tests::descend
+   7: rune_media_av::video::phases::tests::descend
+   8: rune_media_av::video::phases::tests::descend
+   9: rune_media_av::video::phases::tests::descend
+  10: rune_media_av::video::phases::tests::walk
+  11: rune_media_av::video::phases::tests::a_playing_headless_clip_ends_loops_and_rewinds_like_the_old_flags
+  12: <rune_media_av::video::phases::tests::a_playing_headless_clip_ends_loops_and_rewinds_like_the_old_flags::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- video::phases::tests::the_handle_and_the_headless_clock_match_the_old_flags stdout ----
+
+thread 'video::phases::tests::the_handle_and_the_headless_clock_match_the_old_flags' (40044) panicked at crates/rune-media-av/src/video/phases_tests.rs:465:9:
+assertion `left == right` failed: after [Play, Play, Seek(0.3), Open, Clock(0.0)]
+  left: View { state: Playing, playing: true, ended: false, drawn: false, anchor: Some((0.0, 0.3)), rate: 1.0, seek: None, time: 0.3, duration: Some(1.0), size: Some((64, 36)), generation: 1, frame_id: 0, poster: 0, fence: 0, player: false, ready: false, created: None, player_muted: false, player_rate: 0.0, settle: Still, shown: None, live: false, log: [] }
+ right: View { state: Playing, playing: true, ended: false, drawn: false, anchor: Some((0.0, 0.3)), rate: 1.0, seek: None, time: 0.3, duration: Some(1.0), size: Some((64, 36)), generation: 1, frame_id: 0, poster: 0, fence: 0, player: false, ready: false, created: None, player_muted: false, player_rate: 0.0, settle: Still, shown: None, live: false, log: [] }
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: core::panicking::assert_failed_inner
+   3: core::panicking::assert_failed::<rune_media_av::video::phases::tests::View, rune_media_av::video::phases::tests::View>
+   4: rune_media_av::video::phases::tests::descend
+   5: rune_media_av::video::phases::tests::descend
+   6: rune_media_av::video::phases::tests::descend
+   7: rune_media_av::video::phases::tests::descend
+   8: rune_media_av::video::phases::tests::descend
+   9: rune_media_av::video::phases::tests::walk
+  10: rune_media_av::video::phases::tests::the_handle_and_the_headless_clock_match_the_old_flags
+  11: <rune_media_av::video::phases::tests::the_handle_and_the_headless_clock_match_the_old_flags::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- video::thumbnails_tests::thumbnail_preserves_display_p3_gamut_and_clamps_to_rgba stdout ----
+
+thread 'video::thumbnails_tests::thumbnail_preserves_display_p3_gamut_and_clamps_to_rgba' (41117) panicked at crates/rune-media-av/src/video/thumbnails_tests.rs:918:9:
+[200, 120, 60, 255]
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: rune_media_av::video::thumbnails_tests::thumbnail_preserves_display_p3_gamut_and_clamps_to_rgba
+   3: <rune_media_av::video::thumbnails_tests::thumbnail_preserves_display_p3_gamut_and_clamps_to_rgba::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+
+failures:
+    video::phases::tests::a_playing_headless_clip_ends_loops_and_rewinds_like_the_old_flags
+    video::phases::tests::the_handle_and_the_headless_clock_match_the_old_flags
+    video::thumbnails_tests::thumbnail_preserves_display_p3_gamut_and_clamps_to_rgba
+
+test result: FAILED. 796 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.91s
+
+error: test failed, to rerun pass `-p rune-media-av --lib`
+     Running tests/audio_alloc.rs (target/release/deps/audio_alloc-668d843dfad9adee)
+
+running 2 tests
+test audio_worker_thread_allocates_nothing_while_playing ... ok
+test steady_push_and_position_queries_allocate_nothing ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+
+     Running tests/audio_linux_null.rs (target/release/deps/audio_linux_null-fe72a8a6d1dfd951)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/media_stream_macos.rs (target/release/deps/media_stream_macos-c5e7b26c072015d3)
+     Running tests/media_stream_windows.rs (target/release/deps/media_stream_windows-96259137caf0cb87)
+     Running tests/playback_gate.rs (target/release/deps/playback_gate-88b67d0c584e61a1)
+
+running 4 tests
+test enable_playback_before_player_without_surface_child ... ignored, invoked in a fresh child process by enable_playback_before_player_without_surface
+test player_created_and_played_before_enable_playback_child ... ignored, invoked in a fresh child process by player_created_and_played_before_enable_playback
+test player_created_and_played_before_enable_playback ... ok
+test enable_playback_before_player_without_surface ... ok
+
+test result: ok. 2 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/step_after_seek_macos.rs (target/release/deps/step_after_seek_macos-7ad8711d34803a36)
+CFR[0] f0 boundary +1         | seek=0.000000 from=0.00 step=+1 -> got=0.25 (k=1) want=0.25 (k=1) pushes=1
+CFR[1] f1 second-half +1      | seek=0.430000 from=0.25 step=+1 -> got=0.50 (k=2) want=0.50 (k=2) pushes=1
+VFR vfr f1 second-half +1      | seek=0.400000 from=0.125 step=+1 -> got=0.500 want=0.500 pushes=1
+CFR[2] f2 second-half +1      | seek=0.680000 from=0.50 step=+1 -> got=0.75 (k=3) want=0.75 (k=3) pushes=1
+CFR[2] f2 first-half -1       | seek=0.560000 from=0.50 step=-1 -> got=0.25 (k=1) want=0.25 (k=1) pushes=1
+CFR[0] f0 first-half +1       | seek=0.060000 from=0.00 step=+1 -> got=0.25 (k=1) want=0.25 (k=1) pushes=1
+VFR vfr f1 second-half -1      | seek=0.400000 from=0.125 step=-1 -> got=0.000 want=0.000 pushes=1
+CFR[1] f1 1-tick-before-f2 +1 | seek=0.499939 from=0.25 step=+1 -> got=0.50 (k=2) want=0.50 (k=2) pushes=1
+VFR vfr f3 second-half -1      | seek=0.900000 from=0.625 step=-1 -> got=0.500 want=0.500 pushes=1
+CFR[1] f1 boundary -1         | seek=0.250000 from=0.25 step=-1 -> got=0.00 (k=0) want=0.00 (k=0) pushes=1
+CFR[0] f0 midpoint +1         | seek=0.125000 from=0.00 step=+1 -> got=0.25 (k=1) want=0.25 (k=1) pushes=1
+CFR[2] f2 second-half -1      | seek=0.680000 from=0.50 step=-1 -> got=0.25 (k=1) want=0.25 (k=1) pushes=1
+CFR[2] f3 boundary -1         | seek=0.750000 from=0.75 step=-1 -> got=0.50 (k=2) want=0.50 (k=2) pushes=1
+VFR vfr f0 second-half +1      | seek=0.100000 from=0.000 step=+1 -> got=0.125 want=0.125 pushes=1
+CFR[1] f1 first-half -1       | seek=0.310000 from=0.25 step=-1 -> got=0.00 (k=0) want=0.00 (k=0) pushes=1
+CFR[0] f0 second-half +1      | seek=0.180000 from=0.00 step=+1 -> got=0.25 (k=1) want=0.25 (k=1) pushes=1
+CFR[2] f3 first-half -1       | seek=0.810000 from=0.75 step=-1 -> got=0.50 (k=2) want=0.50 (k=2) pushes=1
+CFR[0] f0 1-tick-before-f1 +1 | seek=0.249939 from=0.00 step=+1 -> got=0.25 (k=1) want=0.25 (k=1) pushes=1
+CFR[1] f1 second-half -1      | seek=0.430000 from=0.25 step=-1 -> got=0.00 (k=0) want=0.00 (k=0) pushes=1
+CFR[1] f1 1-tick-before-f2 -1 | seek=0.499939 from=0.25 step=-1 -> got=0.00 (k=0) want=0.00 (k=0) pushes=1
+CFR[2] f3 second-half -1      | seek=0.930000 from=0.75 step=-1 -> got=0.50 (k=2) want=0.50 (k=2) pushes=1
+CFR[0] f1 boundary +1         | seek=0.250000 from=0.25 step=+1 -> got=0.50 (k=2) want=0.50 (k=2) pushes=1
+CFR[0] f1 first-half +1       | seek=0.310000 from=0.25 step=+1 -> got=0.50 (k=2) want=0.50 (k=2) pushes=1
+CFR[2] f3 1-tick-before-end -1 | seek=0.999939 from=0.75 step=-1 -> got=0.50 (k=2) want=0.50 (k=2) pushes=1
+CFR[1] f2 first-half +1       | seek=0.560000 from=0.50 step=+1 -> got=0.75 (k=3) want=0.75 (k=3) pushes=1
+CFR[1] step-after-step    | step=+1 -> got=0.25 want=0.25 pushes=1
+CFR[1] step-after-step    | step=+1 -> got=0.50 want=0.50 pushes=1
+CFR[1] step-after-step    | step=+1 -> got=0.75 want=0.75 pushes=1
+CFR[1] step-after-step    | step=-1 -> got=0.50 want=0.50 pushes=1
+CFR[1] step-after-step    | step=-1 -> got=0.25 want=0.25 pushes=1
+CFR[1] step-after-step    | step=-1 -> got=0.00 want=0.00 pushes=1
+     Running tests/step_after_seek_windows.rs (target/release/deps/step_after_seek_windows-be8c52c230bc7698)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/two_players_macos.rs (target/release/deps/two_players_macos-4f487897eace2e24)
+IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+two_players_macos: ok
+     Running unittests src/lib.rs (target/release/deps/rune_media_surface-146a74338d77283c)
+
+running 257 tests
+test clock::rational_tests::audio_position_accessors_and_rational_conversion ... ok
+test clock::rational_tests::rational_frame_boundaries_exact_for_ntsc_and_integer_rates ... ok
+test clock::rational_tests::rational_time_reduction_ordering_and_overflow_safety ... ok
+test clock::rational_tests::frame_rate_presets_and_reduction ... ok
+test frame::display_tests::crop_rect_insets_and_validation ... ok
+test frame::display_tests::display_geometry_normalizes_macroblock_crop_sar_and_rotations ... ok
+test frame::display_tests::orient_then_handles_arbitrary_i8_elements_without_overflow ... ok
+test frame::display_tests::sample_aspect_reduces_and_normalizes_broadcast_formats ... ok
+test frame::display_tests::rotation_flip_exif_and_dihedral_group_laws ... ok
+test dxbc_archive_tests::surface_dxbc_archive_and_table_are_valid_and_sorted ... ok
+test frame::handle_tests::byte_frame_validation_rejects_bad_dimensions_and_plane_lengths ... ok
+test frame::handle_tests::as_bytes_hides_padded_frames_and_as_strided_bytes_exposes_stride_and_rows ... ok
+test frame::handle_tests::native_surface_push_video_frame_shares_arc_and_releases_cleanly_under_rapid_scrub ... ok
+test frame::handle_tests::refcounted_release_fires_strictly_once_on_last_reader_drop ... ok
+test frame::handle_tests::video_frame_handle_is_pointer_sized ... ok
+test native_surface::android_tests::ahb_slot_ring_reuses_idle_buffers_guards_in_flight_and_bounds_lru ... ok
+test native_surface::android_tests::android_contract_and_desc_abi_layout ... ok
+test native_surface::android_tests::barrier_plan_covers_foreign_external_and_transfer_vs_shader_read ... ok
+test native_surface::android_tests::direct_sample_barrier_plan_covers_foreign_and_external_fallback ... ok
+test native_surface::android_tests::direct_sample_release_ordering_drops_lease_then_ahb_then_on_release ... ok
+test native_surface::android_tests::import_capabilities_helpers ... ok
+test native_surface::android_tests::plan_import_mode_prefers_direct_sample_and_falls_back_cleanly ... ok
+test native_surface::android_tests::select_memory_type_prefers_device_local_and_falls_back ... ok
+test native_surface::android_tests::validate_desc_classifies_known_rgb_yuv_and_vendor_mediacodec_formats ... ok
+test native_surface::android_tests::validate_desc_rejects_invalid_dimensions_layers_format_and_usage ... ok
+test native_surface::android_tests::ycbcr_filter_selection_requires_both_linear_feature_bits ... ok
+test native_surface::completion_tests::a_timestamp_resolve_is_not_submitted_while_a_surface_is_being_configured ... ok
+test native_surface::completion_tests::a_timestamp_resolve_is_submitted_at_once_with_no_configure_in_the_way ... ok
+test native_surface::completion_tests::callback_wake_after_retire_when_idle_drains_rewake_then_exits ... ok
+test native_surface::completion_tests::caller_unwind_joins_worker_without_aborting ... ok
+test frame::handle_tests::builder_on_release_chaining_abandonment_and_panic_safety ... ok
+test native_surface::completion_tests::completion_worker_degrades_cleanly_when_thread_spawn_fails ... ok
+test native_surface::completion_tests::completion_worker_request_exit_when_idle_stops_idle_and_drains_in_flight_poll ... ok
+test native_surface::completion_tests::drop_waits_for_in_flight_poll_then_exits_without_polling_again ... ok
+test native_surface::completion_tests::drop_wakes_worker_sleeping_between_polls ... ok
+test native_surface::completion_tests::completion_worker_backs_off_busy_polls_rewakes_promptly_and_stops ... ok
+test native_surface::completion_tests::dropping_surface_renderer_joins_completion_thread_before_returning ... ok
+test native_surface::completion_tests::dropping_worker_from_inside_poll_callback_does_not_self_join_deadlock ... ok
+test frame::handle_tests::gpu_render_applies_crop_and_rotations_without_padding_bleed ... ok
+test native_surface::completion_tests::empty_frame_with_parked_resolve_drains_resolve_and_retires_completion ... ok
+test native_surface::completion_tests::external_waker_clone_does_not_block_shutdown ... ok
+test native_surface::completion_tests::idle_worker_joins_and_releases_device_on_drop ... ok
+test native_surface::completion_tests::empty_frame_submit_retires_completion_without_trim_or_second_frame ... ok
+test native_surface::completion_tests::lost_device_exits_worker_and_releases_device ... ok
+test native_surface::completion_tests::parked_work_is_submitted_at_once_when_no_surface_is_being_configured ... ok
+test native_surface::completion_tests::parked_work_waits_out_a_surface_configure ... ok
+test native_surface::completion_tests::rewake_during_active_poll_runs_another_poll_before_parking ... ok
+test native_surface::completion_tests::step_backoff_progresses_1_4_8_ms_and_resets_on_wakeup ... ok
+test native_surface::completion_tests::dropping_surface_renderer_with_timestamps_joins_completion_thread_without_deadlock ... ok
+test native_surface::completion_tests::surface_renderer_spawns_completion_lazily_and_stops_on_idle_trim_and_drop ... ok
+test native_surface::completion_tests::worker_panic_releases_device_and_drop_does_not_panic ... ok
+test native_surface::dmabuf_barrier_tests::all_planned_barriers_satisfy_vulkan_stage_access_rules ... ok
+test native_surface::dmabuf_barrier_tests::dedup_handles_preserves_order_and_collapses_duplicate_batch_images ... ok
+test native_surface::dmabuf_barrier_tests::direct_sample_foreign_and_external_barriers_round_trip_shader_read_layout ... ok
+test native_surface::dmabuf_barrier_tests::direct_sample_release_order_drops_texture_and_lease_before_on_read ... ok
+test native_surface::dmabuf_barrier_tests::direct_sample_slot_ring_reuses_idle_buffers_guards_in_flight_and_evicts_safely ... ok
+test native_surface::dmabuf_barrier_tests::external_fallback_emits_memory_barriers_for_cache_invalidation_and_flush ... ok
+test native_surface::dmabuf_barrier_tests::foreign_acquire_and_release_barriers_round_trip_ownership_and_layout ... ok
+test native_surface::dmabuf_barrier_tests::queue_family_selection_prefers_foreign_ext_and_falls_back_to_external ... ok
+test native_surface::dmabuf_format_tests::dimensions_bounds_and_stride_offset_overflow_are_rejected ... ok
+test native_surface::dmabuf_format_tests::drm_format_mod_invalid_is_unconditionally_rejected_everywhere ... ok
+test native_surface::dmabuf_format_tests::drm_fourcc_constants_match_kernel_little_endian_codes ... ok
+test native_surface::dmabuf_format_tests::explicit_nonlinear_and_multiplane_modifiers_validate_properly ... ok
+test native_surface::dmabuf_format_tests::feature_gating_controls_import_formats_and_plan_binding ... ok
+test native_surface::dmabuf_format_tests::filter_supported_modifiers_preserves_order_dedups_and_rejects_unusable_entries ... ok
+test native_surface::dmabuf_format_tests::inline_post_process_wgsl_declares_expected_entry_points ... ok
+test native_surface::dmabuf_format_tests::linear_validation_preserves_legacy_argb8888_and_covers_all_new_formats ... ok
+test native_surface::dmabuf_format_tests::plan_import_binding_enforces_plane_count_disjoint_and_unlisted_modifiers ... ok
+test native_surface::dmabuf_format_tests::plan_import_prefers_direct_sample_and_falls_back_to_copy_cleanly ... ok
+test native_surface::dmabuf_format_tests::supported_format_mappings_match_vulkan_and_wgpu_formats ... ok
+test native_surface::fence_tests::macos_fence_tests::macos_metal_shared_event_rejects_null_and_wrong_class ... ok
+test native_surface::fence_tests::producer_fence_and_wait_mode_are_send_sync_and_default ... ok
+test native_surface::fence_tests::resolve_wait_strategy_covers_all_combinations ... ok
+test native_surface::completion_tests::in_flight_retire_when_idle_detaches_fences_stop_and_rewake_cancels_exit ... ok
+test native_surface::completion_tests::the_completion_thread_submits_what_a_configure_kept_back_once_it_is_done ... ok
+test native_surface::fence_tests::waiter_tests::deferred_waiter_is_idle_and_stop_retires_thread ... ok
+test native_surface::fence_tests::waiter_tests::deferred_waiter_is_lazy_and_stop_without_watch_spawns_no_thread ... ok
+test native_surface::fence_tests::waiter_tests::deferred_waiter_records_error_and_catches_panics ... ok
+test native_surface::fence_tests::waiter_tests::deferred_waiter_coalesces_duplicate_watch_for_same_frame ... ok
+test native_surface::fence_tests::waiter_tests::deferred_waiter_bumps_revision_and_wakes_outside_surface_lock ... ok
+test native_surface::fence_tests::waiter_tests::deferred_waiter_retire_when_idle_detaches_in_flight_and_exits_after_drain ... ok
+test native_surface::fence_tests::waiter_tests::deferred_waiter_stop_exits_promptly_on_never_signaled_fence ... ok
+test native_surface::gpu_frame_tests::contract_table_matches_target_semantics ... ok
+test native_surface::gpu_frame_tests::disarm_if_unique_drops_callback_only_when_unshared ... ok
+test native_surface::gpu_frame_tests::gpu_frame_types_are_send_and_sync ... ok
+test native_surface::gpu_frame_tests::platform::builder_defaults_accessors_and_debug ... ok
+test native_surface::gpu_frame_tests::platform::into_handle_transfers_on_release_without_premature_fire ... ok
+test native_surface::gpu_frame_tests::platform::invalid_orient_rejected_without_replacing_slot_and_fires_release ... ok
+test native_surface::gpu_frame_tests::platform::macos_null_iosurface_rejected_and_prior_release_disarmed ... ok
+test native_surface::gpu_frame_tests::platform::on_release_fires_once_on_drop_replace_clear_and_surface_drop ... ok
+test native_surface::gpu_frame_tests::platform::on_release_panic_is_caught_on_drop_and_replace ... ok
+test native_surface::gpu_frame_tests::platform::push_gpu_frame_applies_color_and_hdr_peak_nits_overrides ... ok
+test native_surface::gpu_frame_tests::platform::push_gpu_frame_publishes_all_eight_orients_and_oriented_overrides ... ok
+test native_surface::gpu_frame_tests::resolve_hdr_peak_nits_gates_on_hdr_transfer_and_stays_lazy ... ok
+test native_surface::gpu_frame_tests::validate_gpu_size_bounds ... ok
+test native_surface::gpu_tests::a_replaced_callback_is_dropped_outside_the_surfaces_lock ... ok
+test native_surface::fence_tests::waiter_tests::deferred_waiter_retain_surfaces_cancels_in_flight_wait_without_requeueing ... ok
+test native_surface::fence_tests::waiter_tests::deferred_waiter_releases_superseded_frame_immediately_and_skips_stale_wake ... ok
+test native_surface::gpu_tests::completion_worker_preserves_cpu_gpu_overlap ... ok
+test native_surface::gpu_tests::mirrored_video_is_exact_cropped_centred_and_toggles_without_a_new_frame ... ok
+test native_surface::gpu_tests::mirrored_video_on_metal ... ok
+test native_surface::gpu_tests::queued_video_frames_then_readback ... ok
+test native_surface::gpu_tests::queued_video_frames_then_readback_on_metal ... ok
+test native_surface::hdr_tests::bt2390_eetf_passes_below_knee_and_rolls_off_monotonically ... ok
+test native_surface::hdr_tests::effective_headroom_and_uniform_follow_active_target_and_sanitize ... ok
+test native_surface::hdr_tests::hdr10_clli_and_mdcv_metadata_parsers_and_fallback ... ok
+test native_surface::hdr_tests::hlg_inverse_oetf_continuity_and_ootf_normalization ... ok
+test native_surface::hdr_tests::p010_and_bt2020_gpu_shader_matches_p010_reference_metal ... ok
+test native_surface::hdr_tests::p010_and_bt2020_gpu_shader_matches_p010_reference_wgpu ... ok
+test native_surface::hdr_tests::pq_and_hlg_gpu_rendering_headroom_and_linear_unclamped_metal ... ok
+test native_surface::hdr_tests::pq_and_hlg_gpu_rendering_headroom_and_linear_unclamped_wgpu ... ok
+test native_surface::hdr_tests::pq_eotf_inverse_and_reference_white_anchors ... ok
+test native_surface::hdr_tests::surface_renderer_dynamic_target_format_preserves_and_reverts_pq_highlights_wgpu ... ok
+test native_surface::hdr_tests::tone_map_bt2390_and_decode_handle_inf_and_nan_without_black_inversion ... ok
+test native_surface::importer_tests::copy_slot_bytes_deduplicates_single_plane_and_counts_1x1_textures ... ok
+test native_surface::importer_tests::p010_byte_frame_import_errors_cleanly_without_16bit_norm_feature ... ok
+test native_surface::importer_tests::p010_byte_frame_import_preserves_10bit_planes_native_metal ... ok
+test native_surface::importer_tests::p010_byte_frame_import_preserves_10bit_planes_wgpu ... ok
+test native_surface::importer_tests::p010_byte_frame_validation_and_format_helpers ... ok
+test native_surface::importer_tests::rgba16float_byte_frame_import_preserves_hdr_values ... ok
+test native_surface::importer_tests::rgba16float_byte_frame_import_preserves_hdr_values_on_metal ... ok
+test native_surface::importer_tests::rgba16float_byte_frame_validation_and_linear_transfer ... ok
+test native_surface::importer_tests::surface_importer_evicts_unused_surfaces_after_submitted_frame ... ok
+test native_surface::importer_tests::surface_importer_imports_bgra_and_nv12_and_caches_by_frame ... ok
+test native_surface::importer_tests::surface_importer_imports_macos_iosurface_pixel_buffer_zero_copy ... ok
+test native_surface::importer_tests::surface_renderer_shares_cache_between_prepare_and_surface_texture ... ok
+test native_surface::lock::tests::a_panicking_holder_leaves_the_value_reachable ... ok
+test native_surface::lock::tests::try_lock_returns_none_when_contended ... ok
+test native_surface::macos::release_tests::drop_and_reenter_from_gpu_on_release_never_deadlocks_native_metal ... ok
+test native_surface::macos::release_tests::drop_and_reenter_from_gpu_on_release_never_deadlocks_wgpu ... ok
+test native_surface::macos::release_tests::on_release_reentering_or_panicking_never_deadlocks_or_poisons_surface ... ok
+test native_surface::gpu_tests::video_gpu_colour_sharpness_geometry_and_lifetime ... ok
+test native_surface::gpu_tests::video_gpu_colour_sharpness_geometry_and_lifetime_on_metal ... ok
+test native_surface::macos::release_tests::superseded_cleared_dropped_and_invalid_pixel_buffers_release_immediately ... ok
+test native_surface::macos::release_tests::rendered_pixel_buffer_releases_after_gpu_read_wgpu ... ok
+test native_surface::macos::release_tests::rendered_pixel_buffer_releases_after_gpu_read_native_metal ... ok
+test native_surface::macos::release_tests::surface_importer_release_wakes_and_does_not_leak_native_metal ... ok
+test native_surface::macos::release_tests::surface_importer_release_wakes_and_does_not_leak_wgpu ... ok
+test native_surface::macos::tests::color_primaries_map_to_gamut_and_reject_unsupported_hdr ... ok
+test native_surface::macos::tests::p010_pq_hlg_cvpixelbuffer_render_roundtrip_native_metal ... ok
+test native_surface::macos::tests::p010_pq_hlg_cvpixelbuffer_render_roundtrip_wgpu ... ok
+test native_surface::macos::tests::p010_x420_xf20_info_and_bt2020_metadata_roundtrip ... ok
+test native_surface::macos::tests::p010_x420_xf20_metal_import_roundtrip_native_metal ... ok
+test native_surface::macos::tests::p010_x420_xf20_metal_import_roundtrip_wgpu ... ok
+test native_surface::macos::tests::pq_hlg_and_hdr10_metadata_roundtrip_on_cvpixelbuffer ... ok
+test native_surface::macos::tests::rgba16float_64rgbahalf_info_and_transfer_defaults ... ok
+test native_surface::macos::release_tests::three_surface_iosurface_pool_never_starves_native_metal ... ok
+test native_surface::macos::tests::rgba16float_64rgbahalf_metal_import_roundtrip_native_metal ... ok
+test native_surface::macos::tests::safe_pixel_buffer_new_and_from_io_surface_nv12_p010_and_color_override ... ok
+test native_surface::macos::tests::rgba16float_64rgbahalf_metal_import_roundtrip_wgpu ... ok
+test native_surface::macos::tests::safe_pixel_buffer_new_p010_pq_renders_zero_copy_on_metal ... ok
+test native_surface::metal_tests::video_metallib_archives_and_table_are_valid_and_sorted ... ok
+test native_surface::macos::tests::ycbcr_matrix_5_and_6_map_to_bt601_and_other_codes_are_rejected ... ok
+test native_surface::metal_tests::video_metallib_target_selection_distinguishes_macos_ios_and_ios_simulator ... ok
+test native_surface::observer_tests::synthetic_clamps_zero_odd_and_oversized_dimensions_without_panicking_or_overflowing ... ok
+test native_surface::observer_tests::panicking_frame_observer_does_not_unwind_out_of_report_and_preserves_counts ... ok
+test native_surface::orient_tests::all_eight_dihedral_constants_are_valid_distinct_and_exhaustive ... ok
+test native_surface::orient_tests::corner_mapping_matches_constant_names ... ok
+test native_surface::orient_tests::from_transform_maps_all_eight_quarter_turns_and_rejects_others ... ok
+test native_surface::orient_tests::image_rect_places_upright_size_when_orient_swaps ... ok
+test native_surface::orient_tests::orientations_come_from_quarter_turn_transforms_only ... ok
+test native_surface::macos::release_tests::three_surface_iosurface_pool_never_starves_wgpu ... ok
+test native_surface::orient_tests::push_bytes_oriented_rejects_invalid_orient_without_mutation ... ok
+test native_surface::orient_tests::push_bytes_oriented_stores_orient_keeps_buffer_size_and_wakes ... ok
+test native_surface::orient_tests::push_oriented_records_orient_and_releases_on_invalid ... ok
+test native_surface::pipeline::build_tests::build_precompiles_deduplicated_extra_formats_and_add_format_handles_late_formats ... ok
+test native_surface::pipeline::build_tests::build_precompiles_deduplicated_extra_formats_and_add_format_handles_late_formats_on_metal ... ok
+test native_surface::pipeline::build_tests::build_with_no_extra_formats_keeps_extra_empty ... ok
+test native_surface::pipeline::build_tests::dedup_extra_formats_drops_primary_and_duplicates_in_order ... ok
+test native_surface::pipeline::build_tests::finish_returns_none_while_empty_and_recovers_when_worker_disconnects ... ok
+test native_surface::pipeline::build_tests::finish_tags_punch_building_format_and_prepare_matches_target_format ... ok
+test native_surface::pipeline::byte_ring_tests::byte_frame_builders_preserve_5_field_literal_layout_and_owned_dirty_delta ... ok
+test native_surface::pipeline::byte_ring_tests::byte_ring_reuses_two_textures_evicts_binds_on_trim_and_sub_uploads_dirty_rects ... ok
+test native_surface::pipeline::byte_ring_tests::byte_ring_trim_drops_unshown_to_zero_while_shown_keeps_one ... ok
+test native_surface::pipeline::byte_ring_tests::byte_ring_uploads_distinct_frames_with_duplicate_frame_id_guards_exports_and_recovers_lost_staging ... ok
+test native_surface::pipeline::byte_ring_tests::pack_rows_transformed_forces_opaque_swizzles_and_skips_padding ... ok
+test native_surface::pipeline::byte_ring_tests::rgbx_and_bgrx_strided_frames_render_opaque_and_preserve_bgra_alpha ... ok
+test native_surface::pipeline::byte_ring_tests::strided_byte_frame_validation_and_layout_bounds ... ok
+test native_surface::pipeline::byte_ring_tests::unstaged_direct_pitch_bounds_stride_and_falls_back_to_packing ... ok
+test native_surface::pipeline::external_texture_tests::all_sixteen_orient_and_mirror_combinations_match_video_wgsl_exactly ... ok
+test native_surface::pipeline::external_texture_tests::bt709_and_bt601_video_range_matrices_match_standard_coefficients ... ok
+test native_surface::pipeline::external_texture_tests::descriptor_validation_and_single_plane_metadata ... ok
+test native_surface::orient_tests::oriented_frames_draw_like_frames_turned_upright ... ok
+test native_surface::orient_tests::oriented_frames_on_metal ... ok
+test native_surface::pipeline::external_texture_tests::gpu::empty_surface_and_missing_feature_behave_cleanly_without_panicking ... ok
+test native_surface::pipeline::external_texture_tests::hdr_transfers_rejected_for_piecewise_power_spaces_and_allowed_for_source_encoded ... ok
+test native_surface::pipeline::external_texture_tests::linear_srgb_descriptor_matches_nv12_and_p010_references_across_all_color_combos ... ok
+test native_surface::pipeline::external_texture_tests::target_color_spaces_encode_srgb_display_p3_and_preserve_d65_white ... ok
+test native_surface::pipeline::frame::abi_tests::wgsl_video_uniforms_layout_matches_rust ... ok
+test native_surface::pipeline::frame_tests::collect_dedup_sampled_surfaces_preserves_order_and_deduplicates_pairs ... ok
+test native_surface::pipeline::frame_tests::collect_sampled_surfaces_skips_offscreen_and_preserves_multi_prepare_order ... ok
+test native_surface::pipeline::frame_tests::collect_sampled_surfaces_tracks_drawn_latched_frames_without_timestamp_queries ... ok
+test native_surface::pipeline::frame_tests::image_filter_nearest_upscale_downscale_and_dynamic_toggle ... ok
+test native_surface::pipeline::frame_tests::image_filter_nearest_upscale_downscale_and_dynamic_toggle_on_metal ... ok
+test native_surface::pipeline::frame_tests::oversized_frame_still_reports_device_limit_error ... ok
+test native_surface::pipeline::frame_tests::p010_bt2020_pq_and_hlg_color_uniform_mapping ... ok
+test native_surface::pipeline::frame_tests::repeated_timed_frames_produce_valid_gpu_timestamps ... ok
+test native_surface::pipeline::frame_tests::repeated_timed_frames_reuse_timing_buffers_on_metal ... ok
+test native_surface::pipeline::frame_tests::rgba16float_and_linear_color_uniform_mapping ... ok
+test native_surface::pipeline::frame_tests::smart_invert_flag_in_color_uniform_and_video_shader ... ok
+test native_surface::pipeline::frame_tests::surface_damage_tracker_matches_inline_and_spilled_prev_lists ... ok
+test native_surface::pipeline::frame_tests::surface_draw_visible_checks_rect_clip_and_viewport_intersection ... ok
+test native_surface::pipeline::external_texture_tests::gpu::byte_frame_nv12_external_texture_matches_surface_renderer_when_supported ... ok
+test native_surface::pipeline::external_texture_tests::gpu::macos_420v_cvpixelbuffer_external_texture_matches_native_surface_draw_and_releases ... ok
+test native_surface::pipeline::frame_tests::uniform_cache_skips_identical_writes_and_detects_single_byte_changes ... ok
+test native_surface::pipeline::frame_tests::uniform_cache_target_viewport_coherence_and_staging_lost_recovery ... ok
+test native_surface::pipeline::frame_tests::unchanged_frames_skip_redundant_uniform_writes ... ok
+test native_surface::pipeline::frame_tests::unchanged_frames_skip_redundant_uniform_writes_on_metal ... ok
+test native_surface::place_tests::centred_default_is_the_old_placement ... ok
+test native_surface::place_tests::pixels_follow_the_same_anchor ... ok
+test native_surface::place_tests::top_left_anchor_pins_the_corner_under_fit_and_fill ... ok
+test native_surface::place_tests::two_draws_of_same_surface_render_independent_place_fit_clip_and_opacity ... ok
+test native_surface::place_tests::unscaled_keeps_texels_and_loses_only_the_far_edges ... ok
+test native_surface::place_tests::a_stale_frame_draws_pinned_top_left_on_the_gpu ... ok
+test native_surface::read_worker_tests::read_worker_continues_after_non_fatal_wait_error ... ok
+test native_surface::read_worker_tests::read_worker_caller_unwind_joins_worker_without_aborting ... ok
+test native_surface::read_worker_tests::read_worker_device_notifies_on_read_and_drop_joins_in_flight_callback ... ok
+test native_surface::read_worker_tests::read_worker_idle_joins_and_releases_device_on_drop ... ok
+test native_surface::read_worker_tests::read_worker_is_idle_tracks_queued_and_in_flight_work ... ok
+test native_surface::pipeline::frame_tests::uniform_updates_apply_for_every_mutating_property_and_target_round_trip ... ok
+test native_surface::read_worker_tests::read_worker_lost_device_exits_releases_device_and_rejects_further_sends ... ok
+test native_surface::read_worker_tests::read_worker_panic_releases_device_and_drop_does_not_panic ... ok
+test native_surface::read_worker_tests::read_worker_self_drop_from_callback_does_not_deadlock ... ok
+test native_surface::read_worker_tests::read_worker_send_or_respawn_recovers_from_stopping_and_stopped_races ... ok
+test native_surface::read_worker_tests::read_worker_stop_is_idempotent ... ok
+test native_surface::release_tests::panicking_release_callback_is_caught_even_during_unwind ... ok
+test native_surface::release_tests::release_guard_fires_once_when_last_clone_drops ... ok
+test native_surface::release_tests::replace_disarms_unique_callback_and_preserves_shared_clone ... ok
+test native_surface::release_tests::replaced_and_fired_callbacks_run_outside_native_surface_lock ... ok
+test native_surface::release_tests::resource_field_drops_before_release_callback_runs ... ok
+test native_surface::spv_tests::surface_spv_archive_and_table_are_valid_and_sorted ... ok
+test native_surface::surface_tests::latest_wins_and_releases_old_frames ... ok
+test native_surface::surface_tests::native_surface_and_surface_draw_layout_sizes ... ok
+test native_surface::surface_tests::native_surface_id_is_monotonic_shared_by_clones_and_never_reused_after_drop ... ok
+test native_surface::surface_tests::range_endpoints_and_neutral_chroma ... ok
+test native_surface::surface_tests::revision_and_stamp_track_surface_mutations_without_holding_frames ... ok
+test native_surface::surface_tests::srgb_linear_matches_reference_formula_bit_for_bit ... ok
+test native_surface::transfer_tests::byte_frames_do_not_retain_stale_binds ... ok
+test native_surface::transfer_tests::byte_frames_do_not_retain_stale_binds_on_metal ... ok
+test native_surface::read_worker_tests::read_worker_retire_when_idle_drains_in_flight_exits_and_fences_stop ... ok
+test native_surface::read_worker_tests::read_worker_drop_waits_for_in_flight_wait_and_skips_queued_items ... ok
+test native_surface::transfer_tests::display_p3_renders_unclamped_on_rgba16float_and_clamps_on_srgb_blend ... ok
+test native_surface::transfer_tests::display_p3_renders_unclamped_on_rgba16float_and_clamps_on_srgb_blend_on_metal ... ok
+test native_surface::web_tests::cpu_canvas_draw_plan_handles_fit_fill_clip_orient_and_mirror ... ok
+test native_surface::web_tests::native_surface_push_and_clear_wake_outside_lock_and_advance_revision ... ok
+test native_surface::web_tests::plan_cpu_draw_preserves_negative_invert_opacity_and_rejects_nan_clip ... ok
+test native_surface::web_tests::texture_slot_reallocation_state_machine_handles_resize_export_and_errors ... ok
+test native_surface::web_tests::web_dimension_validation_enforces_nonzero_and_8192_cap ... ok
+test native_surface::web_tests::web_external_image_kind_metadata_and_backend_upload_paths ... ok
+test native_surface::web_tests::web_gpu_dimension_validation_and_clamping_honor_device_limits ... ok
+test native_surface::web_tests::webgl2_upload_planner_stages_flipped_or_premultiplied_image_bitmap ... ok
+test native_surface::win_format_tests::dimension_crop_and_handle_validation ... ok
+test native_surface::win_format_tests::dxgi_format_roundtrip_and_rejection ... ok
+test native_surface::win_format_tests::range_toggle_default_color_and_plane_copy_targets ... ok
+test native_surface::win_format_tests::shared_resource_and_source_descriptor_validation ... ok
+test native_surface::transfer_tests::video_transfers_match_reference_in_linear_and_srgb_blend ... ok
+test native_surface::transfer_tests::video_transfers_match_reference_in_linear_and_srgb_blend_on_metal ... ok
+
+test result: ok. 257 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.95s
+
+     Running tests/native_surface_external_texture.rs (target/release/deps/native_surface_external_texture-b6beb5e5e622d9f8)
+
+running 1 test
+test public_external_texture_descriptor_and_types ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/native_surface_gpu_frame.rs (target/release/deps/native_surface_gpu_frame-fe86cf7ba6a836f0)
+
+running 2 tests
+test public_gpu_frame_contract_matches_surface ... ok
+test public_push_gpu_frame_macos ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/native_surface_orient.rs (target/release/deps/native_surface_orient-476cf11deed524cd)
+
+running 2 tests
+test public_push_bytes_oriented_api ... ok
+test public_push_oriented_macos_api ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/native_surface_recycler.rs (target/release/deps/native_surface_recycler-01048585d18bc604)
+
+running 8 tests
+test push_bytes_with_recycler_returns_planes_immediately_on_validation_error ... ok
+test push_bytes_with_recycler_returns_planes_on_replace_and_clear ... ok
+test push_bytes_with_recycler_returns_planes_on_surface_drop ... ok
+test push_bytes_with_recycler_waits_for_last_frame_handle_drop ... ok
+test push_strided_bytes_with_recycler_returns_untouched_storage_on_replace_and_rejection ... ok
+test recycle_runs_outside_surface_mailbox_lock ... ok
+test panicking_recycler_does_not_unwind_on_validation_error ... ok
+test panicking_recycler_does_not_unwind_through_drop ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests rune_media_av
+
+running 43 tests
+test crates/rune-media-av/src/audio/clip/bounds.rs - audio::clip::bounds::AudioLoopBounds (line 29) ... ok
+test crates/rune-media-av/src/audio/clip/mod.rs - audio::clip::AudioClip (line 106) ... ok
+test crates/rune-media-av/src/audio/clip/player.rs - audio::clip::player::AudioClipPlayer (line 26) ... ok
+test crates/rune-media-av/src/audio/fake_devices.rs - audio::fake_devices::FakeAudioDevices (line 126) ... ok
+test crates/rune-media-av/src/audio/input/devices.rs - audio::input::devices::AudioInputDevice (line 11) ... ok
+test crates/rune-media-av/src/audio/output_devices.rs - audio::output_devices::AudioOutputDevice (line 23) ... ok
+test crates/rune-media-av/src/audio/types.rs - audio::types::AudioEvent (line 88) ... ok
+test crates/rune-media-av/src/audio/types.rs - audio::types::AudioBackend (line 37) ... ok
+test crates/rune-media-av/src/audio/types.rs - audio::types::SampleFormat (line 10) ... ok
+test crates/rune-media-av/src/audio/watcher/mod.rs - audio::watcher::AudioDeviceWatcher (line 218) ... ok
+test crates/rune-media-av/src/camera/types.rs - camera::types::CameraConfig (line 95) ... ok
+test crates/rune-media-av/src/camera/mod.rs - camera::Camera (line 227) ... ok
+test crates/rune-media-av/src/camera/fake.rs - camera::fake::FakeCamera (line 70) ... ok
+test crates/rune-media-av/src/recorder/mod.rs - recorder::Recorder (line 157) - compile ... ok
+test crates/rune-media-av/src/camera/types.rs - camera::types::CameraDevice (line 24) ... ok
+test crates/rune-media-av/src/recorder/fake.rs - recorder::fake::FakeMicrophone (line 30) ... ok
+test crates/rune-media-av/src/video/player.rs - video::player::Player (line 21) - compile ... ok
+test crates/rune-media-av/src/video/player.rs - video::player::Player::audio_stream (line 162) - compile ... ok
+test crates/rune-media-av/src/video/player.rs - video::player::Player::frame_duration (line 433) - compile ... ok
+test crates/rune-media-av/src/video/player.rs - video::player::Player::is_seeking (line 387) - compile ... ok
+test crates/rune-media-av/src/video/player.rs - video::player::Player::output_device (line 470) - compile ... ok
+test crates/rune-media-av/src/video/player.rs - video::player::Player::presented_time (line 415) - compile ... ok
+test crates/rune-media-av/src/video/player.rs - video::player::Player::seek_fast (line 265) - compile ... ok
+test crates/rune-media-av/src/video/player.rs - video::player::Player::set_output_device (line 334) - compile ... ok
+test crates/rune-media-av/src/video/player.rs - video::player::Player::step (line 289) - compile ... ok
+test crates/rune-media-av/src/video/player.rs - video::player::Player::stream (line 82) - compile ... ok
+test crates/rune-media-av/src/screen/mod.rs - screen::ScreenCapture (line 303) ... ok
+test crates/rune-media-av/src/video/probe.rs - video::probe::MediaInfo (line 22) - compile ... ok
+test crates/rune-media-av/src/video/probe.rs - video::probe::MediaInfo::probe (line 68) - compile ... ok
+test crates/rune-media-av/src/video/probe.rs - video::probe::probe_media (line 97) - compile ... ok
+test crates/rune-media-av/src/video/source.rs - video::source::MediaRequest (line 235) - compile ... ok
+test crates/rune-media-av/src/video/source.rs - video::source::MediaRequest::probe (line 304) - compile ... ok
+test crates/rune-media-av/src/video/source.rs - video::source::MediaRequest::thumbnails (line 287) - compile ... ok
+test crates/rune-media-av/src/video/source.rs - video::source::MediaStream::from_bytes (line 54) - compile ... ok
+test crates/rune-media-av/src/video/text_track/mod.rs - video::text_track::Player::add_text_track (line 86) - compile ... ok
+test crates/rune-media-av/src/video/text_track/mod.rs - video::text_track::Player::add_text_track_webvtt (line 123) - compile ... ok
+test crates/rune-media-av/src/video/player.rs - video::player::Player::supports_output_device (line 480) ... ok
+test crates/rune-media-av/src/video/thumbnails.rs - video::thumbnails::Thumbnail (line 297) ... ok
+test crates/rune-media-av/src/video/thumbnails.rs - video::thumbnails::ThumbnailRequest (line 51) - compile ... ok
+test crates/rune-media-av/src/screen/types.rs - screen::types::ScreenSourceInfo (line 32) ... ok
+test crates/rune-media-av/src/video/thumbnails.rs - video::thumbnails::Thumbnails (line 204) - compile ... ok
+test crates/rune-media-av/src/video/thumbnails.rs - video::thumbnails::ThumbnailPrecision (line 29) ... ok
+test crates/rune-media-av/src/video/thumbnails.rs - video::thumbnails::ThumbnailRequest::new (line 89) ... ok
+
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+all doctests ran in 1.81s; merged doctests compilation took 1.75s
+   Doc-tests rune_media_surface
+
+running 4 tests
+test crates/rune-media-surface/src/native_surface/pipeline.rs - native_surface::pipeline::SurfaceRenderer::set_srgb_blend (line 460) - compile ... ok
+test crates/rune-media-surface/src/native_surface/macos.rs - native_surface::macos::PixelBuffer::ready_after (line 170) - compile ... ok
+test crates/rune-media-surface/src/native_surface/pipeline/build.rs - native_surface::pipeline::build::SurfaceRenderer::new (line 63) - compile ... ok
+test crates/rune-media-surface/src/native_surface/mod.rs - native_surface::NativeSurface::set_mirrored (line 306) ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+all doctests ran in 0.90s; merged doctests compilation took 0.89s
+error: 1 target failed:
+    `-p rune-media-av --lib`

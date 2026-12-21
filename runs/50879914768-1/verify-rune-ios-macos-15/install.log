@@ -1,0 +1,1 @@
+['xcrun', 'simctl', 'install', '30C6870E-AA68-44A7-B12E-03E531DF4DD1', '/Users/runner/work/github-actions-lab/github-actions-lab/evidence/app/RuneHello.app']

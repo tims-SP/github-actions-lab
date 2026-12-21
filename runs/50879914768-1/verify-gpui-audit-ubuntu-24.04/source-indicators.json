@@ -1,0 +1,2120 @@
+{
+  "scope": [
+    "crates/gpui_util",
+    "crates/gpui_macros",
+    "crates/gpui_tokio",
+    "crates/gpui_platform",
+    "crates/gpui",
+    "crates/gpui_macos",
+    "crates/gpui_shared_string",
+    "crates/gpui_windows",
+    "crates/gpui_wgpu",
+    "crates/gpui_linux",
+    "crates/gpui_ios",
+    "crates/gpui_web",
+    "crates/gpui_apple"
+  ],
+  "files": [
+    {
+      "path": "crates/gpui/src/_accessibility.rs",
+      "lines": 295,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/_ownership_and_data_flow.rs",
+      "lines": 140,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/action.rs",
+      "lines": 456,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 1,
+      "todo_tokens": 3,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/app/async_context.rs",
+      "lines": 559,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 5,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/app/bench_context.rs",
+      "lines": 1614,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 30,
+      "todo_tokens": 0,
+      "test_attributes": 6
+    },
+    {
+      "path": "crates/gpui/src/app/context.rs",
+      "lines": 938,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 4,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/app/entity_map.rs",
+      "lines": 1421,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 19,
+      "expect_tokens": 2,
+      "todo_tokens": 0,
+      "test_attributes": 5
+    },
+    {
+      "path": "crates/gpui/src/app/headless_app_context.rs",
+      "lines": 293,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/app/test_app.rs",
+      "lines": 647,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 7,
+      "expect_tokens": 5,
+      "todo_tokens": 0,
+      "test_attributes": 5
+    },
+    {
+      "path": "crates/gpui/src/app/test_context.rs",
+      "lines": 1562,
+      "unsafe_tokens": 2,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 18,
+      "expect_tokens": 15,
+      "todo_tokens": 0,
+      "test_attributes": 10
+    },
+    {
+      "path": "crates/gpui/src/app/visual_test_context.rs",
+      "lines": 485,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/app.rs",
+      "lines": 4002,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 29,
+      "expect_tokens": 8,
+      "todo_tokens": 0,
+      "test_attributes": 5
+    },
+    {
+      "path": "crates/gpui/src/arena.rs",
+      "lines": 401,
+      "unsafe_tokens": 12,
+      "safety_comment_tokens": 1,
+      "unwrap_tokens": 2,
+      "expect_tokens": 1,
+      "todo_tokens": 0,
+      "test_attributes": 7
+    },
+    {
+      "path": "crates/gpui/src/asset_cache.rs",
+      "lines": 358,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 3,
+      "todo_tokens": 0,
+      "test_attributes": 5
+    },
+    {
+      "path": "crates/gpui/src/assets.rs",
+      "lines": 133,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 1
+    },
+    {
+      "path": "crates/gpui/src/bench.rs",
+      "lines": 65,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/bounds_tree.rs",
+      "lines": 500,
+      "unsafe_tokens": 1,
+      "safety_comment_tokens": 1,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 2
+    },
+    {
+      "path": "crates/gpui/src/color.rs",
+      "lines": 1070,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 6,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 10
+    },
+    {
+      "path": "crates/gpui/src/colors.rs",
+      "lines": 123,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/debug_overlay.rs",
+      "lines": 428,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 6
+    },
+    {
+      "path": "crates/gpui/src/element.rs",
+      "lines": 1000,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 3,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 2
+    },
+    {
+      "path": "crates/gpui/src/elements/anchored.rs",
+      "lines": 571,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 6,
+      "expect_tokens": 4,
+      "todo_tokens": 0,
+      "test_attributes": 4
+    },
+    {
+      "path": "crates/gpui/src/elements/animation.rs",
+      "lines": 1021,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 30,
+      "expect_tokens": 3,
+      "todo_tokens": 0,
+      "test_attributes": 11
+    },
+    {
+      "path": "crates/gpui/src/elements/canvas.rs",
+      "lines": 87,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 3,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/elements/container_query.rs",
+      "lines": 118,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/elements/deferred.rs",
+      "lines": 311,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 7,
+      "expect_tokens": 3,
+      "todo_tokens": 0,
+      "test_attributes": 2
+    },
+    {
+      "path": "crates/gpui/src/elements/div.rs",
+      "lines": 5819,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 60,
+      "expect_tokens": 2,
+      "todo_tokens": 0,
+      "test_attributes": 26
+    },
+    {
+      "path": "crates/gpui/src/elements/image_cache.rs",
+      "lines": 322,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 1,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/elements/img.rs",
+      "lines": 910,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 4,
+      "todo_tokens": 0,
+      "test_attributes": 5
+    },
+    {
+      "path": "crates/gpui/src/elements/list.rs",
+      "lines": 3884,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 2,
+      "todo_tokens": 0,
+      "test_attributes": 41
+    },
+    {
+      "path": "crates/gpui/src/elements/mod.rs",
+      "lines": 27,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/elements/surface.rs",
+      "lines": 126,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/elements/svg.rs",
+      "lines": 729,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 1,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/elements/text.rs",
+      "lines": 1312,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 9,
+      "expect_tokens": 6,
+      "todo_tokens": 0,
+      "test_attributes": 2
+    },
+    {
+      "path": "crates/gpui/src/elements/uniform_list.rs",
+      "lines": 928,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 1,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 2
+    },
+    {
+      "path": "crates/gpui/src/executor.rs",
+      "lines": 626,
+      "unsafe_tokens": 1,
+      "safety_comment_tokens": 1,
+      "unwrap_tokens": 10,
+      "expect_tokens": 3,
+      "todo_tokens": 0,
+      "test_attributes": 2
+    },
+    {
+      "path": "crates/gpui/src/geometry.rs",
+      "lines": 4162,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 3
+    },
+    {
+      "path": "crates/gpui/src/gestures.rs",
+      "lines": 2331,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 37
+    },
+    {
+      "path": "crates/gpui/src/global.rs",
+      "lines": 75,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/gpui.rs",
+      "lines": 355,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/hot_reload.rs",
+      "lines": 248,
+      "unsafe_tokens": 1,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 2,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 2
+    },
+    {
+      "path": "crates/gpui/src/input.rs",
+      "lines": 611,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 12,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 2
+    },
+    {
+      "path": "crates/gpui/src/inspector.rs",
+      "lines": 271,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 1,
+      "expect_tokens": 2,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/interactive.rs",
+      "lines": 998,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 5,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 2
+    },
+    {
+      "path": "crates/gpui/src/key_dispatch.rs",
+      "lines": 2200,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 15,
+      "expect_tokens": 22,
+      "todo_tokens": 4,
+      "test_attributes": 5
+    },
+    {
+      "path": "crates/gpui/src/keymap/binding.rs",
+      "lines": 166,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 2,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/keymap/context.rs",
+      "lines": 889,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 44,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 11
+    },
+    {
+      "path": "crates/gpui/src/keymap.rs",
+      "lines": 1143,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 59,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 24
+    },
+    {
+      "path": "crates/gpui/src/path_builder.rs",
+      "lines": 577,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/path_winding.rs",
+      "lines": 842,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 2,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 5
+    },
+    {
+      "path": "crates/gpui/src/platform/app_menu.rs",
+      "lines": 426,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 2
+    },
+    {
+      "path": "crates/gpui/src/platform/keyboard.rs",
+      "lines": 41,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/platform/keystroke.rs",
+      "lines": 813,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 1,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/platform/layer_shell.rs",
+      "lines": 83,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/platform/platform_info.rs",
+      "lines": 49,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/platform/popup.rs",
+      "lines": 134,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/platform/scap_screen_capture.rs",
+      "lines": 325,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/platform/test/dispatcher.rs",
+      "lines": 148,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/platform/test/display.rs",
+      "lines": 44,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/platform/test/platform.rs",
+      "lines": 861,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 1,
+      "expect_tokens": 3,
+      "todo_tokens": 11,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/platform/test/window.rs",
+      "lines": 652,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 1,
+      "expect_tokens": 1,
+      "todo_tokens": 6,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/platform/test.rs",
+      "lines": 12,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/platform/threaded_dispatcher.rs",
+      "lines": 744,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 6,
+      "todo_tokens": 0,
+      "test_attributes": 8
+    },
+    {
+      "path": "crates/gpui/src/platform/visual_test.rs",
+      "lines": 280,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/platform.rs",
+      "lines": 4063,
+      "unsafe_tokens": 1,
+      "safety_comment_tokens": 1,
+      "unwrap_tokens": 21,
+      "expect_tokens": 1,
+      "todo_tokens": 0,
+      "test_attributes": 22
+    },
+    {
+      "path": "crates/gpui/src/platform_scheduler.rs",
+      "lines": 457,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 10,
+      "todo_tokens": 0,
+      "test_attributes": 6
+    },
+    {
+      "path": "crates/gpui/src/prelude.rs",
+      "lines": 9,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/profiler/actions.rs",
+      "lines": 213,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 2,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/profiler/hang/monitor.rs",
+      "lines": 120,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/profiler/hang.rs",
+      "lines": 1865,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 20,
+      "todo_tokens": 0,
+      "test_attributes": 21
+    },
+    {
+      "path": "crates/gpui/src/profiler/journal.rs",
+      "lines": 3544,
+      "unsafe_tokens": 10,
+      "safety_comment_tokens": 8,
+      "unwrap_tokens": 0,
+      "expect_tokens": 5,
+      "todo_tokens": 0,
+      "test_attributes": 32
+    },
+    {
+      "path": "crates/gpui/src/profiler.rs",
+      "lines": 2226,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 21,
+      "todo_tokens": 0,
+      "test_attributes": 15
+    },
+    {
+      "path": "crates/gpui/src/queue.rs",
+      "lines": 541,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 14,
+      "expect_tokens": 2,
+      "todo_tokens": 0,
+      "test_attributes": 3
+    },
+    {
+      "path": "crates/gpui/src/randomized_element_tree.rs",
+      "lines": 2058,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 8,
+      "todo_tokens": 0,
+      "test_attributes": 6
+    },
+    {
+      "path": "crates/gpui/src/scene.rs",
+      "lines": 1271,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 3,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 2
+    },
+    {
+      "path": "crates/gpui/src/seeds.rs",
+      "lines": 67,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 2,
+      "todo_tokens": 0,
+      "test_attributes": 2
+    },
+    {
+      "path": "crates/gpui/src/shared_uri.rs",
+      "lines": 25,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/spring.rs",
+      "lines": 830,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 11
+    },
+    {
+      "path": "crates/gpui/src/style.rs",
+      "lines": 1529,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 2,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/styled.rs",
+      "lines": 904,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/subscription.rs",
+      "lines": 559,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 2,
+      "todo_tokens": 0,
+      "test_attributes": 8
+    },
+    {
+      "path": "crates/gpui/src/svg_renderer.rs",
+      "lines": 888,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 6,
+      "expect_tokens": 3,
+      "todo_tokens": 0,
+      "test_attributes": 12
+    },
+    {
+      "path": "crates/gpui/src/tab_stop.rs",
+      "lines": 501,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 4,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 10
+    },
+    {
+      "path": "crates/gpui/src/taffy.rs",
+      "lines": 787,
+      "unsafe_tokens": 1,
+      "safety_comment_tokens": 1,
+      "unwrap_tokens": 0,
+      "expect_tokens": 9,
+      "todo_tokens": 0,
+      "test_attributes": 1
+    },
+    {
+      "path": "crates/gpui/src/test.rs",
+      "lines": 172,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 1,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 2
+    },
+    {
+      "path": "crates/gpui/src/text_system/font_fallbacks.rs",
+      "lines": 21,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/text_system/font_features.rs",
+      "lines": 163,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 1,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/text_system/line.rs",
+      "lines": 1873,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 10,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 12
+    },
+    {
+      "path": "crates/gpui/src/text_system/line_layout.rs",
+      "lines": 1075,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 1,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 10
+    },
+    {
+      "path": "crates/gpui/src/text_system/line_wrapper.rs",
+      "lines": 2069,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 3,
+      "expect_tokens": 1,
+      "todo_tokens": 0,
+      "test_attributes": 20
+    },
+    {
+      "path": "crates/gpui/src/text_system.rs",
+      "lines": 1400,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 6,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 4
+    },
+    {
+      "path": "crates/gpui/src/util.rs",
+      "lines": 252,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 1,
+      "todo_tokens": 0,
+      "test_attributes": 4
+    },
+    {
+      "path": "crates/gpui/src/view.rs",
+      "lines": 667,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 11,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/window/a11y/debug.rs",
+      "lines": 330,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/window/a11y.rs",
+      "lines": 905,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 1,
+      "todo_tokens": 0,
+      "test_attributes": 13
+    },
+    {
+      "path": "crates/gpui/src/window/prompts.rs",
+      "lines": 232,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui/src/window.rs",
+      "lines": 10984,
+      "unsafe_tokens": 2,
+      "safety_comment_tokens": 2,
+      "unwrap_tokens": 54,
+      "expect_tokens": 40,
+      "todo_tokens": 0,
+      "test_attributes": 43
+    },
+    {
+      "path": "crates/gpui_apple/src/dispatcher.rs",
+      "lines": 201,
+      "unsafe_tokens": 12,
+      "safety_comment_tokens": 9,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_apple/src/display_link.rs",
+      "lines": 104,
+      "unsafe_tokens": 6,
+      "safety_comment_tokens": 3,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_apple/src/gpui_apple.rs",
+      "lines": 47,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 1,
+      "todo_tokens": 0,
+      "test_attributes": 1
+    },
+    {
+      "path": "crates/gpui_apple/src/keychain.rs",
+      "lines": 283,
+      "unsafe_tokens": 11,
+      "safety_comment_tokens": 11,
+      "unwrap_tokens": 2,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 4
+    },
+    {
+      "path": "crates/gpui_apple/src/metal_atlas.rs",
+      "lines": 572,
+      "unsafe_tokens": 3,
+      "safety_comment_tokens": 2,
+      "unwrap_tokens": 0,
+      "expect_tokens": 2,
+      "todo_tokens": 0,
+      "test_attributes": 6
+    },
+    {
+      "path": "crates/gpui_apple/src/metal_renderer.rs",
+      "lines": 1842,
+      "unsafe_tokens": 31,
+      "safety_comment_tokens": 24,
+      "unwrap_tokens": 7,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 3
+    },
+    {
+      "path": "crates/gpui_apple/src/open_type.rs",
+      "lines": 171,
+      "unsafe_tokens": 4,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_apple/src/process_info.rs",
+      "lines": 182,
+      "unsafe_tokens": 6,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 1
+    },
+    {
+      "path": "crates/gpui_apple/src/text_system.rs",
+      "lines": 1065,
+      "unsafe_tokens": 13,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 19,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 6
+    },
+    {
+      "path": "crates/gpui_ios/src/gpui_ios.rs",
+      "lines": 21,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_ios/src/ios/application.rs",
+      "lines": 543,
+      "unsafe_tokens": 34,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 4,
+      "expect_tokens": 2,
+      "todo_tokens": 0,
+      "test_attributes": 6
+    },
+    {
+      "path": "crates/gpui_ios/src/ios/display.rs",
+      "lines": 97,
+      "unsafe_tokens": 2,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 2,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_ios/src/ios/events.rs",
+      "lines": 128,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_ios/src/ios/platform.rs",
+      "lines": 519,
+      "unsafe_tokens": 12,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 2,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_ios/src/ios/text_input.rs",
+      "lines": 1111,
+      "unsafe_tokens": 82,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 2
+    },
+    {
+      "path": "crates/gpui_ios/src/ios/window.rs",
+      "lines": 1106,
+      "unsafe_tokens": 26,
+      "safety_comment_tokens": 2,
+      "unwrap_tokens": 0,
+      "expect_tokens": 1,
+      "todo_tokens": 0,
+      "test_attributes": 4
+    },
+    {
+      "path": "crates/gpui_ios/src/ios.rs",
+      "lines": 58,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_linux/src/gpui_linux.rs",
+      "lines": 4,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_linux/src/linux/dispatcher.rs",
+      "lines": 371,
+      "unsafe_tokens": 3,
+      "safety_comment_tokens": 3,
+      "unwrap_tokens": 8,
+      "expect_tokens": 4,
+      "todo_tokens": 0,
+      "test_attributes": 1
+    },
+    {
+      "path": "crates/gpui_linux/src/linux/display_connection.rs",
+      "lines": 222,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_linux/src/linux/headless/window.rs",
+      "lines": 208,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_linux/src/linux/headless.rs",
+      "lines": 47,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_linux/src/linux/keyboard.rs",
+      "lines": 22,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_linux/src/linux/platform.rs",
+      "lines": 2212,
+      "unsafe_tokens": 1,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 16,
+      "expect_tokens": 17,
+      "todo_tokens": 0,
+      "test_attributes": 16
+    },
+    {
+      "path": "crates/gpui_linux/src/linux/power.rs",
+      "lines": 265,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 2
+    },
+    {
+      "path": "crates/gpui_linux/src/linux/system_notifications.rs",
+      "lines": 154,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 1
+    },
+    {
+      "path": "crates/gpui_linux/src/linux/text_system.rs",
+      "lines": 1,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_linux/src/linux/wayland/client.rs",
+      "lines": 3436,
+      "unsafe_tokens": 5,
+      "safety_comment_tokens": 3,
+      "unwrap_tokens": 16,
+      "expect_tokens": 6,
+      "todo_tokens": 0,
+      "test_attributes": 10
+    },
+    {
+      "path": "crates/gpui_linux/src/linux/wayland/clipboard.rs",
+      "lines": 257,
+      "unsafe_tokens": 2,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 3,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_linux/src/linux/wayland/cursor.rs",
+      "lines": 152,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_linux/src/linux/wayland/display.rs",
+      "lines": 77,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 1
+    },
+    {
+      "path": "crates/gpui_linux/src/linux/wayland/layer_shell.rs",
+      "lines": 26,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_linux/src/linux/wayland/popup.rs",
+      "lines": 38,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_linux/src/linux/wayland/serial.rs",
+      "lines": 169,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 5
+    },
+    {
+      "path": "crates/gpui_linux/src/linux/wayland/window.rs",
+      "lines": 2627,
+      "unsafe_tokens": 6,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 6,
+      "expect_tokens": 1,
+      "todo_tokens": 0,
+      "test_attributes": 6
+    },
+    {
+      "path": "crates/gpui_linux/src/linux/wayland.rs",
+      "lines": 42,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_linux/src/linux/x11/client.rs",
+      "lines": 3215,
+      "unsafe_tokens": 1,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 13,
+      "todo_tokens": 0,
+      "test_attributes": 11
+    },
+    {
+      "path": "crates/gpui_linux/src/linux/x11/clipboard.rs",
+      "lines": 1288,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 1,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_linux/src/linux/x11/display.rs",
+      "lines": 56,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_linux/src/linux/x11/event.rs",
+      "lines": 154,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 1
+    },
+    {
+      "path": "crates/gpui_linux/src/linux/x11/window.rs",
+      "lines": 2099,
+      "unsafe_tokens": 6,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 1,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_linux/src/linux/x11/xim_handler.rs",
+      "lines": 133,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_linux/src/linux/x11.rs",
+      "lines": 13,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_linux/src/linux/xdg_desktop_portal.rs",
+      "lines": 192,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_linux/src/linux.rs",
+      "lines": 54,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_macos/src/display.rs",
+      "lines": 182,
+      "unsafe_tokens": 10,
+      "safety_comment_tokens": 2,
+      "unwrap_tokens": 0,
+      "expect_tokens": 3,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_macos/src/display_link.rs",
+      "lines": 712,
+      "unsafe_tokens": 16,
+      "safety_comment_tokens": 2,
+      "unwrap_tokens": 1,
+      "expect_tokens": 1,
+      "todo_tokens": 0,
+      "test_attributes": 4
+    },
+    {
+      "path": "crates/gpui_macos/src/events.rs",
+      "lines": 579,
+      "unsafe_tokens": 9,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 1,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_macos/src/gpui_macos.rs",
+      "lines": 126,
+      "unsafe_tokens": 5,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 1,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_macos/src/keyboard.rs",
+      "lines": 1508,
+      "unsafe_tokens": 1,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 1,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_macos/src/pasteboard.rs",
+      "lines": 512,
+      "unsafe_tokens": 13,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 4,
+      "todo_tokens": 0,
+      "test_attributes": 6
+    },
+    {
+      "path": "crates/gpui_macos/src/platform.rs",
+      "lines": 1680,
+      "unsafe_tokens": 61,
+      "safety_comment_tokens": 9,
+      "unwrap_tokens": 2,
+      "expect_tokens": 5,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_macos/src/screen_capture.rs",
+      "lines": 291,
+      "unsafe_tokens": 16,
+      "safety_comment_tokens": 3,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_macos/src/system_notifications.rs",
+      "lines": 415,
+      "unsafe_tokens": 9,
+      "safety_comment_tokens": 4,
+      "unwrap_tokens": 0,
+      "expect_tokens": 1,
+      "todo_tokens": 0,
+      "test_attributes": 1
+    },
+    {
+      "path": "crates/gpui_macos/src/window.rs",
+      "lines": 4255,
+      "unsafe_tokens": 150,
+      "safety_comment_tokens": 15,
+      "unwrap_tokens": 9,
+      "expect_tokens": 8,
+      "todo_tokens": 0,
+      "test_attributes": 1
+    },
+    {
+      "path": "crates/gpui_macos/src/window_appearance.rs",
+      "lines": 36,
+      "unsafe_tokens": 2,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_macros/src/bench.rs",
+      "lines": 304,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_macros/src/derive_action.rs",
+      "lines": 211,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_macros/src/derive_app_context.rs",
+      "lines": 119,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_macros/src/derive_inspector_reflection.rs",
+      "lines": 305,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_macros/src/derive_into_element.rs",
+      "lines": 30,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_macros/src/derive_render.rs",
+      "lines": 21,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_macros/src/derive_visual_context.rs",
+      "lines": 73,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_macros/src/gpui_macros.rs",
+      "lines": 331,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 1,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 19
+    },
+    {
+      "path": "crates/gpui_macros/src/property_test.rs",
+      "lines": 273,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_macros/src/register_action.rs",
+      "lines": 47,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_macros/src/styles.rs",
+      "lines": 1417,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 1,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_macros/src/test.rs",
+      "lines": 347,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 2
+    },
+    {
+      "path": "crates/gpui_platform/src/gpui_platform.rs",
+      "lines": 231,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 2,
+      "todo_tokens": 0,
+      "test_attributes": 3
+    },
+    {
+      "path": "crates/gpui_tokio/src/gpui_tokio.rs",
+      "lines": 100,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 1,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_util/src/arc_cow.rs",
+      "lines": 141,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_util/src/lib.rs",
+      "lines": 693,
+      "unsafe_tokens": 3,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 1,
+      "expect_tokens": 1,
+      "todo_tokens": 0,
+      "test_attributes": 2
+    },
+    {
+      "path": "crates/gpui_web/src/canvas_fallback.rs",
+      "lines": 490,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 1,
+      "todo_tokens": 0,
+      "test_attributes": 7
+    },
+    {
+      "path": "crates/gpui_web/src/canvas_text.rs",
+      "lines": 197,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_web/src/dispatcher.rs",
+      "lines": 425,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 5,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_web/src/display.rs",
+      "lines": 107,
+      "unsafe_tokens": 2,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_web/src/events.rs",
+      "lines": 1507,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 1,
+      "expect_tokens": 3,
+      "todo_tokens": 0,
+      "test_attributes": 2
+    },
+    {
+      "path": "crates/gpui_web/src/glyph_cache.rs",
+      "lines": 133,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 3
+    },
+    {
+      "path": "crates/gpui_web/src/gpui_web.rs",
+      "lines": 54,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_web/src/http_client.rs",
+      "lines": 312,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_web/src/ime_mirror.rs",
+      "lines": 618,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_web/src/keyboard.rs",
+      "lines": 13,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_web/src/logging.rs",
+      "lines": 45,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_web/src/platform.rs",
+      "lines": 846,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 1,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_web/src/run_replacements.rs",
+      "lines": 594,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 1,
+      "todo_tokens": 0,
+      "test_attributes": 9
+    },
+    {
+      "path": "crates/gpui_web/src/text_system.rs",
+      "lines": 509,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_web/src/viewport.rs",
+      "lines": 135,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_web/src/window.rs",
+      "lines": 1054,
+      "unsafe_tokens": 1,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_wgpu/src/cosmic_text_system.rs",
+      "lines": 1900,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 5,
+      "todo_tokens": 0,
+      "test_attributes": 30
+    },
+    {
+      "path": "crates/gpui_wgpu/src/gpui_wgpu.rs",
+      "lines": 15,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_wgpu/src/wgpu_atlas.rs",
+      "lines": 568,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 7,
+      "todo_tokens": 0,
+      "test_attributes": 5
+    },
+    {
+      "path": "crates/gpui_wgpu/src/wgpu_context.rs",
+      "lines": 844,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 4,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 3
+    },
+    {
+      "path": "crates/gpui_wgpu/src/wgpu_renderer.rs",
+      "lines": 2887,
+      "unsafe_tokens": 6,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 1,
+      "expect_tokens": 4,
+      "todo_tokens": 0,
+      "test_attributes": 9
+    },
+    {
+      "path": "crates/gpui_windows/src/clipboard.rs",
+      "lines": 394,
+      "unsafe_tokens": 20,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_windows/src/destination_list.rs",
+      "lines": 207,
+      "unsafe_tokens": 10,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_windows/src/dialog.rs",
+      "lines": 340,
+      "unsafe_tokens": 12,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 3,
+      "todo_tokens": 0,
+      "test_attributes": 6
+    },
+    {
+      "path": "crates/gpui_windows/src/direct_manipulation.rs",
+      "lines": 361,
+      "unsafe_tokens": 7,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_windows/src/direct_write.rs",
+      "lines": 2076,
+      "unsafe_tokens": 72,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 2,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 4
+    },
+    {
+      "path": "crates/gpui_windows/src/directx_atlas.rs",
+      "lines": 420,
+      "unsafe_tokens": 4,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 3,
+      "expect_tokens": 2,
+      "todo_tokens": 0,
+      "test_attributes": 1
+    },
+    {
+      "path": "crates/gpui_windows/src/directx_devices.rs",
+      "lines": 194,
+      "unsafe_tokens": 6,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 3,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_windows/src/directx_renderer.rs",
+      "lines": 2081,
+      "unsafe_tokens": 58,
+      "safety_comment_tokens": 1,
+      "unwrap_tokens": 17,
+      "expect_tokens": 3,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_windows/src/dispatcher.rs",
+      "lines": 191,
+      "unsafe_tokens": 12,
+      "safety_comment_tokens": 2,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_windows/src/display.rs",
+      "lines": 244,
+      "unsafe_tokens": 11,
+      "safety_comment_tokens": 1,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_windows/src/events.rs",
+      "lines": 1844,
+      "unsafe_tokens": 58,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 1,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_windows/src/gpui_windows.rs",
+      "lines": 43,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_windows/src/keyboard.rs",
+      "lines": 371,
+      "unsafe_tokens": 4,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 1,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 1
+    },
+    {
+      "path": "crates/gpui_windows/src/platform.rs",
+      "lines": 2027,
+      "unsafe_tokens": 88,
+      "safety_comment_tokens": 7,
+      "unwrap_tokens": 8,
+      "expect_tokens": 0,
+      "todo_tokens": 2,
+      "test_attributes": 4
+    },
+    {
+      "path": "crates/gpui_windows/src/system_notifications.rs",
+      "lines": 198,
+      "unsafe_tokens": 0,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_windows/src/system_settings.rs",
+      "lines": 87,
+      "unsafe_tokens": 2,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_windows/src/util.rs",
+      "lines": 191,
+      "unsafe_tokens": 10,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    },
+    {
+      "path": "crates/gpui_windows/src/vsync.rs",
+      "lines": 119,
+      "unsafe_tokens": 3,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 1,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 2
+    },
+    {
+      "path": "crates/gpui_windows/src/window.rs",
+      "lines": 1742,
+      "unsafe_tokens": 72,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 1,
+      "expect_tokens": 1,
+      "todo_tokens": 0,
+      "test_attributes": 2
+    },
+    {
+      "path": "crates/gpui_windows/src/wrapper.rs",
+      "lines": 53,
+      "unsafe_tokens": 4,
+      "safety_comment_tokens": 0,
+      "unwrap_tokens": 0,
+      "expect_tokens": 0,
+      "todo_tokens": 0,
+      "test_attributes": 0
+    }
+  ],
+  "caution": "lexical counts include comments, cfg and inline tests; not a quality score"
+}

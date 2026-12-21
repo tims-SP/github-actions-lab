@@ -1,0 +1,991 @@
+['cargo', '+1.99.1', 'test', '--locked', '--release', '-j', '2', '--no-fail-fast', '-p', 'rune-gpu', '-p', 'rune-present']
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+  --> crates\rune-core\src\hosted_surface.rs:32:14
+   |
+32 |             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |cur| {
+   |              ^^^^^^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+help: replace the use of the deprecated method
+   |
+32 -             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |cur| {
+32 +             .try_update(Ordering::Relaxed, Ordering::Relaxed, |cur| {
+   |
+
+warning: `rune-core` (lib) generated 1 warning (run `cargo fix --lib -p rune-core` to apply 1 suggestion)
+   Compiling rune-gpu v0.0.1 (D:\a\github-actions-lab\github-actions-lab\upstream\crates\rune-gpu)
+   Compiling rune-wgsl v0.0.1 (D:\a\github-actions-lab\github-actions-lab\upstream\crates\rune-wgsl)
+warning: unused import: `msl_fn_name`
+ --> crates\rune-wgsl\src\msl\helpers.rs:9:35
+  |
+9 | pub(super) use super::ptr_ident::{msl_fn_name, msl_ident};
+  |                                   ^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `field_binding_is_flat`
+  --> crates\rune-wgsl\src\spv\mod.rs:21:39
+   |
+21 | pub(crate) use fn_emit::{emit_io_var, field_binding_is_flat};
+   |                                       ^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `can_resize_swapchain` and `clamp_dirty_rects`
+  --> crates\rune-gpu\src\dx12\swapchain.rs:35:5
+   |
+35 |     can_resize_swapchain, clamp_dirty_rects, mode_uses_waitable, wait_for_frame_latency,
+   |     ^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: methods `contains` and `without` are never used
+  --> crates\rune-gpu\src\lazy_init.rs:60:19
+   |
+55 | impl SubresourceRange {
+   | --------------------- methods in this implementation
+...
+60 |     pub(crate) fn contains(self, sub: Subresource) -> bool {
+   |                   ^^^^^^^^
+...
+68 |     pub(crate) fn without(self, sub: Subresource) -> impl Iterator<Item = SubresourceRange> {
+   |                   ^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: variants `Load` and `DontCare` are never constructed
+   --> crates\rune-gpu\src\lazy_init.rs:108:5
+    |
+106 | pub(crate) enum LoadKind {
+    |                 -------- variants in this enum
+107 |     Clear,
+108 |     Load,
+    |     ^^^^
+109 |     DontCare,
+    |     ^^^^^^^^
+    |
+    = note: `LoadKind` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: variant `Discard` is never constructed
+   --> crates\rune-gpu\src\lazy_init.rs:115:5
+    |
+113 | pub(crate) enum StoreKind {
+    |                 --------- variant in this enum
+114 |     Store,
+115 |     Discard,
+    |     ^^^^^^^
+    |
+    = note: `StoreKind` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: variants `Attach`, `Read`, and `WritePartial` are never constructed
+   --> crates\rune-gpu\src\lazy_init.rs:222:5
+    |
+220 | pub(crate) enum Event {
+    |                 ----- variants in this enum
+221 |     /// Render pass attaches `sub` as a color attachment with `load` and `store`.
+222 |     Attach { sub: Subresource, load: LoadKind, store: StoreKind },
+    |     ^^^^^^
+223 |     /// Sampling, texture-to-buffer readback, or texture-to-texture copy source over `range`.
+224 |     Read(SubresourceRange),
+    |     ^^^^
+...
+228 |     WritePartial(SubresourceRange),
+    |     ^^^^^^^^^^^^
+    |
+    = note: `Event` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: type `SpecialConstantsNames` is more private than the item `HlslWriter::special_constants`
+  --> crates\rune-wgsl\src\hlsl\mod.rs:90:5
+   |
+90 |     pub(super) special_constants: Option<SpecialConstantsNames>,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ field `HlslWriter::special_constants` is reachable at visibility `pub(crate)`
+   |
+note: but type `SpecialConstantsNames` is only usable at visibility `pub(in crate::hlsl)`
+  --> crates\rune-wgsl\src\hlsl\io.rs:26:1
+   |
+26 | pub(super) struct SpecialConstantsNames {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = note: `#[warn(private_interfaces)]` on by default
+
+warning: type `MslHelperNames` is more private than the item `MslWriter::names`
+   --> crates\rune-wgsl\src\msl\mod.rs:164:5
+    |
+164 |     pub(super) names: MslHelperNames,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ field `MslWriter::names` is reachable at visibility `pub(crate)`
+    |
+note: but type `MslHelperNames` is only usable at visibility `pub(in crate::msl)`
+   --> crates\rune-wgsl\src\msl\ext_sizes.rs:23:1
+    |
+ 23 | pub(super) struct MslHelperNames {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `rune-gpu` (lib) generated 5 warnings (run `cargo fix --lib -p rune-gpu` to apply 1 suggestion)
+   Compiling rune-staging v0.0.1 (D:\a\github-actions-lab\github-actions-lab\upstream\crates\rune-staging)
+   Compiling rune-present v0.0.1 (D:\a\github-actions-lab\github-actions-lab\upstream\crates\rune-present)
+warning: `rune-wgsl` (lib) generated 4 warnings (run `cargo fix --lib -p rune-wgsl` to apply 2 suggestions)
+warning: unused import: `clamp_dirty_rects`
+  --> crates\rune-gpu\src\dx12\swapchain.rs:35:27
+   |
+35 |     can_resize_swapchain, clamp_dirty_rects, mode_uses_waitable, wait_for_frame_latency,
+   |                           ^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: this creates a dangling pointer because temporary `std::vec::Vec<u32>` is dropped at end of statement
+   --> crates\rune-gpu\src\webgpu\tests.rs:853:44
+    |
+853 |     assert_eq!(pop_retained_scratch(&pool).as_ptr(), second_ptr);
+    |                --------------------------- ^^^^^^ pointer created here
+    |                |
+    |                this `std::vec::Vec<u32>` is dropped at end of statement
+    |
+    = help: bind the `std::vec::Vec<u32>` to a variable such that it outlives the pointer returned by `as_ptr`
+    = note: a dangling pointer is safe, but dereferencing one is undefined behavior
+    = note: returning a pointer to a local variable will always result in a dangling pointer
+    = note: for more information, see <https://doc.rust-lang.org/reference/destructors.html>
+    = note: `#[warn(dangling_pointers_from_temporaries)]` on by default
+
+warning: `rune-gpu` (lib test) generated 2 warnings (run `cargo fix --lib -p rune-gpu --tests` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 2m 12s
+     Running unittests src\lib.rs (target\release\deps\rune_gpu-8fc81615b1b09179.exe)
+
+running 450 tests
+test backend::tests::an_app_that_chooses_wgpu_keeps_it_over_the_default ... ok
+test backend::tests::android_surface_backends_orders_vulkan_before_gl_as_single_backends ... ok
+test backend::tests::default_wgpu_backends_restricts_windows_to_dx12 ... ok
+test backend::tests::backend_fallback_sites_emit_structured_degraded_diagnostics ... ok
+test backend::tests::describe_reason_reports_unavailable_native_metal_even_when_app_or_env_chose_metal ... ok
+test backend::tests::missing_for_native_ignores_experimental_bits_unless_opted_in ... ok
+test backend::tests::rune_gpu_backend_gl_and_gles_select_gl_and_linux_default_is_vulkan_only ... ok
+test backend::tests::single_backend_matches_accepts_exact_and_rejects_mismatched_or_mixed ... ok
+test backend::tests::the_environment_overrides_the_app ... ok
+test backend::tests::the_native_backend_falls_back_to_wgpu_below_its_os_floor ... ok
+test backend::tests::the_native_backend_falls_back_to_wgpu_when_latched_unavailable ... ok
+test builtin_dxbc::tests::layer_blur_dxbc_specialization_constants_resolve_distinct_blobs ... ok
+test builtin_dxbc::tests::mipmap_dxbc_resolves_via_raw_wgsl_crlf_and_b3_sentinel ... ok
+test builtin_dxbc::tests::register_builtin_dxbc_library_is_idempotent_and_validates_inputs ... ok
+test builtin_dxbc::tests::stage_key_formats_constants_and_entry_point ... ok
+test builtin_lib::tests::builtin_lib_set_distinguishes_transient_release_retry_from_permanent_disable ... ok
+test builtin_lib::tests::builtin_lib_set_lazy_slots_release_and_disable_all ... ok
+test builtin_lib::tests::cold_load_release_and_reload_transitions ... ok
+test builtin_lib::tests::failed_load_latches_across_release_and_drops_late_load_outside_lock ... ok
+test builtin_lib::tests::stale_inflight_load_cannot_overwrite_cold_or_failed_after_release_or_disable ... ok
+test builtin_spv::tests::aligned_spv_odd_lengths_bare_cr_hashes_and_duplicate_override_keys_are_safe ... ok
+test builtin_spv::tests::mipmap_shader_resolves_via_raw_wgsl_crlf_and_b3_sentinel ... ok
+test builtin_spv::tests::register_builtin_spv_library_is_idempotent_and_validates_inputs ... ok
+test builtin_spv::tests::variant_key_sorts_constants_and_normalizes_negative_zero ... ok
+test bundle::tests::descriptor_and_bundle_traits ... ok
+test bundle::tests::depth_stencil_read_only_and_aspect_normalization_compatibility ... ok
+test bundle::tests::descriptor_validation_accepts_valid_and_rejects_invalid_configs ... ok
+test bundle::tests::empty_list_and_multiple_bundles_isolate_state_without_redundant_resets ... ok
+test builtin_dxbc::tests::flat_uber_and_effects_dxbc_archives_are_sorted_and_valid ... ok
+test bundle::tests::incompatible_device_format_sample_count_depth_stencil_and_multiview_skip_replay ... ok
+test bundle::tests::inherited_binding_rejection_after_reset ... ok
+test bundle::tests::replays_all_commands_in_order_and_retains_handles ... ok
+test bundle::tests::validation_errors_report_once_and_skip_replay ... ok
+test configure::tests::a_submission_from_inside_the_configure_is_refused_without_waiting ... ok
+test configure::tests::a_submission_from_another_thread_is_refused_while_a_surface_is_configured ... ok
+test configure::tests::a_submission_runs_when_no_surface_is_being_configured ... ok
+test d3d11_interop::tests::win32::load_system_dll_rejects_paths_and_caches_d3d11 ... ok
+test dx12::command::copy::tests::clamp_scissor_rect_saturates_to_i32_max ... ok
+test dx12::command::copy::tests::full_subresource_detection_omits_src_box_and_rejects_partial_depth_stencil_boxes ... ok
+test dx12::command::copy::tests::map_buffer_and_texture_uses_preserve_read_states_and_reject_combined_writes ... ok
+test dx12::command::copy::tests::map_buffer_on_submit_invokes_error_callback_outside_locks_when_unavailable ... ok
+test dx12::command::copy::tests::msaa_texture_copies_require_full_subresources_zero_offsets_and_no_dirty_rects ... ok
+test dx12::command::copy::tests::non_srgb_swapchain_resource_preserves_unorm_footprint_while_typeless_uses_view_format ... ok
+test dx12::command::copy::tests::pass_timestamps_validate_and_emit_strictly_after_fallible_setup ... ok
+test dx12::command::copy::tests::placement_alignment_validates_multi_layer_stride_and_pads_staged_uploads ... ok
+test dx12::command::copy::tests::planar_depth_stencil_and_nv12_resolve_exact_d3d12_plane_and_footprint_format ... ok
+test dx12::command::copy::tests::query_validators_enforce_counts_types_ranges_and_destination_rules ... ok
+test dx12::command::copy::tests::query_write_tracking_rejects_unwritten_slots_and_commits_only_on_submit ... ok
+test dx12::command::copy::tests::render_pass_attachment_sample_counts_and_resolve_layer_counts_must_match ... ok
+test dx12::command::copy::tests::self_copy_overlap_rejects_shared_subresources_and_allows_disjoint ... ok
+test dx12::command::copy::tests::subsampled_mip_extent_rejects_odd_nv12_p010_dimensions ... ok
+test dx12::command::copy::tests::typeless_dxgi_format_covers_all_standard_typeless_formats ... ok
+test dx12::command::copy::tests::validate_vertex_and_index_slices_enforce_bounds_alignment_and_overflow ... ok
+test dx12::command::copy::tests::volume_copy_plan_handles_padded_rows_per_image ... ok
+test builtin_spv::tests::flat_uber_and_effects_archives_are_word_aligned_sorted_and_valid_spirv ... FAILED
+test configure::tests::a_surface_waits_for_a_submission_under_way ... ok
+test dx12::command::init::tests::abandoned_encoder_and_store_op_discard_preserve_lazy_init ... ok
+test dx12::command::init::tests::concurrent_encoders_preserve_prior_write_at_submit ... ok
+test d3d11_interop::tests::win32::shared_fence_and_render_target_round_trip_on_adapter ... ok
+test dx12::command::pass_state_tests::compute_pass_state_defers_binds_interleaves_offsets_and_clears_indirect_specials ... ok
+test dx12::command::pass_state_tests::draw_rs_interleaved_wide_compact_sequence_and_restoration ... ok
+test dx12::command::init::tests::mixed_layer_array_and_3d_origin_z_copy ... ok
+test dx12::command::init::tests::partial_upload_and_load_pass_zero_dirty_recycled_atlas ... ok
+test dx12::command::pass_state_tests::dynamic_cbv_and_storage_offsets_enforce_alignment_and_buffer_bounds ... ok
+test dx12::command::pass_state_tests::incompatible_bind_group_rejected_after_pipeline_switch ... ok
+test dx12::command::pass_state_tests::indirect_draw_resets_nonzero_direct_special_constants_and_immediates_restore ... ok
+test dx12::command::pass_state_tests::reset_clears_index_buffer_and_zeroes_stale_immediates ... ok
+test dx12::command::pass_state_tests::reset_rejects_unrebound_required_vertex_slot ... ok
+test dx12::command::pass_state_tests::same_vertex_buffer_rebinds_stride_on_pipeline_switch_without_reset_call ... ok
+test dx12::command::init::tests::stencil_plane_barriers_failed_pass_and_upload_requeue ... ok
+test dx12::command::scratch::tests::encoder_scratch_with_raw_barriers_remains_send ... ok
+test dx12::command::scratch::tests::lazy_init_scratch_stays_inline_and_spills_past_caps ... ok
+test dx12::command::scratch::tests::pending_callback_vecs_reuse_capacity_and_cap_after_burst ... ok
+test dx12::command::scratch::tests::raw_barriers_reuses_allocation_across_steady_flushes_and_resets ... ok
+test dx12::command::scratch::tests::raw_barriers_shrinks_after_burst_flush_and_clear ... ok
+test dx12::command::scratch::tests::recorded_lazy_init_slots_stay_inline_up_to_four_and_spill_to_heap ... ok
+test dx12::command::scratch::tests::render_pass_inline_scratch_stays_inline_for_eight_targets ... ok
+test dx12::command::state::tests::allocator_trim_state_disabled_on_nvidia_and_intel_and_cools_on_amd_warp ... ok
+test dx12::command::state::tests::encoding_state_skips_empty_and_flushes_barriers ... ok
+test dx12::command::tests::can_place_in_default_block_rejects_oversized_zero_and_4mib_msaa_alignment ... ok
+test dx12::command::tests::combine_buffer_state_handles_common_write_replacement_and_uav ... ok
+test dx12::command::tests::combine_buffer_state_or_combines_pure_read_states_and_keeps_subsets_noop ... ok
+test dx12::command::tests::combine_texture_state_merges_depth_read_srv_and_copy_source_only ... ok
+test dx12::command::tests::depth_stencil_lazy_init_omits_excluded_planes_and_keeps_included_readonly ... ok
+test dx12::command::tests::encoder_scratch_clear_preserves_bounded_capacity_and_is_send ... ok
+test dx12::command::tests::inferred_view_dimension_and_srv_uav_array_slice_descriptors ... ok
+test dx12::command::tests::non_adjacent_pending_barrier_coalescing_eliminates_duplicate_subresource_transitions ... ok
+test dx12::command::tests::plan_dsv_attachment_assigns_exact_read_only_flags_and_per_plane_states ... ok
+test dx12::command::tests::pure_generic_read_state_classification ... ok
+test dx12::command::pass_state_tests::dx12_warp_indirect_dispatch_12_byte_args_clears_special_constants ... ok
+test dx12::command::tests::raw_transitions_reject_combined_exclusive_write_states ... ok
+test dx12::command::tests::sub_states_stores_single_subresource_inline_and_handles_empty_and_many ... ok
+test dx12::command::tests::uav_desc_supports_1d_3d_and_skips_invalid_formats_and_msaa ... ok
+test dx12::command::tests::view_transition_and_srv_planes_respect_aspect_and_bounds ... ok
+test dx12::command::tests::writable_dsv_ops_masks_read_only_and_aspect_excluded_planes ... ok
+test dx12::command::tests::predicted_first_use_barriers_fold_preamble_and_preserve_fallbacks ... ok
+test dx12::dcomp::tests::dcomp_state_transitions ... ok
+test dx12::dcomp::tests::dcomp_step_plan_detaches_on_hwnd_rebind_and_reset_only ... ok
+test dx12::command::tests::rtv_1d_and_uav_1d_3d_srgb_skip_on_warp ... ok
+test dx12::device::tests::claim_debug_layer_enable_runs_once_and_skips_after_device_creation ... ok
+test dx12::device::tests::debug_factory_retries_any_debug_failure_and_propagates_non_debug_errors ... ok
+test dx12::device::tests::debug_factory_sdk_component_missing_falls_back_and_latches ... ok
+test dx12::device::tests::shared_debug_layer_guard_tracks_only_non_null_successful_device_creation ... ok
+test dx12::device::tests::live_system32_factory_recovers_when_debug_flag_is_rejected ... ok
+test dx12::exports::command::command_hub_tests::dx12_invalid_pass_and_smallbuf_scratch_keep_hub_refcount_and_caps ... ok
+test dx12::device::tests::general_heap_capacity_and_device_limits_clamp_requested_views ... ok
+test dx12::exports::command::command_hub_tests::dx12_with_raw_pass_borrows_hub_without_cloning_and_reports_errors ... ok
+test dx12::exports::resources_tests::error_hub_callback_capturing_bind_group_does_not_leak ... ok
+test dx12::exports::resources_tests::export_handles_are_compact_and_send_sync ... ok
+test dx12::exports::resources_tests::invalid_handles_preserve_metadata_and_equality ... ok
+test dx12::exports::resources_tests::counters_swapchain_tracking_equality_and_shared_pipeline_layouts ... ok
+test dx12::exports::scratch::tests::pool_reuses_exclusive_slot_skips_shared_caps_at_eight_and_clears ... ok
+test dx12::command::pass_state_tests::dx12_warp_interleaved_wide_and_compact_single_pass ... ok
+test dx12::exports::tests::dx12_exports_inline_bind_group_view_table_and_pipeline_layout ... ok
+test dx12::exports::scratch::tests::dx12_exports_pool_reuses_across_pass_skips_forgotten_and_clears_on_destroy ... ok
+test dx12::exports::tests::dx12_exports_facade_clear_timestamp_period_and_deferred_destroy ... ok
+test dx12::exports::tests::dx12_exports_instance_with_advanced_debugging_opens_warp_device ... ok
+test dx12::exports::tests::dx12_exports_offscreen_render_readback_forget_lifetime_and_abandoned_callbacks ... ok
+test dx12::exports::tests::dx12_swapchain_flags_with_waitable_respects_all_policies ... ok
+test dx12::exports::tests::dx12_exports_queue_submit_reports_errors_and_device_loss_to_error_hub ... ok
+test dx12::exports::tests::dx12_unfinished_encoder_drop_and_concurrent_queue_idle_wait ... ok
+test dx12::exports::tests::dx12_upload_ring_retains_capacity_and_fifo_order ... ok
+test dx12::exports::tests::dx12_wait_for_queue_idle_preserves_fence_serial_for_map_buffer_on_submit ... ok
+test dx12::exports::tests::instance_flags_with_env_parses_falsy_and_truthy_wgpu_validation ... ok
+test dx12::pipeline::bind_group::tests::dx12_bind_group_inline_spill_and_raii_cleanup ... ok
+test dx12::pipeline::bind_group::tests::dx12_bind_group_layout_and_handle_are_compact ... ok
+test dx12::pipeline::bind_group::tests::dx12_binding_counts_and_scratch_spill_boundaries ... ok
+test dx12::pipeline::cache::tests::header_rejects_truncation_magic_version_identity_and_corruption ... ok
+test dx12::pipeline::cache::tests::header_round_trip_and_aligned_blob ... ok
+test dx12::pipeline::cache::tests::hresult_classification_recovers_from_mismatch_and_stops_on_lost_or_unsupported ... ok
+test dx12::pipeline::cache::tests::inert_cache_preserves_device_key_and_returns_none ... ok
+test dx12::pipeline::cache::tests::pso_name_format_and_hashing_are_deterministic_and_sensitive ... ok
+test dx12::pipeline::tests::checked_root_signature_dwords_counts_and_rejects_limits ... ok
+test dx12::pipeline::tests::sampler_anisotropy_clamping_and_filter_mode ... ok
+test dx12::pipeline::tests::storage_num_elements_handles_dynamic_range_tail_clamp_and_overflow ... ok
+test dx12::pipeline::tests::try_set_immediates_validates_alignment_and_bounds ... ok
+test dx12::exports::tests::dx12_wait_for_frame_latency_never_blocks_under_dont_wait_and_consumes_under_wait ... ok
+test dx12::exports::tests::dx12_surface_unconfigure_dispatches_pending_work_done_callback ... ok
+test dx12::pipeline::tests::warp_pass_set_immediates_reports_validation_errors ... ok
+test dx12::pipeline::tests::warp_bind_group_validation_rejects_invalid_entries_and_buffers ... ok
+test dx12::pipeline::tests::warp_pipeline_layout_and_render_pipeline_validation ... FAILED
+test dx12::readback::tests::buffer_map_state_machine_enforces_generation_matching ... ok
+test dx12::exports::tests::dx12_exports_real_pipeline_draw_green_over_red_clear_and_active_pass_guard ... FAILED
+test dx12::readback::tests::unmap_and_destroy_immediately_cancel_pending_map_and_block_remapping ... ok
+test dx12::pipeline::tests::warp_sampler_dedup_collapses_clamped_and_non_trilinear_anisotropy ... FAILED
+test dx12::shader::tests::rdef_guard_checks_sampler_index_buffers_and_srv_overlaps ... ok
+test dx12::swapchain::policy::tests::clamp_dirty_rects_stays_inline_up_to_eight_and_spills_past_eight ... ok
+test dx12::swapchain::policy::tests::classify_present_error_handles_occluded_device_loss_oom_and_other ... ok
+test dx12::swapchain::policy::tests::dxgi_device_hung_and_driver_internal_error_classify_as_device_lost ... ok
+test dx12::swapchain::policy::tests::flip_discard_selection_desc_resize_key_and_dirty_rect_suppression ... ok
+test dx12::swapchain::policy::tests::frame_permit_state_keeps_wait_in_flight_across_resize_and_caches_permit_on_completion ... ok
+test dx12::swapchain::policy::tests::frame_permit_state_reuses_waitable_permit_across_unpresented_drops_and_blocks_double_acquire ... ok
+test dx12::swapchain::policy::tests::frame_permit_state_wait_failed_clears_wait_in_flight_without_caching_permit ... ok
+test dx12::swapchain::policy::tests::validate_surface_format_and_color_space_matches_capabilities ... ok
+test dx12::swapchain::policy::tests::present_sync_serializes_in_flight_drain_and_propagates_fatal_errors ... ok
+test dx12::readback::tests::destroyed_default_buffer_releases_creation_staging_when_last_view_drops ... FAILED
+test dx12::pipeline::tests::warp_dynamic_storage_srv_and_uav_at_offset_128 ... FAILED
+test dx12::sync::callback_tests::published_serial_gates_concurrent_callback_dispatch ... ok
+test dx12::sync::callback_tests::on_submitted_work_done_respects_pending_maps_and_active_retire_guards ... ok
+test dx12::sync::callback_tests::recursive_drain_inside_map1_runs_work_after_map2_without_reentrant_poll_spin ... ok
+test dx12::sync::drain::tests::compute_wait_deadline_handles_duration_max_without_panicking ... ok
+test dx12::sync::pool_tests::bounded_pool_is_lifo_and_returns_overflow_at_cap ... ok
+test dx12::sync::pool_tests::bounded_pool_trim_drains_idle_entries_and_preserves_cap ... ok
+test dx12::sync::callback_tests::panic_in_callback_requeues_remaining_callbacks_without_stranding ... ok
+test dx12::sync::pool_tests::command_pool_scratch_reuses_caps_trims_and_rejects_after_loss ... ok
+test dx12::sync::callback_tests::submit_drains_ready_callbacks_outside_locks_and_skips_locks_when_empty ... ok
+test dx12::sync::callback_tests::submit_completes_deferred_map_and_drains_before_validation_error ... ok
+test dx12::sync::pool_tests::command_pool_reuses_allocators_and_lists_across_uploads_preambles_and_encoders ... ok
+test dx12::sync::pool_tests::cross_thread_handover_trim_and_rest_hooks_drain_idle_entries_and_prune_dead_weak ... ok
+test dx12::sync::pool_tests::device_loss_clears_pool_and_rejects_reuse ... ok
+test dx12::sync::pool_tests::in_flight_entries_before_fence_completion_are_never_recycled_or_dropped_by_trim ... ok
+test dx12::sync::pool_tests::reset_device_loss_sets_removed_flag_and_fails_fast ... ok
+test dx12::sync::pool_tests::trim_unused_and_global_hooks_trim_recycled_upload_slabs ... ok
+test dx12::upload::resource::tests::buffer_and_texture_handles_are_compact_and_send_sync ... ok
+test dx12::upload::resource::tests::clones_share_single_arc_identity_and_single_subresource_stays_inline ... ok
+test dx12::sync::preamble_tests::shared_preamble_rolls_back_state_uploads_and_pool_handles_on_error ... ok
+test dx12::upload::resource::tests::single_subresource_state_storage_stays_inline_and_multi_spills ... ok
+test dx12::upload::ring_tests::align_up_supports_power_of_two_non_power_of_two_zero_and_u64_max_overflow ... ok
+test dx12::upload::ring_tests::can_zero_via_copy_rejects_uncopyable_depth_formats_and_accepts_copyable_ones ... ok
+test dx12::upload::ring_tests::cube_view_defaults_square_face_validation_and_srv_base_layer ... ok
+test dx12::upload::resource::tests::pending_or_cancelled_map_does_not_retain_buffer_inner ... ok
+test dx12::upload::ring_tests::placed_block_virgin_cursor_tracks_virgin_recycled_and_coalesced_ranges ... ok
+test dx12::upload::ring_tests::resolve_texture_view_range_enforces_dimension_compatibility_and_single_layer_views ... ok
+test dx12::upload::ring_tests::staged_upload_guard_recycles_and_caps_copies_capacity ... ok
+test dx12::upload::ring_tests::staged_write_accepts_stencil_only_and_rejects_partial_or_depth_only ... ok
+test dx12::upload::ring_tests::staged_write_handles_nv12_and_p010_planes_subsampling_and_rejects_invalid_aspects ... ok
+test dx12::upload::ring_tests::staged_write_rejects_multisampled_destinations ... ok
+test dx12::upload::ring_tests::staged_write_rejects_odd_nv12_and_p010_mips_for_both_planes ... ok
+test dx12::upload::ring_tests::staged_write_rejects_short_row_stride_and_out_of_range_mip ... ok
+test dx12::sync::preamble_tests::submit_flushes_separate_preambles_between_non_empty_buffers ... ok
+test dx12::upload::ring_tests::pending_map_on_submit_fails_cleanly_when_device_drops_without_submit ... ok
+test dx12::upload::ring_tests::unpolled_submitted_buffer_copy_drops_sync_state_without_cycle ... ok
+test dx12::upload::ring_tests::upload_ring_has_staged_tracks_buffer_texture_and_flush ... ok
+test dx12::upload::ring_tests::validate_staged_texture_source_len_rejects_short_slices_and_overflow_before_alloc ... ok
+test dx12::upload::ring_tests::upload_ring_batches_copy_dest_barriers_and_reuses_staged_vec ... ok
+test dx12_compiler::tests::create_with_fxc_fallback_does_not_latch_when_fxc_retry_also_fails ... ok
+test dx12_compiler::tests::create_with_fxc_fallback_does_not_retry_when_fxc_already_requested ... ok
+test dx12_compiler::tests::create_with_fxc_fallback_keeps_dynamic_dxc_when_instance_initializes ... ok
+test dx12::sync::preamble_tests::submit_merges_upload_and_state_preamble_into_one_list_and_skips_when_empty ... ok
+test dx12_compiler::tests::create_with_fxc_fallback_retries_fxc_when_dynamic_dxc_fails_init ... ok
+test dx12_compiler::tests::dx12_compiler_rejects_none_and_relative_paths ... ok
+test dx12_compiler::tests::pick_is_cached_and_never_returns_bare_dll_name ... ok
+test dx12_compiler::tests::corrupt_dynamic_dxc_falls_back_to_fxc_and_initializes_dx12 ... ok
+test dx12_compiler::tests::record_and_flush_fxc_fallback_latches_and_emits_diagnostic_once ... ok
+test error_hub::tests::destroy_defers_lost_callback_until_poll ... ok
+test dx12::upload::ring_tests::upload_ring_trim_keeps_one_warm_slab_and_preserves_in_flight ... ok
+test error_hub::tests::out_of_order_pop_unwind_cleans_up_both_scopes_without_zombie_leak ... ok
+test error_hub::tests::scope_nesting_filters_and_uncaptured_fallback ... ok
+test error_hub::tests::scopes_are_isolated_per_thread ... ok
+test experimental::tests::choose_tracks_effective_changes_and_clear_resets_to_disabled ... ok
+test dx12_compiler::tests::dx12_compiler_is_dxc_only_by_full_path_beside_the_executable ... ok
+test experimental::tests::filter_with_strips_all_experimental_bits_only_when_disabled ... ok
+test error_hub::tests::out_of_order_scope_drop_panics - should panic ... ok
+test experimental::tests::resolve_and_filter_follow_process_wide_state ... ok
+test experimental::tests::resolve_with_matrix_covers_opt_out_opt_in_and_least_privilege ... ok
+test external_texture::tests::default_params_for_texture_view_are_identity_single_plane ... ok
+test external_texture::tests::expected_plane_components_matches_format_table ... ok
+test external_texture::tests::params_from_desc_packs_exact_naga_208_byte_layout ... ok
+test external_texture::tests::params_num_planes_and_zero_size_sentinel ... ok
+test external_texture::tests::plane_expansion_and_slot_allocation_cover_bounds ... ok
+test external_texture::tests::require_feature_checks_external_texture_bit ... ok
+test external_texture::tests::validate_bgl_entry_enforces_feature_and_rejects_binding_arrays ... ok
+test external_texture::tests::validate_create_accepts_rgba_nv12_p010_and_yu12_planes ... ok
+test external_texture::tests::validate_create_rejects_invalid_feature_counts_formats_and_usages ... ok
+test external_texture::tests::validate_direct_texture_view_binding_matches_webgpu_rules ... ok
+test error_hub::tests::out_of_order_scope_pop_panics - should panic ... ok
+test facade_parity_tests::noop_parity::facade_contract_bind_group_forget_lifetime_lifo_and_remap ... ok
+test facade_parity_tests::noop_parity::facade_contract_record_while_mapped_unmap_then_submit_roundtrip ... ok
+test fallback::tests::decide_table_covers_every_policy_and_failure ... ok
+test fallback::tests::empty_fallback_list_returns_the_first_error ... ok
+test fallback::tests::exhausting_all_fallbacks_returns_the_first_error ... ok
+test fallback::tests::happy_path_finishes_without_enumerating_fallbacks ... ok
+test fallback::tests::is_software_adapter_classifies_cpu_and_mesa_software_gl_while_keeping_hardware_gl ... ok
+test fallback::tests::loss_forgiven_after_five_minutes_stays_on_hardware ... ok
+test fallback::tests::on_software_no_software_adapter_and_replace_failed_transitions ... ok
+test fallback::tests::order_fallbacks_prefers_display_compositor_and_translucency_while_keeping_software_last ... ok
+test fallback::tests::order_fallbacks_ranks_hardware_vulkan_then_hardware_gl_then_software_vulkan_then_software_gl ... ok
+test fallback::tests::order_fallbacks_tries_other_hardware_before_warp_and_skips_tried ... ok
+test fallback::tests::pick_with_lazy_gl_never_probes_gl_on_hardware_vulkan_and_preserves_full_ranking ... ok
+test fallback::tests::pinned_or_unavailable_software_gives_up_instead_of_switching ... ok
+test fallback::tests::prewarmed_or_pooled_refusal_starts_at_need_fallbacks ... ok
+test fallback::tests::refused_surface_walks_fallbacks_until_one_succeeds ... ok
+test fallback::tests::rejected_shader_walks_fallbacks_and_exhaustion_returns_first_error ... ok
+test fallback::tests::repeated_losses_within_forgive_window_fall_back_to_software_then_give_up ... ok
+test fallback::tests::transient_and_pinned_failures_never_enumerate_fallbacks ... ok
+test fallback::tests::transient_failure_mid_fallback_stops_immediately ... ok
+test features::pipeline_cache_tests::paravirtual_metal_device_name_detection ... ok
+test features::pipeline_cache_tests::pipeline_cache_requires_apple1_and_explicit_binary_archive_probe ... ok
+test features::tests::all_42_core_texture_formats_are_mapped_and_expose_accurate_features ... ok
+test features::tests::all_45_vertex_formats_classified_with_only_float64_unsupported ... ok
+test features::tests::apple_silicon_m1_and_m2_macos_and_capture_proxy_offer_all_features ... ok
+test features::tests::apple_silicon_m3_and_m4_macos_offer_all_features_including_compression ... ok
+test features::tests::clamp_copy_size_to_mip_virtual_handles_small_and_npot_compressed_mips ... ok
+test features::tests::compressed_texture_format_features_are_strictly_sample_filter_copy_only ... ok
+test features::tests::intel_amd_and_legacy_mac_gpus_never_falsely_advertise_unsupported_features ... ok
+test features::tests::ios_apple_gpu_families_gate_float32_rg11b10_and_compression_accurately ... ok
+test features::tests::max_color_attachments_and_bytes_per_sample_match_metal_gpu_families ... ok
+test features::tests::metal_features_constant_includes_baseline_float_f16_and_compression_features ... ok
+test features::tests::pack_block_rows_repacks_only_unaligned_multi_row_or_multi_slice_compressed_writes ... ok
+test features::tests::paravirtual_gpu_and_low_msl_version_gating ... ok
+test features::tests::texture_format_features_gate_float32_filtering_and_rg11b10_renderability ... ok
+test features::tests::timestamp_and_pipeline_statistics_features_gate_by_counter_sampling_caps ... ok
+test features::tests::unmapped_and_missing_feature_texture_formats_report_empty_features ... ok
+test features::tests::validate_compressed_texture_accepts_valid_and_rejects_invalid_descriptors ... ok
+test health::tests::a_repeated_error_is_logged_once ... ok
+test health::tests::cached_instance_reuses_current_and_replaces_stale_in_place ... ok
+test health::tests::cached_instance_unlocked_releases_lock_across_create_reentry_and_drop ... ok
+test health::tests::cached_instance_unlocked_skips_insert_when_generation_advances_during_create ... ok
+test health::tests::different_errors_are_logged_until_the_limit ... ok
+test health::tests::error_scopes_are_pushed_and_popped_in_strict_reverse_order_without_short_circuit ... ok
+test health::tests::dxgi_instance_is_current_reports_true_for_fresh_dx12_instance ... ok
+test health::tests::poll_reports_loss_observed_before_or_during_poll ... ok
+test indirect::tests::dispatch_indirect_args_matches_metal_layout ... ok
+test indirect::tests::draw_indirect_args_match_metal_layouts ... ok
+test indirect::tests::index_buffer_and_indirect_slice_validation ... ok
+test indirect::tests::misaligned_offsets_are_rejected ... ok
+test indirect::tests::missing_indirect_usage_is_rejected ... ok
+test indirect::tests::out_of_bounds_and_overflow_ranges_are_rejected ... ok
+test indirect::tests::valid_offsets_and_combined_usages_succeed ... ok
+test lazy_init::tests::attach_transition_table ... ok
+test lazy_init::tests::depth_attachment_lazy_init_promotion_and_discard ... ok
+test facade_parity_tests::dx12_parity::facade_contract_bind_group_forget_lifetime_lifo_and_remap ... ok
+test lazy_init::tests::inline_and_heap_bitset_boundaries ... ok
+test lazy_init::tests::lazy_init_fast_path_flips_on_final_subresource ... ok
+test lazy_init::tests::msaa_resolve_target_write_full_skips_subsequent_clear ... ok
+test lazy_init::tests::read_and_write_subresource_transitions ... ok
+test lazy_init::tests::shared_full_first_write_emits_no_clear_effects ... ok
+test lazy_init::tests::shared_initialized_target_marks_discarded_subresource_for_zero_clear ... ok
+test lazy_init::tests::shared_multi_mip_tracks_each_mip_independently ... ok
+test lazy_init::tests::uninit_in_and_subresource_range_without ... ok
+test limits::tests::explicit_non_sampler_bindings_raise_is_honored_and_clamped ... ok
+test lazy_init::tests::step_with_publishes_initialized_only_after_callback_and_serializes_readers ... ok
+test limits::tests::feature_gated_limits_stay_zero_unless_required_features_enable_them ... ok
+test limits::tests::normalizes_buffer_offset_alignments_to_valid_powers_of_two_within_range ... ok
+test limits::tests::preserves_runes_baseline_when_modifier_lowers_limits ... ok
+test facade_parity_tests::dx12_parity::facade_contract_record_while_mapped_unmap_then_submit_roundtrip ... ok
+test limits::tests::process_wide_set_and_clear_round_trip ... ok
+test limits::tests::raises_requested_fields_up_to_adapter_without_disturbing_unrelated_limits ... ok
+test memory::tests::choose_updates_current_and_reports_effective_changes ... ok
+test memory::tests::converts_performance_memory_usage_and_manual_ranges ... ok
+test memory::tests::default_policy_is_memory_usage ... ok
+test memory::tests::manual_range_normalizes_zero_inverted_and_huge_bounds ... ok
+test mipmap::tests::compressed_astc_and_etc2_and_planar_formats_are_rejected ... ok
+test mipmap::tests::float32_and_rg11b10_respect_device_feature_gates ... ok
+test mipmap::tests::linear_filterable_color_formats_use_metal_blit_without_extra_features ... ok
+test mipmap::tests::single_mip_valid_textures_are_noops_and_metal_blit_skips_usage_requirement ... ok
+test mipmap::tests::srgb_formats_are_excluded_from_metal_blit_and_routed_to_render_pass ... ok
+test mipmap::tests::unsupported_formats_and_dimensions_and_msaa_fail_cleanly ... ok
+test msl_version::tests::compile_with_fallback_annotates_exhausted_ladder ... ok
+test msl_version::tests::compile_with_fallback_downgrades_on_std_rejection_and_build_request_failure ... ok
+test msl_version::tests::compile_with_fallback_preserves_translate_error_or_initial_rejection ... ok
+test msl_version::tests::compile_with_fallback_reports_non_version_error_after_downgrade ... ok
+test msl_version::tests::compile_with_fallback_stops_immediately_on_non_version_error ... ok
+test msl_version::tests::compile_with_fallback_succeeds_without_retries_when_accepted ... ok
+test msl_version::tests::encoding_roundtrips_and_preserves_order ... ok
+test msl_version::tests::fallback_sequence_steps_down_to_2_3 ... ok
+test msl_version::tests::ios_major_version_mapping ... ok
+test msl_version::tests::metal2_devices_cap_initial_msl_at_3_1 ... ok
+test msl_version::tests::metal3_devices_keep_full_os_msl_version ... ok
+test msl_version::tests::version_rejection_detection_matches_compiler_errors_only ... ok
+test noop::tests::buffer_and_texture_destroy_reclaim_backing_memory_and_ignore_post_destroy_ops ... ok
+test noop::tests::buffer_write_copy_clear_and_readback_roundtrip ... ok
+test noop::tests::create_buffer_init_invalid_usage_reports_validation_without_panicking ... ok
+test noop::tests::create_buffer_rejects_invalid_size_usage_and_alignment_with_validation ... ok
+test noop::tests::concurrent_submits_order_callbacks_and_publish_monotonically ... ok
+test noop::tests::destroy_defers_device_lost_until_poll_matching_gpu_surface_tests ... ok
+test noop::tests::map_unmap_remap_stale_callback_does_not_clobber_new_mapping ... ok
+test noop::tests::buffer_slice_out_of_bounds_panics_instead_of_clamping - should panic ... ok
+test noop::tests::native_or_noop_dispatch_selects_without_heap_vtable ... ok
+test noop::tests::oversized_buffer_reports_oom_instead_of_allocating_zero_bytes ... ok
+test noop::tests::render_and_compute_pass_bind_group_ergonomics_and_forget_lifetime ... ok
+test noop::tests::separate_instances_produce_distinct_device_keys_and_live_counters ... ok
+test noop::tests::stale_mutable_view_drop_after_unmap_does_not_clobber_buffer ... ok
+test noop::tests::surface_refuses_configure_and_reports_validation_error ... ok
+test noop::tests::texture_copy_validation_rejects_unaligned_compressed_missing_strides_and_reports_oom ... ok
+test noop::tests::texture_subrect_b2t_t2t_self_copy_and_t2b_preserves_neighbors_and_zeros ... ok
+test noop::tests::uncaptured_submit_error_handler_can_reenter_submit_without_deadlocking ... ok
+test noop::tests::work_done_orders_after_map_drops_unsubmitted_and_poll_respects_index ... ok
+test pace_state::tests::pace_thread_spawn_idle_exit_respawn_and_close ... ok
+test pace_state::tests::stale_idle_timeout_guard_does_not_clobber_respawned_waiter ... ok
+test pick::tests::a_pci_hardware_id_gives_its_vendor_and_device ... ok
+test pick::tests::adapter_name_pins_fallback_policy ... ok
+test pick::tests::an_adapter_that_cant_present_is_skipped ... ok
+test pick::tests::app_power_preference_sits_between_env_and_compositor_or_display ... ok
+test pick::tests::app_adapter_selector_priority_policy_and_automatic_fallback ... ok
+test pick::tests::app_power_reason_is_not_from_env_keeps_automatic_policy_and_describes_preference ... ok
+test pick::tests::by_name_prefers_vulkan_over_gl_for_matching_adapter ... ok
+test pick::tests::compositor_device_from_links_handles_pci_soc_and_missing_targets ... ok
+test pick::tests::dev_t_bytes_split_into_major_and_minor ... ok
+test pick::tests::drm_device_links_give_their_pci_address ... ok
+test pick::tests::dxgi_hardware_classifier_excludes_flagged_software_and_headless_warp ... ok
+test pick::tests::drm_driver_links_give_their_kernel_driver_name ... ok
+test pick::tests::hardware_only_pick_rejects_software_and_preserves_hardware_and_pinned_overrides ... ok
+test pick::tests::hybrid_kepler_nvk_prefers_healthy_igpu_and_honors_pin_and_forced_gpu ... ok
+test pick::tests::linux_adapter_ranking_prefers_hardware_vulkan_then_hardware_gl_then_software ... ok
+test pick::tests::log_failure_emits_gpu_no_adapter_diagnostic ... ok
+test pick::tests::low_power_order_puts_integrated_first_and_software_last ... ok
+test pick::tests::only_the_compositors_gpu_shows_once_it_named_one ... ok
+test pick::tests::pick_and_pick_software_emit_gpu_no_adapter_on_ordinary_request_adapter_failure ... ok
+test pick::tests::pick_with_enumerates_at_most_once_across_compositor_miss_and_display_probe ... ok
+test pick::tests::pick_quiet_defers_diagnostic_and_pick_with_propagates_ordinary_request_errors ... ok
+test pick::tests::the_compositor_device_picks_the_adapter_on_it ... ok
+test pick::tests::the_gpu_driving_the_primary_display_is_picked ... ok
+test power::tests::choose_updates_current_and_preferred_and_reports_effective_changes ... ok
+test present_gate::tests::hide_during_wait_and_hide_restore_reject_stale_generation_while_signaling_completion ... ok
+test present_policy::tests::direct_dx12_driver_info_adapter_shape_matches_wgpu_driver_shape ... ok
+test present_policy::tests::haswell_device_id_table_matches_gen7_5_and_excludes_newer_generations ... ok
+test present_gate::tests::present_permit_serializes_against_concurrent_suppress_and_bump ... ok
+test present_policy::tests::legacy_intel_driver_classifier_targets_pre_dch_only ... ok
+test present_policy::tests::legacy_intel_dx12_glyph_atlas_and_compact_policies_match_driver_and_device_matrix ... ok
+test present_policy::tests::macos_intel_cpu_fallback_matches_only_intel_on_macos_13_plus ... ok
+test present_policy::tests::macos_intel_defer_override_honors_cpu_first_opt_outs ... ok
+test present_policy::tests::nvidia_kepler_nvk_matches_only_kepler_on_mesa_nvk_vulkan ... ok
+test present_policy::tests::outline_gliding_disables_legacy_intel_igpus_and_software_adapters_while_preserving_fast_gpus ... ok
+test present_policy::tests::outline_gliding_disables_mobile_gpus_by_default_and_honors_override ... ok
+test present_policy::tests::parse_dx12_driver_version_accepts_four_part_versions_and_rejects_malformed ... ok
+test present_policy::tests::parse_outline_glide_override_handles_explicit_values_and_ignores_unknown ... ok
+test present_policy::tests::pick_preferred_macos_metal_index_skips_deferred_intel_when_healthy_gpu_exists ... ok
+test present_policy::tests::warp_handover_prefers_hwnd_unless_visual_is_explicitly_requested ... ok
+test present_policy::tests::whole_frames_policy_catches_haswell_and_warp_while_leaving_modern_hardware_untouched ... ok
+test pick::tests::dxgi_pick_uses_instance_factory_snapshot_and_rejects_unknown_luid ... ok
+test present_policy::tests::whole_frames_reason_for_build_guards_win10_pre_2004_dx12 ... ok
+test query_check::tests::occlusion_copy_span_computes_aligned_bytes_and_rejects_overflow ... ok
+test query_check::tests::occlusion_tracker_enforces_lifecycle_bounds_and_single_use_per_pass ... ok
+test query_check::tests::occlusion_tracker_reports_unclosed_query_once_on_finish ... ok
+test query_check::tests::query_set_constants_match_webgpu ... ok
+test query_check::tests::scale_mach_ticks_to_ns_matches_apple_silicon_intel_and_overflow_bounds ... ok
+test query_check::tests::timestamp_period_matches_wgpu_hal_metal_conventions ... ok
+test query_check::tests::validate_query_index_checks_kind_and_bounds ... ok
+test query_check::tests::validate_pass_timestamp_writes_handles_all_boundary_cases ... ok
+test query_check::tests::validate_query_set_count_accepts_bounds_and_rejects_zero_or_overflow ... ok
+test shader_hash::tests::variant_key_canonicalizes_signed_zero ... ok
+test shader_hash::tests::variant_key_duplicates_keep_last_value_above_heapsort_threshold ... ok
+test shader_hash::tests::variant_key_empty_returns_short_hash ... ok
+test shader_hash::tests::variant_key_sorts_above_heapsort_threshold ... ok
+test shared_texture::tests::paravirtual_device_names_are_detected ... ok
+test shared_texture::tests::paravirtual_devices_do_not_use_shared_textures_even_with_apple_family ... ok
+test shared_texture::tests::sampled_atlases_follow_device_shared_texture_support ... ok
+test surface_hdr::tests::display_hdr_info_active_edr_and_reference_preset ... ok
+test surface_hdr::tests::display_hdr_info_idle_xdr_treats_zero_reference_as_none ... ok
+test surface_hdr::tests::display_hdr_info_ios_and_pre_10_15_omit_unavailable_fields ... ok
+test surface_hdr::tests::display_hdr_info_rejects_non_finite_and_f32_overflow ... ok
+test pick::tests::skip_test_without_gpu_skips_only_missing_adapter_when_opted_in ... ok
+test surface_hdr::tests::edr_metadata_validation_accepts_valid_and_rejects_malformed ... ok
+test surface_hdr::tests::format_color_spaces_matches_wgpu_hal_parity ... ok
+test surface_hdr::tests::resolve_compact_wide_color_matches_opaque_extended_srgb_only ... ok
+test surface_hdr::tests::validate_color_space_covers_all_variants_and_edr_flags ... ok
+test texture_clear::tests::buffer_copy_layout_aligns_rows_and_respects_zero_buffer_bounds ... ok
+test texture_clear::tests::clear_aspect_helpers_cover_all_format_families ... ok
+test texture_clear::tests::mip_extent_clamps_dimensions_correctly ... ok
+test texture_clear::tests::plans_buffer_copy_for_non_renderable_compressed_1d_and_3d ... ok
+test texture_clear::tests::plans_render_pass_for_2d_cube_and_msaa_render_targets ... ok
+test texture_clear::tests::rejects_out_of_range_and_overflowing_mips_and_layers_and_accepts_empty_counts ... ok
+test texture_clear::tests::rejects_unclearable_textures_without_render_target ... ok
+test texture_clear::tests::validates_color_depth_and_stencil_aspects ... ok
+test types::tests::buffer_texture_copy_info_rejects_non_copyable_format_aspects_without_panicking ... ok
+test types::tests::internal_counter_sub_handles_isize_min_without_negation_overflow ... ok
+test types::tests::physical_size_and_mip_level_size_guard_u32_boundary_and_high_mip_shifts ... ok
+test types::tests::theoretical_memory_footprint_saturates_on_u64_overflow ... ok
+test types::tests::tone_map_headroom_rejects_non_positive_and_overflowing_ratios ... ok
+test webgpu::tests::acquire_exception_classification_maps_unconfigured_and_invalid_state_to_outdated ... ok
+test webgpu::tests::adapter_info_fallback_flag_classifies_cpu_vs_hardware ... ok
+test webgpu::tests::bind_group_buffers_use_smallbuf_inline_and_shared_empty_rc ... ok
+test webgpu::tests::canvas_dimension_updates_skips_unchanged_axes_to_prevent_dom_canvas_reset ... ok
+test webgpu::tests::create_buffer_init_padding_rounds_unaligned_lengths_to_4_bytes ... ok
+test webgpu::tests::bounded_str_cache_caps_at_128_entries_64_bytes_and_bypasses_oversize_without_eviction ... ok
+test webgpu::tests::device_and_encoder_identities_are_strictly_monotonic_and_hash_distinct ... ok
+test webgpu::tests::device_lost_scope_rejection_matches_operation_and_abort_errors_only ... ok
+test webgpu::tests::device_request_validation_accepts_supported_and_rejects_unsupported ... ok
+test webgpu::tests::enum_to_webgpu_idl_strings_are_spec_exact ... ok
+test webgpu::tests::error_hub_outer_scopes_capture_post_configure_acquire_and_steady_state_routes_uncaptured ... ok
+test webgpu::tests::mapped_subrange_validation_enforces_bounds_writability_and_non_overlap ... ok
+test webgpu::tests::retained_buffer_closed_list_ignores_detached_pass_binds ... ok
+test webgpu::tests::retained_buffer_interleaved_encoders_keep_refcounts_and_destroy_balanced ... ok
+test webgpu::tests::retained_buffer_stamp_dedups_and_skips_refcell_borrow_on_hit ... ok
+test webgpu::tests::retained_buffer_unsubmitted_drop_clears_only_matching_stamp_and_recycles ... ok
+test webgpu::tests::retained_scratch_pool_merges_bounds_capacity_handles_reentrancy_and_clears ... ok
+test webgpu::tests::utf16_to_utf8_compilation_span_handles_ascii_multibyte_and_surrogate_pairs ... ok
+test webgpu::tests::texture_format_and_surface_hdr_mappings_match_webgpu_spec ... ok
+test webgpu::tests::webgpu_atom_table_is_unique_bijective_and_non_empty ... ok
+test webgpu::tests::webgpu_enum_atoms_match_idl_string_converters ... ok
+test webgpu::tests::webgpu_surface_get_current_texture_pushes_zero_error_scopes ... ok
+test wgpu_cpu_tests::wgpu_cpu_gauge_is_heap_kind_and_leases_balance_without_underflow ... ok
+test webgpu::tests::webgpu_bind_group_and_write_scratch_source_guards ... ok
+test webgpu::tests::webgpu_hot_paths_stay_zero_from_str_zero_inline_js_and_stateless_es_module ... ok
+test wgsl_hooks_tests::runtime_hooks_register_idempotently ... ok
+test wgsl_hooks_tests::vulkan_custom_hook_compiles_non_builtin_wgsl_with_overrides ... ok
+test wgsl_hooks_tests::compile_to_hlsl_with_bindings_seeds_options ... ok
+test wgsl_hooks_tests::dx12_warp_draw_first_vertex_and_first_instance_offsets ... ok
+test wgsl_hooks_tests::dx12_warp_matrix_execution_matches_cpu_reference ... ok
+
+failures:
+
+---- builtin_spv::tests::flat_uber_and_effects_archives_are_word_aligned_sorted_and_valid_spirv stdout ----
+
+thread 'builtin_spv::tests::flat_uber_and_effects_archives_are_word_aligned_sorted_and_valid_spirv' (8832) panicked at crates\rune-gpu\src\builtin_spv_tests.rs:18:5:
+builtin_flat_vulkan.spv must stay lean (actual: 25024 bytes)
+stack backtrace:
+   0: std::panicking::panic_handler
+             at /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\std\src\panicking.rs:679
+   1: core::panicking::panic_fmt
+             at /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\core\src\panicking.rs:80
+   2: rune_gpu::builtin_spv::tests::flat_uber_and_effects_archives_are_word_aligned_sorted_and_valid_spirv
+   3: <[(u32, rune_win_com::win_com::d3d12::consts::D3D12_RESOURCE_STATES, rune_win_com::win_com::d3d12::consts::D3D12_RESOURCE_STATES)] as core::fmt::Debug>::fmt
+   4: core::ops::function::FnOnce::call_once
+             at /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\core\src\ops\function.rs:250
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- dx12::pipeline::tests::warp_pipeline_layout_and_render_pipeline_validation stdout ----
+
+thread 'dx12::pipeline::tests::warp_pipeline_layout_and_render_pipeline_validation' (4044) panicked at crates\rune-gpu\src\dx12\pipeline\tests.rs:721:5:
+assertion failed: make_pso(&[], &eight_targets, None).is_ok()
+stack backtrace:
+   0: std::panicking::panic_handler
+             at /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\std\src\panicking.rs:679
+   1: core::panicking::panic_fmt
+             at /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\core\src\panicking.rs:80
+   2: core::panicking::panic
+             at /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\core\src\panicking.rs:150
+   3: <[(u32, rune_win_com::win_com::d3d12::consts::D3D12_RESOURCE_STATES, rune_win_com::win_com::d3d12::consts::D3D12_RESOURCE_STATES)] as core::fmt::Debug>::fmt
+   4: core::ops::function::FnOnce::call_once
+             at /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\core\src\ops\function.rs:250
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- dx12::exports::tests::dx12_exports_real_pipeline_draw_green_over_red_clear_and_active_pass_guard stdout ----
+
+thread 'dx12::exports::tests::dx12_exports_real_pipeline_draw_green_over_red_clear_and_active_pass_guard' (5784) panicked at crates\rune-gpu\src\dx12\exports\tests.rs:299:9:
+assertion failed: rune_core::task::block_on(scope.pop()).is_some()
+stack backtrace:
+   0: std::panicking::panic_handler
+             at /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\std\src\panicking.rs:679
+   1: core::panicking::panic_fmt
+             at /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\core\src\panicking.rs:80
+   2: core::panicking::panic
+             at /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\core\src\panicking.rs:150
+   3: rune_gpu::dx12::exports::tests::dx12_exports_real_pipeline_draw_green_over_red_clear_and_active_pass_guard
+   4: <[(u32, rune_win_com::win_com::d3d12::consts::D3D12_RESOURCE_STATES, rune_win_com::win_com::d3d12::consts::D3D12_RESOURCE_STATES)] as core::fmt::Debug>::fmt
+   5: core::ops::function::FnOnce::call_once
+             at /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\core\src\ops\function.rs:250
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- dx12::pipeline::tests::warp_sampler_dedup_collapses_clamped_and_non_trilinear_anisotropy stdout ----
+
+thread 'dx12::pipeline::tests::warp_sampler_dedup_collapses_clamped_and_non_trilinear_anisotropy' (8888) panicked at crates\rune-gpu\src\dx12\pipeline\tests.rs:48:10:
+create WARP D3D12 device: HResult { context: "D3D12CreateDevice", message: "The application made a call that is invalid. Either the parameters of the call or the state of some object was incorrect.\r\nEnable the D3D debug layer in order to see details via debug messages." }
+stack backtrace:
+   0: std::panicking::panic_handler
+             at /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\std\src\panicking.rs:679
+   1: core::panicking::panic_fmt
+             at /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\core\src\panicking.rs:80
+   2: core::result::unwrap_failed
+             at /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\core\src\result.rs:1871
+   3: rune_gpu::dx12::command::validate::validate_pass_timestamps
+   4: <[(u32, rune_win_com::win_com::d3d12::consts::D3D12_RESOURCE_STATES, rune_win_com::win_com::d3d12::consts::D3D12_RESOURCE_STATES)] as core::fmt::Debug>::fmt
+   5: core::ops::function::FnOnce::call_once
+             at /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\core\src\ops\function.rs:250
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- dx12::readback::tests::destroyed_default_buffer_releases_creation_staging_when_last_view_drops stdout ----
+
+thread 'dx12::readback::tests::destroyed_default_buffer_releases_creation_staging_when_last_view_drops' (6708) panicked at crates\rune-gpu\src\dx12\readback_tests.rs:141:10:
+create WARP D3D12 device: HResult { context: "D3D12CreateDevice", message: "The application made a call that is invalid. Either the parameters of the call or the state of some object was incorrect.\r\nEnable the D3D debug layer in order to see details via debug messages." }
+stack backtrace:
+   0: std::panicking::panic_handler
+             at /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\std\src\panicking.rs:679
+   1: core::panicking::panic_fmt
+             at /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\core\src\panicking.rs:80
+   2: core::result::unwrap_failed
+             at /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\core\src\result.rs:1871
+   3: rune_gpu::dx12::readback::tests::destroyed_default_buffer_releases_creation_staging_when_last_view_drops
+   4: <[(u32, rune_win_com::win_com::d3d12::consts::D3D12_RESOURCE_STATES, rune_win_com::win_com::d3d12::consts::D3D12_RESOURCE_STATES)] as core::fmt::Debug>::fmt
+   5: core::ops::function::FnOnce::call_once
+             at /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\core\src\ops\function.rs:250
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- dx12::pipeline::tests::warp_dynamic_storage_srv_and_uav_at_offset_128 stdout ----
+
+thread 'dx12::pipeline::tests::warp_dynamic_storage_srv_and_uav_at_offset_128' (5808) panicked at crates\rune-gpu\src\dx12\pipeline\tests.rs:931:14:
+create dyn storage bind group: DeviceLost("CreateDescriptorHeap(CPU): The GPU device instance has been suspended. Use GetDeviceRemovedReason to determine the appropriate action.")
+stack backtrace:
+   0: std::panicking::panic_handler
+             at /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\std\src\panicking.rs:679
+   1: core::panicking::panic_fmt
+             at /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\core\src\panicking.rs:80
+   2: core::result::unwrap_failed
+             at /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\core\src\result.rs:1871
+   3: <[(u32, rune_win_com::win_com::d3d12::consts::D3D12_RESOURCE_STATES, rune_win_com::win_com::d3d12::consts::D3D12_RESOURCE_STATES)] as core::fmt::Debug>::fmt
+   4: core::ops::function::FnOnce::call_once
+             at /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\core\src\ops\function.rs:250
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+
+failures:
+    builtin_spv::tests::flat_uber_and_effects_archives_are_word_aligned_sorted_and_valid_spirv
+    dx12::exports::tests::dx12_exports_real_pipeline_draw_green_over_red_clear_and_active_pass_guard
+    dx12::pipeline::tests::warp_dynamic_storage_srv_and_uav_at_offset_128
+    dx12::pipeline::tests::warp_pipeline_layout_and_render_pipeline_validation
+    dx12::pipeline::tests::warp_sampler_dedup_collapses_clamped_and_non_trilinear_anisotropy
+    dx12::readback::tests::destroyed_default_buffer_releases_creation_staging_when_last_view_drops
+
+test result: FAILED. 444 passed; 6 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s
+
+error: test failed, to rerun pass `-p rune-gpu --lib`
+     Running tests\dx12_backend.rs (target\release\deps\dx12_backend-3c807552088d4326.exe)
+
+running 7 tests
+test mapped_range_exclusivity_present_barrier_and_color_space_guards ... ok
+test fence_completion_empty_encoder_skip_and_descriptor_heap_trimming ... ok
+test concurrent_submits_early_drop_retention_and_upload_slice_pinning ... ok
+test zero_device_adapter_enumeration_and_swapchain_guards ... ok
+test device_creation_lazy_command_signatures_and_intel_uma_policy ... ok
+test persistent_upload_texture_write_subrect_copy_and_exact_rgba_readback ... ok
+test real_precompiled_dxbc_root_signature_pso_and_render_pass ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.77s
+
+     Running tests\dx12_swapchain_resize.rs (target\release\deps\dx12_swapchain_resize-3d242bc590c179b1.exe)
+
+running 3 tests
+test dx12_warp_reconfigure_create_fresh_after_present_drains_old_backbuffers ... ok
+test dx12_warp_present_then_immediate_resize_buffers_and_drop_has_zero_corruption ... ok
+test dx12_warp_present_skips_second_submit_when_pretransitioned_and_falls_back_otherwise ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s
+
+     Running tests\dx12_upload_barriers.rs (target\release\deps\dx12_upload_barriers-08265d24faa9bc1b.exe)
+
+running 6 tests
+test recycled_non_rtds_textures_zero_untouched_texels_and_skip_full_overwrite ... ok
+test mapped_at_creation_default_storage_buffer_uploads_and_runs_uav_compute ... ok
+test combined_generic_read_buffer_states_stay_valid_simultaneously ... ok
+test small_msaa_rt_and_ds_textures_fallback_to_committed_and_resolve ... ok
+test recycled_placed_buffers_zero_uncovered_bytes_and_cbv_tail ... ok
+test upload_slab_pinning_overlapping_submits_and_map_write_sync ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests\metal_staging.rs (target\release\deps\metal_staging-25abcad14d2f5d91.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\vulkan_backend.rs (target\release\deps\vulkan_backend-7711d5c0a87b4ac6.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\release\deps\rune_present-77647b3fab3b6980.exe)
+
+running 202 tests
+test bridge::base_sync::tests::splice_same_len_updates_marks_for_none_and_short_buffers_and_resets_pose ... ok
+test bridge::base_sync::tests::splice_saturates_usize_max_and_ignores_invalid_ranges ... ok
+test bridge::base_sync::tests::insert_at_capture_syncs_marks_shifts_chrome_thumb_slots_and_resets_pose ... ok
+test bridge::base_sync::tests::splice_grow_and_shrink_sync_marks_shifts_and_saturate_offsets ... ok
+test bridge::executor::tests::wake_deadline_handles_out_of_range_and_non_finite_seconds ... ok
+test bridge::pool_tests::empty_commit_grace_clears_capture_pool_and_resets_on_activity ... ok
+test bridge::pool_tests::displaced_same_owner_timeline_recycles_immediately_and_heap_bytes_include_committed_and_aux ... ok
+test bridge::pool_tests::commit_captures_retains_frame_captures_and_scratch_vec_capacities_across_commits ... ok
+test bridge::pool_tests::pooled_instance_arcs_and_capture_vecs_reuse_capacity_and_clear_on_rest ... ok
+test bridge::pool_tests::pool_is_bounded_and_prev_content_hits_live_contents_on_second_frame ... ok
+test bridge::pool_tests::timeline_5000_instance_buffer_recycles_without_reallocating_and_clears_on_rest ... ok
+test bridge::pool_tests::trim_unused_shrinks_live_base_and_unique_contents_with_hysteresis ... ok
+test executor_tests::inline_presenter_has_zero_idle_wakeups_once_settled ... ok
+test executor_tests::inline_and_threaded_executors_produce_identical_transitions_and_frames ... ok
+test executor_tests::threaded_channel_deterministically_coalesces_properties_and_recovers_on_structural_overflow ... ok
+test hit_tests::captured_move_on_stationary_target_skips_scroll_offset_and_extrapolation ... ok
+test hit_tests::mid_flight_crossing_respects_painter_order_and_reorder ... ok
+test hit_tests::never_extrapolates_press_release_and_clamps_captured_move ... ok
+test bridge::pool_tests::pool_enforces_byte_cap_zero_min_cap_and_rejects_oversized_buffers_for_tiny_layers ... ok
+test hit_tests::prefers_confirmed_over_predicted_with_lag_bound_and_skips_discarded_frames ... ok
+test hit_tests::presented_frame_ring_and_presenter_count_evictions_on_capacity_overflow ... ok
+test hit_tests::presented_frame_ring_eviction_priority_prefers_older_confirmed_over_submitted ... ok
+test hit_tests::rectangular_clip_and_zero_opacity_fall_through ... ok
+test hit_tests::rejects_stale_removed_recycled_targets_and_generations_and_evicted_history ... ok
+test hot_loop_tests::cached_base_fingerprint_skips_resplice_only_when_base_and_frame_match ... ok
+test hot_loop_tests::composite_shifts_partition_point_matches_multi_splice_semantics ... ok
+test hot_loop_tests::drain_feedback_and_fences_into_splits_fences_reuses_scratch_and_matches_drain_feedback ... ok
+test hot_loop_tests::gpu_draw_pose_invalidates_saved_composited_so_unchanged_commit_recomputes_scroll ... ok
+test hot_loop_tests::hash_and_scan_retained_content_matches_separate_hash_and_glyph_mask ... ok
+test hot_loop_tests::inlined_prev_visual_tracks_removed_and_same_patch_replaced_layers ... ok
+test hot_loop_tests::mix_bytes_length_framing_prevents_padding_and_zero_collisions ... ok
+test hot_loop_tests::post_composition_overlay_append_does_not_accumulate_across_unchanged_frames ... ok
+test hot_loop_tests::reordered_many_layers_composite_and_overlay_hits_stay_exact ... ok
+test hot_loop_tests::snapshot_and_layer_desc_share_arc_hit_regions_and_fences_zero_clone ... ok
+test hot_loop_tests::stationary_spans_validation_composite_and_hit_order ... ok
+test hot_loop_tests::unsorted_composite_shifts_struct_literal_stays_sound ... ok
+test pacing::compositor_clock::tests::consecutive_clock_timeouts_and_errors_degrade_cleanly_to_fallback_and_recover_on_reset ... ok
+test hot_loop_tests::threaded_presenter_publish_scratch_delivers_feedback_and_fences_across_turns ... ok
+test pacing::compositor_clock::tests::mixed_refresh_120hz_dwm_throttles_60hz_window_to_60hz_via_target_gap ... ok
+test pacing::compositor_clock::tests::mixed_refresh_144hz_dwm_throttles_60hz_window_without_overshoot ... ok
+test pacing::compositor_clock::tests::period_from_hz_validates_bounds_and_falls_back_to_60hz ... ok
+test pacing::compositor_clock::tests::quiet_unchanged_display_tick_unclaims_and_stops_immediately_without_coasting ... ok
+test pacing::compositor_clock::tests::rested_wake_draws_immediately_then_enters_one_per_tick_active_pacing ... ok
+test pacing::compositor_clock::tests::tick_after_falls_back_to_now_when_period_exceeds_instant_range ... ok
+test pacing::compositor_clock::tests::urgent_mid_vblank_present_bypasses_wait_once_and_triggers_flip_sequential_guard ... ok
+test pacing::display_link::machine::tests::ca_coast_immediate_pauses_without_coasting_while_cv_retains_keep_alive ... ok
+test pacing::display_link::machine::tests::promotion_vote_eligibility_tracks_active_state_only ... ok
+test pacing::display_link::machine::tests::promotion_watchdog_ignores_throttled_unfocused_capped_inactive_and_sub_119hz_displays ... ok
+test pacing::display_link::machine::tests::promotion_watchdog_rebuilds_after_12_degraded_ticks_caps_at_2_and_resets_on_healthy_or_reset ... ok
+test pacing::display_link::machine::tests::promotion_watchdog_triggers_on_degraded_actual_cadence_even_when_nominal_duration_is_120hz ... ok
+test pacing::display_link::machine::tests::unphased_scroll_grace_clamps_across_refresh_rates_and_classifies_events ... ok
+test pacing::display_link::tests::anchor_clears_on_period_change_over_1ms_and_reset_display_drain ... ok
+test pacing::display_link::tests::fixed_refresh_anchor_expires_strictly_past_ten_seconds ... ok
+test pacing::display_link::tests::fixed_refresh_defers_rested_wake_near_anchored_vsync_after_stop ... ok
+test pacing::display_link::tests::fixed_refresh_defers_when_anchor_is_ahead_of_now_and_preserves_reason ... ok
+test pacing::display_link::tests::rested_wake_guard_boundary_at_quarter_period_for_60hz_and_120hz ... ok
+test pacing::display_link::tests::unanchored_core_and_urgent_rested_wake_claim_now ... ok
+test pacing::display_link::tests::unclaim_restores_previous_vsync_anchor ... ok
+test pacing::display_link::tests::variable_refresh_clears_anchor_on_stop_coast_immediate_and_expired_coast ... ok
+test pacing::display_link::urgent_tests::display_link_normalizes_zero_and_handles_max_period ... ok
+test pacing::display_link::urgent_tests::fresh_tick_or_rested_surface_consumes_urgent_without_leaking_to_later_frame ... ok
+test pacing::display_link::urgent_tests::ios_target_pacer_guards_invalid_and_large_targets ... ok
+test pacing::display_link::urgent_tests::urgent_admission_bypasses_ambient_and_low_power_caps_once_then_returns_to_cap ... ok
+test pacing::display_link::urgent_tests::urgent_admission_bypasses_wait_once_advances_target_and_resumes_pacing ... ok
+test pacing::display_link::urgent_tests::urgent_admission_bypasses_wait_while_coasting_without_rearming_on_failed_acquire ... ok
+test pacing::display_link::urgent_tests::urgent_state_machine_coalesces_requests_and_consumes_once ... ok
+test pacing::drain::plateau_tests::deferred_ignores_stale_above_plateau_completions_before_first_interactive_tick ... ok
+test pacing::drain::plateau_tests::delayed_pre_gap_completion_cannot_repopulate_steady_window ... ok
+test pacing::drain::plateau_tests::ephemeral_skip_probe_rebound_counts_unchanged_and_preserves_backoff_and_plateau ... ok
+test pacing::drain::plateau_tests::gap_breaks_steady_window_so_split_low_lag_frames_do_not_pin_min_seen_lag ... ok
+test pacing::drain::plateau_tests::interactive_resume_on_persistent_plateau_caps_next_cooldown_and_ignores_stale_batch ... ok
+test pacing::drain::plateau_tests::repeating_fifteen_on_time_two_late_one_on_time_two_late_does_not_defeat_backoff ... ok
+test pacing::drain::plateau_tests::skip_probe_hold_cancels_as_inconclusive_on_overrun_discard_and_gap ... ok
+test pacing::drain::plateau_tests::skip_probe_hold_confirms_improvement_only_after_consecutive_on_time_frames ... ok
+test pacing::drain::plateau_tests::skip_probe_hold_spike_partial_rebound_and_unconfirmed_floor_behave_cleanly ... ok
+test pacing::drain::plateau_tests::isolated_transient_stalls_at_ticks_30_and_50_recover_at_60_and_120_hz ... ok
+test pacing::drain::tests::blocking_next_drawable_wait_does_not_mask_queued_lag_as_cpu_overrun ... ok
+test pacing::drain::tests::cpu_overrun_advances_last_target_preventing_immediate_burst_without_layer_hook ... ok
+test pacing::drain::tests::discarded_untracked_transactional_stop_and_period_change_behave_cleanly ... ok
+test pacing::drain::tests::drain_diagnostics_tracks_gauges_and_monotonic_probe_counters ... ok
+test pacing::drain::tests::fifty_fps_video_plus_100ms_timer_filling_free_refresh_recovers_after_hiccup ... ok
+test pacing::drain::tests::floor_lowering_hysteresis_requires_three_steady_lower_frames ... ok
+test pacing::drain::tests::gpu_only_stall_drains_without_any_cpu_overrun ... ok
+test pacing::drain::tests::natural_gap_and_rested_credit_pending_skip_without_extra_drop ... ok
+test pacing::drain::tests::near_budget_14ms_frames_at_60hz_preserve_full_refresh_rate ... ok
+test pacing::drain::tests::non_drainable_lag_after_healthy_baseline_backs_off_exponentially ... ok
+test pacing::drain::tests::on_time_completion_disarms_pending_skip_and_clears_plateau ... ok
+test pacing::drain::tests::poisoned_min_seen_lag_failed_plateau_backoff_and_excess_lag_recovery ... ok
+test pacing::drain::tests::promotion_120hz_steady_offset_ignores_transitional_ramp_ticks_across_pauses ... ok
+test pacing::drain::tests::self_healing_single_slow_frame_triggers_zero_extra_skips ... ok
+test pacing::drain::tests::single_40ms_slow_frame_drains_back_to_zero_lag_for_frame_latency_1_and_2 ... ok
+test pacing::drain::tests::skipped_tick_reserves_last_target_blocking_mid_refresh_rested_now ... ok
+test pacing::drain::tests::sparse_50fps_native_surface_on_60hz_never_skips_or_overwrites ... ok
+test pacing::drain::tests::static_display_offset_probes_once_latches_floor_and_still_drains_extra_lag ... ok
+test pacing::drain::tests::steady_state_60hz_and_120hz_never_skip_for_frame_latency_1_and_2 ... ok
+test pacing::drain::tests::urgent_admission_bypasses_pending_skip_and_keeps_skip_armed_for_next_tick ... ok
+test pacing::ios::tests::chained_deadlines_absorb_small_jitter_avoid_catchup_bursts_and_guard_early_wakes ... ok
+test pacing::ios::tests::frame_one_native_tick_locks_pacer_to_native_cadence_without_fallback_timers ... ok
+test pacing::ios::tests::idempotent_calls_paused_native_tick_and_terminal_invalidation ... ok
+test pacing::ios::tests::late_native_tick_while_paused_after_foreground_preserves_watchdog_rearm_until_resumed_tick ... ok
+test pacing::ios::tests::long_pause_resume_schedules_immediate_turn_without_rewaiting_watchdog ... ok
+test pacing::ios::tests::native_tick_during_fallback_yields_immediately_back_to_cadisplaylink ... ok
+test pacing::ios::tests::native_tick_during_watchdog_yields_to_cadisplaylink_and_ignores_stale_watchdog ... ok
+test pacing::ios::tests::panicking_frame_keeps_next_60hz_tick_armed_like_cadisplaylink ... ok
+test pacing::ios::tests::pause_during_watchdog_cancels_pending_timer_and_rearms_fresh_window ... ok
+test pacing::ios::tests::post_foreground_stall_trips_watchdog_effect_and_emits_diagnostic_while_idle_stays_zero_timer ... ok
+test pacing::ios::tests::reentrant_pause_on_fallback_tick_stops_in_flight_timer_chain ... ok
+test pacing::ios::tests::resolve_display_link_target_prefers_target_timestamp_then_timestamp_plus_duration ... ok
+test pacing::ios::tests::short_pause_resume_preserves_next_60hz_deadline_and_rejects_stale_timer ... ok
+test pacing::ios::tests::steady_120hz_pacing_cancels_callback_jitter_and_preserves_exact_cadence ... ok
+test pacing::ios::tests::target_pacer_pause_resume_and_fallback_timer_ticks_stay_monotonic ... ok
+test pacing::ios::tests::touch_instant_and_touch_to_frame_latency_match_media_clock_delta ... ok
+test pacing::ios::tests::watchdog_arms_on_resume_and_falls_back_to_chained_60hz_after_timeout ... ok
+test pacing::ios::tests::wrap_and_jump_clamping_keep_targets_bounded_and_monotonic ... ok
+test pose::chrome::tests::pose_chrome_quad_scales_premultiplied_fill_bit_exact_without_division_ulp_drift ... ok
+test pose::telemetry::tests::arms_committed_no_armed_subreasons_and_merge_subcounters_stay_monotonic ... ok
+test pose_tests::armed_scroll_chrome_evaluates_thumb_quads_hit_rects_and_separate_telemetry ... ok
+test pose_tests::bridge_encoded_pose_id_never_settles_latest_when_newer_frame_was_published ... ok
+test pose_tests::clip_provenance_and_integer_scissor_reject_ambiguous_soft_and_fractional_clips ... ok
+test pose_tests::open_capture_note_unpainted_narrows_above_below_overlap_and_straddle_spans ... ok
+test pose_tests::state_machine_full_armed_pending_submit_and_coverage_reconcile ... ok
+test pose_tests::static_validations_reject_budget_layers_epochs_and_preserve_relative_projection ... ok
+test pose_tests::submit_failure_and_mismatched_pose_id_retire_encoded_id_never_settling_wrong_frame ... ok
+test pose_tests::too_short_painted_interval_never_collapses_into_false_viewport_coverage ... ok
+test recovery_tests::in_place_content_changes_emit_damage_and_unsupported_reinsert_removes_stale_layer ... ok
+test recovery_tests::inline_presenter_frees_evicted_frames_without_retaining_ring_deltas ... ok
+test recovery_tests::patch_batch_preserves_flip_fade_in_barriers_and_sanitizes_nan_scroll_deltas ... ok
+test recovery_tests::priority_feedback_eviction_preserves_snapshot_requested ... ok
+test recovery_tests::set_populated_clamp_and_stop_momentum_emit_accurate_scroll_reports ... ok
+test recovery_tests::snapshot_recovery_carries_over_motion_and_fences_scroll_epochs ... ok
+test recovery_tests::snapshot_recovery_keeps_live_shared_fences_pinned ... ok
+test recovery_tests::threaded_presenter_emits_one_frame_per_consecutive_patch_burst ... ok
+test pacing::drain::plateau_tests::unsteered_animation_defers_same_plateau_retries_and_resumes_on_input_or_spike ... ok
+test review_fixes_tests::armed_scroll_chrome_rejects_non_finite_and_negative_inputs ... ok
+test review_fixes_tests::bridge_wake_deadline_and_advance_to_handle_large_timestamps ... ok
+test review_fixes_tests::prefetch_hint_sanitizes_non_finite_inverted_and_overflowing_inputs ... ok
+test review_fixes_tests::released_resource_fences_are_lossless_past_4096_with_backpressure_and_batch_drain ... ok
+test review_fixes_tests::scroll_reports_emit_when_internal_sample_moved_in_reconcile_impulse_and_delta ... ok
+test review_fixes_tests::select_slot_picks_newest_eligible_frame_id_over_earlier_late_target ... ok
+test review_fixes_tests::surface_counts_failed_saturates_at_u64_max ... ok
+test review_fixes_tests::threaded_advance_to_ignores_non_finite_without_waking_and_reports_disconnected ... ok
+test review_fixes_tests::threaded_presenter_released_fences_are_lossless_past_4096 ... ok
+test review_fixes_tests::threaded_submit_patch_coalesce_preserves_monotonic_finite_timestamp ... ok
+test scene_tests::device_scale_snapping_preserves_fixed_layout_size_scroll_snap_and_heap_gauge ... ok
+test scene_tests::excludes_unsupported_phase1_traits_and_pins_composing_subtree ... ok
+test scene_tests::full_snapshot_recovery_and_stale_attempt_fencing ... ok
+test scene_tests::isolated_group_opacity_never_bleeds_overlapping_children_and_preserves_hdr ... ok
+test scene_tests::patch_batch_coalesces_properties_without_dropping_structural_ops ... ok
+test scene_tests::property_only_patch_coalescing_preserves_structural_and_generation_barriers ... ok
+test scene_tests::resource_fences_decouple_gpu_in_flight_lifetime_from_idle_hit_history ... ok
+test scene_tests::scroll_clamps_to_populated_range_and_reconciles_without_double_apply ... ok
+test scene_tests::settled_scroll_offset_half_pixel_tie_matches_pixel_snap_round ... ok
+test scene_tests::spring_retarget_preserves_position_and_velocity_and_damage_clears_old_ink ... ok
+test timing::build_tests::cross_window_warm_builds_drain_only_into_originating_observer_and_ignore_non_frame_scopes ... ok
+test timing::build_tests::disable_and_reenable_drops_stale_warm_builds_without_leaking_into_new_epoch ... ok
+test timing::build_tests::disabled_gate_skips_ui_pipeline_and_layer_events ... ok
+test timing::build_tests::enabled_gate_delivers_ui_events_with_seq_and_drains_warm_thread_builds ... ok
+test recovery_tests::worker_panic_wakes_sync_and_disconnects_without_hanging ... ok
+test timing::fast_paths::tests::pacing_snapshot_monotonicity_and_delta_preserve_drain_gauges_and_diff_counters ... ok
+test timing::fast_paths::tests::pacing_snapshot_tracks_watchdog_phase_shifts_and_signed_tick_gauges ... ok
+test timing::fast_paths::tests::remount_interval_differences_include_cross_boundary_reasons_once ... ok
+test timing::gpu_tests::damage_area_pct_handles_empty_zero_clamping_and_full_coverage ... ok
+test timing::gpu_tests::damage_snapshot_tracks_producer_isolation_and_monotonic_deltas ... ok
+test timing::build_tests::present_worker_events_isolate_sessions_prune_stale_epochs_and_deliver_acquire ... ok
+test timing::gpu_tests::damage_whole_reasons_classifies_all_known_reasons_and_deltas ... ok
+test timing::gpu_tests::damage_whole_reasons_splits_gate_tbdr_scroll_and_drag_buckets ... ok
+test timing::scope::tests::stage_scope_guard_unnested_and_nested_restore_hooks ... ok
+test timing::stall_tests::helper_sleep_control_arm_reports_fresh_submissions_and_16_67ms_cadence ... ok
+test timing::stall_tests::late_sleep_return_clamps_to_exact_50ms_window_and_excludes_boundary_pairs ... ok
+test timing::stall_tests::post_entry_changed_positive_presents_rejects_prequeued_same_pose_and_boundaries ... ok
+test timing::stall_tests::pre_pause_queued_drawables_and_66_67ms_gap ... ok
+test timing::stall_tests::prequeued_drawable_presenting_at_or_after_start_does_not_set_baseline ... ok
+test timing::stall_tests::separates_skipped_reasons_unknown_intermediates_and_unavailable_feedback ... ok
+test timing::stall_tests::summarize_arm_computes_exact_odd_and_even_medians_ranges_and_clean_gaps ... ok
+test timing::stall_tests::unresolved_stage1_window_is_tracked_separately_from_verified_zero ... ok
+test timing::surface_stats::tests::only_redraws_that_waited_for_nothing_are_unpaced ... ok
+test timing::surface_stats::tests::rates_are_per_second_over_the_last_window_and_go_stale ... ok
+test timing::surface_stats::tests::spin_warning_emits_surface_spin_detected_diagnostic_with_window_name ... ok
+test timing::scope::tests::stage_scope_guard_restores_outer_and_hooks_on_panic_unwind ... ok
+test timing::surface_stats::tests::surface_meter_and_read_tolerate_poisoned_shared_mutex ... ok
+test timing::surface_stats::tests::totals_and_pacing_publish_at_once ... ok
+test timing::surface_stats::tests::the_guard_warns_once_after_two_seconds_of_spinning ... ok
+test timing::surface_stats::walk_tests::spinning_warns_once_on_the_second_hot_second_in_a_row ... ok
+test timing::worker::tests::a_panicking_job_panics_on_the_owners_thread ... ok
+test pacing::drain::plateau_tests::brief_early_on_time_frames_do_not_prevent_floor_latch ... ok
+test timing::worker::tests::dropping_the_worker_finishes_the_job_in_flight ... ok
+test timing::worker::tests::is_busy_and_is_inline_track_offloaded_and_panicked_states ... ok
+test timing::worker::tests::jobs_run_off_the_callers_thread_in_order_and_wait_sees_them_done ... ok
+test timing::worker::tests::run_returns_before_its_job_finishes ... ok
+test timing::worker::tests::the_state_holds_the_sender_only_while_jobs_go_to_the_thread ... ok
+test virtual_window_tests::arm_attempt_state_machine_deferred_allows_same_rev_while_failed_suppresses_until_advance ... ok
+test virtual_window_tests::begin_pose_and_bridge_rearm_gate_virtual_window_certificate_cleanly ... ok
+test virtual_window_tests::certificate_enforces_both_painted_interval_and_remount_edge_bounds ... ok
+test virtual_window_tests::certificate_enforces_scroll_threshold_interval_open_and_closed_bounds ... ok
+test virtual_window_tests::certificate_validates_pinned_headers_bounds_and_slice ... ok
+test virtual_window_tests::certificate_with_header_offset_and_visible_rows_observer_stops_at_row_boundary ... ok
+test virtual_window_tests::composite_straddling_rounded_inner_layer_and_offset_fade_wrap_slice_once_without_corruption ... ok
+test virtual_window_tests::invalid_offset_bounds_fail_closed_without_clamping ... ok
+test virtual_window_tests::visible_range_at_and_slide_observed_visible_cover_overscan_and_fail_closed ... ok
+test executor_tests::threaded_presenter_keeps_presenting_during_app_stall_and_sleeps_when_idle ... ok
+test timing::surface_stats::walk_tests::every_sequence_of_seconds_publishes_and_warns_as_the_old_meter_did ... ok
+test timing::worker::tests::every_sequence_of_jobs_and_waits_runs_as_the_old_worker_did ... ok
+
+test result: ok. 202 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.53s
+
+     Running tests\bridge_capability.rs (target\release\deps\bridge_capability-7b7a4f3e97c2a65e.exe)
+
+running 2 tests
+test bridge_enabled_matches_retained_layers_feature ... ok
+test new_bridge_starts_empty_and_stub_does_not_latch ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests rune_gpu
+
+running 1 test
+test crates\rune-gpu\src\memory.rs - memory::GpuMemoryPolicy (line 42) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+all doctests ran in 1.71s; merged doctests compilation took 1.67s
+   Doc-tests rune_present
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `-p rune-gpu --lib`
