@@ -1,0 +1,33 @@
+{
+  "engine": "rune",
+  "scope": "official different example workloads; actual X11 virtual display, software Vulkan; no paired performance, physical GPU, native Wayland or text-content oracle claim",
+  "status": "pass",
+  "window_id": "4194305",
+  "geometry": {
+    "WINDOW": "4194305",
+    "X": "0",
+    "Y": "0",
+    "WIDTH": "320",
+    "HEIGHT": "200",
+    "SCREEN": "0"
+  },
+  "first_nonuniform_window_observed_ms": 273.43252800000073,
+  "first_colors": 147,
+  "input": "two real X11 clicks on expected switch",
+  "first_click_changed_pixels": 1161,
+  "second_click_changed_pixels": 1161,
+  "roundtrip_changed_pixels": 0,
+  "idle_cpu_one_core_percent": 0.09993506392433833,
+  "native_short_probe": "pass",
+  "soak_status": "pass",
+  "soak": {
+    "elapsed_s": 1800.0050447669998,
+    "cycles": 60,
+    "sample_count": 481,
+    "rss_first_bytes": 167092224,
+    "rss_last_bytes": 167145472,
+    "rss_peak_bytes": 167149568,
+    "cpu_seconds": 3.5600000000000005,
+    "scope": "30-minute native X11 input/idle session, software Vulkan; no energy measurement, leak proof, or paired performance claim"
+  }
+}

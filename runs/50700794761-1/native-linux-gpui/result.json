@@ -1,0 +1,31 @@
+{
+  "engine": "gpui",
+  "scope": "official different example workloads; actual X11 virtual display, software Vulkan; no paired performance, physical GPU, native Wayland or text-content oracle claim",
+  "status": "pass",
+  "window_id": "2097153",
+  "geometry": {
+    "WINDOW": "2097153",
+    "X": "492",
+    "Y": "330",
+    "WIDTH": "300",
+    "HEIGHT": "300",
+    "SCREEN": "0"
+  },
+  "first_nonuniform_window_observed_ms": 432.2483159999706,
+  "first_colors": 1149,
+  "input": "X11 typed ASCII; visual response only",
+  "changed_pixels": 3523,
+  "idle_cpu_one_core_percent": 0.19979109245997043,
+  "native_short_probe": "pass",
+  "soak_status": "pass",
+  "soak": {
+    "elapsed_s": 1800.0052275140001,
+    "cycles": 60,
+    "sample_count": 481,
+    "rss_first_bytes": 133038080,
+    "rss_last_bytes": 140050432,
+    "rss_peak_bytes": 140050432,
+    "cpu_seconds": 17.37,
+    "scope": "30-minute native X11 input/idle session, software Vulkan; no energy measurement, leak proof, or paired performance claim"
+  }
+}

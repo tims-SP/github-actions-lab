@@ -1,0 +1,122 @@
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(max(rgb)>12 for rgb in d.getdata())
