@@ -1,0 +1,18 @@
+{
+  "pins": {
+    "rune": {
+      "repo": "https://github.com/anomalyco/rune.git",
+      "sha": "295c17c77be13f6477935de0b390af7b1debc760"
+    },
+    "gpui": {
+      "repo": "https://github.com/zed-industries/zed.git",
+      "sha": "610ea4b8de1c6e887f03563f067278002f41256e"
+    },
+    "rust": "1.99.1"
+  },
+  "scope": "Linux software Vulkan offscreen synchronous readback; opaque base and two clipped translucent source-over quads, moving masks and fixed/alternating painter order. Every timed frame checked against independent sRGB byte oracle tolerance 4/255. Not arbitrary blend operators, blur, transforms, hardware GPU or native presentation.",
+  "lab_sha": "a51d242b0a49d97fdd884fe4f035d2db32f94fb5",
+  "icd": "/usr/share/vulkan/icd.d/lvp_icd.json",
+  "runner": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "cpu": 4
+}
