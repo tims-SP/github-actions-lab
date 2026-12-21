@@ -1,0 +1,8 @@
+{
+  "engine": "rune",
+  "label": "trial-2",
+  "status": "fail",
+  "samples": [],
+  "capture_errors": [],
+  "error": "AssertionError('two PID-owned colored windows not observed')"
+}

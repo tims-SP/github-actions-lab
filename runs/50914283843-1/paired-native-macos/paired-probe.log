@@ -1,0 +1,75 @@
+rune warmup-0 fail AssertionError('two PID-owned colored windows not observed')
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:21: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:21: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:21: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:21: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+gpui warmup-1 pass 
+rune trial-2 fail AssertionError('two PID-owned colored windows not observed')
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:21: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:21: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:21: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:21: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+gpui trial-3 pass 
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:21: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:21: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:21: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:21: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+gpui trial-4 pass 
+rune trial-5 fail AssertionError('two PID-owned colored windows not observed')
+rune trial-6 fail AssertionError('two PID-owned colored windows not observed')
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:21: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:21: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:21: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:21: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+gpui trial-7 pass 
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:21: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:21: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:21: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:21: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+gpui trial-8 pass 
+rune trial-9 fail AssertionError('two PID-owned colored windows not observed')
+rune trial-10 fail AssertionError('two PID-owned colored windows not observed')
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:21: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:21: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:21: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:21: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+gpui trial-11 pass 
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:21: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:21: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:21: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:21: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+gpui trial-12 pass 
+rune trial-13 fail AssertionError('two PID-owned colored windows not observed')
+Traceback (most recent call last):
+  File "/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py", line 83, in <module>
+    assert all(r["status"]=="pass" for r in results),"one or more trials failed; see paired.json"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: one or more trials failed; see paired.json

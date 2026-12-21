@@ -1,0 +1,1335 @@
+{
+  "scope": "Same hosted macOS runner and R38 matched two-window fixture. One excluded warmup each, six measured launches each. PID-owned Quartz window capture, center color correctness, observed readiness includes capture/polling; 10s process-only idle CPU/RSS/thread samples. Not cold start, physical GPU verification, power, scanout or input evidence. Do not compare timing with Linux readiness polling.",
+  "results": [
+    {
+      "engine": "rune",
+      "label": "warmup-0",
+      "status": "fail",
+      "samples": [],
+      "capture_errors": [],
+      "error": "AssertionError('two PID-owned colored windows not observed')"
+    },
+    {
+      "engine": "gpui",
+      "label": "warmup-1",
+      "status": "pass",
+      "samples": [
+        {
+          "t": 1245.305744,
+          "cpu_s": 0.285380128,
+          "rss_bytes": 48201728,
+          "threads": 6
+        },
+        {
+          "t": 1245.955217958,
+          "cpu_s": 0.290758368,
+          "rss_bytes": 48201728,
+          "threads": 6
+        },
+        {
+          "t": 1246.353260833,
+          "cpu_s": 0.29357479999999997,
+          "rss_bytes": 48201728,
+          "threads": 6
+        },
+        {
+          "t": 1246.964493416,
+          "cpu_s": 0.29850983200000003,
+          "rss_bytes": 48201728,
+          "threads": 6
+        },
+        {
+          "t": 1247.428670958,
+          "cpu_s": 0.30353272,
+          "rss_bytes": 48218112,
+          "threads": 6
+        },
+        {
+          "t": 1247.818380333,
+          "cpu_s": 0.306875416,
+          "rss_bytes": 48168960,
+          "threads": 5
+        },
+        {
+          "t": 1248.323933083,
+          "cpu_s": 0.31058908799999996,
+          "rss_bytes": 48168960,
+          "threads": 5
+        },
+        {
+          "t": 1248.949849791,
+          "cpu_s": 0.31598592000000003,
+          "rss_bytes": 48168960,
+          "threads": 5
+        },
+        {
+          "t": 1249.369295041,
+          "cpu_s": 0.319232048,
+          "rss_bytes": 48168960,
+          "threads": 5
+        },
+        {
+          "t": 1249.853631708,
+          "cpu_s": 0.323429544,
+          "rss_bytes": 48168960,
+          "threads": 5
+        },
+        {
+          "t": 1250.32794525,
+          "cpu_s": 0.327189256,
+          "rss_bytes": 48168960,
+          "threads": 5
+        },
+        {
+          "t": 1250.838778791,
+          "cpu_s": 0.332157376,
+          "rss_bytes": 48168960,
+          "threads": 5
+        },
+        {
+          "t": 1251.435594875,
+          "cpu_s": 0.33715716799999995,
+          "rss_bytes": 48168960,
+          "threads": 5
+        },
+        {
+          "t": 1251.890708375,
+          "cpu_s": 0.34137904,
+          "rss_bytes": 48168960,
+          "threads": 5
+        },
+        {
+          "t": 1252.381092333,
+          "cpu_s": 0.347766112,
+          "rss_bytes": 48168960,
+          "threads": 5
+        },
+        {
+          "t": 1252.933161291,
+          "cpu_s": 0.35466996799999995,
+          "rss_bytes": 48119808,
+          "threads": 4
+        },
+        {
+          "t": 1253.316245791,
+          "cpu_s": 0.35902224,
+          "rss_bytes": 48119808,
+          "threads": 4
+        },
+        {
+          "t": 1253.93054275,
+          "cpu_s": 0.362547872,
+          "rss_bytes": 48119808,
+          "threads": 4
+        },
+        {
+          "t": 1254.43813375,
+          "cpu_s": 0.362547872,
+          "rss_bytes": 48119808,
+          "threads": 4
+        },
+        {
+          "t": 1254.929732833,
+          "cpu_s": 0.362547872,
+          "rss_bytes": 48119808,
+          "threads": 4
+        },
+        {
+          "t": 1255.431699916,
+          "cpu_s": 0.362547872,
+          "rss_bytes": 48119808,
+          "threads": 4
+        }
+      ],
+      "capture_errors": [],
+      "ready_observed_ms": 1306.9333329999608,
+      "ready_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ],
+      "windows": [
+        {
+          "id": 33,
+          "bounds": {
+            "X": 352.0,
+            "Height": 269.0,
+            "Y": 246.0,
+            "Width": 320.0
+          }
+        },
+        {
+          "id": 34,
+          "bounds": {
+            "X": 352.0,
+            "Height": 269.0,
+            "Y": 246.0,
+            "Width": 320.0
+          }
+        }
+      ],
+      "idle_cpu_one_core_pct": 0.7620786090730151,
+      "idle_rss_median_bytes": 48168960,
+      "idle_rss_peak_bytes": 48218112,
+      "final_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "engine": "rune",
+      "label": "trial-2",
+      "status": "fail",
+      "samples": [],
+      "capture_errors": [],
+      "error": "AssertionError('two PID-owned colored windows not observed')"
+    },
+    {
+      "engine": "gpui",
+      "label": "trial-3",
+      "status": "pass",
+      "samples": [
+        {
+          "t": 1321.060908041,
+          "cpu_s": 0.259341424,
+          "rss_bytes": 48562176,
+          "threads": 5
+        },
+        {
+          "t": 1321.686014166,
+          "cpu_s": 0.264763672,
+          "rss_bytes": 48562176,
+          "threads": 5
+        },
+        {
+          "t": 1322.1821625,
+          "cpu_s": 0.268861912,
+          "rss_bytes": 48562176,
+          "threads": 5
+        },
+        {
+          "t": 1322.678567083,
+          "cpu_s": 0.272246496,
+          "rss_bytes": 48562176,
+          "threads": 5
+        },
+        {
+          "t": 1323.180418666,
+          "cpu_s": 0.276253496,
+          "rss_bytes": 48562176,
+          "threads": 5
+        },
+        {
+          "t": 1323.67957175,
+          "cpu_s": 0.28075803200000005,
+          "rss_bytes": 48562176,
+          "threads": 5
+        },
+        {
+          "t": 1324.182598291,
+          "cpu_s": 0.28522020800000003,
+          "rss_bytes": 48562176,
+          "threads": 5
+        },
+        {
+          "t": 1324.564930291,
+          "cpu_s": 0.287939,
+          "rss_bytes": 48562176,
+          "threads": 5
+        },
+        {
+          "t": 1325.112155458,
+          "cpu_s": 0.294329168,
+          "rss_bytes": 48562176,
+          "threads": 5
+        },
+        {
+          "t": 1325.563115625,
+          "cpu_s": 0.29822112,
+          "rss_bytes": 48562176,
+          "threads": 5
+        },
+        {
+          "t": 1326.090807625,
+          "cpu_s": 0.302297544,
+          "rss_bytes": 48562176,
+          "threads": 5
+        },
+        {
+          "t": 1326.679127666,
+          "cpu_s": 0.306981712,
+          "rss_bytes": 48513024,
+          "threads": 4
+        },
+        {
+          "t": 1327.180879958,
+          "cpu_s": 0.311147496,
+          "rss_bytes": 48513024,
+          "threads": 4
+        },
+        {
+          "t": 1327.680135541,
+          "cpu_s": 0.315567376,
+          "rss_bytes": 48513024,
+          "threads": 4
+        },
+        {
+          "t": 1328.069206083,
+          "cpu_s": 0.318523256,
+          "rss_bytes": 48513024,
+          "threads": 4
+        },
+        {
+          "t": 1328.706056541,
+          "cpu_s": 0.324019,
+          "rss_bytes": 48513024,
+          "threads": 4
+        },
+        {
+          "t": 1329.064032916,
+          "cpu_s": 0.327074912,
+          "rss_bytes": 48513024,
+          "threads": 4
+        },
+        {
+          "t": 1329.569182208,
+          "cpu_s": 0.33050516799999996,
+          "rss_bytes": 48513024,
+          "threads": 4
+        },
+        {
+          "t": 1330.211987208,
+          "cpu_s": 0.331360424,
+          "rss_bytes": 48513024,
+          "threads": 4
+        },
+        {
+          "t": 1330.566930083,
+          "cpu_s": 0.331360424,
+          "rss_bytes": 48513024,
+          "threads": 4
+        },
+        {
+          "t": 1331.066120666,
+          "cpu_s": 0.331360424,
+          "rss_bytes": 48513024,
+          "threads": 4
+        }
+      ],
+      "capture_errors": [],
+      "ready_observed_ms": 743.555749999814,
+      "ready_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ],
+      "windows": [
+        {
+          "id": 46,
+          "bounds": {
+            "X": 352.0,
+            "Height": 269.0,
+            "Y": 246.0,
+            "Width": 320.0
+          }
+        },
+        {
+          "id": 47,
+          "bounds": {
+            "X": 352.0,
+            "Height": 269.0,
+            "Y": 246.0,
+            "Width": 320.0
+          }
+        }
+      ],
+      "idle_cpu_one_core_pct": 0.7198147875443068,
+      "idle_rss_median_bytes": 48562176,
+      "idle_rss_peak_bytes": 48562176,
+      "final_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "engine": "gpui",
+      "label": "trial-4",
+      "status": "pass",
+      "samples": [
+        {
+          "t": 1335.055870958,
+          "cpu_s": 0.224752008,
+          "rss_bytes": 48660480,
+          "threads": 5
+        },
+        {
+          "t": 1335.585068125,
+          "cpu_s": 0.229107664,
+          "rss_bytes": 48660480,
+          "threads": 5
+        },
+        {
+          "t": 1336.10261925,
+          "cpu_s": 0.233991624,
+          "rss_bytes": 48660480,
+          "threads": 5
+        },
+        {
+          "t": 1336.643090333,
+          "cpu_s": 0.23871096000000003,
+          "rss_bytes": 48660480,
+          "threads": 5
+        },
+        {
+          "t": 1337.058424833,
+          "cpu_s": 0.24210561600000002,
+          "rss_bytes": 48660480,
+          "threads": 5
+        },
+        {
+          "t": 1337.678349208,
+          "cpu_s": 0.24772307999999998,
+          "rss_bytes": 48660480,
+          "threads": 5
+        },
+        {
+          "t": 1338.084746833,
+          "cpu_s": 0.25259616,
+          "rss_bytes": 48660480,
+          "threads": 5
+        },
+        {
+          "t": 1338.583185791,
+          "cpu_s": 0.2568208,
+          "rss_bytes": 48660480,
+          "threads": 5
+        },
+        {
+          "t": 1339.0965155,
+          "cpu_s": 0.261229376,
+          "rss_bytes": 48660480,
+          "threads": 5
+        },
+        {
+          "t": 1339.708729291,
+          "cpu_s": 0.26637488,
+          "rss_bytes": 48611328,
+          "threads": 4
+        },
+        {
+          "t": 1340.063124791,
+          "cpu_s": 0.268845832,
+          "rss_bytes": 48611328,
+          "threads": 4
+        },
+        {
+          "t": 1340.563203,
+          "cpu_s": 0.271762952,
+          "rss_bytes": 48611328,
+          "threads": 4
+        },
+        {
+          "t": 1341.117330333,
+          "cpu_s": 0.27648796,
+          "rss_bytes": 48611328,
+          "threads": 4
+        },
+        {
+          "t": 1341.5573235,
+          "cpu_s": 0.27994675199999997,
+          "rss_bytes": 48611328,
+          "threads": 4
+        },
+        {
+          "t": 1342.055844916,
+          "cpu_s": 0.283566168,
+          "rss_bytes": 48611328,
+          "threads": 4
+        },
+        {
+          "t": 1342.676796041,
+          "cpu_s": 0.29107804000000004,
+          "rss_bytes": 48611328,
+          "threads": 4
+        },
+        {
+          "t": 1343.067180583,
+          "cpu_s": 0.29540212,
+          "rss_bytes": 48611328,
+          "threads": 4
+        },
+        {
+          "t": 1343.645384416,
+          "cpu_s": 0.298934456,
+          "rss_bytes": 48611328,
+          "threads": 4
+        },
+        {
+          "t": 1344.179514625,
+          "cpu_s": 0.298934456,
+          "rss_bytes": 48611328,
+          "threads": 4
+        },
+        {
+          "t": 1344.574412291,
+          "cpu_s": 0.298934456,
+          "rss_bytes": 48611328,
+          "threads": 4
+        },
+        {
+          "t": 1345.18065775,
+          "cpu_s": 0.298934456,
+          "rss_bytes": 48611328,
+          "threads": 4
+        }
+      ],
+      "capture_errors": [],
+      "ready_observed_ms": 597.4327920000633,
+      "ready_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ],
+      "windows": [
+        {
+          "id": 52,
+          "bounds": {
+            "X": 352.0,
+            "Height": 269.0,
+            "Y": 246.0,
+            "Width": 320.0
+          }
+        },
+        {
+          "id": 53,
+          "bounds": {
+            "X": 352.0,
+            "Height": 269.0,
+            "Y": 246.0,
+            "Width": 320.0
+          }
+        }
+      ],
+      "idle_cpu_one_core_pct": 0.7326815815876272,
+      "idle_rss_median_bytes": 48611328,
+      "idle_rss_peak_bytes": 48660480,
+      "final_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "engine": "rune",
+      "label": "trial-5",
+      "status": "fail",
+      "samples": [],
+      "capture_errors": [],
+      "error": "AssertionError('two PID-owned colored windows not observed')"
+    },
+    {
+      "engine": "rune",
+      "label": "trial-6",
+      "status": "fail",
+      "samples": [],
+      "capture_errors": [],
+      "error": "AssertionError('two PID-owned colored windows not observed')"
+    },
+    {
+      "engine": "gpui",
+      "label": "trial-7",
+      "status": "pass",
+      "samples": [
+        {
+          "t": 1471.839262291,
+          "cpu_s": 0.26876449599999996,
+          "rss_bytes": 48283648,
+          "threads": 5
+        },
+        {
+          "t": 1472.449628958,
+          "cpu_s": 0.27426904,
+          "rss_bytes": 48283648,
+          "threads": 5
+        },
+        {
+          "t": 1472.956391208,
+          "cpu_s": 0.27815112,
+          "rss_bytes": 48283648,
+          "threads": 5
+        },
+        {
+          "t": 1473.461519375,
+          "cpu_s": 0.28201404,
+          "rss_bytes": 48283648,
+          "threads": 5
+        },
+        {
+          "t": 1473.96354575,
+          "cpu_s": 0.2874322,
+          "rss_bytes": 48283648,
+          "threads": 5
+        },
+        {
+          "t": 1474.463745958,
+          "cpu_s": 0.295258208,
+          "rss_bytes": 48300032,
+          "threads": 5
+        },
+        {
+          "t": 1474.976992333,
+          "cpu_s": 0.303022624,
+          "rss_bytes": 48300032,
+          "threads": 5
+        },
+        {
+          "t": 1475.442449708,
+          "cpu_s": 0.306190296,
+          "rss_bytes": 48300032,
+          "threads": 5
+        },
+        {
+          "t": 1475.947374041,
+          "cpu_s": 0.31135187999999997,
+          "rss_bytes": 48300032,
+          "threads": 5
+        },
+        {
+          "t": 1476.489791083,
+          "cpu_s": 0.316980256,
+          "rss_bytes": 48300032,
+          "threads": 5
+        },
+        {
+          "t": 1476.953470583,
+          "cpu_s": 0.320818992,
+          "rss_bytes": 48300032,
+          "threads": 5
+        },
+        {
+          "t": 1477.432756083,
+          "cpu_s": 0.325364912,
+          "rss_bytes": 48250880,
+          "threads": 4
+        },
+        {
+          "t": 1477.83953075,
+          "cpu_s": 0.328582296,
+          "rss_bytes": 48250880,
+          "threads": 4
+        },
+        {
+          "t": 1478.354094625,
+          "cpu_s": 0.33307549599999997,
+          "rss_bytes": 48250880,
+          "threads": 4
+        },
+        {
+          "t": 1478.9738095,
+          "cpu_s": 0.337887632,
+          "rss_bytes": 48250880,
+          "threads": 4
+        },
+        {
+          "t": 1479.430621333,
+          "cpu_s": 0.341881952,
+          "rss_bytes": 48250880,
+          "threads": 4
+        },
+        {
+          "t": 1479.933053333,
+          "cpu_s": 0.34539792,
+          "rss_bytes": 48250880,
+          "threads": 4
+        },
+        {
+          "t": 1480.429510583,
+          "cpu_s": 0.34539792,
+          "rss_bytes": 48250880,
+          "threads": 4
+        },
+        {
+          "t": 1480.97556675,
+          "cpu_s": 0.34539792,
+          "rss_bytes": 48250880,
+          "threads": 4
+        },
+        {
+          "t": 1481.3969655,
+          "cpu_s": 0.34539792,
+          "rss_bytes": 48250880,
+          "threads": 4
+        },
+        {
+          "t": 1481.855615541,
+          "cpu_s": 0.34539792,
+          "rss_bytes": 48250880,
+          "threads": 4
+        }
+      ],
+      "capture_errors": [],
+      "ready_observed_ms": 623.6989579999772,
+      "ready_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ],
+      "windows": [
+        {
+          "id": 71,
+          "bounds": {
+            "X": 352.0,
+            "Height": 269.0,
+            "Y": 246.0,
+            "Width": 320.0
+          }
+        },
+        {
+          "id": 72,
+          "bounds": {
+            "X": 352.0,
+            "Height": 269.0,
+            "Y": 246.0,
+            "Width": 320.0
+          }
+        }
+      ],
+      "idle_cpu_one_core_pct": 0.7650830805113757,
+      "idle_rss_median_bytes": 48283648,
+      "idle_rss_peak_bytes": 48300032,
+      "final_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "engine": "gpui",
+      "label": "trial-8",
+      "status": "pass",
+      "samples": [
+        {
+          "t": 1485.684368333,
+          "cpu_s": 0.236474672,
+          "rss_bytes": 48136192,
+          "threads": 5
+        },
+        {
+          "t": 1486.273982958,
+          "cpu_s": 0.24091888,
+          "rss_bytes": 48136192,
+          "threads": 5
+        },
+        {
+          "t": 1486.696441666,
+          "cpu_s": 0.24419516800000002,
+          "rss_bytes": 48136192,
+          "threads": 5
+        },
+        {
+          "t": 1487.20321175,
+          "cpu_s": 0.250181576,
+          "rss_bytes": 48136192,
+          "threads": 5
+        },
+        {
+          "t": 1487.71817875,
+          "cpu_s": 0.255930456,
+          "rss_bytes": 48136192,
+          "threads": 5
+        },
+        {
+          "t": 1488.201777916,
+          "cpu_s": 0.259838088,
+          "rss_bytes": 48136192,
+          "threads": 5
+        },
+        {
+          "t": 1488.698207041,
+          "cpu_s": 0.265306208,
+          "rss_bytes": 48136192,
+          "threads": 5
+        },
+        {
+          "t": 1489.268422375,
+          "cpu_s": 0.270630464,
+          "rss_bytes": 48136192,
+          "threads": 5
+        },
+        {
+          "t": 1489.805078958,
+          "cpu_s": 0.275554752,
+          "rss_bytes": 48136192,
+          "threads": 5
+        },
+        {
+          "t": 1490.2184435,
+          "cpu_s": 0.278616784,
+          "rss_bytes": 48136192,
+          "threads": 5
+        },
+        {
+          "t": 1490.751836458,
+          "cpu_s": 0.283262704,
+          "rss_bytes": 48087040,
+          "threads": 4
+        },
+        {
+          "t": 1491.308318375,
+          "cpu_s": 0.287912032,
+          "rss_bytes": 48087040,
+          "threads": 4
+        },
+        {
+          "t": 1491.806891416,
+          "cpu_s": 0.291768672,
+          "rss_bytes": 48087040,
+          "threads": 4
+        },
+        {
+          "t": 1492.197005166,
+          "cpu_s": 0.295422384,
+          "rss_bytes": 48087040,
+          "threads": 4
+        },
+        {
+          "t": 1492.801794833,
+          "cpu_s": 0.299772752,
+          "rss_bytes": 48087040,
+          "threads": 4
+        },
+        {
+          "t": 1493.198284666,
+          "cpu_s": 0.302821624,
+          "rss_bytes": 48087040,
+          "threads": 4
+        },
+        {
+          "t": 1493.709387541,
+          "cpu_s": 0.306874328,
+          "rss_bytes": 48087040,
+          "threads": 4
+        },
+        {
+          "t": 1494.215783125,
+          "cpu_s": 0.31058396,
+          "rss_bytes": 48087040,
+          "threads": 4
+        },
+        {
+          "t": 1494.843000916,
+          "cpu_s": 0.3114208,
+          "rss_bytes": 48087040,
+          "threads": 4
+        },
+        {
+          "t": 1495.201298875,
+          "cpu_s": 0.3114208,
+          "rss_bytes": 48087040,
+          "threads": 4
+        },
+        {
+          "t": 1495.811518541,
+          "cpu_s": 0.31192200000000003,
+          "rss_bytes": 48037888,
+          "threads": 3
+        }
+      ],
+      "capture_errors": [],
+      "ready_observed_ms": 447.88345899996784,
+      "ready_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ],
+      "windows": [
+        {
+          "id": 77,
+          "bounds": {
+            "X": 352.0,
+            "Height": 269.0,
+            "Y": 246.0,
+            "Width": 320.0
+          }
+        },
+        {
+          "id": 78,
+          "bounds": {
+            "X": 352.0,
+            "Height": 269.0,
+            "Y": 246.0,
+            "Width": 320.0
+          }
+        }
+      ],
+      "idle_cpu_one_core_pct": 0.7450005821025635,
+      "idle_rss_median_bytes": 48087040,
+      "idle_rss_peak_bytes": 48136192,
+      "final_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "engine": "rune",
+      "label": "trial-9",
+      "status": "fail",
+      "samples": [],
+      "capture_errors": [],
+      "error": "AssertionError('two PID-owned colored windows not observed')"
+    },
+    {
+      "engine": "rune",
+      "label": "trial-10",
+      "status": "fail",
+      "samples": [],
+      "capture_errors": [],
+      "error": "AssertionError('two PID-owned colored windows not observed')"
+    },
+    {
+      "engine": "gpui",
+      "label": "trial-11",
+      "status": "pass",
+      "samples": [
+        {
+          "t": 1622.500472041,
+          "cpu_s": 0.258809,
+          "rss_bytes": 48545792,
+          "threads": 5
+        },
+        {
+          "t": 1623.151069375,
+          "cpu_s": 0.265303424,
+          "rss_bytes": 48545792,
+          "threads": 5
+        },
+        {
+          "t": 1623.505518875,
+          "cpu_s": 0.26814079199999996,
+          "rss_bytes": 48545792,
+          "threads": 5
+        },
+        {
+          "t": 1624.053223875,
+          "cpu_s": 0.272854704,
+          "rss_bytes": 48545792,
+          "threads": 5
+        },
+        {
+          "t": 1624.596256125,
+          "cpu_s": 0.277628288,
+          "rss_bytes": 48545792,
+          "threads": 5
+        },
+        {
+          "t": 1625.06081575,
+          "cpu_s": 0.2828212,
+          "rss_bytes": 48545792,
+          "threads": 5
+        },
+        {
+          "t": 1625.520462125,
+          "cpu_s": 0.28734692,
+          "rss_bytes": 48545792,
+          "threads": 5
+        },
+        {
+          "t": 1626.102088166,
+          "cpu_s": 0.293463792,
+          "rss_bytes": 48545792,
+          "threads": 5
+        },
+        {
+          "t": 1626.562119916,
+          "cpu_s": 0.297824704,
+          "rss_bytes": 48545792,
+          "threads": 5
+        },
+        {
+          "t": 1627.0439095,
+          "cpu_s": 0.30142816,
+          "rss_bytes": 48545792,
+          "threads": 5
+        },
+        {
+          "t": 1627.606518875,
+          "cpu_s": 0.30629316,
+          "rss_bytes": 48545792,
+          "threads": 5
+        },
+        {
+          "t": 1628.01841275,
+          "cpu_s": 0.30986896,
+          "rss_bytes": 48545792,
+          "threads": 5
+        },
+        {
+          "t": 1628.58265875,
+          "cpu_s": 0.315164416,
+          "rss_bytes": 48496640,
+          "threads": 4
+        },
+        {
+          "t": 1629.108888541,
+          "cpu_s": 0.321734576,
+          "rss_bytes": 48496640,
+          "threads": 4
+        },
+        {
+          "t": 1629.563155458,
+          "cpu_s": 0.32823804,
+          "rss_bytes": 48496640,
+          "threads": 4
+        },
+        {
+          "t": 1630.003066708,
+          "cpu_s": 0.334736584,
+          "rss_bytes": 48496640,
+          "threads": 4
+        },
+        {
+          "t": 1630.514771125,
+          "cpu_s": 0.3403062,
+          "rss_bytes": 48496640,
+          "threads": 4
+        },
+        {
+          "t": 1631.0736375,
+          "cpu_s": 0.34374804000000003,
+          "rss_bytes": 48496640,
+          "threads": 4
+        },
+        {
+          "t": 1631.502961791,
+          "cpu_s": 0.34374804000000003,
+          "rss_bytes": 48496640,
+          "threads": 4
+        },
+        {
+          "t": 1632.160365875,
+          "cpu_s": 0.34374804000000003,
+          "rss_bytes": 48496640,
+          "threads": 4
+        },
+        {
+          "t": 1632.55774225,
+          "cpu_s": 0.34374804000000003,
+          "rss_bytes": 48496640,
+          "threads": 4
+        }
+      ],
+      "capture_errors": [],
+      "ready_observed_ms": 628.1034589999308,
+      "ready_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ],
+      "windows": [
+        {
+          "id": 96,
+          "bounds": {
+            "X": 352.0,
+            "Height": 269.0,
+            "Y": 246.0,
+            "Width": 320.0
+          }
+        },
+        {
+          "id": 97,
+          "bounds": {
+            "X": 352.0,
+            "Height": 269.0,
+            "Y": 246.0,
+            "Width": 320.0
+          }
+        }
+      ],
+      "idle_cpu_one_core_pct": 0.8445536237456315,
+      "idle_rss_median_bytes": 48545792,
+      "idle_rss_peak_bytes": 48545792,
+      "final_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "engine": "gpui",
+      "label": "trial-12",
+      "status": "pass",
+      "samples": [
+        {
+          "t": 1636.540932916,
+          "cpu_s": 0.31678308,
+          "rss_bytes": 48267264,
+          "threads": 5
+        },
+        {
+          "t": 1637.042814375,
+          "cpu_s": 0.321112664,
+          "rss_bytes": 48267264,
+          "threads": 5
+        },
+        {
+          "t": 1637.618136041,
+          "cpu_s": 0.325952872,
+          "rss_bytes": 48267264,
+          "threads": 5
+        },
+        {
+          "t": 1638.05678525,
+          "cpu_s": 0.329276416,
+          "rss_bytes": 48267264,
+          "threads": 5
+        },
+        {
+          "t": 1638.627812125,
+          "cpu_s": 0.333916536,
+          "rss_bytes": 48267264,
+          "threads": 5
+        },
+        {
+          "t": 1639.0542255,
+          "cpu_s": 0.337231208,
+          "rss_bytes": 48267264,
+          "threads": 5
+        },
+        {
+          "t": 1639.609585666,
+          "cpu_s": 0.342460592,
+          "rss_bytes": 48267264,
+          "threads": 5
+        },
+        {
+          "t": 1640.06248575,
+          "cpu_s": 0.34623124,
+          "rss_bytes": 48267264,
+          "threads": 5
+        },
+        {
+          "t": 1640.680250666,
+          "cpu_s": 0.353967912,
+          "rss_bytes": 48267264,
+          "threads": 5
+        },
+        {
+          "t": 1641.051068833,
+          "cpu_s": 0.360316656,
+          "rss_bytes": 48267264,
+          "threads": 5
+        },
+        {
+          "t": 1641.58148125,
+          "cpu_s": 0.365443584,
+          "rss_bytes": 48218112,
+          "threads": 4
+        },
+        {
+          "t": 1642.197258416,
+          "cpu_s": 0.37070904000000005,
+          "rss_bytes": 48218112,
+          "threads": 4
+        },
+        {
+          "t": 1642.694065916,
+          "cpu_s": 0.374236128,
+          "rss_bytes": 48218112,
+          "threads": 4
+        },
+        {
+          "t": 1643.085119666,
+          "cpu_s": 0.37680188000000003,
+          "rss_bytes": 48218112,
+          "threads": 4
+        },
+        {
+          "t": 1643.588976916,
+          "cpu_s": 0.38022491999999997,
+          "rss_bytes": 48218112,
+          "threads": 4
+        },
+        {
+          "t": 1644.0775795,
+          "cpu_s": 0.383757248,
+          "rss_bytes": 48218112,
+          "threads": 4
+        },
+        {
+          "t": 1644.613670166,
+          "cpu_s": 0.3884108,
+          "rss_bytes": 48218112,
+          "threads": 4
+        },
+        {
+          "t": 1645.063463291,
+          "cpu_s": 0.392566128,
+          "rss_bytes": 48218112,
+          "threads": 4
+        },
+        {
+          "t": 1645.609727708,
+          "cpu_s": 0.394212128,
+          "rss_bytes": 48218112,
+          "threads": 4
+        },
+        {
+          "t": 1646.185574208,
+          "cpu_s": 0.394212128,
+          "rss_bytes": 48218112,
+          "threads": 4
+        },
+        {
+          "t": 1646.678799875,
+          "cpu_s": 0.394212128,
+          "rss_bytes": 48218112,
+          "threads": 4
+        }
+      ],
+      "capture_errors": [],
+      "ready_observed_ms": 549.9942909998481,
+      "ready_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ],
+      "windows": [
+        {
+          "id": 102,
+          "bounds": {
+            "X": 352.0,
+            "Height": 269.0,
+            "Y": 246.0,
+            "Width": 320.0
+          }
+        },
+        {
+          "id": 103,
+          "bounds": {
+            "X": 352.0,
+            "Height": 269.0,
+            "Y": 246.0,
+            "Width": 320.0
+          }
+        }
+      ],
+      "idle_cpu_one_core_pct": 0.7637607428973074,
+      "idle_rss_median_bytes": 48218112,
+      "idle_rss_peak_bytes": 48267264,
+      "final_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "engine": "rune",
+      "label": "trial-13",
+      "status": "fail",
+      "samples": [],
+      "capture_errors": [],
+      "error": "AssertionError('two PID-owned colored windows not observed')"
+    }
+  ]
+}
