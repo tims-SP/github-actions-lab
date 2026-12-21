@@ -1,0 +1,16 @@
+{
+  "pins": {
+    "rune": {
+      "repo": "https://github.com/anomalyco/rune.git",
+      "sha": "295c17c77be13f6477935de0b390af7b1debc760"
+    },
+    "gpui": {
+      "repo": "https://github.com/zed-industries/zed.git",
+      "sha": "610ea4b8de1c6e887f03563f067278002f41256e"
+    },
+    "rust": "1.99.1"
+  },
+  "lab_sha": "81d838cc1a03ac51b9deba31a5e7c4a68a482529",
+  "font_sha256": "40d692fce188e4471e2b3cba937be967878f631ad3ebbbdcd587687c7ebe0c82",
+  "scope": "Linux single-line caret and hit-test API observations. Same Inter bytes; fallback may differ. Rune doc-hidden exports, not a stable production integration contract."
+}
