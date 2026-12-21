@@ -1,0 +1,569 @@
+[
+  {
+    "n": 1000,
+    "mode": "single",
+    "repetition": 0,
+    "status": "pass",
+    "gpui_p50_ms": 3.209613,
+    "rune_p50_ms": 0.320753,
+    "rune_over_gpui": 0.09993510121002128
+  },
+  {
+    "n": 1000,
+    "mode": "single",
+    "repetition": 1,
+    "status": "pass",
+    "gpui_p50_ms": 3.2093920000000002,
+    "rune_p50_ms": 0.314273,
+    "rune_over_gpui": 0.09792290876278124
+  },
+  {
+    "n": 1000,
+    "mode": "single",
+    "repetition": 2,
+    "status": "pass",
+    "gpui_p50_ms": 3.193889,
+    "rune_p50_ms": 0.340272,
+    "rune_over_gpui": 0.10653845515608089
+  },
+  {
+    "n": 1000,
+    "mode": "1",
+    "repetition": 0,
+    "status": "pass",
+    "gpui_p50_ms": 3.225686,
+    "rune_p50_ms": 0.359572,
+    "rune_over_gpui": 0.11147148234515077
+  },
+  {
+    "n": 1000,
+    "mode": "1",
+    "repetition": 1,
+    "status": "pass",
+    "gpui_p50_ms": 3.248181,
+    "rune_p50_ms": 0.357859,
+    "rune_over_gpui": 0.11017212402880257
+  },
+  {
+    "n": 1000,
+    "mode": "1",
+    "repetition": 2,
+    "status": "pass",
+    "gpui_p50_ms": 3.216483,
+    "rune_p50_ms": 0.36443800000000004,
+    "rune_over_gpui": 0.11330325700462275
+  },
+  {
+    "n": 1000,
+    "mode": "5",
+    "repetition": 0,
+    "status": "pass",
+    "gpui_p50_ms": 3.2087309999999998,
+    "rune_p50_ms": 0.541165,
+    "rune_over_gpui": 0.16865390087233864
+  },
+  {
+    "n": 1000,
+    "mode": "5",
+    "repetition": 1,
+    "status": "pass",
+    "gpui_p50_ms": 3.217444,
+    "rune_p50_ms": 0.540243,
+    "rune_over_gpui": 0.16791061476128258
+  },
+  {
+    "n": 1000,
+    "mode": "5",
+    "repetition": 2,
+    "status": "pass",
+    "gpui_p50_ms": 3.225266,
+    "rune_p50_ms": 0.544791,
+    "rune_over_gpui": 0.1689135097694268
+  },
+  {
+    "n": 1000,
+    "mode": "10",
+    "repetition": 0,
+    "status": "pass",
+    "gpui_p50_ms": 3.251235,
+    "rune_p50_ms": 0.7657029999999999,
+    "rune_over_gpui": 0.23551142873400413
+  },
+  {
+    "n": 1000,
+    "mode": "10",
+    "repetition": 1,
+    "status": "pass",
+    "gpui_p50_ms": 3.2230119999999998,
+    "rune_p50_ms": 0.760465,
+    "rune_over_gpui": 0.235948547507735
+  },
+  {
+    "n": 1000,
+    "mode": "10",
+    "repetition": 2,
+    "status": "pass",
+    "gpui_p50_ms": 3.19461,
+    "rune_p50_ms": 0.761937,
+    "rune_over_gpui": 0.2385070478086527
+  },
+  {
+    "n": 1000,
+    "mode": "25",
+    "repetition": 0,
+    "status": "pass",
+    "gpui_p50_ms": 3.213979,
+    "rune_p50_ms": 1.4135879999999998,
+    "rune_over_gpui": 0.4398249024029092
+  },
+  {
+    "n": 1000,
+    "mode": "25",
+    "repetition": 1,
+    "status": "pass",
+    "gpui_p50_ms": 3.192597,
+    "rune_p50_ms": 1.412156,
+    "rune_over_gpui": 0.4423220343814142
+  },
+  {
+    "n": 1000,
+    "mode": "25",
+    "repetition": 2,
+    "status": "pass",
+    "gpui_p50_ms": 3.199617,
+    "rune_p50_ms": 1.406107,
+    "rune_over_gpui": 0.43946103549268556
+  },
+  {
+    "n": 1000,
+    "mode": "50",
+    "repetition": 0,
+    "status": "pass",
+    "gpui_p50_ms": 3.224765,
+    "rune_p50_ms": 2.63665,
+    "rune_over_gpui": 0.8176254703831132
+  },
+  {
+    "n": 1000,
+    "mode": "50",
+    "repetition": 1,
+    "status": "pass",
+    "gpui_p50_ms": 3.218876,
+    "rune_p50_ms": 2.652564,
+    "rune_over_gpui": 0.8240652948420505
+  },
+  {
+    "n": 1000,
+    "mode": "50",
+    "repetition": 2,
+    "status": "pass",
+    "gpui_p50_ms": 3.203393,
+    "rune_p50_ms": 2.631162,
+    "rune_over_gpui": 0.8213672190705291
+  },
+  {
+    "n": 1000,
+    "mode": "all",
+    "repetition": 0,
+    "status": "pass",
+    "gpui_p50_ms": 3.204054,
+    "rune_p50_ms": 5.55267,
+    "rune_over_gpui": 1.733013863062233
+  },
+  {
+    "n": 1000,
+    "mode": "all",
+    "repetition": 1,
+    "status": "pass",
+    "gpui_p50_ms": 3.215672,
+    "rune_p50_ms": 5.554042,
+    "rune_over_gpui": 1.727179264551857
+  },
+  {
+    "n": 1000,
+    "mode": "all",
+    "repetition": 2,
+    "status": "pass",
+    "gpui_p50_ms": 3.2168140000000003,
+    "rune_p50_ms": 5.566861,
+    "rune_over_gpui": 1.730551098074057
+  },
+  {
+    "n": 10000,
+    "mode": "single",
+    "repetition": 0,
+    "status": "pass",
+    "gpui_p50_ms": 60.250011,
+    "rune_p50_ms": 2.551392,
+    "rune_over_gpui": 0.04234674745536561
+  },
+  {
+    "n": 10000,
+    "mode": "single",
+    "repetition": 1,
+    "status": "pass",
+    "gpui_p50_ms": 60.414083,
+    "rune_p50_ms": 2.6096880000000002,
+    "rune_over_gpui": 0.04319668313098455
+  },
+  {
+    "n": 10000,
+    "mode": "single",
+    "repetition": 2,
+    "status": "pass",
+    "gpui_p50_ms": 59.086164,
+    "rune_p50_ms": 2.591252,
+    "rune_over_gpui": 0.0438554785854773
+  },
+  {
+    "n": 10000,
+    "mode": "1",
+    "repetition": 0,
+    "status": "pass",
+    "gpui_p50_ms": 60.489796999999996,
+    "rune_p50_ms": 3.049741,
+    "rune_over_gpui": 0.050417444779984964
+  },
+  {
+    "n": 10000,
+    "mode": "1",
+    "repetition": 1,
+    "status": "pass",
+    "gpui_p50_ms": 64.06522000000001,
+    "rune_p50_ms": 3.144674,
+    "rune_over_gpui": 0.0490855100474173
+  },
+  {
+    "n": 10000,
+    "mode": "1",
+    "repetition": 2,
+    "status": "pass",
+    "gpui_p50_ms": 60.826901,
+    "rune_p50_ms": 2.9975319999999996,
+    "rune_over_gpui": 0.04927970931808608
+  },
+  {
+    "n": 10000,
+    "mode": "5",
+    "repetition": 0,
+    "status": "pass",
+    "gpui_p50_ms": 59.853536999999996,
+    "rune_p50_ms": 5.0032820000000005,
+    "rune_over_gpui": 0.08359208579436167
+  },
+  {
+    "n": 10000,
+    "mode": "5",
+    "repetition": 1,
+    "status": "pass",
+    "gpui_p50_ms": 61.983152,
+    "rune_p50_ms": 4.987608,
+    "rune_over_gpui": 0.08046715662346439
+  },
+  {
+    "n": 10000,
+    "mode": "5",
+    "repetition": 2,
+    "status": "pass",
+    "gpui_p50_ms": 60.062129999999996,
+    "rune_p50_ms": 5.063693,
+    "rune_over_gpui": 0.08430758283131151
+  },
+  {
+    "n": 10000,
+    "mode": "10",
+    "repetition": 0,
+    "status": "pass",
+    "gpui_p50_ms": 63.999467,
+    "rune_p50_ms": 7.965462,
+    "rune_over_gpui": 0.12446138027993263
+  },
+  {
+    "n": 10000,
+    "mode": "10",
+    "repetition": 1,
+    "status": "pass",
+    "gpui_p50_ms": 62.18373,
+    "rune_p50_ms": 7.8898079999999995,
+    "rune_over_gpui": 0.1268789762209504
+  },
+  {
+    "n": 10000,
+    "mode": "10",
+    "repetition": 2,
+    "status": "pass",
+    "gpui_p50_ms": 62.415139,
+    "rune_p50_ms": 7.90475,
+    "rune_over_gpui": 0.12664795955993946
+  },
+  {
+    "n": 10000,
+    "mode": "25",
+    "repetition": 0,
+    "status": "pass",
+    "gpui_p50_ms": 63.472590999999994,
+    "rune_p50_ms": 20.775558,
+    "rune_over_gpui": 0.32731542344001685
+  },
+  {
+    "n": 10000,
+    "mode": "25",
+    "repetition": 1,
+    "status": "pass",
+    "gpui_p50_ms": 60.956322,
+    "rune_p50_ms": 20.708707,
+    "rune_over_gpui": 0.33973025800342743
+  },
+  {
+    "n": 10000,
+    "mode": "25",
+    "repetition": 2,
+    "status": "pass",
+    "gpui_p50_ms": 65.109864,
+    "rune_p50_ms": 20.748376999999998,
+    "rune_over_gpui": 0.3186671838233297
+  },
+  {
+    "n": 10000,
+    "mode": "50",
+    "repetition": 0,
+    "status": "pass",
+    "gpui_p50_ms": 62.615268,
+    "rune_p50_ms": 54.810987999999995,
+    "rune_over_gpui": 0.8753613894936934
+  },
+  {
+    "n": 10000,
+    "mode": "50",
+    "repetition": 1,
+    "status": "pass",
+    "gpui_p50_ms": 59.935773999999995,
+    "rune_p50_ms": 54.890317,
+    "rune_over_gpui": 0.9158189397871129
+  },
+  {
+    "n": 10000,
+    "mode": "50",
+    "repetition": 2,
+    "status": "pass",
+    "gpui_p50_ms": 59.702515,
+    "rune_p50_ms": 54.293020999999996,
+    "rune_over_gpui": 0.9093925272662299
+  },
+  {
+    "n": 10000,
+    "mode": "all",
+    "repetition": 0,
+    "status": "pass",
+    "gpui_p50_ms": 60.752126,
+    "rune_p50_ms": 176.46702,
+    "rune_over_gpui": 2.904705260849637
+  },
+  {
+    "n": 10000,
+    "mode": "all",
+    "repetition": 1,
+    "status": "pass",
+    "gpui_p50_ms": 60.782073,
+    "rune_p50_ms": 174.36479699999998,
+    "rune_over_gpui": 2.868687894208544
+  },
+  {
+    "n": 10000,
+    "mode": "all",
+    "repetition": 2,
+    "status": "pass",
+    "gpui_p50_ms": 59.104569000000005,
+    "rune_p50_ms": 173.928411,
+    "rune_over_gpui": 2.9427236158341668
+  },
+  {
+    "n": 100000,
+    "mode": "single",
+    "repetition": 0,
+    "status": "pass",
+    "gpui_p50_ms": 948.360542,
+    "rune_p50_ms": 33.865615,
+    "rune_over_gpui": 0.03570964153420039
+  },
+  {
+    "n": 100000,
+    "mode": "single",
+    "repetition": 1,
+    "status": "pass",
+    "gpui_p50_ms": 946.700252,
+    "rune_p50_ms": 34.541933,
+    "rune_over_gpui": 0.036486662940066486
+  },
+  {
+    "n": 100000,
+    "mode": "single",
+    "repetition": 2,
+    "status": "pass",
+    "gpui_p50_ms": 973.526747,
+    "rune_p50_ms": 33.945805,
+    "rune_over_gpui": 0.03486889816289762
+  },
+  {
+    "n": 100000,
+    "mode": "1",
+    "repetition": 0,
+    "status": "pass",
+    "gpui_p50_ms": 945.780338,
+    "rune_p50_ms": 39.99348,
+    "rune_over_gpui": 0.04228622481682422
+  },
+  {
+    "n": 100000,
+    "mode": "1",
+    "repetition": 1,
+    "status": "pass",
+    "gpui_p50_ms": 973.6992399999999,
+    "rune_p50_ms": 40.251707999999994,
+    "rune_over_gpui": 0.041338953905314745
+  },
+  {
+    "n": 100000,
+    "mode": "1",
+    "repetition": 2,
+    "status": "pass",
+    "gpui_p50_ms": 959.668624,
+    "rune_p50_ms": 40.369626,
+    "rune_over_gpui": 0.04206621430607488
+  },
+  {
+    "n": 100000,
+    "mode": "5",
+    "repetition": 0,
+    "status": "pass",
+    "gpui_p50_ms": 952.669507,
+    "rune_p50_ms": 88.69463499999999,
+    "rune_over_gpui": 0.09310115874213658
+  },
+  {
+    "n": 100000,
+    "mode": "5",
+    "repetition": 1,
+    "status": "pass",
+    "gpui_p50_ms": 944.562003,
+    "rune_p50_ms": 87.97963899999999,
+    "rune_over_gpui": 0.0931433179829064
+  },
+  {
+    "n": 100000,
+    "mode": "5",
+    "repetition": 2,
+    "status": "pass",
+    "gpui_p50_ms": 950.592124,
+    "rune_p50_ms": 87.928002,
+    "rune_over_gpui": 0.09249813856021387
+  },
+  {
+    "n": 100000,
+    "mode": "10",
+    "repetition": 0,
+    "status": "pass",
+    "gpui_p50_ms": 942.086289,
+    "rune_p50_ms": 208.49023,
+    "rune_over_gpui": 0.2213069359297299
+  },
+  {
+    "n": 100000,
+    "mode": "10",
+    "repetition": 1,
+    "status": "pass",
+    "gpui_p50_ms": 940.780915,
+    "rune_p50_ms": 208.72609,
+    "rune_over_gpui": 0.221864715442277
+  },
+  {
+    "n": 100000,
+    "mode": "10",
+    "repetition": 2,
+    "status": "pass",
+    "gpui_p50_ms": 958.54734,
+    "rune_p50_ms": 207.722406,
+    "rune_over_gpui": 0.21670542218603414
+  },
+  {
+    "n": 100000,
+    "mode": "25",
+    "repetition": 0,
+    "status": "pass",
+    "gpui_p50_ms": 949.6657160000001,
+    "rune_p50_ms": 1022.986087,
+    "rune_over_gpui": 1.0772065051572315
+  },
+  {
+    "n": 100000,
+    "mode": "25",
+    "repetition": 1,
+    "status": "pass",
+    "gpui_p50_ms": 949.977426,
+    "rune_p50_ms": 1029.938472,
+    "rune_over_gpui": 1.0841715221978339
+  },
+  {
+    "n": 100000,
+    "mode": "25",
+    "repetition": 2,
+    "status": "pass",
+    "gpui_p50_ms": 944.757208,
+    "rune_p50_ms": 1019.907253,
+    "rune_over_gpui": 1.0795442938816933
+  },
+  {
+    "n": 100000,
+    "mode": "50",
+    "repetition": 0,
+    "status": "pass",
+    "gpui_p50_ms": 957.649321,
+    "rune_p50_ms": 3698.5249040000003,
+    "rune_over_gpui": 3.862086906862643
+  },
+  {
+    "n": 100000,
+    "mode": "50",
+    "repetition": 1,
+    "status": "pass",
+    "gpui_p50_ms": 947.179085,
+    "rune_p50_ms": 3684.5829449999997,
+    "rune_over_gpui": 3.8900594442496583
+  },
+  {
+    "n": 100000,
+    "mode": "50",
+    "repetition": 2,
+    "status": "pass",
+    "gpui_p50_ms": 942.965267,
+    "rune_p50_ms": 3670.111582,
+    "rune_over_gpui": 3.892096252575971
+  },
+  {
+    "n": 100000,
+    "mode": "all",
+    "repetition": 0,
+    "status": "pass",
+    "gpui_p50_ms": 947.013278,
+    "rune_p50_ms": 14083.051813999999,
+    "rune_over_gpui": 14.871018328002787
+  },
+  {
+    "n": 100000,
+    "mode": "all",
+    "repetition": 1,
+    "status": "pass",
+    "gpui_p50_ms": 954.432867,
+    "rune_p50_ms": 14067.784809,
+    "rune_over_gpui": 14.739417821201249
+  },
+  {
+    "n": 100000,
+    "mode": "all",
+    "repetition": 2,
+    "status": "pass",
+    "gpui_p50_ms": 949.592342,
+    "rune_p50_ms": 14105.99381,
+    "rune_over_gpui": 14.854788930048047
+  }
+]
