@@ -1,0 +1,378 @@
+name: Rune GPUI paired native startup and idle resources
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rune-gpui-native-paired-resources.yml'
+permissions:
+  contents: read
+concurrency:
+  group: rune-gpui-native-paired-resources
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      CARGO_BUILD_JOBS: '2'
+      CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+      CARGO_INCREMENTAL: '0'
+      WGPU_BACKEND: vulkan
+      WGPU_ADAPTER_NAME: llvmpipe
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Native Linux prerequisites
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          sudo apt-get update
+          sudo apt-get install -y pkg-config clang libssl-dev libfontconfig1-dev libfreetype6-dev libx11-dev libxext-dev libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libvulkan1 mesa-vulkan-drivers vulkan-tools libasound2-dev libudev-dev libxcb1-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxinerama-dev libxi-dev libxcursor-dev libxrandr-dev libxkbfile-dev xvfb xauth xdotool imagemagick fonts-dejavu-core
+          python -m pip install pillow psutil
+          rustup toolchain install "$(jq -r .rust experiments/rune-gpui/pins.json)" --profile minimal
+          lscpu > evidence/cpu.txt
+          icd=$(find /usr/share/vulkan/icd.d -name '*lvp*.json' -print -quit)
+          test -n "$icd"
+          echo "VK_ICD_FILENAMES=$icd" >> "$GITHUB_ENV"
+          VK_ICD_FILENAMES="$icd" vulkaninfo --summary > evidence/vulkan.txt 2>&1
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: native-paired-linux-v1-${{ hashFiles('experiments/rune-gpui/pins.json') }}
+      - name: Build rune two-window fixture on pinned public APIs
+        shell: bash
+        env:
+          ENGINE: rune
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/evidence/$ENGINE"
+          mkdir -p "$out"
+          rust=$(jq -r .rust experiments/rune-gpui/pins.json)
+          export RUSTUP_TOOLCHAIN="$rust"
+          rustc -Vv > "$out/rustc.txt"
+          cp experiments/rune-gpui/pins.json "$out/pins.json"
+          repo=$(jq -r --arg e "$ENGINE" '.[$e].repo' experiments/rune-gpui/pins.json)
+          sha=$(jq -r --arg e "$ENGINE" '.[$e].sha' experiments/rune-gpui/pins.json)
+          git init upstream
+          git -C upstream fetch --depth=1 "$repo" "$sha"
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = "$sha"
+          cd upstream
+          if [ "$ENGINE" = rune ]; then
+            mkdir -p examples/hello/src/bin
+            cat > examples/hello/src/bin/lab_multiwindow.rs <<'RS'
+          #![forbid(unsafe_code)]
+          use rune::{AppSpec, Color, Cx, El, Tx, WindowSpec, el};
+          struct State { id: &'static str, on: bool }
+          fn init() -> State { State { id: "A", on: false } }
+          fn view(s: &State, _: &mut Cx<State>) -> El {
+              let (r,g,b) = match (s.id,s.on) {
+                  ("A",false)=>(1.0,0.0,0.0), ("A",true)=>(0.0,1.0,0.0),
+                  (_,false)=>(0.0,0.0,1.0), (_,true)=>(1.0,1.0,0.0),
+              };
+              el().w_full().h_full().center()
+                  .fill(Color {r:0.05,g:0.05,b:0.05,a:1.0})
+                  .child(el().size(100.0,80.0).fill(Color {r,g,b,a:1.0})
+                      .key("toggle").hit().on_press(|s: &mut State, tx: &mut Tx| {
+                          s.on=!s.on; tx.instant(); eprintln!("LAB_EVENT {} {}",s.id,s.on);
+                      }))
+          }
+          fn main() {
+              rune::run_windows(|_| vec![
+                  WindowSpec::new("A",AppSpec::new("Lab A",(320.0,240.0),init,view))
+                      .state(State{id:"A",on:false}),
+                  WindowSpec::new("B",AppSpec::new("Lab B",(320.0,240.0),init,view))
+                      .state(State{id:"B",on:false}),
+              ]);
+          }
+          RS
+            cp examples/hello/src/bin/lab_multiwindow.rs "$out/fixture.rs"
+            cargo build --locked --release -p hello --bin lab_multiwindow 2>&1 | tee "$out/build.log"
+            realpath target/release/lab_multiwindow > "$out/executable.txt"
+          else
+            cat > crates/gpui/examples/lab_multiwindow.rs <<'RS'
+          use gpui::{App, Bounds, Context, Window, WindowBounds, WindowOptions, div, prelude::*, px, rgb, size};
+          use gpui_platform::application;
+          struct State { id: &'static str, on: bool }
+          impl Render for State {
+              fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+                  let color=match (self.id,self.on) {
+                      ("A",false)=>0xff0000, ("A",true)=>0x00ff00,
+                      (_,false)=>0x0000ff, (_,true)=>0xffff00,
+                  };
+                  div().size_full().flex().items_center().justify_center().bg(rgb(0x0d0d0d))
+                      .child(div().id("toggle").w(px(100.)).h(px(80.)).bg(rgb(color))
+                          .on_click(cx.listener(|s, _, _, cx| {
+                              s.on=!s.on; eprintln!("LAB_EVENT {} {}",s.id,s.on); cx.notify();
+                          })))
+              }
+          }
+          fn main() {
+              application().run(|cx: &mut App| {
+                  for id in ["A","B"] {
+                      let bounds=Bounds::centered(None,size(px(320.),px(240.)),cx);
+                      cx.open_window(WindowOptions{window_bounds:Some(WindowBounds::Windowed(bounds)),..Default::default()},
+                          |_,cx|cx.new(|_|State{id,on:false})).unwrap();
+                  }
+                  cx.activate(true);
+              });
+          }
+          RS
+            cp crates/gpui/examples/lab_multiwindow.rs "$out/fixture.rs"
+            cargo build --locked --release -p gpui --example lab_multiwindow 2>&1 | tee "$out/build.log"
+            realpath target/release/examples/lab_multiwindow > "$out/executable.txt"
+          fi
+          git diff --exit-code
+          cp Cargo.lock "$out/Cargo.lock"
+          mkdir -p "$RUNNER_TEMP/lab-paired/$ENGINE"
+          cp "$(cat "$out/executable.txt")" "$RUNNER_TEMP/lab-paired/$ENGINE/app"
+          printf '%s\n' "$RUNNER_TEMP/lab-paired/$ENGINE/app" > "$out/executable.txt"
+          cd "$GITHUB_WORKSPACE"
+          rm -rf upstream
+      - name: Build gpui two-window fixture on pinned public APIs
+        shell: bash
+        env:
+          ENGINE: gpui
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/evidence/$ENGINE"
+          mkdir -p "$out"
+          rust=$(jq -r .rust experiments/rune-gpui/pins.json)
+          export RUSTUP_TOOLCHAIN="$rust"
+          rustc -Vv > "$out/rustc.txt"
+          cp experiments/rune-gpui/pins.json "$out/pins.json"
+          repo=$(jq -r --arg e "$ENGINE" '.[$e].repo' experiments/rune-gpui/pins.json)
+          sha=$(jq -r --arg e "$ENGINE" '.[$e].sha' experiments/rune-gpui/pins.json)
+          git init upstream
+          git -C upstream fetch --depth=1 "$repo" "$sha"
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = "$sha"
+          cd upstream
+          if [ "$ENGINE" = rune ]; then
+            mkdir -p examples/hello/src/bin
+            cat > examples/hello/src/bin/lab_multiwindow.rs <<'RS'
+          #![forbid(unsafe_code)]
+          use rune::{AppSpec, Color, Cx, El, Tx, WindowSpec, el};
+          struct State { id: &'static str, on: bool }
+          fn init() -> State { State { id: "A", on: false } }
+          fn view(s: &State, _: &mut Cx<State>) -> El {
+              let (r,g,b) = match (s.id,s.on) {
+                  ("A",false)=>(1.0,0.0,0.0), ("A",true)=>(0.0,1.0,0.0),
+                  (_,false)=>(0.0,0.0,1.0), (_,true)=>(1.0,1.0,0.0),
+              };
+              el().w_full().h_full().center()
+                  .fill(Color {r:0.05,g:0.05,b:0.05,a:1.0})
+                  .child(el().size(100.0,80.0).fill(Color {r,g,b,a:1.0})
+                      .key("toggle").hit().on_press(|s: &mut State, tx: &mut Tx| {
+                          s.on=!s.on; tx.instant(); eprintln!("LAB_EVENT {} {}",s.id,s.on);
+                      }))
+          }
+          fn main() {
+              rune::run_windows(|_| vec![
+                  WindowSpec::new("A",AppSpec::new("Lab A",(320.0,240.0),init,view))
+                      .state(State{id:"A",on:false}),
+                  WindowSpec::new("B",AppSpec::new("Lab B",(320.0,240.0),init,view))
+                      .state(State{id:"B",on:false}),
+              ]);
+          }
+          RS
+            cp examples/hello/src/bin/lab_multiwindow.rs "$out/fixture.rs"
+            cargo build --locked --release -p hello --bin lab_multiwindow 2>&1 | tee "$out/build.log"
+            realpath target/release/lab_multiwindow > "$out/executable.txt"
+          else
+            cat > crates/gpui/examples/lab_multiwindow.rs <<'RS'
+          use gpui::{App, Bounds, Context, Window, WindowBounds, WindowOptions, div, prelude::*, px, rgb, size};
+          use gpui_platform::application;
+          struct State { id: &'static str, on: bool }
+          impl Render for State {
+              fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+                  let color=match (self.id,self.on) {
+                      ("A",false)=>0xff0000, ("A",true)=>0x00ff00,
+                      (_,false)=>0x0000ff, (_,true)=>0xffff00,
+                  };
+                  div().size_full().flex().items_center().justify_center().bg(rgb(0x0d0d0d))
+                      .child(div().id("toggle").w(px(100.)).h(px(80.)).bg(rgb(color))
+                          .on_click(cx.listener(|s, _, _, cx| {
+                              s.on=!s.on; eprintln!("LAB_EVENT {} {}",s.id,s.on); cx.notify();
+                          })))
+              }
+          }
+          fn main() {
+              application().run(|cx: &mut App| {
+                  for id in ["A","B"] {
+                      let bounds=Bounds::centered(None,size(px(320.),px(240.)),cx);
+                      cx.open_window(WindowOptions{window_bounds:Some(WindowBounds::Windowed(bounds)),..Default::default()},
+                          |_,cx|cx.new(|_|State{id,on:false})).unwrap();
+                  }
+                  cx.activate(true);
+              });
+          }
+          RS
+            cp crates/gpui/examples/lab_multiwindow.rs "$out/fixture.rs"
+            cargo build --locked --release -p gpui --example lab_multiwindow 2>&1 | tee "$out/build.log"
+            realpath target/release/examples/lab_multiwindow > "$out/executable.txt"
+          fi
+          git diff --exit-code
+          cp Cargo.lock "$out/Cargo.lock"
+          mkdir -p "$RUNNER_TEMP/lab-paired/$ENGINE"
+          cp "$(cat "$out/executable.txt")" "$RUNNER_TEMP/lab-paired/$ENGINE/app"
+          printf '%s\n' "$RUNNER_TEMP/lab-paired/$ENGINE/app" > "$out/executable.txt"
+          cd "$GITHUB_WORKSPACE"
+          rm -rf upstream
+      - name: Alternate matched native launches on this runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/evidence"
+          cat > "$out/paired_probe.py" <<'PY'
+          import json, os, pathlib, subprocess, sys, time, statistics
+          import psutil
+          from PIL import Image
+          out=pathlib.Path(sys.argv[1])
+          def cmd(*args):
+              return subprocess.check_output(args,text=True,timeout=15).strip()
+          def visible():
+              try: return set(cmd("xdotool","search","--onlyvisible","--name",".*").splitlines())
+              except subprocess.CalledProcessError: return set()
+          def geometry(w):
+              return dict(s.split("=",1) for s in cmd("xdotool","getwindowgeometry","--shell",w).splitlines() if "=" in s)
+          def capture(w,p):
+              subprocess.run(["import","-window",w,str(p)],check=True,timeout=15)
+              with Image.open(p) as im:
+                  im=im.convert("RGB")
+                  x,y=im.width//2,im.height//2
+                  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+                  return [round(sum(p[i] for p in pix)/len(pix)) for i in range(3)]
+          def match(actual,expected):
+              return max(abs(a-b) for a,b in zip(actual,expected))<=25
+          expected=[[255,0,0],[0,0,255]]
+          def trial(engine, label):
+              path=out/engine/label
+              path.mkdir()
+              before=visible()
+              exe=(out/engine/"executable.txt").read_text().strip()
+              result={"engine":engine,"label":label,"status":"fail","samples":[]}
+              proc=None
+              try:
+                  with (path/"native.log").open("w") as log:
+                      t0=time.monotonic()
+                      proc=subprocess.Popen([exe],stdout=log,stderr=subprocess.STDOUT,cwd=str(path))
+                      p=psutil.Process(proc.pid)
+                      deadline=t0+45
+                      positioned=None
+                      while time.monotonic()<deadline:
+                          assert proc.poll() is None,("app exited",proc.returncode)
+                          candidates=[]
+                          for w in sorted(visible()-before):
+                              g=geometry(w)
+                              if 280<=int(g["WIDTH"])<=480 and 180<=int(g["HEIGHT"])<=360:
+                                  candidates.append(w)
+                          if len(candidates)==2:
+                              if positioned!=candidates:
+                                  for i,w in enumerate(candidates):
+                                      cmd("xdotool","windowmove",w,str(80+480*i),"100")
+                                  positioned=candidates
+                              colors=[capture(w,path/("ready-"+str(i)+".png")) for i,w in enumerate(candidates)]
+                              if all(any(match(c,e) for c in colors) for e in expected):
+                                  result["ready_observed_ms"]=(time.monotonic()-t0)*1000
+                                  result["ready_colors"]=colors
+                                  result["windows"]=[geometry(w) for w in candidates]
+                                  break
+                          time.sleep(.05)
+                      assert "ready_observed_ms" in result, "two colored windows not observed"
+                      def snapshot():
+                          cpu=p.cpu_times()
+                          return {"t":time.monotonic(),"cpu_s":cpu.user+cpu.system,"rss_bytes":p.memory_info().rss,"threads":p.num_threads()}
+                      # Exclude launch and screenshot work from idle interval.
+                      time.sleep(2)
+                      start=time.monotonic()
+                      for i in range(21):
+                          time.sleep(max(0,start+i*.5-time.monotonic()))
+                          assert proc.poll() is None
+                          result["samples"].append(snapshot())
+                      first,last=result["samples"][0],result["samples"][-1]
+                      result["idle_cpu_one_core_pct"]=100*(last["cpu_s"]-first["cpu_s"])/(last["t"]-first["t"])
+                      result["idle_rss_median_bytes"]=statistics.median(s["rss_bytes"] for s in result["samples"])
+                      result["idle_rss_peak_bytes"]=max(s["rss_bytes"] for s in result["samples"])
+                      result["final_colors"]=[capture(w,path/("final-"+str(i)+".png")) for i,w in enumerate(candidates)]
+                      assert all(any(match(c,e) for c in result["final_colors"]) for e in expected)
+                      assert proc.poll() is None
+                      result["status"]="pass"
+              except Exception as e:
+                  result["error"]=repr(e)
+              finally:
+                  if proc is not None and proc.poll() is None:
+                      proc.terminate()
+                      try: proc.wait(timeout=5)
+                      except subprocess.TimeoutExpired:
+                          proc.kill(); proc.wait()
+                  (path/"result.json").write_text(json.dumps(result,indent=2))
+              return result
+          # One excluded warm-up each; ABBA order repeated three times gives six measured launches per engine.
+          order=["rune","gpui"]+["rune","gpui","gpui","rune"]*3
+          results=[]
+          for i,engine in enumerate(order):
+              label=("warmup-" if i<2 else "trial-")+str(i)
+              results.append(trial(engine,label))
+              (out/"paired.json").write_text(json.dumps({"scope":"same runner, same two-window fixture, warm repeated process starts, software Vulkan X11; observed readiness includes polling/moving/capture; process RSS and CPU only; no physical GPU or cold boot", "results":results},indent=2))
+              time.sleep(1)
+          assert all(r["status"]=="pass" for r in results), "one or more trials failed; see paired.json"
+          PY
+          python -m py_compile "$out/paired_probe.py"
+          unset WAYLAND_DISPLAY
+          export XDG_SESSION_TYPE=x11
+          export XDG_RUNTIME_DIR="$RUNNER_TEMP/xdg"
+          mkdir -p "$XDG_RUNTIME_DIR"
+          chmod 700 "$XDG_RUNTIME_DIR"
+          xvfb-run -a -s '-screen 0 1280x960x24 +extension RANDR' python "$out/paired_probe.py" "$out" 2>&1 | tee "$out/paired-probe.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paired-native-linux
+          path: evidence/
+          if-no-files-found: warn
+  persist:
+    needs: native
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: paired-native-linux
+          path: incoming
+      - name: Append paired native resource evidence including failures
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.native.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          mkdir -p incoming
+          printf '{"run_id":"%s","attempt":"%s","lab_sha":"%s","job_result":"%s"}\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$RESULT" > incoming/run.json
+          branch=bench/rune-gpui-results
+          git clone --depth 1 --branch "$branch" "https://github.com/$GITHUB_REPOSITORY.git" history
+          cd history
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          dest="runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for i in 1 2 3 4 5; do
+            git fetch --depth=1 origin "$branch"
+            git reset --hard FETCH_HEAD
+            test ! -e "$dest"
+            mkdir -p "$dest"
+            cp -a "$GITHUB_WORKSPACE/incoming/." "$dest/"
+            git add "$dest"
+            git commit -m "bench: archive paired native resource evidence $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
