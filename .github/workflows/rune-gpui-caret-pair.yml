@@ -1,0 +1,244 @@
+name: Rune GPUI single-line caret and hit-test correctness (R55)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rune-gpui-caret-pair.yml'
+permissions:
+  contents: read
+concurrency:
+  group: rune-gpui-caret-pair
+  cancel-in-progress: false
+jobs:
+  paired:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    env:
+      CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+      CARGO_INCREMENTAL: '0'
+      RUST_LOG: info
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Toolchain and common fonts
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          sudo apt-get update
+          sudo apt-get install -y pkg-config clang libssl-dev libfontconfig1-dev libfreetype6-dev libx11-dev libxext-dev libxkbcommon-dev libwayland-dev libvulkan1 mesa-vulkan-drivers vulkan-tools libasound2-dev libudev-dev fonts-noto-core fonts-noto-cjk fonts-noto-color-emoji
+          rustup toolchain install 1.99.1 --profile minimal
+          python -m pip install psutil==7.1.3
+          fc-list > evidence/fonts.txt
+          lscpu > evidence/cpu.txt
+      - uses: actions/cache/restore@v4
+        id: rust-cache
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            engine-work/text-gpui/target
+            engine-work/text-rune/target
+          key: text-pair-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('experiments/rune-gpui/pins.json') }}-${{ hashFiles('experiments/rune-gpui/text_*.rs','experiments/rune-gpui/text_pair.py') }}
+          restore-keys: |
+            text-pair-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('experiments/rune-gpui/pins.json') }}-
+      - name: Execute pinned caret probes
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > experiments/rune-gpui/caret_gpui.rs <<'RS'
+          use gpui::{font,px,TextRun,TextSystem,WindowTextSystem,SharedString};
+          use gpui_wgpu::CosmicTextSystem;
+          use std::{sync::Arc,borrow::Cow,time::Instant,hint::black_box};
+          fn corpus(lang:&str)->&'static str {
+              match lang {
+                  "ascii"=>"ABC xyz 012",
+                  "rtl"=>"אבגדה",
+                  "bidi"=>"ABC אבג XYZ",
+                  "combining"=>"e\u{301} X",
+                  "emoji"=>"A 👩‍💻 Z",
+                  "cjk"=>"中文 日本語 한국어",
+                  _=>panic!("unknown corpus")
+              }
+          }
+          fn main() {
+              let args:Vec<_>=std::env::args().collect();
+              let s=corpus(&args[1]);
+              let system=Arc::new(TextSystem::new(Arc::new(CosmicTextSystem::new("Inter"))));
+              system.add_fonts(vec![Cow::Borrowed(include_bytes!("font.ttf").as_slice())]).unwrap();
+              let ts=WindowTextSystem::new(system);
+              let text:SharedString=s.into();
+              let r=TextRun{len:s.len(),font:font("Inter"),color:gpui::black(),background_color:None,underline:None,strikethrough:None};
+              let a=ts.layout_line(text,px(24.),std::slice::from_ref(&r),None);
+              let width=a.width.as_f32();
+              assert!(width.is_finite()&&width>0.&&width<4096.);
+              println!("{{\"width\":{},\"len\":{}}}",width,s.len());
+              for i in s.char_indices().map(|(i,_)|i).chain(std::iter::once(s.len())) {
+                  let x=a.x_for_index(i);
+                  println!("{{\"byte\":{},\"x\":{},\"hit\":{}}}",i,x.as_f32(),a.closest_index_for_x(x));
+              }
+              for n in 0..=(width*2.).ceil() as usize {
+                  let x=n as f32/2.;
+                  println!("{{\"scan_x\":{},\"hit\":{}}}",x,a.closest_index_for_x(px(x)));
+              }
+              for (ri,run) in a.runs.iter().enumerate() {
+                  for glyph in &run.glyphs {
+                      println!("{{\"run\":{},\"glyph\":{},\"index\":{},\"x\":{}}}",ri,glyph.id.0,glyph.index,glyph.position.x.as_f32());
+                  }
+              }
+          }
+          RS
+          cat > experiments/rune-gpui/caret_rune.rs <<'RS'
+          use rune::text::TextSystem;
+          use rune::tok::{Family,TextStyle};
+          use std::{rc::Rc,time::Instant,hint::black_box};
+          fn corpus(lang:&str)->&'static str {
+              match lang {
+                  "ascii"=>"ABC xyz 012",
+                  "rtl"=>"אבגדה",
+                  "bidi"=>"ABC אבג XYZ",
+                  "combining"=>"e\u{301} X",
+                  "emoji"=>"A 👩‍💻 Z",
+                  "cjk"=>"中文 日本語 한국어",
+                  _=>panic!("unknown corpus")
+              }
+          }
+          fn main() {
+              use rune::text::{Cursor,Affinity};
+              let args:Vec<_>=std::env::args().collect();
+              let s=corpus(&args[1]);
+              let mut ts=TextSystem::new(&[include_bytes!("font.ttf")],("Inter","Inter"));
+              ts.set_respect_user_font_smoothing(false);
+              let style=TextStyle::new(24.,400.).family(Family::Named("Inter"));
+              let a=ts.layout_rich(s,&[],style,1.,None);
+              let width=a.width();
+              assert!(width.is_finite()&&width>0.&&width<4096.&&a.len()==1);
+              println!("{{\"width\":{},\"len\":{}}}",width,s.len());
+              let first=Cursor::from_byte_index(&a,0,Affinity::Downstream).geometry(&a,1.);
+              let y=(first.y0+first.y1)/2.;
+              assert!(y.is_finite()&&first.y1>first.y0);
+              for i in s.char_indices().map(|(i,_)|i).chain(std::iter::once(s.len())) {
+                  let c=Cursor::from_byte_index(&a,i,Affinity::Downstream);
+                  let x=c.geometry(&a,1.).x0;
+                  println!("{{\"byte\":{},\"snapped\":{},\"x\":{},\"hit\":{}}}",i,c.index(),x,Cursor::from_point(&a,x,y).index());
+              }
+              for n in 0..=(width*2.).ceil() as usize {
+                  let x=n as f32/2.;
+                  println!("{{\"scan_x\":{},\"hit\":{}}}",x,Cursor::from_point(&a,x,y).index());
+              }
+          }
+          RS
+          cat > experiments/rune-gpui/caret_pair.py <<'PY'
+          """Real line-layout API comparison, common font, same corpus; not a rasterization or text quality claim."""
+          import hashlib,json,os,shutil,statistics,subprocess,sys,time
+          import run as base
+          OUT=base.OUT
+          
+          def main():
+              sources={}
+              for e,p in base.PINS.items():
+                  if e not in base.ENGINES:continue
+                  s=base.WORK/e;s.mkdir(exist_ok=True)
+                  for cmd in (["git","init"],["git","fetch","--depth=1",p["repo"],p["sha"]],["git","checkout","--detach","FETCH_HEAD"]):base.command(cmd,s,e+"-text-build.log")
+                  assert subprocess.check_output(["git","rev-parse","HEAD"],cwd=s,text=True).strip()==p["sha"]
+                  sources[e]=s
+              font=sources["rune"]/"crates/rune/assets/Inter-Regular.ttf"
+              base.write("environment.json",{"pins":base.PINS,"lab_sha":os.getenv("GITHUB_SHA"),"font_sha256":hashlib.sha256(font.read_bytes()).hexdigest(),"scope":"Linux single-line caret and hit-test API observations. Same Inter bytes; fallback may differ. Rune doc-hidden exports, not a stable production integration contract."})
+              bins={};builds={}
+              for e in base.ENGINES:
+                  fx=base.WORK/("text-"+e);(fx/"src").mkdir(parents=True,exist_ok=True)
+                  dep=('gpui={path="../gpui/crates/gpui",default-features=false}\ngpui_wgpu={path="../gpui/crates/gpui_wgpu"}\n' if e=="gpui" else 'rune={path="../rune/crates/rune",default-features=false,features=["full-runtime","text-full","retained-paint"]}\n')
+                  (fx/"Cargo.toml").write_text('[package]\nname="text-'+e+'"\nversion="0.1.0"\nedition="2024"\n[dependencies]\n'+dep+base.PROFILE)
+                  shutil.copyfile(base.HERE/("caret_"+e+".rs"),fx/"src/main.rs");shutil.copyfile(font,fx/"src/font.ttf");shutil.copyfile(sources[e]/"Cargo.lock",fx/"Cargo.lock")
+                  try:
+                      base.command(["cargo","+"+base.PINS["rust"],"build","--release","-j","2"],fx,e+"-text-build.log")
+                      bins[e]=fx/"target/release"/("text-"+e);shutil.copyfile(fx/"Cargo.lock",OUT/(e+"-text-Cargo.lock"));builds[e]={"status":"built"}
+                  except Exception as exc:builds[e]={"status":"failed","error":repr(exc)}
+                  base.write("build.json",builds)
+              import math
+              corpus={"ascii":"ABC xyz 012","rtl":"אבגדה","bidi":"ABC אבג XYZ","combining":"e\u0301 X","emoji":"A 👩‍💻 Z","cjk":"中文 日本語 한국어"}
+              rows=[]
+              for lang,s in corpus.items():
+                  cp={len(s[:i].encode()) for i in range(len(s)+1)}
+                  graphemes=cp.copy()
+                  if lang=="combining":graphemes.discard(1)
+                  if lang=="emoji":graphemes-={6,9}
+                  for e in base.ENGINES:
+                      stem=e+"-"+lang
+                      row={"engine":e,"case":lang,"status":"error","codepoint_boundaries":sorted(cp),"expected_grapheme_boundaries":sorted(graphemes)}
+                      try:
+                          with (OUT/(stem+".jsonl")).open("w") as o,(OUT/(stem+".stderr")).open("w") as err:
+                              subprocess.run([str(bins[e]),lang],stdout=o,stderr=err,timeout=120,check=True)
+                          data=[json.loads(l) for l in (OUT/(stem+".jsonl")).read_text().splitlines() if l.startswith("{")]
+                          header=[d for d in data if "width" in d]
+                          assert len(header)==1 and header[0]["len"]==len(s.encode())
+                          width=header[0]["width"]
+                          carets=[d for d in data if "byte" in d]
+                          scans=[d for d in data if "scan_x" in d]
+                          glyphs=[d for d in data if "glyph" in d]
+                          assert [d["byte"] for d in carets]==sorted(cp) and len(scans)==math.ceil(width*2)+1
+                          xs=[d["x"] for d in carets]
+                          hits=[d["hit"] for d in carets+scans]
+                          checks={"finite_geometry":math.isfinite(width) and all(math.isfinite(x) for x in xs),"hit_utf8_boundary":all(h in cp for h in hits),"hit_grapheme_boundary":all(h in graphemes for h in hits)}
+                          if lang in ("ascii","rtl"):
+                              checks["visual_direction"]=all((b>a if lang=="ascii" else b<a) for a,b in zip(xs,xs[1:]))
+                              checks["caret_roundtrip"]=all(d["byte"]==d["hit"] for d in carets)
+                          row.update(status="pass" if all(checks.values()) else "fail",checks=checks,width=width,carets=carets,scan_count=len(scans),invalid_grapheme_hits=sorted(set(hits)-graphemes),glyph_count=len(glyphs) if e=="gpui" else None,zero_glyph_count=sum(d["glyph"]==0 for d in glyphs) if e=="gpui" else None)
+                      except Exception as exc:
+                          row["error"]=repr(exc)
+                      rows.append(row)
+                      base.write("caret-results.json",rows)
+              return int(any(r["status"]!="pass" for r in rows))
+          if __name__=="__main__":sys.exit(main())
+          PY
+          cp experiments/rune-gpui/caret_{gpui.rs,rune.rs,pair.py} evidence/
+          python -m py_compile experiments/rune-gpui/caret_pair.py
+          python experiments/rune-gpui/caret_pair.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: caret-pair-linux
+          path: evidence/
+          if-no-files-found: warn
+  persist:
+    needs: paired
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: caret-pair-*
+          path: incoming
+      - name: Append independently with optimistic retry
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.paired.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          mkdir -p incoming
+          printf '{"run_id":"%s","attempt":"%s","lab_sha":"%s","job_result":"%s"}\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$RESULT" > incoming/run.json
+          branch=bench/rune-gpui-results
+          git clone --depth 1 --branch "$branch" "https://github.com/$GITHUB_REPOSITORY.git" history
+          cd history
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          dest="runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for i in 1 2 3 4 5; do
+            git fetch --depth=1 origin "$branch"
+            git reset --hard FETCH_HEAD
+            test ! -e "$dest"
+            mkdir -p "$dest"
+            cp -a "$GITHUB_WORKSPACE/incoming/." "$dest/"
+            git add "$dest"
+            git commit -m "bench: archive caret pair $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
