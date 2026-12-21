@@ -1,0 +1,650 @@
+[
+  {
+    "n": 64,
+    "mode": "round",
+    "rep": 0,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0029296875,
+    "gpui_ms": 1.311129,
+    "rune_ms": 1.291012,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 238848,
+      "excluded_aa_pixels": 23296,
+      "checked_classes": {
+        "background": 9728,
+        "fill": 229120,
+        "border": 0
+      }
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 238848,
+      "excluded_aa_pixels": 23296,
+      "checked_classes": {
+        "background": 9728,
+        "fill": 229120,
+        "border": 0
+      }
+    },
+    "comparison_scope": "independent non-edge oracle; full difference diagnostic only"
+  },
+  {
+    "n": 64,
+    "mode": "round",
+    "rep": 1,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0029296875,
+    "gpui_ms": 1.370036,
+    "rune_ms": 1.3564679999999998,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 238848,
+      "excluded_aa_pixels": 23296,
+      "checked_classes": {
+        "background": 9728,
+        "fill": 229120,
+        "border": 0
+      }
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 238848,
+      "excluded_aa_pixels": 23296,
+      "checked_classes": {
+        "background": 9728,
+        "fill": 229120,
+        "border": 0
+      }
+    },
+    "comparison_scope": "independent non-edge oracle; full difference diagnostic only"
+  },
+  {
+    "n": 64,
+    "mode": "round",
+    "rep": 2,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0029296875,
+    "gpui_ms": 1.372943,
+    "rune_ms": 1.35248,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 238848,
+      "excluded_aa_pixels": 23296,
+      "checked_classes": {
+        "background": 9728,
+        "fill": 229120,
+        "border": 0
+      }
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 238848,
+      "excluded_aa_pixels": 23296,
+      "checked_classes": {
+        "background": 9728,
+        "fill": 229120,
+        "border": 0
+      }
+    },
+    "comparison_scope": "independent non-edge oracle; full difference diagnostic only"
+  },
+  {
+    "n": 64,
+    "mode": "round-border",
+    "rep": 0,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.4949700000000001,
+    "rune_ms": 1.4031259999999999,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 211456,
+      "excluded_aa_pixels": 50688,
+      "checked_classes": {
+        "background": 9728,
+        "fill": 173056,
+        "border": 28672
+      }
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 211456,
+      "excluded_aa_pixels": 50688,
+      "checked_classes": {
+        "background": 9728,
+        "fill": 173056,
+        "border": 28672
+      }
+    },
+    "comparison_scope": "independent non-edge oracle; full difference diagnostic only"
+  },
+  {
+    "n": 64,
+    "mode": "round-border",
+    "rep": 1,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.434232,
+    "rune_ms": 1.421555,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 211456,
+      "excluded_aa_pixels": 50688,
+      "checked_classes": {
+        "background": 9728,
+        "fill": 173056,
+        "border": 28672
+      }
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 211456,
+      "excluded_aa_pixels": 50688,
+      "checked_classes": {
+        "background": 9728,
+        "fill": 173056,
+        "border": 28672
+      }
+    },
+    "comparison_scope": "independent non-edge oracle; full difference diagnostic only"
+  },
+  {
+    "n": 64,
+    "mode": "round-border",
+    "rep": 2,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.5035930000000002,
+    "rune_ms": 1.406404,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 211456,
+      "excluded_aa_pixels": 50688,
+      "checked_classes": {
+        "background": 9728,
+        "fill": 173056,
+        "border": 28672
+      }
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 211456,
+      "excluded_aa_pixels": 50688,
+      "checked_classes": {
+        "background": 9728,
+        "fill": 173056,
+        "border": 28672
+      }
+    },
+    "comparison_scope": "independent non-edge oracle; full difference diagnostic only"
+  },
+  {
+    "n": 256,
+    "mode": "round",
+    "rep": 0,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.01171875,
+    "gpui_ms": 1.6196059999999999,
+    "rune_ms": 1.554964,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 218112,
+      "excluded_aa_pixels": 44032,
+      "checked_classes": {
+        "background": 22528,
+        "fill": 195584,
+        "border": 0
+      }
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 218112,
+      "excluded_aa_pixels": 44032,
+      "checked_classes": {
+        "background": 22528,
+        "fill": 195584,
+        "border": 0
+      }
+    },
+    "comparison_scope": "independent non-edge oracle; full difference diagnostic only"
+  },
+  {
+    "n": 256,
+    "mode": "round",
+    "rep": 1,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.01171875,
+    "gpui_ms": 1.617614,
+    "rune_ms": 1.565301,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 218112,
+      "excluded_aa_pixels": 44032,
+      "checked_classes": {
+        "background": 22528,
+        "fill": 195584,
+        "border": 0
+      }
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 218112,
+      "excluded_aa_pixels": 44032,
+      "checked_classes": {
+        "background": 22528,
+        "fill": 195584,
+        "border": 0
+      }
+    },
+    "comparison_scope": "independent non-edge oracle; full difference diagnostic only"
+  },
+  {
+    "n": 256,
+    "mode": "round",
+    "rep": 2,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.01171875,
+    "gpui_ms": 1.679373,
+    "rune_ms": 1.528226,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 218112,
+      "excluded_aa_pixels": 44032,
+      "checked_classes": {
+        "background": 22528,
+        "fill": 195584,
+        "border": 0
+      }
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 218112,
+      "excluded_aa_pixels": 44032,
+      "checked_classes": {
+        "background": 22528,
+        "fill": 195584,
+        "border": 0
+      }
+    },
+    "comparison_scope": "independent non-edge oracle; full difference diagnostic only"
+  },
+  {
+    "n": 256,
+    "mode": "round-border",
+    "rep": 0,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.7573489999999998,
+    "rune_ms": 1.634051,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 174080,
+      "excluded_aa_pixels": 88064,
+      "checked_classes": {
+        "background": 22528,
+        "fill": 102400,
+        "border": 49152
+      }
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 174080,
+      "excluded_aa_pixels": 88064,
+      "checked_classes": {
+        "background": 22528,
+        "fill": 102400,
+        "border": 49152
+      }
+    },
+    "comparison_scope": "independent non-edge oracle; full difference diagnostic only"
+  },
+  {
+    "n": 256,
+    "mode": "round-border",
+    "rep": 1,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.726602,
+    "rune_ms": 1.6906120000000002,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 174080,
+      "excluded_aa_pixels": 88064,
+      "checked_classes": {
+        "background": 22528,
+        "fill": 102400,
+        "border": 49152
+      }
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 174080,
+      "excluded_aa_pixels": 88064,
+      "checked_classes": {
+        "background": 22528,
+        "fill": 102400,
+        "border": 49152
+      }
+    },
+    "comparison_scope": "independent non-edge oracle; full difference diagnostic only"
+  },
+  {
+    "n": 256,
+    "mode": "round-border",
+    "rep": 2,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.728138,
+    "rune_ms": 1.705645,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 174080,
+      "excluded_aa_pixels": 88064,
+      "checked_classes": {
+        "background": 22528,
+        "fill": 102400,
+        "border": 49152
+      }
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 174080,
+      "excluded_aa_pixels": 88064,
+      "checked_classes": {
+        "background": 22528,
+        "fill": 102400,
+        "border": 49152
+      }
+    },
+    "comparison_scope": "independent non-edge oracle; full difference diagnostic only"
+  },
+  {
+    "n": 1024,
+    "mode": "round",
+    "rep": 0,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.046875,
+    "gpui_ms": 2.534209,
+    "rune_ms": 2.216017,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 184320,
+      "excluded_aa_pixels": 77824,
+      "checked_classes": {
+        "background": 57344,
+        "fill": 126976,
+        "border": 0
+      }
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 184320,
+      "excluded_aa_pixels": 77824,
+      "checked_classes": {
+        "background": 57344,
+        "fill": 126976,
+        "border": 0
+      }
+    },
+    "comparison_scope": "independent non-edge oracle; full difference diagnostic only"
+  },
+  {
+    "n": 1024,
+    "mode": "round",
+    "rep": 1,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.046875,
+    "gpui_ms": 2.577873,
+    "rune_ms": 2.270837,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 184320,
+      "excluded_aa_pixels": 77824,
+      "checked_classes": {
+        "background": 57344,
+        "fill": 126976,
+        "border": 0
+      }
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 184320,
+      "excluded_aa_pixels": 77824,
+      "checked_classes": {
+        "background": 57344,
+        "fill": 126976,
+        "border": 0
+      }
+    },
+    "comparison_scope": "independent non-edge oracle; full difference diagnostic only"
+  },
+  {
+    "n": 1024,
+    "mode": "round",
+    "rep": 2,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.046875,
+    "gpui_ms": 2.690734,
+    "rune_ms": 2.2110070000000004,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 184320,
+      "excluded_aa_pixels": 77824,
+      "checked_classes": {
+        "background": 57344,
+        "fill": 126976,
+        "border": 0
+      }
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 184320,
+      "excluded_aa_pixels": 77824,
+      "checked_classes": {
+        "background": 57344,
+        "fill": 126976,
+        "border": 0
+      }
+    },
+    "comparison_scope": "independent non-edge oracle; full difference diagnostic only"
+  },
+  {
+    "n": 1024,
+    "mode": "round-border",
+    "rep": 0,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 2.612439,
+    "rune_ms": 2.3504749999999994,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 139264,
+      "excluded_aa_pixels": 122880,
+      "checked_classes": {
+        "background": 57344,
+        "fill": 16384,
+        "border": 65536
+      }
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 139264,
+      "excluded_aa_pixels": 122880,
+      "checked_classes": {
+        "background": 57344,
+        "fill": 16384,
+        "border": 65536
+      }
+    },
+    "comparison_scope": "independent non-edge oracle; full difference diagnostic only"
+  },
+  {
+    "n": 1024,
+    "mode": "round-border",
+    "rep": 1,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 2.561438,
+    "rune_ms": 2.324125,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 139264,
+      "excluded_aa_pixels": 122880,
+      "checked_classes": {
+        "background": 57344,
+        "fill": 16384,
+        "border": 65536
+      }
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 139264,
+      "excluded_aa_pixels": 122880,
+      "checked_classes": {
+        "background": 57344,
+        "fill": 16384,
+        "border": 65536
+      }
+    },
+    "comparison_scope": "independent non-edge oracle; full difference diagnostic only"
+  },
+  {
+    "n": 1024,
+    "mode": "round-border",
+    "rep": 2,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 2.6032789999999997,
+    "rune_ms": 2.364651,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 139264,
+      "excluded_aa_pixels": 122880,
+      "checked_classes": {
+        "background": 57344,
+        "fill": 16384,
+        "border": 65536
+      }
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 139264,
+      "excluded_aa_pixels": 122880,
+      "checked_classes": {
+        "background": 57344,
+        "fill": 16384,
+        "border": 65536
+      }
+    },
+    "comparison_scope": "independent non-edge oracle; full difference diagnostic only"
+  }
+]

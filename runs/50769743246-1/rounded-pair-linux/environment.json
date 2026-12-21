@@ -1,0 +1,18 @@
+{
+  "pins": {
+    "rune": {
+      "repo": "https://github.com/anomalyco/rune.git",
+      "sha": "295c17c77be13f6477935de0b390af7b1debc760"
+    },
+    "gpui": {
+      "repo": "https://github.com/zed-industries/zed.git",
+      "sha": "610ea4b8de1c6e887f03563f067278002f41256e"
+    },
+    "rust": "1.99.1"
+  },
+  "scope": "Linux hosted runner, offscreen GPU API with synchronous readback. Software Vulkan forced by ICD. Effects: 6px circular rounded rectangles, optional 4px opaque inside border. Independent pixel-center SDF oracle, tolerance 4/255 outside a 1px AA band around both boundaries. Full raw images and full pair difference retained; AA-band exact equivalence not required. No claim for blur, rounded clipping, transform, arbitrary blend modes, physical GPU or scanout.",
+  "lab_sha": "b8dcc08d09dd3f0fce54703c2286c01ac4ba5dfa",
+  "icd": "/usr/share/vulkan/icd.d/lvp_icd.json",
+  "runner": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "cpu": 4
+}

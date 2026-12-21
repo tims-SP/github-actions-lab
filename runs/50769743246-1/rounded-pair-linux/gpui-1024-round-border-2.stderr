@@ -1,0 +1,2 @@
+[2026-12-21T09:32:34Z ERROR gpui_wgpu::wgpu_context] Headless renderer selected software adapter "llvmpipe (LLVM 20.1.2, 256 bits)"; benchmark results measure CPU software rendering, not hardware GPU rendering
+[2026-12-21T09:32:34Z INFO  gpui_wgpu::wgpu_context] Selected GPU adapter: "llvmpipe (LLVM 20.1.2, 256 bits)" (Vulkan)
