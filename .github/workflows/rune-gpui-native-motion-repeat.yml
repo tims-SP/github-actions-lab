@@ -194,7 +194,9 @@ jobs:
           import psutil
           out=pathlib.Path(sys.argv[1])
           batch=sys.argv[2]
-          order={"abba":["rune","gpui","gpui","rune"],"baab":["gpui","rune","rune","gpui"]}[batch]
+          sequence,wait_label=batch.split("-")
+          wait_s={"early":0.5,"late":2.5}[wait_label]
+          order={"abba":["rune","gpui","gpui","rune"],"baab":["gpui","rune","rune","gpui"]}[sequence]
           def cmd(*args):
               return subprocess.check_output(args,text=True,timeout=20).strip()
           def visible():
@@ -212,11 +214,12 @@ jobs:
           def trial(engine, trial_id):
               path=out/engine/f"native-motion-{trial_id:02}"
               path.mkdir()
-              result={"engine":engine,"trial":trial_id,"batch":batch,"status":"fail","stages":[]}
+              result={"engine":engine,"trial":trial_id,"batch":batch,"wait_after_initial_s":wait_s,"status":"fail","stages":[]}
               proc=None
               try:
                   before=visible()
                   with (path/"native.log").open("w") as log:
+                      launch_t=time.monotonic()
                       proc=subprocess.Popen([(out/engine/"executable.txt").read_text().strip()],stdout=log,stderr=subprocess.STDOUT,cwd=path)
                       until=time.monotonic()+45
                       w=None
@@ -233,7 +236,12 @@ jobs:
                           time.sleep(.15)
                       else:raise AssertionError("initial bar not ready")
                       result["initial"]=info
-                      time.sleep(0.5)
+                      ready_t=time.monotonic()
+                      observer=psutil.Process(proc.pid)
+                      result["launch_to_initial_ms"]=(ready_t-launch_t)*1000
+                      result["cpu_at_initial_s"]=sum(observer.cpu_times()[:2])
+                      time.sleep(wait_s)
+                      result["cpu_after_wait_s"]=sum(observer.cpu_times()[:2])
                       g=geom(w)
                       cmd("xdotool","windowfocus",w)
                       cmd("xdotool","mousemove","--window",w,str(int(g["WIDTH"])//2),str(int(g["HEIGHT"])//2))
@@ -243,6 +251,7 @@ jobs:
                           observer=psutil.Process(proc.pid)
                           stage["cpu_before_s"]=sum(observer.cpu_times()[:2])
                           t0=time.monotonic()
+                          stage["since_initial_ms"]=(t0-ready_t)*1000
                           cmd("xdotool","click","--delay","0","1")
                           stage["input_return_ms"]=(time.monotonic()-t0)*1000
                           while time.monotonic()-t0<2.0:
@@ -288,7 +297,8 @@ jobs:
                   (path/"result.json").write_text(json.dumps(result,indent=2))
               return result
           results=[]
-          for trial_id,engine in enumerate(order,1 if batch=="abba" else 5):
+          offset={"abba-early":1,"baab-late":5,"abba-late":9,"baab-early":13}[batch]
+          for trial_id,engine in enumerate(order,offset):
               results.append(trial(engine,trial_id))
               (out/f"native-motion-{batch}.json").write_text(json.dumps({"scope":"actual X11 clicks; independent Xvfb per batch; screenshot and log-observation timing, not presentation timing","batch":batch,"results":results},indent=2))
           assert all(r["status"]=="pass" for r in results),"native motion assertion failed"
@@ -300,10 +310,10 @@ jobs:
           mkdir -p "$XDG_RUNTIME_DIR"
           chmod 700 "$XDG_RUNTIME_DIR"
           status=0
-          for batch in abba baab; do
+          for batch in abba-early baab-late abba-late baab-early; do
             xvfb-run -a -s '-screen 0 1280x960x24 +extension RANDR' python "$out/native_motion_probe.py" "$out" "$batch" 2>&1 | tee "$out/native-motion-$batch-probe.log" || status=1
           done
-          python -c 'import json,pathlib,sys; p=pathlib.Path(sys.argv[1]); a=[json.loads((p/f"native-motion-{b}.json").read_text()) for b in ("abba","baab")]; (p/"native-motion.json").write_text(json.dumps({"scope":a[0]["scope"],"results":a[0]["results"]+a[1]["results"]},indent=2))' "$out"
+          python -c 'import json,pathlib,sys; p=pathlib.Path(sys.argv[1]); a=[json.loads((p/f"native-motion-{b}.json").read_text()) for b in ("abba-early","baab-late","abba-late","baab-early")]; (p/"native-motion.json").write_text(json.dumps({"scope":a[0]["scope"],"results":[r for batch in a for r in batch["results"]]},indent=2))' "$out"
           exit "$status"
       - uses: actions/upload-artifact@v4
         if: always()
