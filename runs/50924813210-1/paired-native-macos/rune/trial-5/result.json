@@ -1,0 +1,4773 @@
+{
+  "engine": "rune",
+  "label": "trial-5",
+  "status": "fail",
+  "samples": [],
+  "capture_errors": [],
+  "window_observations": [
+    {
+      "elapsed_s": 0.011503875000016706,
+      "owned": [],
+      "candidate_ids": [],
+      "activation_policy": null,
+      "active": null,
+      "rss_bytes": 163840,
+      "threads": 1
+    },
+    {
+      "elapsed_s": 1.0335917500001415,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 63832064,
+      "threads": 7
+    },
+    {
+      "elapsed_s": 2.1931714580000516,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 63848448,
+      "threads": 8
+    },
+    {
+      "elapsed_s": 3.201098792000039,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64815104,
+      "threads": 8
+    },
+    {
+      "elapsed_s": 4.205238958000109,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64815104,
+      "threads": 8
+    },
+    {
+      "elapsed_s": 5.293485791999956,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64815104,
+      "threads": 8
+    },
+    {
+      "elapsed_s": 6.39943504200005,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64815104,
+      "threads": 8
+    },
+    {
+      "elapsed_s": 7.4218329580000955,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64815104,
+      "threads": 8
+    },
+    {
+      "elapsed_s": 8.449044500000127,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64765952,
+      "threads": 7
+    },
+    {
+      "elapsed_s": 9.666992917000016,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64765952,
+      "threads": 7
+    },
+    {
+      "elapsed_s": 10.791418000000021,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64765952,
+      "threads": 7
+    },
+    {
+      "elapsed_s": 12.00276037499998,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64749568,
+      "threads": 6
+    },
+    {
+      "elapsed_s": 13.051651042000003,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64749568,
+      "threads": 6
+    },
+    {
+      "elapsed_s": 14.174546792000001,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64749568,
+      "threads": 6
+    },
+    {
+      "elapsed_s": 15.279278792000014,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64749568,
+      "threads": 6
+    },
+    {
+      "elapsed_s": 16.301491833,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64733184,
+      "threads": 5
+    },
+    {
+      "elapsed_s": 17.321406417000162,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64733184,
+      "threads": 5
+    },
+    {
+      "elapsed_s": 18.32962820800003,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64733184,
+      "threads": 5
+    },
+    {
+      "elapsed_s": 19.416552292000006,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64733184,
+      "threads": 5
+    },
+    {
+      "elapsed_s": 20.54039229199998,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64733184,
+      "threads": 5
+    },
+    {
+      "elapsed_s": 21.671963917000085,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64733184,
+      "threads": 5
+    },
+    {
+      "elapsed_s": 22.79762208300008,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64733184,
+      "threads": 5
+    },
+    {
+      "elapsed_s": 23.956987042000037,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64733184,
+      "threads": 5
+    },
+    {
+      "elapsed_s": 24.960104083000033,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64733184,
+      "threads": 5
+    },
+    {
+      "elapsed_s": 26.042458500000066,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64733184,
+      "threads": 5
+    },
+    {
+      "elapsed_s": 27.174146167000117,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64733184,
+      "threads": 5
+    },
+    {
+      "elapsed_s": 28.289734958000054,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64733184,
+      "threads": 5
+    },
+    {
+      "elapsed_s": 29.29689991700002,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64733184,
+      "threads": 5
+    },
+    {
+      "elapsed_s": 30.3002314580001,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64733184,
+      "threads": 5
+    },
+    {
+      "elapsed_s": 31.38235233299997,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64749568,
+      "threads": 6
+    },
+    {
+      "elapsed_s": 32.42529708300003,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64749568,
+      "threads": 6
+    },
+    {
+      "elapsed_s": 33.55619679200004,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64749568,
+      "threads": 6
+    },
+    {
+      "elapsed_s": 34.70498316700014,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64749568,
+      "threads": 6
+    },
+    {
+      "elapsed_s": 35.92063241699998,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64700416,
+      "threads": 5
+    },
+    {
+      "elapsed_s": 36.95691845800002,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64651264,
+      "threads": 4
+    },
+    {
+      "elapsed_s": 38.13851416700004,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64651264,
+      "threads": 4
+    },
+    {
+      "elapsed_s": 39.29869725000003,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64651264,
+      "threads": 4
+    },
+    {
+      "elapsed_s": 40.42192350000005,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64651264,
+      "threads": 4
+    },
+    {
+      "elapsed_s": 41.536784832999956,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64651264,
+      "threads": 4
+    },
+    {
+      "elapsed_s": 42.621741749999956,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64651264,
+      "threads": 4
+    },
+    {
+      "elapsed_s": 43.62751720799997,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64651264,
+      "threads": 4
+    },
+    {
+      "elapsed_s": 44.795937917000174,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64651264,
+      "threads": 4
+    },
+    {
+      "elapsed_s": 45.88943808299996,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64651264,
+      "threads": 4
+    },
+    {
+      "elapsed_s": 47.048917042000085,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64651264,
+      "threads": 4
+    },
+    {
+      "elapsed_s": 48.11150825000004,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64651264,
+      "threads": 4
+    },
+    {
+      "elapsed_s": 49.197379500000125,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64651264,
+      "threads": 4
+    },
+    {
+      "elapsed_s": 50.35288670800014,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64651264,
+      "threads": 4
+    },
+    {
+      "elapsed_s": 51.49274129200012,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64651264,
+      "threads": 4
+    },
+    {
+      "elapsed_s": 52.49739033300011,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64651264,
+      "threads": 4
+    },
+    {
+      "elapsed_s": 53.540326208000124,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64651264,
+      "threads": 4
+    },
+    {
+      "elapsed_s": 54.544048500000144,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64651264,
+      "threads": 4
+    },
+    {
+      "elapsed_s": 55.75756625000008,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64651264,
+      "threads": 4
+    },
+    {
+      "elapsed_s": 56.80020966699999,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64651264,
+      "threads": 4
+    },
+    {
+      "elapsed_s": 57.82197933300017,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64651264,
+      "threads": 4
+    },
+    {
+      "elapsed_s": 59.00266683300015,
+      "owned": [
+        {
+          "id": 57,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 62,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 61,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 60,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 59,
+          "layer": 0,
+          "onscreen": false,
+          "bounds": {
+            "X": 0.0,
+            "Height": 24.0,
+            "Y": 0.0,
+            "Width": 1024.0
+          },
+          "name": "",
+          "alpha": 1.0
+        },
+        {
+          "id": 58,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 302.0,
+            "Height": 400.0,
+            "Y": 96.0,
+            "Width": 420.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [],
+      "activation_policy": 0,
+      "active": true,
+      "rss_bytes": 64651264,
+      "threads": 4
+    }
+  ],
+  "activation_attempted": true,
+  "activation_return": true,
+  "error": "AssertionError('two PID-owned colored windows not observed')"
+}
