@@ -1,0 +1,614 @@
+[
+  {
+    "n": 64,
+    "mode": "static-clip",
+    "rep": 0,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.2279,
+    "rune_ms": 2.984705,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 262144,
+      "checked_classes": {
+        "background": 16128,
+        "base": 38080,
+        "overlay": 207936
+      }
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 262144,
+      "checked_classes": {
+        "background": 16128,
+        "base": 38080,
+        "overlay": 207936
+      }
+    },
+    "comparison_scope": "full-image oracle; pair differences diagnostic"
+  },
+  {
+    "n": 64,
+    "mode": "static-clip",
+    "rep": 1,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.226716,
+    "rune_ms": 2.90787,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 262144,
+      "checked_classes": {
+        "background": 16128,
+        "base": 38080,
+        "overlay": 207936
+      }
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 262144,
+      "checked_classes": {
+        "background": 16128,
+        "base": 38080,
+        "overlay": 207936
+      }
+    },
+    "comparison_scope": "full-image oracle; pair differences diagnostic"
+  },
+  {
+    "n": 64,
+    "mode": "static-clip",
+    "rep": 2,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.263486,
+    "rune_ms": 2.916045,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 262144,
+      "checked_classes": {
+        "background": 16128,
+        "base": 38080,
+        "overlay": 207936
+      }
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 262144,
+      "checked_classes": {
+        "background": 16128,
+        "base": 38080,
+        "overlay": 207936
+      }
+    },
+    "comparison_scope": "full-image oracle; pair differences diagnostic"
+  },
+  {
+    "n": 64,
+    "mode": "moving-clip",
+    "rep": 0,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.22285,
+    "rune_ms": 2.9236619999999998,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 262144,
+      "checked_classes": {
+        "background": 16128,
+        "base": 38080,
+        "overlay": 207936
+      }
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 262144,
+      "checked_classes": {
+        "background": 16128,
+        "base": 38080,
+        "overlay": 207936
+      }
+    },
+    "comparison_scope": "full-image oracle; pair differences diagnostic"
+  },
+  {
+    "n": 64,
+    "mode": "moving-clip",
+    "rep": 1,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.244572,
+    "rune_ms": 2.928801,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 262144,
+      "checked_classes": {
+        "background": 16128,
+        "base": 38080,
+        "overlay": 207936
+      }
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 262144,
+      "checked_classes": {
+        "background": 16128,
+        "base": 38080,
+        "overlay": 207936
+      }
+    },
+    "comparison_scope": "full-image oracle; pair differences diagnostic"
+  },
+  {
+    "n": 64,
+    "mode": "moving-clip",
+    "rep": 2,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.269607,
+    "rune_ms": 2.980625,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 262144,
+      "checked_classes": {
+        "background": 16128,
+        "base": 38080,
+        "overlay": 207936
+      }
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 262144,
+      "checked_classes": {
+        "background": 16128,
+        "base": 38080,
+        "overlay": 207936
+      }
+    },
+    "comparison_scope": "full-image oracle; pair differences diagnostic"
+  },
+  {
+    "n": 256,
+    "mode": "static-clip",
+    "rep": 0,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.803188,
+    "rune_ms": 3.4137690000000003,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 262144,
+      "checked_classes": {
+        "background": 31744,
+        "base": 70400,
+        "overlay": 160000
+      }
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 262144,
+      "checked_classes": {
+        "background": 31744,
+        "base": 70400,
+        "overlay": 160000
+      }
+    },
+    "comparison_scope": "full-image oracle; pair differences diagnostic"
+  },
+  {
+    "n": 256,
+    "mode": "static-clip",
+    "rep": 1,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.874139,
+    "rune_ms": 3.415733,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 262144,
+      "checked_classes": {
+        "background": 31744,
+        "base": 70400,
+        "overlay": 160000
+      }
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 262144,
+      "checked_classes": {
+        "background": 31744,
+        "base": 70400,
+        "overlay": 160000
+      }
+    },
+    "comparison_scope": "full-image oracle; pair differences diagnostic"
+  },
+  {
+    "n": 256,
+    "mode": "static-clip",
+    "rep": 2,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.8363699999999998,
+    "rune_ms": 3.468191,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 262144,
+      "checked_classes": {
+        "background": 31744,
+        "base": 70400,
+        "overlay": 160000
+      }
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 262144,
+      "checked_classes": {
+        "background": 31744,
+        "base": 70400,
+        "overlay": 160000
+      }
+    },
+    "comparison_scope": "full-image oracle; pair differences diagnostic"
+  },
+  {
+    "n": 256,
+    "mode": "moving-clip",
+    "rep": 0,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.8597739999999998,
+    "rune_ms": 3.4156429999999998,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 262144,
+      "checked_classes": {
+        "background": 31744,
+        "base": 70400,
+        "overlay": 160000
+      }
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 262144,
+      "checked_classes": {
+        "background": 31744,
+        "base": 70400,
+        "overlay": 160000
+      }
+    },
+    "comparison_scope": "full-image oracle; pair differences diagnostic"
+  },
+  {
+    "n": 256,
+    "mode": "moving-clip",
+    "rep": 1,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.8427320000000003,
+    "rune_ms": 3.458523,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 262144,
+      "checked_classes": {
+        "background": 31744,
+        "base": 70400,
+        "overlay": 160000
+      }
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 262144,
+      "checked_classes": {
+        "background": 31744,
+        "base": 70400,
+        "overlay": 160000
+      }
+    },
+    "comparison_scope": "full-image oracle; pair differences diagnostic"
+  },
+  {
+    "n": 256,
+    "mode": "moving-clip",
+    "rep": 2,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 1.84743,
+    "rune_ms": 3.4460119999999996,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 262144,
+      "checked_classes": {
+        "background": 31744,
+        "base": 70400,
+        "overlay": 160000
+      }
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 262144,
+      "checked_classes": {
+        "background": 31744,
+        "base": 70400,
+        "overlay": 160000
+      }
+    },
+    "comparison_scope": "full-image oracle; pair differences diagnostic"
+  },
+  {
+    "n": 1024,
+    "mode": "static-clip",
+    "rep": 0,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 4.198943,
+    "rune_ms": 5.812061000000001,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 262144,
+      "checked_classes": {
+        "background": 61440,
+        "base": 117760,
+        "overlay": 82944
+      }
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 262144,
+      "checked_classes": {
+        "background": 61440,
+        "base": 117760,
+        "overlay": 82944
+      }
+    },
+    "comparison_scope": "full-image oracle; pair differences diagnostic"
+  },
+  {
+    "n": 1024,
+    "mode": "static-clip",
+    "rep": 1,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 4.183084,
+    "rune_ms": 5.728165000000001,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 262144,
+      "checked_classes": {
+        "background": 61440,
+        "base": 117760,
+        "overlay": 82944
+      }
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 262144,
+      "checked_classes": {
+        "background": 61440,
+        "base": 117760,
+        "overlay": 82944
+      }
+    },
+    "comparison_scope": "full-image oracle; pair differences diagnostic"
+  },
+  {
+    "n": 1024,
+    "mode": "static-clip",
+    "rep": 2,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 4.220162999999999,
+    "rune_ms": 5.759937000000001,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 262144,
+      "checked_classes": {
+        "background": 61440,
+        "base": 117760,
+        "overlay": 82944
+      }
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 262144,
+      "checked_classes": {
+        "background": 61440,
+        "base": 117760,
+        "overlay": 82944
+      }
+    },
+    "comparison_scope": "full-image oracle; pair differences diagnostic"
+  },
+  {
+    "n": 1024,
+    "mode": "moving-clip",
+    "rep": 0,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 4.219615999999999,
+    "rune_ms": 5.899465999999999,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 262144,
+      "checked_classes": {
+        "background": 61440,
+        "base": 117760,
+        "overlay": 82944
+      }
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 262144,
+      "checked_classes": {
+        "background": 61440,
+        "base": 117760,
+        "overlay": 82944
+      }
+    },
+    "comparison_scope": "full-image oracle; pair differences diagnostic"
+  },
+  {
+    "n": 1024,
+    "mode": "moving-clip",
+    "rep": 1,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 4.140576,
+    "rune_ms": 5.938116,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 262144,
+      "checked_classes": {
+        "background": 61440,
+        "base": 117760,
+        "overlay": 82944
+      }
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 262144,
+      "checked_classes": {
+        "background": 61440,
+        "base": 117760,
+        "overlay": 82944
+      }
+    },
+    "comparison_scope": "full-image oracle; pair differences diagnostic"
+  },
+  {
+    "n": 1024,
+    "mode": "moving-clip",
+    "rep": 2,
+    "gpui": "pass",
+    "rune": "pass",
+    "status": "pass",
+    "pixel_diff_fraction": 0.0,
+    "gpui_ms": 4.136174,
+    "rune_ms": 5.889657,
+    "gpui_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 262144,
+      "checked_classes": {
+        "background": 61440,
+        "base": 117760,
+        "overlay": 82944
+      }
+    },
+    "rune_oracle": {
+      "mismatch_pixels": 0,
+      "max_channel_delta": 0,
+      "first_mismatch": null,
+      "checked_pixels": 262144,
+      "checked_classes": {
+        "background": 61440,
+        "base": 117760,
+        "overlay": 82944
+      }
+    },
+    "comparison_scope": "full-image oracle; pair differences diagnostic"
+  }
+]

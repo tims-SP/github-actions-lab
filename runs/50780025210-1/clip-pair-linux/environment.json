@@ -1,0 +1,18 @@
+{
+  "pins": {
+    "rune": {
+      "repo": "https://github.com/anomalyco/rune.git",
+      "sha": "295c17c77be13f6477935de0b390af7b1debc760"
+    },
+    "gpui": {
+      "repo": "https://github.com/zed-industries/zed.git",
+      "sha": "610ea4b8de1c6e887f03563f067278002f41256e"
+    },
+    "rust": "1.99.1"
+  },
+  "scope": "Linux software Vulkan offscreen synchronous readback; opaque overlapping quads and integer rectangular clip, static or alternating position. Exact full-image pixel-center oracle tolerance 4/255. Not rounded clip, arbitrary blending, physical GPU, or native presentation.",
+  "lab_sha": "dc3f01437a73a97c4a48562f7d61710589b5ccee",
+  "icd": "/usr/share/vulkan/icd.d/lvp_icd.json",
+  "runner": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "cpu": 4
+}
