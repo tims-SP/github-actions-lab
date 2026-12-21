@@ -1,0 +1,16 @@
+# R49 final / R50 source inventory — 2026-12-21
+
+R49 run [50810670088](https://github.com/tims-SP/github-actions-lab/actions/runs/50810670088) succeeded (paired and persist, total 47m54s). Main source 4c4c778ff956353f76c5648458edf517243b6bb9; archive commit 66c986a619efcf8fe4b3ef35380994074422cafe. Both job logs and [persisted samples and trace directory](../runs/50810670088-1/sustain-pair-linux/) checked; summaries and adapter stderr read, not independently replayed from every raw JSONL row. Xeon Platinum 8573C, four logical CPUs, Linux llvmpipe software Vulkan. Same 512×512, 768-quad alternating alpha workload; ABBA GPUI/Rune/Rune/GPUI, 60 Hz paced, ten minutes per process.
+
+| Engine | Rep | Frames | P50 ms | P99 ms | Max ms | Completion interval P99 ms | Max interval ms | Early RSS MiB | Late RSS MiB | Last CPU s |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| gpui | 0 | 36000 | 3.067 | 3.472 | 5.005 | 17.090 | 20.115 | 109.98 | 109.98 | 287.88 |
+| rune | 0 | 36000 | 4.044 | 4.721 | 7.556 | 17.318 | 20.716 | 164.48 | 164.48 | 487.19 |
+| rune | 1 | 36000 | 4.062 | 4.711 | 7.504 | 17.327 | 20.934 | 119.19 | 119.19 | 488.04 |
+| gpui | 1 | 36000 | 3.051 | 3.471 | 5.157 | 17.101 | 19.612 | 104.21 | 104.21 | 285.72 |
+
+All four samples status pass; 144000 timed frames, matching two parity hashes across all four processes; 88 sampled full pixel oracle images (23068672 pixels), 0 beyond threshold, max channel delta 1. Zero timed render sections above 16.67 ms and zero measured completion intervals above 33.33 ms. All ten minute-window RSS medians per process exactly unchanged, supporting the R48 evidence-buffer confound diagnosis after switching to streamed captures. Rune's large inter-process RSS gap remains unexplained. No evidence of RSS growth under this fixed load; not a universal no-leak proof. GPUI has lower P50/P99 and CPU in both repeats; not physical GPU performance or power, and no significance claim with two repeats. R48 and R49 ran on different CPU models; do not rank duration changes as engine regressions.
+
+Q11: ten-minute fixed-load software renderer evidence complete; physical GPU, power, physical display present timing and longer real application/device workloads still unverified. Do not endlessly repeat identical workloads.
+
+R50: start Q13 pinned source inventory, [commit](https://github.com/tims-SP/github-actions-lab/commit/99dd350fbe58fc5b20ef6b40baf9d1dfe757555d), [run](https://github.com/tims-SP/github-actions-lab/actions/runs/50821862284) observed in progress. Inventory tracks framework-named crates (rune*/gpui* with exact name or dash/underscore prefix), source file hashes and sizes, lexical unsafe/test markers, explicit manifest dependency edges and workspace dependency definitions, and root roadmap/policy docs when present. Scope deliberately excludes editor/application and nonmatching shared crates, so counts cannot be used as whole-engine complexity or quality rankings. Not a resolved dependency graph, compiler safety analysis, clippy audit, CI history or runtime test; still needs verification and qualitative evaluation. No upstream modifications or Cavetto changes. No repeated R49. Q01–Q13 not closed. Existing queue.json is outdated and not proof of completion; a consolidated evidence-based ledger remains needed.
