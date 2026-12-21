@@ -1,0 +1,1645 @@
+{
+  "scope": "10000 stable-ID rows; live expansion adds 12px to rows i%6==1 or 4, at top and scrolled; actual X11 clicks/wheel, independent color bands, event order and return geometry; no exact anchor or performance parity claim",
+  "results": [
+    {
+      "engine": "rune",
+      "status": "pass",
+      "stages": [
+        {
+          "name": "initial",
+          "expanded": false,
+          "toggles": [],
+          "expected_toggles": [],
+          "pixels": {
+            "size": [
+              320,
+              432
+            ],
+            "bands": [
+              [
+                1,
+                20
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                48
+              ],
+              [
+                5,
+                56
+              ],
+              [
+                0,
+                16
+              ],
+              [
+                1,
+                24
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                48
+              ],
+              [
+                5,
+                4
+              ]
+            ],
+            "full_bands": [
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                48
+              ],
+              [
+                5,
+                56
+              ],
+              [
+                0,
+                16
+              ],
+              [
+                1,
+                24
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                48
+              ]
+            ],
+            "sequence_ok": true
+          },
+          "latest_top": 0,
+          "top_observation_count": 1,
+          "build_count": 42,
+          "unique_rows_built": 21
+        },
+        {
+          "name": "expand-top",
+          "expanded": true,
+          "toggles": [
+            "true"
+          ],
+          "expected_toggles": [
+            "true"
+          ],
+          "pixels": {
+            "size": [
+              320,
+              432
+            ],
+            "bands": [
+              [
+                1,
+                32
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                60
+              ],
+              [
+                5,
+                56
+              ],
+              [
+                0,
+                16
+              ],
+              [
+                1,
+                36
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                16
+              ]
+            ],
+            "full_bands": [
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                60
+              ],
+              [
+                5,
+                56
+              ],
+              [
+                0,
+                16
+              ],
+              [
+                1,
+                36
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ]
+            ],
+            "sequence_ok": true
+          },
+          "latest_top": 0,
+          "top_observation_count": 2,
+          "build_count": 60,
+          "unique_rows_built": 21
+        },
+        {
+          "name": "shrink-top",
+          "expanded": false,
+          "toggles": [
+            "true",
+            "false"
+          ],
+          "expected_toggles": [
+            "true",
+            "false"
+          ],
+          "pixels": {
+            "size": [
+              320,
+              432
+            ],
+            "bands": [
+              [
+                1,
+                20
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                48
+              ],
+              [
+                5,
+                56
+              ],
+              [
+                0,
+                16
+              ],
+              [
+                1,
+                24
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                48
+              ],
+              [
+                5,
+                4
+              ]
+            ],
+            "full_bands": [
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                48
+              ],
+              [
+                5,
+                56
+              ],
+              [
+                0,
+                16
+              ],
+              [
+                1,
+                24
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                48
+              ]
+            ],
+            "sequence_ok": true
+          },
+          "latest_top": 0,
+          "top_observation_count": 3,
+          "build_count": 81,
+          "unique_rows_built": 21
+        },
+        {
+          "name": "down1",
+          "expanded": false,
+          "toggles": [
+            "true",
+            "false"
+          ],
+          "expected_toggles": [
+            "true",
+            "false"
+          ],
+          "pixels": {
+            "size": [
+              320,
+              432
+            ],
+            "bands": [
+              [
+                4,
+                44
+              ],
+              [
+                5,
+                56
+              ],
+              [
+                0,
+                16
+              ],
+              [
+                1,
+                24
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                48
+              ],
+              [
+                5,
+                56
+              ],
+              [
+                0,
+                16
+              ],
+              [
+                1,
+                24
+              ],
+              [
+                2,
+                4
+              ]
+            ],
+            "full_bands": [
+              [
+                5,
+                56
+              ],
+              [
+                0,
+                16
+              ],
+              [
+                1,
+                24
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                48
+              ],
+              [
+                5,
+                56
+              ],
+              [
+                0,
+                16
+              ],
+              [
+                1,
+                24
+              ]
+            ],
+            "sequence_ok": true
+          },
+          "latest_top": 27,
+          "top_observation_count": 43,
+          "build_count": 106,
+          "unique_rows_built": 46
+        },
+        {
+          "name": "expand-scrolled",
+          "expanded": true,
+          "toggles": [
+            "true",
+            "false",
+            "true"
+          ],
+          "expected_toggles": [
+            "true",
+            "false",
+            "true"
+          ],
+          "pixels": {
+            "size": [
+              320,
+              432
+            ],
+            "bands": [
+              [
+                4,
+                56
+              ],
+              [
+                5,
+                56
+              ],
+              [
+                0,
+                16
+              ],
+              [
+                1,
+                36
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                60
+              ],
+              [
+                5,
+                56
+              ],
+              [
+                0,
+                8
+              ]
+            ],
+            "full_bands": [
+              [
+                5,
+                56
+              ],
+              [
+                0,
+                16
+              ],
+              [
+                1,
+                36
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                60
+              ],
+              [
+                5,
+                56
+              ]
+            ],
+            "sequence_ok": true
+          },
+          "latest_top": 27,
+          "top_observation_count": 44,
+          "build_count": 133,
+          "unique_rows_built": 46
+        },
+        {
+          "name": "down2",
+          "expanded": true,
+          "toggles": [
+            "true",
+            "false",
+            "true"
+          ],
+          "expected_toggles": [
+            "true",
+            "false",
+            "true"
+          ],
+          "pixels": {
+            "size": [
+              320,
+              432
+            ],
+            "bands": [
+              [
+                4,
+                56
+              ],
+              [
+                5,
+                56
+              ],
+              [
+                0,
+                16
+              ],
+              [
+                1,
+                36
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                60
+              ],
+              [
+                5,
+                56
+              ],
+              [
+                0,
+                8
+              ]
+            ],
+            "full_bands": [
+              [
+                5,
+                56
+              ],
+              [
+                0,
+                16
+              ],
+              [
+                1,
+                36
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                60
+              ],
+              [
+                5,
+                56
+              ]
+            ],
+            "sequence_ok": true
+          },
+          "latest_top": 51,
+          "top_observation_count": 85,
+          "build_count": 158,
+          "unique_rows_built": 71
+        },
+        {
+          "name": "return-expanded",
+          "expanded": true,
+          "toggles": [
+            "true",
+            "false",
+            "true"
+          ],
+          "expected_toggles": [
+            "true",
+            "false",
+            "true"
+          ],
+          "pixels": {
+            "size": [
+              320,
+              432
+            ],
+            "bands": [
+              [
+                1,
+                32
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                60
+              ],
+              [
+                5,
+                56
+              ],
+              [
+                0,
+                16
+              ],
+              [
+                1,
+                36
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                16
+              ]
+            ],
+            "full_bands": [
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                60
+              ],
+              [
+                5,
+                56
+              ],
+              [
+                0,
+                16
+              ],
+              [
+                1,
+                36
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ]
+            ],
+            "sequence_ok": true
+          },
+          "latest_top": 0,
+          "top_observation_count": 167,
+          "build_count": 204,
+          "unique_rows_built": 71
+        },
+        {
+          "name": "shrink-return",
+          "expanded": false,
+          "toggles": [
+            "true",
+            "false",
+            "true",
+            "false"
+          ],
+          "expected_toggles": [
+            "true",
+            "false",
+            "true",
+            "false"
+          ],
+          "pixels": {
+            "size": [
+              320,
+              432
+            ],
+            "bands": [
+              [
+                1,
+                20
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                48
+              ],
+              [
+                5,
+                56
+              ],
+              [
+                0,
+                16
+              ],
+              [
+                1,
+                24
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                48
+              ],
+              [
+                5,
+                4
+              ]
+            ],
+            "full_bands": [
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                48
+              ],
+              [
+                5,
+                56
+              ],
+              [
+                0,
+                16
+              ],
+              [
+                1,
+                24
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                48
+              ]
+            ],
+            "sequence_ok": true
+          },
+          "latest_top": 0,
+          "top_observation_count": 168,
+          "build_count": 222,
+          "unique_rows_built": 71
+        }
+      ]
+    },
+    {
+      "engine": "gpui",
+      "status": "pass",
+      "stages": [
+        {
+          "name": "initial",
+          "expanded": false,
+          "toggles": [],
+          "expected_toggles": [],
+          "pixels": {
+            "size": [
+              320,
+              432
+            ],
+            "bands": [
+              [
+                1,
+                20
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                48
+              ],
+              [
+                5,
+                56
+              ],
+              [
+                0,
+                16
+              ],
+              [
+                1,
+                24
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                48
+              ],
+              [
+                5,
+                4
+              ]
+            ],
+            "full_bands": [
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                48
+              ],
+              [
+                5,
+                56
+              ],
+              [
+                0,
+                16
+              ],
+              [
+                1,
+                24
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                48
+              ]
+            ],
+            "sequence_ok": true
+          },
+          "latest_top": 0,
+          "top_observation_count": 3,
+          "build_count": 47,
+          "unique_rows_built": 23
+        },
+        {
+          "name": "expand-top",
+          "expanded": true,
+          "toggles": [
+            "true"
+          ],
+          "expected_toggles": [
+            "true"
+          ],
+          "pixels": {
+            "size": [
+              320,
+              432
+            ],
+            "bands": [
+              [
+                1,
+                32
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                60
+              ],
+              [
+                5,
+                56
+              ],
+              [
+                0,
+                16
+              ],
+              [
+                1,
+                36
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                16
+              ]
+            ],
+            "full_bands": [
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                60
+              ],
+              [
+                5,
+                56
+              ],
+              [
+                0,
+                16
+              ],
+              [
+                1,
+                36
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ]
+            ],
+            "sequence_ok": true
+          },
+          "latest_top": 0,
+          "top_observation_count": 4,
+          "build_count": 68,
+          "unique_rows_built": 23
+        },
+        {
+          "name": "shrink-top",
+          "expanded": false,
+          "toggles": [
+            "true",
+            "false"
+          ],
+          "expected_toggles": [
+            "true",
+            "false"
+          ],
+          "pixels": {
+            "size": [
+              320,
+              432
+            ],
+            "bands": [
+              [
+                1,
+                20
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                48
+              ],
+              [
+                5,
+                56
+              ],
+              [
+                0,
+                16
+              ],
+              [
+                1,
+                24
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                48
+              ],
+              [
+                5,
+                4
+              ]
+            ],
+            "full_bands": [
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                48
+              ],
+              [
+                5,
+                56
+              ],
+              [
+                0,
+                16
+              ],
+              [
+                1,
+                24
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                48
+              ]
+            ],
+            "sequence_ok": true
+          },
+          "latest_top": 0,
+          "top_observation_count": 5,
+          "build_count": 91,
+          "unique_rows_built": 23
+        },
+        {
+          "name": "down1",
+          "expanded": false,
+          "toggles": [
+            "true",
+            "false"
+          ],
+          "expected_toggles": [
+            "true",
+            "false"
+          ],
+          "pixels": {
+            "size": [
+              320,
+              432
+            ],
+            "bands": [
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                48
+              ],
+              [
+                5,
+                56
+              ],
+              [
+                0,
+                16
+              ],
+              [
+                1,
+                24
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                48
+              ],
+              [
+                5,
+                52
+              ]
+            ],
+            "full_bands": [
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                48
+              ],
+              [
+                5,
+                56
+              ],
+              [
+                0,
+                16
+              ],
+              [
+                1,
+                24
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                48
+              ]
+            ],
+            "sequence_ok": true
+          },
+          "latest_top": 14,
+          "top_observation_count": 13,
+          "build_count": 199,
+          "unique_rows_built": 36
+        },
+        {
+          "name": "expand-scrolled",
+          "expanded": true,
+          "toggles": [
+            "true",
+            "false",
+            "true"
+          ],
+          "expected_toggles": [
+            "true",
+            "false",
+            "true"
+          ],
+          "pixels": {
+            "size": [
+              320,
+              432
+            ],
+            "bands": [
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                60
+              ],
+              [
+                5,
+                56
+              ],
+              [
+                0,
+                16
+              ],
+              [
+                1,
+                36
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                60
+              ],
+              [
+                5,
+                16
+              ]
+            ],
+            "full_bands": [
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                60
+              ],
+              [
+                5,
+                56
+              ],
+              [
+                0,
+                16
+              ],
+              [
+                1,
+                36
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                60
+              ]
+            ],
+            "sequence_ok": true
+          },
+          "latest_top": 14,
+          "top_observation_count": 14,
+          "build_count": 230,
+          "unique_rows_built": 36
+        },
+        {
+          "name": "down2",
+          "expanded": true,
+          "toggles": [
+            "true",
+            "false",
+            "true"
+          ],
+          "expected_toggles": [
+            "true",
+            "false",
+            "true"
+          ],
+          "pixels": {
+            "size": [
+              320,
+              432
+            ],
+            "bands": [
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                60
+              ],
+              [
+                5,
+                56
+              ],
+              [
+                0,
+                16
+              ],
+              [
+                1,
+                36
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                60
+              ],
+              [
+                5,
+                16
+              ]
+            ],
+            "full_bands": [
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                60
+              ],
+              [
+                5,
+                56
+              ],
+              [
+                0,
+                16
+              ],
+              [
+                1,
+                36
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                60
+              ]
+            ],
+            "sequence_ok": true
+          },
+          "latest_top": 26,
+          "top_observation_count": 22,
+          "build_count": 330,
+          "unique_rows_built": 47
+        },
+        {
+          "name": "return-expanded",
+          "expanded": true,
+          "toggles": [
+            "true",
+            "false",
+            "true"
+          ],
+          "expected_toggles": [
+            "true",
+            "false",
+            "true"
+          ],
+          "pixels": {
+            "size": [
+              320,
+              432
+            ],
+            "bands": [
+              [
+                1,
+                32
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                60
+              ],
+              [
+                5,
+                56
+              ],
+              [
+                0,
+                16
+              ],
+              [
+                1,
+                36
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                16
+              ]
+            ],
+            "full_bands": [
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                60
+              ],
+              [
+                5,
+                56
+              ],
+              [
+                0,
+                16
+              ],
+              [
+                1,
+                36
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ]
+            ],
+            "sequence_ok": true
+          },
+          "latest_top": 0,
+          "top_observation_count": 82,
+          "build_count": 994,
+          "unique_rows_built": 47
+        },
+        {
+          "name": "shrink-return",
+          "expanded": false,
+          "toggles": [
+            "true",
+            "false",
+            "true",
+            "false"
+          ],
+          "expected_toggles": [
+            "true",
+            "false",
+            "true",
+            "false"
+          ],
+          "pixels": {
+            "size": [
+              320,
+              432
+            ],
+            "bands": [
+              [
+                1,
+                20
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                48
+              ],
+              [
+                5,
+                56
+              ],
+              [
+                0,
+                16
+              ],
+              [
+                1,
+                24
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                48
+              ],
+              [
+                5,
+                4
+              ]
+            ],
+            "full_bands": [
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                48
+              ],
+              [
+                5,
+                56
+              ],
+              [
+                0,
+                16
+              ],
+              [
+                1,
+                24
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                4,
+                48
+              ]
+            ],
+            "sequence_ok": true
+          },
+          "latest_top": 0,
+          "top_observation_count": 83,
+          "build_count": 1017,
+          "unique_rows_built": 47
+        }
+      ]
+    }
+  ]
+}

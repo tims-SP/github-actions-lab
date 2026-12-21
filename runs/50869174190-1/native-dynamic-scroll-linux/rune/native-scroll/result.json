@@ -1,0 +1,816 @@
+{
+  "engine": "rune",
+  "status": "pass",
+  "stages": [
+    {
+      "name": "initial",
+      "expanded": false,
+      "toggles": [],
+      "expected_toggles": [],
+      "pixels": {
+        "size": [
+          320,
+          432
+        ],
+        "bands": [
+          [
+            1,
+            20
+          ],
+          [
+            2,
+            32
+          ],
+          [
+            3,
+            40
+          ],
+          [
+            4,
+            48
+          ],
+          [
+            5,
+            56
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            1,
+            24
+          ],
+          [
+            2,
+            32
+          ],
+          [
+            3,
+            40
+          ],
+          [
+            4,
+            48
+          ],
+          [
+            5,
+            4
+          ]
+        ],
+        "full_bands": [
+          [
+            2,
+            32
+          ],
+          [
+            3,
+            40
+          ],
+          [
+            4,
+            48
+          ],
+          [
+            5,
+            56
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            1,
+            24
+          ],
+          [
+            2,
+            32
+          ],
+          [
+            3,
+            40
+          ],
+          [
+            4,
+            48
+          ]
+        ],
+        "sequence_ok": true
+      },
+      "latest_top": 0,
+      "top_observation_count": 1,
+      "build_count": 42,
+      "unique_rows_built": 21
+    },
+    {
+      "name": "expand-top",
+      "expanded": true,
+      "toggles": [
+        "true"
+      ],
+      "expected_toggles": [
+        "true"
+      ],
+      "pixels": {
+        "size": [
+          320,
+          432
+        ],
+        "bands": [
+          [
+            1,
+            32
+          ],
+          [
+            2,
+            32
+          ],
+          [
+            3,
+            40
+          ],
+          [
+            4,
+            60
+          ],
+          [
+            5,
+            56
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            1,
+            36
+          ],
+          [
+            2,
+            32
+          ],
+          [
+            3,
+            40
+          ],
+          [
+            4,
+            16
+          ]
+        ],
+        "full_bands": [
+          [
+            2,
+            32
+          ],
+          [
+            3,
+            40
+          ],
+          [
+            4,
+            60
+          ],
+          [
+            5,
+            56
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            1,
+            36
+          ],
+          [
+            2,
+            32
+          ],
+          [
+            3,
+            40
+          ]
+        ],
+        "sequence_ok": true
+      },
+      "latest_top": 0,
+      "top_observation_count": 2,
+      "build_count": 60,
+      "unique_rows_built": 21
+    },
+    {
+      "name": "shrink-top",
+      "expanded": false,
+      "toggles": [
+        "true",
+        "false"
+      ],
+      "expected_toggles": [
+        "true",
+        "false"
+      ],
+      "pixels": {
+        "size": [
+          320,
+          432
+        ],
+        "bands": [
+          [
+            1,
+            20
+          ],
+          [
+            2,
+            32
+          ],
+          [
+            3,
+            40
+          ],
+          [
+            4,
+            48
+          ],
+          [
+            5,
+            56
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            1,
+            24
+          ],
+          [
+            2,
+            32
+          ],
+          [
+            3,
+            40
+          ],
+          [
+            4,
+            48
+          ],
+          [
+            5,
+            4
+          ]
+        ],
+        "full_bands": [
+          [
+            2,
+            32
+          ],
+          [
+            3,
+            40
+          ],
+          [
+            4,
+            48
+          ],
+          [
+            5,
+            56
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            1,
+            24
+          ],
+          [
+            2,
+            32
+          ],
+          [
+            3,
+            40
+          ],
+          [
+            4,
+            48
+          ]
+        ],
+        "sequence_ok": true
+      },
+      "latest_top": 0,
+      "top_observation_count": 3,
+      "build_count": 81,
+      "unique_rows_built": 21
+    },
+    {
+      "name": "down1",
+      "expanded": false,
+      "toggles": [
+        "true",
+        "false"
+      ],
+      "expected_toggles": [
+        "true",
+        "false"
+      ],
+      "pixels": {
+        "size": [
+          320,
+          432
+        ],
+        "bands": [
+          [
+            4,
+            44
+          ],
+          [
+            5,
+            56
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            1,
+            24
+          ],
+          [
+            2,
+            32
+          ],
+          [
+            3,
+            40
+          ],
+          [
+            4,
+            48
+          ],
+          [
+            5,
+            56
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            1,
+            24
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "full_bands": [
+          [
+            5,
+            56
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            1,
+            24
+          ],
+          [
+            2,
+            32
+          ],
+          [
+            3,
+            40
+          ],
+          [
+            4,
+            48
+          ],
+          [
+            5,
+            56
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            1,
+            24
+          ]
+        ],
+        "sequence_ok": true
+      },
+      "latest_top": 27,
+      "top_observation_count": 43,
+      "build_count": 106,
+      "unique_rows_built": 46
+    },
+    {
+      "name": "expand-scrolled",
+      "expanded": true,
+      "toggles": [
+        "true",
+        "false",
+        "true"
+      ],
+      "expected_toggles": [
+        "true",
+        "false",
+        "true"
+      ],
+      "pixels": {
+        "size": [
+          320,
+          432
+        ],
+        "bands": [
+          [
+            4,
+            56
+          ],
+          [
+            5,
+            56
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            1,
+            36
+          ],
+          [
+            2,
+            32
+          ],
+          [
+            3,
+            40
+          ],
+          [
+            4,
+            60
+          ],
+          [
+            5,
+            56
+          ],
+          [
+            0,
+            8
+          ]
+        ],
+        "full_bands": [
+          [
+            5,
+            56
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            1,
+            36
+          ],
+          [
+            2,
+            32
+          ],
+          [
+            3,
+            40
+          ],
+          [
+            4,
+            60
+          ],
+          [
+            5,
+            56
+          ]
+        ],
+        "sequence_ok": true
+      },
+      "latest_top": 27,
+      "top_observation_count": 44,
+      "build_count": 133,
+      "unique_rows_built": 46
+    },
+    {
+      "name": "down2",
+      "expanded": true,
+      "toggles": [
+        "true",
+        "false",
+        "true"
+      ],
+      "expected_toggles": [
+        "true",
+        "false",
+        "true"
+      ],
+      "pixels": {
+        "size": [
+          320,
+          432
+        ],
+        "bands": [
+          [
+            4,
+            56
+          ],
+          [
+            5,
+            56
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            1,
+            36
+          ],
+          [
+            2,
+            32
+          ],
+          [
+            3,
+            40
+          ],
+          [
+            4,
+            60
+          ],
+          [
+            5,
+            56
+          ],
+          [
+            0,
+            8
+          ]
+        ],
+        "full_bands": [
+          [
+            5,
+            56
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            1,
+            36
+          ],
+          [
+            2,
+            32
+          ],
+          [
+            3,
+            40
+          ],
+          [
+            4,
+            60
+          ],
+          [
+            5,
+            56
+          ]
+        ],
+        "sequence_ok": true
+      },
+      "latest_top": 51,
+      "top_observation_count": 85,
+      "build_count": 158,
+      "unique_rows_built": 71
+    },
+    {
+      "name": "return-expanded",
+      "expanded": true,
+      "toggles": [
+        "true",
+        "false",
+        "true"
+      ],
+      "expected_toggles": [
+        "true",
+        "false",
+        "true"
+      ],
+      "pixels": {
+        "size": [
+          320,
+          432
+        ],
+        "bands": [
+          [
+            1,
+            32
+          ],
+          [
+            2,
+            32
+          ],
+          [
+            3,
+            40
+          ],
+          [
+            4,
+            60
+          ],
+          [
+            5,
+            56
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            1,
+            36
+          ],
+          [
+            2,
+            32
+          ],
+          [
+            3,
+            40
+          ],
+          [
+            4,
+            16
+          ]
+        ],
+        "full_bands": [
+          [
+            2,
+            32
+          ],
+          [
+            3,
+            40
+          ],
+          [
+            4,
+            60
+          ],
+          [
+            5,
+            56
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            1,
+            36
+          ],
+          [
+            2,
+            32
+          ],
+          [
+            3,
+            40
+          ]
+        ],
+        "sequence_ok": true
+      },
+      "latest_top": 0,
+      "top_observation_count": 167,
+      "build_count": 204,
+      "unique_rows_built": 71
+    },
+    {
+      "name": "shrink-return",
+      "expanded": false,
+      "toggles": [
+        "true",
+        "false",
+        "true",
+        "false"
+      ],
+      "expected_toggles": [
+        "true",
+        "false",
+        "true",
+        "false"
+      ],
+      "pixels": {
+        "size": [
+          320,
+          432
+        ],
+        "bands": [
+          [
+            1,
+            20
+          ],
+          [
+            2,
+            32
+          ],
+          [
+            3,
+            40
+          ],
+          [
+            4,
+            48
+          ],
+          [
+            5,
+            56
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            1,
+            24
+          ],
+          [
+            2,
+            32
+          ],
+          [
+            3,
+            40
+          ],
+          [
+            4,
+            48
+          ],
+          [
+            5,
+            4
+          ]
+        ],
+        "full_bands": [
+          [
+            2,
+            32
+          ],
+          [
+            3,
+            40
+          ],
+          [
+            4,
+            48
+          ],
+          [
+            5,
+            56
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            1,
+            24
+          ],
+          [
+            2,
+            32
+          ],
+          [
+            3,
+            40
+          ],
+          [
+            4,
+            48
+          ]
+        ],
+        "sequence_ok": true
+      },
+      "latest_top": 0,
+      "top_observation_count": 168,
+      "build_count": 222,
+      "unique_rows_built": 71
+    }
+  ]
+}
