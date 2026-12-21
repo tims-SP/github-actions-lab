@@ -1,0 +1,67 @@
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+X Error of failed request:  BadWindow (invalid Window parameter)
+  Major opcode of failed request:  15 (X_QueryTree)
+  Resource id in failed request:  0x200001
+  Serial number of failed request:  34
+  Current serial number in output stream:  34
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/home/runner/work/github-actions-lab/github-actions-lab/evidence/probe.py:20: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())

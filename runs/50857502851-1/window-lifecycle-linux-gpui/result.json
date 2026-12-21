@@ -1,0 +1,521 @@
+{
+  "engine": "gpui",
+  "status": "pass",
+  "scope": "same two-window color-toggle fixture, native X11 resize, stale-hit rejection, WM_DELETE_WINDOW and surviving input under Xvfb; software rendering or CPU fallback, no physical GPU, cross-process security or performance claim",
+  "observations": [
+    {
+      "step": "baseline",
+      "actual": {
+        "A": [
+          255,
+          0,
+          0
+        ],
+        "B": [
+          0,
+          0,
+          255
+        ]
+      },
+      "expected": {
+        "A": [
+          255,
+          0,
+          0
+        ],
+        "B": [
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "step": "click-0-A",
+      "actual": {
+        "A": [
+          0,
+          255,
+          0
+        ],
+        "B": [
+          0,
+          0,
+          255
+        ]
+      },
+      "expected": {
+        "A": [
+          0,
+          255,
+          0
+        ],
+        "B": [
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "step": "click-1-B",
+      "actual": {
+        "A": [
+          0,
+          255,
+          0
+        ],
+        "B": [
+          255,
+          255,
+          0
+        ]
+      },
+      "expected": {
+        "A": [
+          0,
+          255,
+          0
+        ],
+        "B": [
+          255,
+          255,
+          0
+        ]
+      }
+    },
+    {
+      "step": "click-2-A",
+      "actual": {
+        "A": [
+          255,
+          0,
+          0
+        ],
+        "B": [
+          255,
+          255,
+          0
+        ]
+      },
+      "expected": {
+        "A": [
+          255,
+          0,
+          0
+        ],
+        "B": [
+          255,
+          255,
+          0
+        ]
+      }
+    },
+    {
+      "step": "click-3-B",
+      "actual": {
+        "A": [
+          255,
+          0,
+          0
+        ],
+        "B": [
+          0,
+          0,
+          255
+        ]
+      },
+      "expected": {
+        "A": [
+          255,
+          0,
+          0
+        ],
+        "B": [
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "step": "resize-A",
+      "actual": {
+        "A": [
+          255,
+          0,
+          0
+        ],
+        "B": [
+          0,
+          0,
+          255
+        ]
+      },
+      "expected": {
+        "A": [
+          255,
+          0,
+          0
+        ],
+        "B": [
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "step": "stale-hit-A",
+      "actual": {
+        "A": [
+          255,
+          0,
+          0
+        ],
+        "B": [
+          0,
+          0,
+          255
+        ]
+      },
+      "expected": {
+        "A": [
+          255,
+          0,
+          0
+        ],
+        "B": [
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "step": "resized-hit-A-0",
+      "actual": {
+        "A": [
+          0,
+          255,
+          0
+        ],
+        "B": [
+          0,
+          0,
+          255
+        ]
+      },
+      "expected": {
+        "A": [
+          0,
+          255,
+          0
+        ],
+        "B": [
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "step": "resized-hit-A-1",
+      "actual": {
+        "A": [
+          255,
+          0,
+          0
+        ],
+        "B": [
+          0,
+          0,
+          255
+        ]
+      },
+      "expected": {
+        "A": [
+          255,
+          0,
+          0
+        ],
+        "B": [
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "step": "resize-B",
+      "actual": {
+        "A": [
+          255,
+          0,
+          0
+        ],
+        "B": [
+          0,
+          0,
+          255
+        ]
+      },
+      "expected": {
+        "A": [
+          255,
+          0,
+          0
+        ],
+        "B": [
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "step": "stale-hit-B",
+      "actual": {
+        "A": [
+          255,
+          0,
+          0
+        ],
+        "B": [
+          0,
+          0,
+          255
+        ]
+      },
+      "expected": {
+        "A": [
+          255,
+          0,
+          0
+        ],
+        "B": [
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "step": "resized-hit-B-0",
+      "actual": {
+        "A": [
+          255,
+          0,
+          0
+        ],
+        "B": [
+          255,
+          255,
+          0
+        ]
+      },
+      "expected": {
+        "A": [
+          255,
+          0,
+          0
+        ],
+        "B": [
+          255,
+          255,
+          0
+        ]
+      }
+    },
+    {
+      "step": "resized-hit-B-1",
+      "actual": {
+        "A": [
+          255,
+          0,
+          0
+        ],
+        "B": [
+          0,
+          0,
+          255
+        ]
+      },
+      "expected": {
+        "A": [
+          255,
+          0,
+          0
+        ],
+        "B": [
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "step": "after-close-A",
+      "actual": {
+        "B": [
+          0,
+          0,
+          255
+        ]
+      },
+      "expected": {
+        "B": [
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "step": "surviving-B-0",
+      "actual": {
+        "B": [
+          255,
+          255,
+          0
+        ]
+      },
+      "expected": {
+        "B": [
+          255,
+          255,
+          0
+        ]
+      }
+    },
+    {
+      "step": "surviving-B-1",
+      "actual": {
+        "B": [
+          0,
+          0,
+          255
+        ]
+      },
+      "expected": {
+        "B": [
+          0,
+          0,
+          255
+        ]
+      }
+    }
+  ],
+  "windows": {
+    "A": {
+      "id": "2097153",
+      "geometry": {
+        "WINDOW": "2097153",
+        "X": "80",
+        "Y": "100",
+        "WIDTH": "320",
+        "HEIGHT": "240",
+        "SCREEN": "0"
+      }
+    },
+    "B": {
+      "id": "2097158",
+      "geometry": {
+        "WINDOW": "2097158",
+        "X": "560",
+        "Y": "100",
+        "WIDTH": "320",
+        "HEIGHT": "240",
+        "SCREEN": "0"
+      }
+    }
+  },
+  "baseline_background": {
+    "A": [
+      0,
+      0,
+      0
+    ],
+    "B": [
+      0,
+      0,
+      0
+    ]
+  },
+  "events": [
+    "LAB_EVENT A true",
+    "LAB_EVENT B true",
+    "LAB_EVENT A false",
+    "LAB_EVENT B false",
+    "LAB_EVENT A true",
+    "LAB_EVENT A false",
+    "LAB_EVENT B true",
+    "LAB_EVENT B false",
+    "LAB_EVENT B true",
+    "LAB_EVENT B false"
+  ],
+  "resize": [
+    {
+      "id": "A",
+      "old": {
+        "WINDOW": "2097153",
+        "X": "80",
+        "Y": "100",
+        "WIDTH": "320",
+        "HEIGHT": "240",
+        "SCREEN": "0"
+      },
+      "new": {
+        "WINDOW": "2097153",
+        "X": "80",
+        "Y": "100",
+        "WIDTH": "460",
+        "HEIGHT": "340",
+        "SCREEN": "0"
+      },
+      "old_center": [
+        160,
+        120
+      ],
+      "old_center_rgb": [
+        0,
+        0,
+        0
+      ],
+      "stale_hit_rejected": true,
+      "new_center_hits": 2
+    },
+    {
+      "id": "B",
+      "old": {
+        "WINDOW": "2097158",
+        "X": "560",
+        "Y": "100",
+        "WIDTH": "320",
+        "HEIGHT": "240",
+        "SCREEN": "0"
+      },
+      "new": {
+        "WINDOW": "2097158",
+        "X": "560",
+        "Y": "100",
+        "WIDTH": "600",
+        "HEIGHT": "400",
+        "SCREEN": "0"
+      },
+      "old_center": [
+        160,
+        120
+      ],
+      "old_center_rgb": [
+        0,
+        0,
+        0
+      ],
+      "stale_hit_rejected": true,
+      "new_center_hits": 2
+    }
+  ],
+  "wm_delete_advertised": true,
+  "closed_A_not_visible": true
+}
