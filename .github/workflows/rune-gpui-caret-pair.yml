@@ -1,4 +1,4 @@
-name: Rune GPUI single-line caret and hit-test correctness (R55)
+name: Rune GPUI single-line caret and hit-test correctness and bidi diagnostics (R56)
 on:
   workflow_dispatch:
   push:
@@ -58,6 +58,8 @@ jobs:
                   "ascii"=>"ABC xyz 012",
                   "rtl"=>"אבגדה",
                   "bidi"=>"ABC אבג XYZ",
+                  "rtl_mixed"=>"אבג ABCD דהו",
+                  "rtl_arabic"=>"مرحبا",
                   "combining"=>"e\u{301} X",
                   "emoji"=>"A 👩‍💻 Z",
                   "cjk"=>"中文 日本語 한국어",
@@ -100,6 +102,8 @@ jobs:
                   "ascii"=>"ABC xyz 012",
                   "rtl"=>"אבגדה",
                   "bidi"=>"ABC אבג XYZ",
+                  "rtl_mixed"=>"אבג ABCD דהו",
+                  "rtl_arabic"=>"مرحبا",
                   "combining"=>"e\u{301} X",
                   "emoji"=>"A 👩‍💻 Z",
                   "cjk"=>"中文 日本語 한국어",
@@ -146,6 +150,7 @@ jobs:
                   assert subprocess.check_output(["git","rev-parse","HEAD"],cwd=s,text=True).strip()==p["sha"]
                   sources[e]=s
               font=sources["rune"]/"crates/rune/assets/Inter-Regular.ttf"
+              shutil.copyfile(sources["gpui"]/"crates/gpui/src/text_system/line_layout.rs",OUT/"gpui-pinned-line-layout.rs")
               base.write("environment.json",{"pins":base.PINS,"lab_sha":os.getenv("GITHUB_SHA"),"font_sha256":hashlib.sha256(font.read_bytes()).hexdigest(),"scope":"Linux single-line caret and hit-test API observations. Same Inter bytes; fallback may differ. Rune doc-hidden exports, not a stable production integration contract."})
               bins={};builds={}
               for e in base.ENGINES:
@@ -159,7 +164,7 @@ jobs:
                   except Exception as exc:builds[e]={"status":"failed","error":repr(exc)}
                   base.write("build.json",builds)
               import math
-              corpus={"ascii":"ABC xyz 012","rtl":"אבגדה","bidi":"ABC אבג XYZ","combining":"e\u0301 X","emoji":"A 👩‍💻 Z","cjk":"中文 日本語 한국어"}
+              corpus={"ascii":"ABC xyz 012","rtl":"אבגדה","bidi":"ABC אבג XYZ","rtl_mixed":"אבג ABCD דהו","rtl_arabic":"مرحبا","combining":"e\u0301 X","emoji":"A 👩‍💻 Z","cjk":"中文 日本語 한국어"}
               rows=[]
               for lang,s in corpus.items():
                   cp={len(s[:i].encode()) for i in range(len(s)+1)}
@@ -183,10 +188,26 @@ jobs:
                           xs=[d["x"] for d in carets]
                           hits=[d["hit"] for d in carets+scans]
                           checks={"finite_geometry":math.isfinite(width) and all(math.isfinite(x) for x in xs),"hit_utf8_boundary":all(h in cp for h in hits),"hit_grapheme_boundary":all(h in graphemes for h in hits)}
+                          scan_hits={d["hit"] for d in scans}
                           if lang in ("ascii","rtl"):
                               checks["visual_direction"]=all((b>a if lang=="ascii" else b<a) for a,b in zip(xs,xs[1:]))
                               checks["caret_roundtrip"]=all(d["byte"]==d["hit"] for d in carets)
-                          row.update(status="pass" if all(checks.values()) else "fail",checks=checks,width=width,carets=carets,scan_count=len(scans),invalid_grapheme_hits=sorted(set(hits)-graphemes),glyph_count=len(glyphs) if e=="gpui" else None,zero_glyph_count=sum(d["glyph"]==0 for d in glyphs) if e=="gpui" else None)
+                              checks["scan_reaches_all_graphemes"]=scan_hits==graphemes
+                          if lang=="rtl_arabic":
+                              # Allow coincident caret positions within a shaped cluster.
+                              checks["visual_direction"]=all(b<=a+0.01 for a,b in zip(xs,xs[1:]))
+                              checks["distinct_interior_scan_hits"]=len(scan_hits-{0,len(s.encode())})>=1
+                          if lang in ("bidi","rtl_mixed"):
+                              # Interior boundaries of the embedded directional run only;
+                              # exclude run edges where caret affinity can be ambiguous.
+                              indices=(6,8) if lang=="bidi" else (8,9,10)
+                              internal=[d for d in carets if d["byte"] in indices]
+                              assert len(internal)==len(indices)
+                              ix=[d["x"] for d in internal]
+                              checks["embedded_run_direction"]=all((b<a if lang=="bidi" else b>a) for a,b in zip(ix,ix[1:]))
+                              checks["embedded_run_roundtrip"]=all(d["byte"]==d["hit"] for d in internal)
+                              checks["embedded_run_scan_coverage"]=set(indices)<=scan_hits
+                          row.update(status="pass" if all(checks.values()) else "fail",checks=checks,width=width,carets=carets,scan_count=len(scans),distinct_scan_hits=sorted(scan_hits),invalid_grapheme_hits=sorted(set(hits)-graphemes),glyph_count=len(glyphs) if e=="gpui" else None,zero_glyph_count=sum(d["glyph"]==0 for d in glyphs) if e=="gpui" else None)
                       except Exception as exc:
                           row["error"]=repr(exc)
                       rows.append(row)
