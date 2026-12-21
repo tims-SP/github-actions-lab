@@ -1,4 +1,4 @@
-name: Rune GPUI native window close and surviving input
+name: Rune GPUI native resize hit testing and window lifecycle
 on:
   workflow_dispatch:
   push:
@@ -133,7 +133,7 @@ jobs:
           fi
           git diff --exit-code
           cp Cargo.lock "$out/Cargo.lock"
-      - name: Two X11 windows, alternating input, WM close and surviving input
+      - name: Two X11 windows, resize and hit testing, WM close and surviving input
         shell: bash
         env:
           ENGINE: ${{ matrix.engine }}
@@ -168,7 +168,7 @@ jobs:
           before=visible()
           log=(out/"native.log").open("w")
           proc=subprocess.Popen([(out/"executable.txt").read_text().strip()],stdout=log,stderr=subprocess.STDOUT)
-          result={"engine":engine,"status":"fail","scope":"same two-window color-toggle fixture, X11 WM_DELETE_WINDOW and surviving input under Xvfb/software Vulkan; no physical GPU, cross-process security or performance claim","observations":[]}
+          result={"engine":engine,"status":"fail","scope":"same two-window color-toggle fixture, native X11 resize, stale-hit rejection, WM_DELETE_WINDOW and surviving input under Xvfb; software rendering or CPU fallback, no physical GPU, cross-process security or performance claim","observations":[]}
           try:
               windows={}
               deadline=time.monotonic()+45
@@ -215,6 +215,55 @@ jobs:
               result["events"]=events
               assert events==["LAB_EVENT A true","LAB_EVENT B true","LAB_EVENT A false","LAB_EVENT B false"],events
               assert proc.poll() is None
+              # Resize each live window, test that hit testing follows layout, and
+              # verify the other window retains its geometry, state and input isolation.
+              result["resize"]=[]
+              event_prefix=events.copy()
+              for id, width, height in [("A",460,340),("B",600,400)]:
+                  w=windows[id]
+                  other="B" if id=="A" else "A"
+                  old=geometry(w)
+                  other_old=geometry(windows[other])
+                  ox,oy=int(old["WIDTH"])//2,int(old["HEIGHT"])//2
+                  cmd("xdotool","windowsize","--sync",w,str(width),str(height))
+                  deadline=time.monotonic()+10
+                  while time.monotonic()<deadline:
+                      g=geometry(w)
+                      if (int(g["WIDTH"]),int(g["HEIGHT"]))==(width,height): break
+                      time.sleep(.1)
+                  g=geometry(w)
+                  assert (int(g["WIDTH"]),int(g["HEIGHT"]))==(width,height),g
+                  assert geometry(windows[other])==other_old,("other geometry changed",other)
+                  time.sleep(2)
+                  check("resize-"+id)
+                  p=out/("resize-"+id+"-"+id+".png")
+                  with Image.open(p) as im:
+                      im=im.convert("RGB")
+                      assert im.size==(width,height),im.size
+                      old_rgb=list(im.getpixel((ox,oy)))
+                  assert match(old_rgb,[13,13,13]),("stale center not background",id,old_rgb)
+                  record={"id":id,"old":old,"new":g,"old_center":[ox,oy],"old_center_rgb":old_rgb}
+                  result["resize"].append(record)
+                  cmd("xdotool","windowfocus","--sync",w)
+                  cmd("xdotool","mousemove","--window",w,str(ox),str(oy),"click","1")
+                  time.sleep(2)
+                  check("stale-hit-"+id)
+                  log.flush()
+                  observed=[l.strip() for l in (out/"native.log").read_text(errors="replace").splitlines() if l.startswith("LAB_EVENT ")]
+                  assert observed==event_prefix,("stale click generated event",observed,event_prefix)
+                  record["stale_hit_rejected"]=True
+                  for i in range(2):
+                      cmd("xdotool","mousemove","--window",w,str(width//2),str(height//2),"click","1")
+                      time.sleep(2)
+                      states[id]^=1
+                      check("resized-hit-"+id+"-"+str(i))
+                      event_prefix.append("LAB_EVENT "+id+" "+("true" if states[id] else "false"))
+                      log.flush()
+                      observed=[l.strip() for l in (out/"native.log").read_text(errors="replace").splitlines() if l.startswith("LAB_EVENT ")]
+                      assert observed==event_prefix,(observed,event_prefix)
+                  record["new_center_hits"]=2
+                  assert geometry(windows[other])==other_old
+              result["events"]=event_prefix
               # Send a normal window-manager close request, never kill the X client.
               d=display.Display()
               try:
@@ -250,7 +299,7 @@ jobs:
               log.flush()
               events=[l.strip() for l in (out/"native.log").read_text(errors="replace").splitlines() if l.startswith("LAB_EVENT ")]
               result["events"]=events
-              assert events==["LAB_EVENT A true","LAB_EVENT B true","LAB_EVENT A false","LAB_EVENT B false","LAB_EVENT B true","LAB_EVENT B false"],events
+              assert events==event_prefix+["LAB_EVENT B true","LAB_EVENT B false"],events
               result["status"]="pass"
           except Exception as e:
               result["error"]=repr(e)
