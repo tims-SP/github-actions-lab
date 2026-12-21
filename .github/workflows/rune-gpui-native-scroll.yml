@@ -1,0 +1,350 @@
+name: Rune GPUI native fixed-row wheel input
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rune-gpui-native-scroll.yml'
+permissions:
+  contents: read
+concurrency:
+  group: rune-gpui-native-scroll
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      CARGO_BUILD_JOBS: '2'
+      CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+      CARGO_INCREMENTAL: '0'
+      WGPU_BACKEND: vulkan
+      WGPU_ADAPTER_NAME: llvmpipe
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Native Linux prerequisites
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          sudo apt-get update
+          sudo apt-get install -y pkg-config clang libssl-dev libfontconfig1-dev libfreetype6-dev libx11-dev libxext-dev libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libvulkan1 mesa-vulkan-drivers vulkan-tools libasound2-dev libudev-dev libxcb1-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxinerama-dev libxi-dev libxcursor-dev libxrandr-dev libxkbfile-dev xvfb xauth xdotool imagemagick fonts-dejavu-core
+          python -m pip install pillow psutil
+          rustup toolchain install "$(jq -r .rust experiments/rune-gpui/pins.json)" --profile minimal
+          lscpu > evidence/cpu.txt
+          icd=$(find /usr/share/vulkan/icd.d -name '*lvp*.json' -print -quit)
+          test -n "$icd"
+          echo "VK_ICD_FILENAMES=$icd" >> "$GITHUB_ENV"
+          VK_ICD_FILENAMES="$icd" vulkaninfo --summary > evidence/vulkan.txt 2>&1
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: native-paired-linux-v1-${{ hashFiles('experiments/rune-gpui/pins.json') }}
+      - name: Build rune native list fixture on pinned public APIs
+        shell: bash
+        env:
+          ENGINE: rune
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/evidence/$ENGINE"
+          mkdir -p "$out"
+          rust=$(jq -r .rust experiments/rune-gpui/pins.json)
+          export RUSTUP_TOOLCHAIN="$rust"
+          rustc -Vv > "$out/rustc.txt"
+          cp experiments/rune-gpui/pins.json "$out/pins.json"
+          repo=$(jq -r --arg e "$ENGINE" '.[$e].repo' experiments/rune-gpui/pins.json)
+          sha=$(jq -r --arg e "$ENGINE" '.[$e].sha' experiments/rune-gpui/pins.json)
+          git init upstream
+          git -C upstream fetch --depth=1 "$repo" "$sha"
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = "$sha"
+          cd upstream
+          if [ "$ENGINE" = rune ]; then
+            mkdir -p examples/hello/src/bin
+            cat > examples/hello/src/bin/lab_native_list.rs <<'RS'
+          #![forbid(unsafe_code)]
+          use rune::{AppSpec,Color,Cx,El,GrowthSpec,ScrollSpec,col,el};
+          struct List;
+          fn init()->List { List }
+          fn color(i:usize)->[f32;4]{[[1.,0.,0.,1.],[0.,0.,1.,1.],[0.,1.,0.,1.],[1.,1.,0.,1.],[0.,1.,1.,1.],[1.,0.,1.,1.]][i%6]}
+          fn view(_: &List,_:&mut Cx<List>)->El {
+              col().key("scroll").size(320.,400.).scroll(ScrollSpec{stick_bottom:false}).child(
+                  col().key("rows").w_full().growth(GrowthSpec::default()).instant_changes().virtual_rows(
+                      10000,20.,|_:&List,i|format!("r{i}").into(),
+                      |_:&List,i|{let [r,g,b,a]=color(i);eprintln!("LAB_BUILD {i}");el().w_full().h(20.).fill(Color{r,g,b,a}).instant_changes()}
+                  ).virtual_rows_version(0u32).on_visible_rows(|_:&mut List,r|{eprintln!("LAB_VISIBLE {} {}",r.start,r.end);false})
+              )
+          }
+          fn main(){
+              rune::run_windows(|_|vec![rune::WindowSpec::new("A",AppSpec::new("Lab Native List",(320.,400.),init,view))]);
+          }
+          RS
+            cp examples/hello/src/bin/lab_native_list.rs "$out/fixture.rs"
+            cargo build --locked --release -p hello --bin lab_native_list 2>&1 | tee "$out/build.log"
+            realpath target/release/lab_native_list > "$out/executable.txt"
+          else
+            cat > crates/gpui/examples/lab_native_list.rs <<'RS'
+          use gpui::{App,Bounds,Context,Render,Window,WindowBounds,WindowOptions,UniformListScrollHandle,uniform_list,div,prelude::*,px,rgb,size};
+          use gpui_platform::application;
+          struct List {scroll:UniformListScrollHandle}
+          fn color(i:usize)->u32{[0xff0000,0x0000ff,0x00ff00,0xffff00,0x00ffff,0xff00ff][i%6]}
+          impl Render for List {
+              fn render(&mut self,_:&mut Window,_:&mut Context<Self>)->impl IntoElement{
+                  uniform_list("rows",10000,move |range,_,_|{
+                      eprintln!("LAB_VISIBLE {} {}",range.start,range.end);
+                      range.map(|i|{eprintln!("LAB_BUILD {i}");div().w(px(320.)).h(px(20.)).flex_none().bg(rgb(color(i)))}).collect::<Vec<_>>()
+                  }).w(px(320.)).h(px(400.)).track_scroll(&self.scroll)
+              }
+          }
+          fn main(){
+              application().run(|cx:&mut App|{
+                  let bounds=Bounds::centered(None,size(px(320.),px(400.)),cx);
+                  cx.open_window(WindowOptions{window_bounds:Some(WindowBounds::Windowed(bounds)),..Default::default()},
+                      |_,cx|cx.new(|_|List{scroll:UniformListScrollHandle::new()})).unwrap();
+                  cx.activate(true);
+              });
+          }
+          RS
+            cp crates/gpui/examples/lab_native_list.rs "$out/fixture.rs"
+            cargo build --locked --release -p gpui --example lab_native_list 2>&1 | tee "$out/build.log"
+            realpath target/release/examples/lab_native_list > "$out/executable.txt"
+          fi
+          git diff --exit-code
+          cp Cargo.lock "$out/Cargo.lock"
+          mkdir -p "$RUNNER_TEMP/lab-paired/$ENGINE"
+          cp "$(cat "$out/executable.txt")" "$RUNNER_TEMP/lab-paired/$ENGINE/app"
+          printf '%s\n' "$RUNNER_TEMP/lab-paired/$ENGINE/app" > "$out/executable.txt"
+          cd "$GITHUB_WORKSPACE"
+          rm -rf upstream
+      - name: Build gpui native list fixture on pinned public APIs
+        shell: bash
+        env:
+          ENGINE: gpui
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/evidence/$ENGINE"
+          mkdir -p "$out"
+          rust=$(jq -r .rust experiments/rune-gpui/pins.json)
+          export RUSTUP_TOOLCHAIN="$rust"
+          rustc -Vv > "$out/rustc.txt"
+          cp experiments/rune-gpui/pins.json "$out/pins.json"
+          repo=$(jq -r --arg e "$ENGINE" '.[$e].repo' experiments/rune-gpui/pins.json)
+          sha=$(jq -r --arg e "$ENGINE" '.[$e].sha' experiments/rune-gpui/pins.json)
+          git init upstream
+          git -C upstream fetch --depth=1 "$repo" "$sha"
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = "$sha"
+          cd upstream
+          if [ "$ENGINE" = rune ]; then
+            mkdir -p examples/hello/src/bin
+            cat > examples/hello/src/bin/lab_native_list.rs <<'RS'
+          #![forbid(unsafe_code)]
+          use rune::{AppSpec,Color,Cx,El,GrowthSpec,ScrollSpec,col,el};
+          struct List;
+          fn init()->List { List }
+          fn color(i:usize)->[f32;4]{[[1.,0.,0.,1.],[0.,0.,1.,1.],[0.,1.,0.,1.],[1.,1.,0.,1.],[0.,1.,1.,1.],[1.,0.,1.,1.]][i%6]}
+          fn view(_: &List,_:&mut Cx<List>)->El {
+              col().key("scroll").size(320.,400.).scroll(ScrollSpec{stick_bottom:false}).child(
+                  col().key("rows").w_full().growth(GrowthSpec::default()).instant_changes().virtual_rows(
+                      10000,20.,|_:&List,i|format!("r{i}").into(),
+                      |_:&List,i|{let [r,g,b,a]=color(i);eprintln!("LAB_BUILD {i}");el().w_full().h(20.).fill(Color{r,g,b,a}).instant_changes()}
+                  ).virtual_rows_version(0u32).on_visible_rows(|_:&mut List,r|{eprintln!("LAB_VISIBLE {} {}",r.start,r.end);false})
+              )
+          }
+          fn main(){
+              rune::run_windows(|_|vec![rune::WindowSpec::new("A",AppSpec::new("Lab Native List",(320.,400.),init,view))]);
+          }
+          RS
+            cp examples/hello/src/bin/lab_native_list.rs "$out/fixture.rs"
+            cargo build --locked --release -p hello --bin lab_native_list 2>&1 | tee "$out/build.log"
+            realpath target/release/lab_native_list > "$out/executable.txt"
+          else
+            cat > crates/gpui/examples/lab_native_list.rs <<'RS'
+          use gpui::{App,Bounds,Context,Render,Window,WindowBounds,WindowOptions,UniformListScrollHandle,uniform_list,div,prelude::*,px,rgb,size};
+          use gpui_platform::application;
+          struct List {scroll:UniformListScrollHandle}
+          fn color(i:usize)->u32{[0xff0000,0x0000ff,0x00ff00,0xffff00,0x00ffff,0xff00ff][i%6]}
+          impl Render for List {
+              fn render(&mut self,_:&mut Window,_:&mut Context<Self>)->impl IntoElement{
+                  uniform_list("rows",10000,move |range,_,_|{
+                      eprintln!("LAB_VISIBLE {} {}",range.start,range.end);
+                      range.map(|i|{eprintln!("LAB_BUILD {i}");div().w(px(320.)).h(px(20.)).flex_none().bg(rgb(color(i)))}).collect::<Vec<_>>()
+                  }).w(px(320.)).h(px(400.)).track_scroll(&self.scroll)
+              }
+          }
+          fn main(){
+              application().run(|cx:&mut App|{
+                  let bounds=Bounds::centered(None,size(px(320.),px(400.)),cx);
+                  cx.open_window(WindowOptions{window_bounds:Some(WindowBounds::Windowed(bounds)),..Default::default()},
+                      |_,cx|cx.new(|_|List{scroll:UniformListScrollHandle::new()})).unwrap();
+                  cx.activate(true);
+              });
+          }
+          RS
+            cp crates/gpui/examples/lab_native_list.rs "$out/fixture.rs"
+            cargo build --locked --release -p gpui --example lab_native_list 2>&1 | tee "$out/build.log"
+            realpath target/release/examples/lab_native_list > "$out/executable.txt"
+          fi
+          git diff --exit-code
+          cp Cargo.lock "$out/Cargo.lock"
+          mkdir -p "$RUNNER_TEMP/lab-paired/$ENGINE"
+          cp "$(cat "$out/executable.txt")" "$RUNNER_TEMP/lab-paired/$ENGINE/app"
+          printf '%s\n' "$RUNNER_TEMP/lab-paired/$ENGINE/app" > "$out/executable.txt"
+          cd "$GITHUB_WORKSPACE"
+          rm -rf upstream
+      - name: Exercise actual native wheel scrolling
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/evidence"
+          cat > "$out/native_scroll_probe.py" <<'PY'
+          import json, pathlib, subprocess, sys, time, re, itertools
+          from PIL import Image
+          out=pathlib.Path(sys.argv[1])
+          def cmd(*args):
+              return subprocess.check_output(args,text=True,timeout=20).strip()
+          def visible():
+              try: return set(cmd("xdotool","search","--onlyvisible","--name",".*").splitlines())
+              except subprocess.CalledProcessError: return set()
+          def geom(w):
+              return dict(s.split("=",1) for s in cmd("xdotool","getwindowgeometry","--shell",w).splitlines() if "=" in s)
+          palette=[(255,0,0),(0,0,255),(0,255,0),(255,255,0),(0,255,255),(255,0,255)]
+          def capture(w,p):
+              subprocess.run(["import","-window",w,str(p)],check=True,timeout=20)
+              with Image.open(p) as im:
+                  im=im.convert("RGB")
+                  width,height=im.size
+                  ids=[]
+                  for y in range(20,height-20):
+                      rgb=im.getpixel((width//2,y))
+                      ds=[max(abs(a-b) for a,b in zip(rgb,c)) for c in palette]
+                      ids.append(ds.index(min(ds)) if min(ds)<=25 else -1)
+                  runs=[(k,len(list(g))) for k,g in itertools.groupby(ids)]
+                  # Only full interior color bands, not clipped boundary rows.
+                  middle=runs[1:-1]
+                  valid=[(k,n) for k,n in middle if k>=0 and 18<=n<=22]
+                  return {"size":[width,height],"bands":runs,"full_bands":valid,
+                          "sequence_ok":len(valid)>=10 and all(b[0]==(a[0]+1)%6 for a,b in zip(valid,valid[1:]))}
+          def read_log(path):
+              data=path.read_text(errors="replace")
+              ranges=[(int(a),int(b)) for a,b in re.findall(r"LAB_VISIBLE (\d+) (\d+)",data) if int(b)-int(a)>=5]
+              builds=[int(i) for i in re.findall(r"LAB_BUILD (\d+)",data)]
+              return ranges,builds
+          def trial(engine):
+              path=out/engine/"native-scroll"
+              path.mkdir()
+              before=visible()
+              result={"engine":engine,"status":"fail","stages":[]}
+              proc=None
+              try:
+                  with (path/"native.log").open("w") as log:
+                      proc=subprocess.Popen([(out/engine/"executable.txt").read_text().strip()],stdout=log,stderr=subprocess.STDOUT,cwd=path)
+                      w=None
+                      until=time.monotonic()+45
+                      while time.monotonic()<until:
+                          assert proc.poll() is None, "process exited before readiness"
+                          for candidate in sorted(visible()-before):
+                              g=geom(candidate)
+                              if 280<=int(g["WIDTH"])<=480 and 360<=int(g["HEIGHT"])<=520:
+                                  w=candidate
+                                  break
+                          if w and read_log(path/"native.log")[0]:
+                              info=capture(w,path/"readiness.png")
+                              if info["sequence_ok"]: break
+                          time.sleep(.15)
+                      else: raise AssertionError("list not ready")
+                      g=geom(w)
+                      cmd("xdotool","windowfocus",w)
+                      cmd("xdotool","mousemove","--window",w,str(int(g["WIDTH"])//2),str(int(g["HEIGHT"])//2))
+                      for name,button,count in [("initial",None,0),("down1","5",8),("down2","5",8),("return","4",40)]:
+                          if button:
+                              cmd("xdotool","click","--repeat",str(count),"--delay","60",button)
+                          time.sleep(2.5)
+                          assert proc.poll() is None, "process exited"
+                          info=capture(w,path/(name+".png"))
+                          ranges,builds=read_log(path/"native.log")
+                          stage={"name":name,"pixels":info,"latest_visible_range":ranges[-1] if ranges else None,
+                                 "visible_range_count":len(ranges),"build_count":len(builds),"unique_rows_built":len(set(builds)),
+                                 "max_reported_visible_count":max((b-a for a,b in ranges),default=0)}
+                          result["stages"].append(stage)
+                          (path/"result.json").write_text(json.dumps(result,indent=2))
+                      s=result["stages"]
+                      tops=[a["latest_visible_range"][0] for a in s]
+                      assert all(a["pixels"]["sequence_ok"] for a in s), "bad color or row geometry"
+                      assert tops[0]==0 and tops[0]<tops[1]<tops[2] and tops[3]==0,("scroll range progression",tops)
+                      assert s[0]["pixels"]["bands"]==s[-1]["pixels"]["bands"],"initial/return scan differs"
+                      assert s[0]["unique_rows_built"]<200 and 0<s[-1]["unique_rows_built"]<2000,"unbounded row construction"
+                      assert all(0<a["max_reported_visible_count"]<200 for a in s),"unbounded visible range"
+                      result["status"]="pass"
+              except Exception as e:
+                  result["error"]=repr(e)
+              finally:
+                  if proc is not None and proc.poll() is None:
+                      proc.terminate()
+                      try: proc.wait(timeout=5)
+                      except subprocess.TimeoutExpired: proc.kill(); proc.wait()
+                  (path/"result.json").write_text(json.dumps(result,indent=2))
+              return result
+          results=[]
+          for engine in ["rune","gpui"]:
+              results.append(trial(engine))
+              (out/"native-scroll.json").write_text(json.dumps({"scope":"10000 fixed rows, actual X11 mouse wheel, color/geometry and visible range, functional only; no variable heights or performance ranking","results":results},indent=2))
+          assert all(r["status"]=="pass" for r in results),"native scroll assertion failed"
+          PY
+          python -m py_compile "$out/native_scroll_probe.py"
+          unset WAYLAND_DISPLAY
+          export XDG_SESSION_TYPE=x11
+          export XDG_RUNTIME_DIR="$RUNNER_TEMP/xdg"
+          mkdir -p "$XDG_RUNTIME_DIR"
+          chmod 700 "$XDG_RUNTIME_DIR"
+          xvfb-run -a -s '-screen 0 1280x960x24 +extension RANDR' python "$out/native_scroll_probe.py" "$out" 2>&1 | tee "$out/native-scroll-probe.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-scroll-linux
+          path: evidence/
+          if-no-files-found: warn
+  persist:
+    needs: native
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: native-scroll-linux
+          path: incoming
+      - name: Append native fixed-row wheel evidence including failures
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.native.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          mkdir -p incoming
+          printf '{"run_id":"%s","attempt":"%s","lab_sha":"%s","job_result":"%s"}\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$RESULT" > incoming/run.json
+          branch=bench/rune-gpui-results
+          git clone --depth 1 --branch "$branch" "https://github.com/$GITHUB_REPOSITORY.git" history
+          cd history
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          dest="runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for i in 1 2 3 4 5; do
+            git fetch --depth=1 origin "$branch"
+            git reset --hard FETCH_HEAD
+            test ! -e "$dest"
+            mkdir -p "$dest"
+            cp -a "$GITHUB_WORKSPACE/incoming/." "$dest/"
+            git add "$dest"
+            git commit -m "bench: archive native fixed-row wheel evidence $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
