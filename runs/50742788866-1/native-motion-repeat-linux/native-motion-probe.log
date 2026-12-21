@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/runner/work/github-actions-lab/github-actions-lab/evidence/native_motion_probe.py", line 93, in <module>
+    assert all(r["status"]=="pass" for r in results),"native motion assertion failed"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: native motion assertion failed

@@ -1,0 +1,1301 @@
+{
+  "engine": "rune",
+  "trial": 7,
+  "status": "pass",
+  "stages": [
+    {
+      "name": "expand",
+      "start": 40,
+      "target": 220,
+      "samples": [
+        {
+          "capture_begin_ms": 2.441886000269733,
+          "capture_end_ms": 35.1776190000237,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 50.25163000027533,
+          "capture_end_ms": 66.76205600024332,
+          "size": [
+            320,
+            240
+          ],
+          "width": 68,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 81.83825200012507,
+          "capture_end_ms": 98.3017500002461,
+          "size": [
+            320,
+            240
+          ],
+          "width": 96,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 113.37728400030755,
+          "capture_end_ms": 129.75732600034462,
+          "size": [
+            320,
+            240
+          ],
+          "width": 110,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 144.82994400032112,
+          "capture_end_ms": 161.34209400024702,
+          "size": [
+            320,
+            240
+          ],
+          "width": 134,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 176.4159849999487,
+          "capture_end_ms": 192.74881799992727,
+          "size": [
+            320,
+            240
+          ],
+          "width": 154,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 207.8272379999362,
+          "capture_end_ms": 224.23365900021963,
+          "size": [
+            320,
+            240
+          ],
+          "width": 172,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 239.30688900009045,
+          "capture_end_ms": 255.64671500023906,
+          "size": [
+            320,
+            240
+          ],
+          "width": 184,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 270.7327930002066,
+          "capture_end_ms": 287.25788300016575,
+          "size": [
+            320,
+            240
+          ],
+          "width": 194,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 302.33024100016337,
+          "capture_end_ms": 318.8544429999638,
+          "size": [
+            320,
+            240
+          ],
+          "width": 200,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 333.92933599998287,
+          "capture_end_ms": 350.3399999999601,
+          "size": [
+            320,
+            240
+          ],
+          "width": 206,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 365.4128690000107,
+          "capture_end_ms": 381.835601000148,
+          "size": [
+            320,
+            240
+          ],
+          "width": 210,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 396.9083700003466,
+          "capture_end_ms": 413.4365590002744,
+          "size": [
+            320,
+            240
+          ],
+          "width": 212,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 428.5088579999865,
+          "capture_end_ms": 444.8429330000181,
+          "size": [
+            320,
+            240
+          ],
+          "width": 214,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 459.9140790001002,
+          "capture_end_ms": 492.55713200000173,
+          "size": [
+            320,
+            240
+          ],
+          "width": 216,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 507.63031199994657,
+          "capture_end_ms": 523.9602599999671,
+          "size": [
+            320,
+            240
+          ],
+          "width": 218,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 539.0449310002623,
+          "capture_end_ms": 555.3859800002101,
+          "size": [
+            320,
+            240
+          ],
+          "width": 218,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 570.4631870003141,
+          "capture_end_ms": 587.2039650002989,
+          "size": [
+            320,
+            240
+          ],
+          "width": 218,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 602.2791190002863,
+          "capture_end_ms": 618.804633000309,
+          "size": [
+            320,
+            240
+          ],
+          "width": 218,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 633.880839000085,
+          "capture_end_ms": 666.6730240003744,
+          "size": [
+            320,
+            240
+          ],
+          "width": 218,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 681.7508930002987,
+          "capture_end_ms": 698.3300460001374,
+          "size": [
+            320,
+            240
+          ],
+          "width": 218,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 713.4129640003266,
+          "capture_end_ms": 729.9073220001446,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 744.9976840002819,
+          "capture_end_ms": 761.598836000303,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 776.6705530002582,
+          "capture_end_ms": 809.3254280001929,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 824.4059220000963,
+          "capture_end_ms": 840.8655830003227,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 855.9532700001,
+          "capture_end_ms": 872.4964680000085,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 887.5711499999852,
+          "capture_end_ms": 904.1569460000574,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 919.2287030000443,
+          "capture_end_ms": 935.8507090000785,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 950.924189000034,
+          "capture_end_ms": 967.4208599999474,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 982.4956520001251,
+          "capture_end_ms": 998.9929840003242,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1014.0473290002774,
+          "capture_end_ms": 1030.438912000136,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1045.5112200002077,
+          "capture_end_ms": 1062.0017989999724,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1077.0585479999681,
+          "capture_end_ms": 1093.687537000278,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1108.759554000244,
+          "capture_end_ms": 1125.1553050001348,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1140.226691999942,
+          "capture_end_ms": 1156.5509590000147,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1171.6218640003717,
+          "capture_end_ms": 1187.9782710002473,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1203.0450390002443,
+          "capture_end_ms": 1219.4255920003343,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1234.495796000374,
+          "capture_end_ms": 1250.9044710000126,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1265.9752869999465,
+          "capture_end_ms": 1282.399881999936,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1297.470206000071,
+          "capture_end_ms": 1313.7911769999846,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1328.8635550002255,
+          "capture_end_ms": 1345.3069659999528,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1360.3767590002462,
+          "capture_end_ms": 1376.8125950000467,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1391.883069999949,
+          "capture_end_ms": 1408.3241560001625,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1423.3926270003394,
+          "capture_end_ms": 1439.7964740001044,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1454.8648540003342,
+          "capture_end_ms": 1471.33011599999,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1486.4007010000932,
+          "capture_end_ms": 1502.7173840003343,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1517.7876180000567,
+          "capture_end_ms": 1534.2657030000737,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1549.3379009999444,
+          "capture_end_ms": 1565.8331290001115,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1580.9040650001407,
+          "capture_end_ms": 1597.4016370000754,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1612.4706690002313,
+          "capture_end_ms": 1628.8720910001757,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1643.9428260000568,
+          "capture_end_ms": 1660.4182760002004,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1675.4886510002507,
+          "capture_end_ms": 1691.8592750002972,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1706.9295290002628,
+          "capture_end_ms": 1723.4371500003363,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1738.5088470000483,
+          "capture_end_ms": 1754.8857730002965,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1769.9588020000192,
+          "capture_end_ms": 1786.4875330001269,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1801.559650999934,
+          "capture_end_ms": 1818.083692000073,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1833.1615310003144,
+          "capture_end_ms": 1849.6869150003477,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1864.758221000102,
+          "capture_end_ms": 1881.289537000157,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1896.359871000186,
+          "capture_end_ms": 1912.8263650000008,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1927.89803200003,
+          "capture_end_ms": 1944.3979490001766,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1959.468353000375,
+          "capture_end_ms": 1975.920490000135,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1990.997367000091,
+          "capture_end_ms": 2007.4927250002474,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        }
+      ],
+      "input_return_ms": 2.4374980002903612,
+      "distinct_widths": 17,
+      "first_within_2px_capture_end_ms": 523.9602599999671,
+      "max_intermediate_plateau_ms": 0
+    },
+    {
+      "name": "contract",
+      "start": 220,
+      "target": 40,
+      "samples": [
+        {
+          "capture_begin_ms": 2.926781000041956,
+          "capture_end_ms": 19.525359999988723,
+          "size": [
+            320,
+            240
+          ],
+          "width": 220,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 34.57773000036468,
+          "capture_end_ms": 51.0425639999994,
+          "size": [
+            320,
+            240
+          ],
+          "width": 202,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 66.11478200011334,
+          "capture_end_ms": 82.59767700019438,
+          "size": [
+            320,
+            240
+          ],
+          "width": 176,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 97.67251000039323,
+          "capture_end_ms": 114.14242199998625,
+          "size": [
+            320,
+            240
+          ],
+          "width": 162,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 129.21644300013213,
+          "capture_end_ms": 145.67636400033734,
+          "size": [
+            320,
+            240
+          ],
+          "width": 136,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 160.76166700031536,
+          "capture_end_ms": 177.28335400033757,
+          "size": [
+            320,
+            240
+          ],
+          "width": 114,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 192.3599300002934,
+          "capture_end_ms": 208.81002100031765,
+          "size": [
+            320,
+            240
+          ],
+          "width": 94,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 223.8858550003897,
+          "capture_end_ms": 240.33743300014976,
+          "size": [
+            320,
+            240
+          ],
+          "width": 80,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 255.41554100027497,
+          "capture_end_ms": 272.17421100021966,
+          "size": [
+            320,
+            240
+          ],
+          "width": 70,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 287.25803099996483,
+          "capture_end_ms": 304.01705000031143,
+          "size": [
+            320,
+            240
+          ],
+          "width": 60,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 319.0924140003517,
+          "capture_end_ms": 335.70343200017305,
+          "size": [
+            320,
+            240
+          ],
+          "width": 54,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 350.78082000018185,
+          "capture_end_ms": 367.28980299994873,
+          "size": [
+            320,
+            240
+          ],
+          "width": 50,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 382.3655770002006,
+          "capture_end_ms": 398.84123299998464,
+          "size": [
+            320,
+            240
+          ],
+          "width": 48,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 413.9125290002994,
+          "capture_end_ms": 430.1930210003775,
+          "size": [
+            320,
+            240
+          ],
+          "width": 46,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 445.26418600025863,
+          "capture_end_ms": 461.68226899999354,
+          "size": [
+            320,
+            240
+          ],
+          "width": 44,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 476.7537560001074,
+          "capture_end_ms": 493.13855600030365,
+          "size": [
+            320,
+            240
+          ],
+          "width": 42,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 508.21077399996284,
+          "capture_end_ms": 524.5072990001063,
+          "size": [
+            320,
+            240
+          ],
+          "width": 42,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 539.5824820002417,
+          "capture_end_ms": 555.9142730003259,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 570.9944860000178,
+          "capture_end_ms": 587.7220990000751,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 602.7956190000623,
+          "capture_end_ms": 619.2550900000242,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 634.3301830002019,
+          "capture_end_ms": 650.8329880002748,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 665.9053160001349,
+          "capture_end_ms": 682.3151030002919,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 697.3908780000784,
+          "capture_end_ms": 713.8680110001587,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 728.9412410000295,
+          "capture_end_ms": 745.3336349999518,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 760.4088190000766,
+          "capture_end_ms": 776.8815839999661,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 791.9559160000063,
+          "capture_end_ms": 808.4288520003611,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 823.5016510002424,
+          "capture_end_ms": 839.9115280003571,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 854.988785000387,
+          "capture_end_ms": 871.3839050001297,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 886.4542290002646,
+          "capture_end_ms": 902.907578000395,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 917.9784540001492,
+          "capture_end_ms": 934.3189109999912,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 949.3904670002848,
+          "capture_end_ms": 965.797730000304,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 980.8737450002809,
+          "capture_end_ms": 997.269555999992,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1012.3411930003385,
+          "capture_end_ms": 1028.7567310001577,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1043.8264340000387,
+          "capture_end_ms": 1060.2385150000373,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1075.3073969999605,
+          "capture_end_ms": 1091.658123000343,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1106.7261030002555,
+          "capture_end_ms": 1123.1196000003365,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1138.1887320003443,
+          "capture_end_ms": 1154.5929840003737,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1169.6626370003287,
+          "capture_end_ms": 1186.0346030002802,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1201.1043659999814,
+          "capture_end_ms": 1217.4755310002183,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1232.5477190001948,
+          "capture_end_ms": 1249.043728000288,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1264.1127090000737,
+          "capture_end_ms": 1280.4740960000345,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1295.545933000085,
+          "capture_end_ms": 1311.9671419999577,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1327.0366240003568,
+          "capture_end_ms": 1343.357465000281,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1358.4287300000142,
+          "capture_end_ms": 1374.9128770000425,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1389.9864280001566,
+          "capture_end_ms": 1406.3821490003647,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1421.4517110003726,
+          "capture_end_ms": 1437.8219790000912,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1452.8911120000885,
+          "capture_end_ms": 1469.2622860002302,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1484.3317790000583,
+          "capture_end_ms": 1500.7136839999475,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1515.7822149999447,
+          "capture_end_ms": 1532.1182540001246,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1547.1866340003544,
+          "capture_end_ms": 1563.5264300003655,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1578.575264000392,
+          "capture_end_ms": 1594.8842120001245,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1609.9539150000055,
+          "capture_end_ms": 1626.2150940001447,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1641.294014000323,
+          "capture_end_ms": 1657.8366900002948,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1672.9062829999748,
+          "capture_end_ms": 1689.287417000287,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1704.3559080002524,
+          "capture_end_ms": 1720.7658649999757,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1735.835378000047,
+          "capture_end_ms": 1752.235567000298,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1767.3071040003379,
+          "capture_end_ms": 1783.8075510003364,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1798.878106000302,
+          "capture_end_ms": 1815.336254000158,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1830.4071290003776,
+          "capture_end_ms": 1846.9066249999742,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1861.9755859999714,
+          "capture_end_ms": 1878.357000000051,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1893.427485000302,
+          "capture_end_ms": 1909.9234940003953,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1924.9925660001281,
+          "capture_end_ms": 1941.3832670002193,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1956.4522190003117,
+          "capture_end_ms": 1972.8733169999941,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        },
+        {
+          "capture_begin_ms": 1987.9423590000442,
+          "capture_end_ms": 2004.3134640000062,
+          "size": [
+            320,
+            240
+          ],
+          "width": 40,
+          "contiguous": true
+        }
+      ],
+      "input_return_ms": 2.9202089999671443,
+      "distinct_widths": 17,
+      "first_within_2px_capture_end_ms": 493.13855600030365,
+      "max_intermediate_plateau_ms": 0
+    }
+  ],
+  "initial": {
+    "size": [
+      320,
+      240
+    ],
+    "width": 40,
+    "contiguous": true
+  },
+  "events": [
+    "true",
+    "false"
+  ]
+}
