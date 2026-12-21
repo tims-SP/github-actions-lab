@@ -1,4 +1,4 @@
-name: Rune GPUI native resize hit testing and window lifecycle
+name: Rune GPUI native resize hit testing (R53 color-neutral fixture)
 on:
   workflow_dispatch:
   push:
@@ -80,7 +80,7 @@ jobs:
                   (_,false)=>(0.0,0.0,1.0), (_,true)=>(1.0,1.0,0.0),
               };
               el().w_full().h_full().center()
-                  .fill(Color {r:0.05,g:0.05,b:0.05,a:1.0})
+                  .fill(Color {r:0.0,g:0.0,b:0.0,a:1.0})
                   .child(el().size(100.0,80.0).fill(Color {r,g,b,a:1.0})
                       .key("toggle").hit().on_press(|s: &mut State, tx: &mut Tx| {
                           s.on=!s.on; tx.instant(); eprintln!("LAB_EVENT {} {}",s.id,s.on);
@@ -109,7 +109,7 @@ jobs:
                       ("A",false)=>0xff0000, ("A",true)=>0x00ff00,
                       (_,false)=>0x0000ff, (_,true)=>0xffff00,
                   };
-                  div().size_full().flex().items_center().justify_center().bg(rgb(0x0d0d0d))
+                  div().size_full().flex().items_center().justify_center().bg(rgb(0x000000))
                       .child(div().id("toggle").w(px(100.)).h(px(80.)).bg(rgb(color))
                           .on_click(cx.listener(|s, _, _, cx| {
                               s.on=!s.on; eprintln!("LAB_EVENT {} {}",s.id,s.on); cx.notify();
@@ -202,6 +202,13 @@ jobs:
                   (out/"result.json").write_text(json.dumps(result,indent=2))
                   assert all(match(actual[id],expected[id][states[id]]) for id in states),result["observations"][-1]
               check("baseline")
+              # Black is invariant under linear/sRGB conversion; isolate hit testing.
+              result["baseline_background"]={}
+              for id in windows:
+                  with Image.open(out/("baseline-"+id+".png")) as im:
+                      rgb=list(im.convert("RGB").getpixel((20,20)))
+                  result["baseline_background"][id]=rgb
+                  assert max(rgb)<=3,("baseline background not black",id,rgb)
               for i,id in enumerate(["A","B","A","B"]):
                   w=windows[id]
                   g=geometry(w)
@@ -241,9 +248,9 @@ jobs:
                       im=im.convert("RGB")
                       assert im.size==(width,height),im.size
                       old_rgb=list(im.getpixel((ox,oy)))
-                  assert match(old_rgb,[13,13,13]),("stale center not background",id,old_rgb)
                   record={"id":id,"old":old,"new":g,"old_center":[ox,oy],"old_center_rgb":old_rgb}
                   result["resize"].append(record)
+                  assert max(old_rgb)<=3,("stale center not black",id,old_rgb)
                   cmd("xdotool","windowfocus","--sync",w)
                   cmd("xdotool","mousemove","--window",w,str(ox),str(oy),"click","1")
                   time.sleep(2)
