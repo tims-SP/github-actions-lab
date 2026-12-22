@@ -1,0 +1,109 @@
+{
+  "engine": "rune",
+  "label": "trial-0",
+  "status": "fail",
+  "samples": [],
+  "errors": [],
+  "window_observations": [
+    {
+      "elapsed_s": 0.0,
+      "handles": [],
+      "candidates": []
+    }
+  ],
+  "ready_observed_ms": 594.0000000000509,
+  "ready": [
+    {
+      "handle": 328044,
+      "client_rect": [
+        164,
+        187,
+        644,
+        627
+      ],
+      "capture_size": [
+        480,
+        440
+      ],
+      "center_rgb": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "handle": 459256,
+      "client_rect": [
+        138,
+        161,
+        618,
+        601
+      ],
+      "capture_size": [
+        480,
+        440
+      ],
+      "center_rgb": [
+        255,
+        0,
+        0
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "stage": "baseline",
+      "windows": {
+        "A": {
+          "handle": 459256,
+          "client_rect": [
+            138,
+            161,
+            618,
+            601
+          ],
+          "capture_size": [
+            480,
+            440
+          ],
+          "center_rgb": [
+            255,
+            0,
+            0
+          ]
+        },
+        "B": {
+          "handle": 328044,
+          "client_rect": [
+            164,
+            187,
+            644,
+            627
+          ],
+          "capture_size": [
+            480,
+            440
+          ],
+          "center_rgb": [
+            0,
+            0,
+            255
+          ]
+        }
+      },
+      "expected": {
+        "A": [
+          255,
+          0,
+          0
+        ],
+        "B": [
+          0,
+          0,
+          255
+        ]
+      }
+    }
+  ],
+  "error": "AssertionError(('baseline', 'A', {'handle': 459256, 'client_rect': (138, 161, 618, 601), 'capture_size': (480, 440), 'center_rgb': [255, 0, 0]}))"
+}

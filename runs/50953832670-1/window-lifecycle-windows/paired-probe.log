@@ -1,0 +1,9 @@
+D:\a\github-actions-lab\github-actions-lab\evidence\paired_probe.py:45: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+rune trial-0 fail AssertionError(('baseline', 'A', {'handle': 459256, 'client_rect': (138, 161, 618, 601), 'capture_size': (480, 440), 'center_rgb': [255, 0, 0]}))
+gpui trial-1 fail AssertionError(('baseline', 'A', {'handle': 393606, 'client_rect': (272, 152, 752, 592), 'capture_size': (480, 440), 'center_rgb': [255, 0, 0]}))
+Traceback (most recent call last):
+  File "D:\a\github-actions-lab\github-actions-lab\evidence\paired_probe.py", line 152, in <module>
+    assert all(r["status"]=="pass" for r in results),"one or more trials failed; see paired.json"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: one or more trials failed; see paired.json
