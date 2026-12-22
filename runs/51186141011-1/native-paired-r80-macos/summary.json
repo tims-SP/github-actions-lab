@@ -1,0 +1,78 @@
+{
+  "status": "pass",
+  "groups": [
+    {
+      "width": 64,
+      "height": 32,
+      "round": 0,
+      "engine": "rune",
+      "samples": 12,
+      "p50_ms": 6.452863,
+      "sha256": "822d6bd5a1b2217d1ca00e00e9285a753104c6f4d02453527b0f3f0d251e420d"
+    },
+    {
+      "width": 64,
+      "height": 32,
+      "round": 0,
+      "engine": "gpui",
+      "samples": 12,
+      "p50_ms": 3.140297,
+      "sha256": "cfe0cec45ec120e0c02a4fc310ef189a1faeec6aae2298f02a596a20ab49bd79"
+    },
+    {
+      "width": 64,
+      "height": 32,
+      "round": 1,
+      "engine": "gpui",
+      "samples": 12,
+      "p50_ms": 3.0062295,
+      "sha256": "cfe0cec45ec120e0c02a4fc310ef189a1faeec6aae2298f02a596a20ab49bd79"
+    },
+    {
+      "width": 64,
+      "height": 32,
+      "round": 1,
+      "engine": "rune",
+      "samples": 12,
+      "p50_ms": 2.9770725,
+      "sha256": "822d6bd5a1b2217d1ca00e00e9285a753104c6f4d02453527b0f3f0d251e420d"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "round": 0,
+      "engine": "rune",
+      "samples": 12,
+      "p50_ms": 46.73455,
+      "sha256": "95db2960cc44c8143091dbcbeb00104d7d1abb9b8101326735224867e0efcfea"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "round": 0,
+      "engine": "gpui",
+      "samples": 12,
+      "p50_ms": 37.0320945,
+      "sha256": "64f9ecdf82c5be17e2228ed5cda78ad682171c105bfd977e4767d4af955e08a4"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "round": 1,
+      "engine": "gpui",
+      "samples": 12,
+      "p50_ms": 35.619119,
+      "sha256": "64f9ecdf82c5be17e2228ed5cda78ad682171c105bfd977e4767d4af955e08a4"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "round": 1,
+      "engine": "rune",
+      "samples": 12,
+      "p50_ms": 56.269445,
+      "sha256": "95db2960cc44c8143091dbcbeb00104d7d1abb9b8101326735224867e0efcfea"
+    }
+  ],
+  "scope": "Same hosted Intel macOS runner, NV12 native input already constructed, API-level import + offscreen allocation + render + completed CPU RGBA readback. 3 warmups + 12 measured frames per process, AB/BA order. Not GPU-only, display, physical hardware, zero-copy or decode throughput."
+}

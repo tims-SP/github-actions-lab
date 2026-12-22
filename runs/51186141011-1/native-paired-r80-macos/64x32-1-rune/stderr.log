@@ -1,0 +1,1 @@
+adapter=AdapterInfo { name: "Apple Paravirtual device", vendor: 0, device: 0, device_type: DiscreteGpu, device_pci_bus_id: "", driver: "rune metal", driver_info: "", backend: Metal, subgroup_min_size: 4, subgroup_max_size: 128, transient_saves_memory: None }
