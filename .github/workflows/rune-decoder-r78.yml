@@ -1,0 +1,134 @@
+name: R78 Rune macOS encoded media reader and orientation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/rune-decoder-r78.yml']
+permissions:
+  contents: read
+concurrency:
+  group: rune-decoder-r78
+  cancel-in-progress: false
+jobs:
+  media:
+    runs-on: macos-15-intel
+    timeout-minutes: 120
+    env:
+      CARGO_BUILD_JOBS: '2'
+      CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: native-paired-macos-v1-${{ hashFiles('experiments/rune-gpui/pins.json') }}
+      - name: Record environment and pinned unmodified source
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/evidence"
+          mkdir -p "$out"
+          cp experiments/rune-gpui/pins.json "$out/"
+          sw_vers > "$out/os.txt"
+          system_profiler SPDisplaysDataType > "$out/video.txt"
+          rust=$(jq -r .rust experiments/rune-gpui/pins.json)
+          rustup toolchain install "$rust" --profile minimal
+          rustc +"$rust" -Vv > "$out/rustc.txt"
+          repo=$(jq -r .rune.repo experiments/rune-gpui/pins.json)
+          sha=$(jq -r .rune.sha experiments/rune-gpui/pins.json)
+          git init upstream
+          git -C upstream fetch --depth=1 "$repo" "$sha"
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = "$sha"
+          git -C upstream rev-parse HEAD > "$out/upstream-sha.txt"
+          cp upstream/crates/rune-media-av/src/video/macos/reader_tests.rs "$out/"
+          for f in rgbw.mp4 quadrants-rot90.mp4; do
+            cp "upstream/crates/rune/tests/fixtures/$f" "$out/"
+            shasum -a 256 "$out/$f"
+          done | tee "$out/fixture-sha256.txt"
+      - name: Run actual decoder reader and GPU orientation tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/evidence"
+          rust=$(jq -r .rust experiments/rune-gpui/pins.json)
+          cd upstream
+          set +e
+          cargo +"$rust" test --locked --release -p rune-media-av --lib 'video::macos::reader::tests' -- --nocapture --test-threads=1 2>&1 | tee "$out/reader.log"
+          rc=${PIPESTATUS[0]}
+          set -e
+          printf '%s\n' "$rc" > "$out/exit.txt"
+          cp Cargo.lock "$out/"
+          git diff --exit-code
+          python3 - "$out" <<'PY'
+          import json,pathlib,re,sys
+          p=pathlib.Path(sys.argv[1])
+          log=(p/'reader.log').read_text(errors='replace')
+          names=[
+              'sequential_reader_scales_to_drawn_size_and_grows_only_on_expansion',
+              'sequential_play_and_direct_seek_land_on_same_exact_pts_across_loops_and_rates',
+              'rotated_clip_virtual_reader_preserves_orient_and_drawn_scale',
+              'same_frame_cache_invalidates_when_drawn_size_grows',
+              'sequential_reader_matches_image_generator_srgb_pixels',
+              'non_iosurface_bt709_bgra_converts_to_srgb_pixels',
+              'rotated_clip_buffers_draw_upright_like_its_poster',
+              'rotated_clip_on_metal',
+          ]
+          passed={n:bool(re.search(r'test [^\n]*::'+n+r' \.\.\.(?:[^\n]*\n)*?\s*ok(?:\n|$)',log)) for n in names}
+          # Standard libtest output with nocapture can place diagnostics between the name and ok.
+          # Require exact suite count as well; skip diagnostics invalidate the GPU gate.
+          suite_ok=bool(re.search(r'test result: ok\. 8 passed; 0 failed; 0 ignored;',log))
+          skip_lines=[l for l in log.splitlines() if re.search(r'\bskip(?:ped|ping)?\b.*(?:gpu|adapter)|(?:gpu|adapter).*\bskip(?:ped|ping)?\b|no (?:compatible |suitable )?(?:gpu|adapter)',l,re.I)]
+          rc=int((p/'exit.txt').read_text())
+          ok=rc==0 and suite_ok and all(passed.values()) and not skip_lines
+          (p/'summary.json').write_text(json.dumps(dict(status='pass' if ok else 'failed',exit=rc,tests=passed,suite_ok=suite_ok,skip_lines=skip_lines,scope='Unmodified pinned Rune upstream AVFoundation reader tests; real compressed fixture decode, virtual clock, GPU orientation on hosted Intel; not GPUI paired performance or hardware zero-copy proof'),indent=2))
+          assert ok
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rune-decoder-r78-macos
+          path: evidence/
+          if-no-files-found: warn
+  persist:
+    needs: media
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rune-decoder-r78-*
+          path: incoming
+      - name: Archive evidence including failures
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.media.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          mkdir -p incoming
+          printf '{"run_id":"%s","attempt":"%s","lab_sha":"%s","job_result":"%s"}\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$RESULT" > incoming/run.json
+          branch=bench/rune-gpui-results
+          git clone --depth 1 --branch "$branch" "https://github.com/$GITHUB_REPOSITORY.git" history
+          cd history
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          dest="runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for i in 1 2 3 4 5; do
+            git fetch --depth=1 origin "$branch"
+            git reset --hard FETCH_HEAD
+            test ! -e "$dest"
+            mkdir -p "$dest"
+            cp -a "$GITHUB_WORKSPACE/incoming/." "$dest/"
+            git add "$dest"
+            git commit -m "bench: archive R78 decoded media evidence $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
