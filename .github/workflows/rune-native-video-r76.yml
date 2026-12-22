@@ -11,7 +11,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   media:
-    runs-on: macos-15
+    # R76 attempts 1 and 2 were not assigned an ARM64 runner; Intel is a separate host condition.
+    runs-on: macos-15-intel
     timeout-minutes: 120
     env:
       CARGO_BUILD_JOBS: '2'
