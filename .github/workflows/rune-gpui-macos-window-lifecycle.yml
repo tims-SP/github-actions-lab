@@ -1,0 +1,415 @@
+name: Rune GPUI macOS native window lifecycle (R64)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rune-gpui-macos-window-lifecycle.yml'
+permissions:
+  contents: read
+concurrency:
+  group: rune-gpui-macos-window-lifecycle
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: macos-15
+    timeout-minutes: 180
+    env:
+      CARGO_BUILD_JOBS: '2'
+      CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: macOS environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          python -m pip install pillow psutil pyobjc-framework-Quartz pyobjc-framework-Cocoa
+          rustup toolchain install "$(jq -r .rust experiments/rune-gpui/pins.json)" --profile minimal
+          sw_vers > evidence/os.txt
+          sysctl -a 2>/dev/null | grep -E '^hw\.(model|machine|ncpu|memsize|physicalcpu|logicalcpu|optional.arm64):' > evidence/cpu.txt || true
+          system_profiler SPDisplaysDataType > evidence/video.txt
+          xcodebuild -version > evidence/xcode.txt
+          scutil <<< 'show State:/Users/ConsoleUser' > evidence/session.txt
+          python -c 'import Quartz; print("screen_capture_preflight", Quartz.CGPreflightScreenCaptureAccess())' > evidence/permissions.txt 2>&1
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: native-paired-macos-v1-${{ hashFiles('experiments/rune-gpui/pins.json') }}
+      - name: Build rune two-window fixture on pinned public APIs
+        shell: bash
+        env:
+          ENGINE: rune
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/evidence/$ENGINE"
+          mkdir -p "$out"
+          rust=$(jq -r .rust experiments/rune-gpui/pins.json)
+          export RUSTUP_TOOLCHAIN="$rust"
+          rustc -Vv > "$out/rustc.txt"
+          cp experiments/rune-gpui/pins.json "$out/pins.json"
+          repo=$(jq -r --arg e "$ENGINE" '.[$e].repo' experiments/rune-gpui/pins.json)
+          sha=$(jq -r --arg e "$ENGINE" '.[$e].sha' experiments/rune-gpui/pins.json)
+          git init upstream
+          git -C upstream fetch --depth=1 "$repo" "$sha"
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = "$sha"
+          cd upstream
+          if [ "$ENGINE" = rune ]; then
+            mkdir -p examples/hello/src/bin
+            cat > examples/hello/src/bin/lab_multiwindow.rs <<'RS'
+          #![forbid(unsafe_code)]
+          use rune::{AppSpec, Color, Cx, El, Tx, WindowSpec, el};
+          struct State { id: &'static str, on: bool }
+          fn init() -> State { State { id: "A", on: false } }
+          fn view(s: &State, _: &mut Cx<State>) -> El {
+              let (r,g,b) = match (s.id,s.on) {
+                  ("A",false)=>(1.0,0.0,0.0), ("A",true)=>(0.0,1.0,0.0),
+                  (_,false)=>(0.0,0.0,1.0), (_,true)=>(1.0,1.0,0.0),
+              };
+              el().w_full().h_full().center()
+                  .fill(Color {r:0.0,g:0.0,b:0.0,a:1.0})
+                  .child(el().size(100.0,80.0).fill(Color {r,g,b,a:1.0})
+                      .key("toggle").hit().on_press(|s: &mut State, tx: &mut Tx| {
+                          s.on=!s.on; tx.instant(); eprintln!("LAB_EVENT {} {}",s.id,s.on);
+                      }))
+          }
+          fn main() {
+              rune::run_windows(|_| vec![
+                  WindowSpec::new("A",AppSpec::new("Lab A",(480.0,440.0),init,view))
+                      .state(State{id:"A",on:false}),
+                  WindowSpec::new("B",AppSpec::new("Lab B",(480.0,440.0),init,view))
+                      .state(State{id:"B",on:false}),
+              ]);
+          }
+          RS
+            cp examples/hello/src/bin/lab_multiwindow.rs "$out/fixture.rs"
+            cargo build --locked --release -p hello --bin lab_multiwindow 2>&1 | tee "$out/build.log"
+            realpath target/release/lab_multiwindow > "$out/executable.txt"
+          else
+            cat > crates/gpui/examples/lab_multiwindow.rs <<'RS'
+          use gpui::{App, Bounds, Context, Window, WindowBounds, WindowOptions, div, prelude::*, px, rgb, size};
+          use gpui_platform::application;
+          struct State { id: &'static str, on: bool }
+          impl Render for State {
+              fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+                  let color=match (self.id,self.on) {
+                      ("A",false)=>0xff0000, ("A",true)=>0x00ff00,
+                      (_,false)=>0x0000ff, (_,true)=>0xffff00,
+                  };
+                  div().size_full().flex().items_center().justify_center().bg(rgb(0x000000))
+                      .child(div().id("toggle").w(px(100.)).h(px(80.)).bg(rgb(color))
+                          .on_click(cx.listener(|s, _, _, cx| {
+                              s.on=!s.on; eprintln!("LAB_EVENT {} {}",s.id,s.on); cx.notify();
+                          })))
+              }
+          }
+          fn main() {
+              application().run(|cx: &mut App| {
+                  for id in ["A","B"] {
+                      let bounds=Bounds::centered(None,size(px(480.),px(440.)),cx);
+                      cx.open_window(WindowOptions{window_bounds:Some(WindowBounds::Windowed(bounds)),..Default::default()},
+                          |window,cx|{ window.set_window_title(&format!("Lab {}",id)); cx.new(|_|State{id,on:false}) }).unwrap();
+                  }
+                  cx.activate(true);
+              });
+          }
+          RS
+            cp crates/gpui/examples/lab_multiwindow.rs "$out/fixture.rs"
+            cargo build --locked --release -p gpui --example lab_multiwindow 2>&1 | tee "$out/build.log"
+            realpath target/release/examples/lab_multiwindow > "$out/executable.txt"
+          fi
+          git diff --exit-code
+          cp Cargo.lock "$out/Cargo.lock"
+          mkdir -p "$RUNNER_TEMP/lab-paired/$ENGINE"
+          cp "$(cat "$out/executable.txt")" "$RUNNER_TEMP/lab-paired/$ENGINE/app"
+          printf '%s\n' "$RUNNER_TEMP/lab-paired/$ENGINE/app" > "$out/executable.txt"
+          cd "$GITHUB_WORKSPACE"
+          rm -rf upstream
+      - name: Build gpui two-window fixture on pinned public APIs
+        shell: bash
+        env:
+          ENGINE: gpui
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/evidence/$ENGINE"
+          mkdir -p "$out"
+          rust=$(jq -r .rust experiments/rune-gpui/pins.json)
+          export RUSTUP_TOOLCHAIN="$rust"
+          rustc -Vv > "$out/rustc.txt"
+          cp experiments/rune-gpui/pins.json "$out/pins.json"
+          repo=$(jq -r --arg e "$ENGINE" '.[$e].repo' experiments/rune-gpui/pins.json)
+          sha=$(jq -r --arg e "$ENGINE" '.[$e].sha' experiments/rune-gpui/pins.json)
+          git init upstream
+          git -C upstream fetch --depth=1 "$repo" "$sha"
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = "$sha"
+          cd upstream
+          if [ "$ENGINE" = rune ]; then
+            mkdir -p examples/hello/src/bin
+            cat > examples/hello/src/bin/lab_multiwindow.rs <<'RS'
+          #![forbid(unsafe_code)]
+          use rune::{AppSpec, Color, Cx, El, Tx, WindowSpec, el};
+          struct State { id: &'static str, on: bool }
+          fn init() -> State { State { id: "A", on: false } }
+          fn view(s: &State, _: &mut Cx<State>) -> El {
+              let (r,g,b) = match (s.id,s.on) {
+                  ("A",false)=>(1.0,0.0,0.0), ("A",true)=>(0.0,1.0,0.0),
+                  (_,false)=>(0.0,0.0,1.0), (_,true)=>(1.0,1.0,0.0),
+              };
+              el().w_full().h_full().center()
+                  .fill(Color {r:0.0,g:0.0,b:0.0,a:1.0})
+                  .child(el().size(100.0,80.0).fill(Color {r,g,b,a:1.0})
+                      .key("toggle").hit().on_press(|s: &mut State, tx: &mut Tx| {
+                          s.on=!s.on; tx.instant(); eprintln!("LAB_EVENT {} {}",s.id,s.on);
+                      }))
+          }
+          fn main() {
+              rune::run_windows(|_| vec![
+                  WindowSpec::new("A",AppSpec::new("Lab A",(480.0,440.0),init,view))
+                      .state(State{id:"A",on:false}),
+                  WindowSpec::new("B",AppSpec::new("Lab B",(480.0,440.0),init,view))
+                      .state(State{id:"B",on:false}),
+              ]);
+          }
+          RS
+            cp examples/hello/src/bin/lab_multiwindow.rs "$out/fixture.rs"
+            cargo build --locked --release -p hello --bin lab_multiwindow 2>&1 | tee "$out/build.log"
+            realpath target/release/lab_multiwindow > "$out/executable.txt"
+          else
+            cat > crates/gpui/examples/lab_multiwindow.rs <<'RS'
+          use gpui::{App, Bounds, Context, Window, WindowBounds, WindowOptions, div, prelude::*, px, rgb, size};
+          use gpui_platform::application;
+          struct State { id: &'static str, on: bool }
+          impl Render for State {
+              fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+                  let color=match (self.id,self.on) {
+                      ("A",false)=>0xff0000, ("A",true)=>0x00ff00,
+                      (_,false)=>0x0000ff, (_,true)=>0xffff00,
+                  };
+                  div().size_full().flex().items_center().justify_center().bg(rgb(0x000000))
+                      .child(div().id("toggle").w(px(100.)).h(px(80.)).bg(rgb(color))
+                          .on_click(cx.listener(|s, _, _, cx| {
+                              s.on=!s.on; eprintln!("LAB_EVENT {} {}",s.id,s.on); cx.notify();
+                          })))
+              }
+          }
+          fn main() {
+              application().run(|cx: &mut App| {
+                  for id in ["A","B"] {
+                      let bounds=Bounds::centered(None,size(px(480.),px(440.)),cx);
+                      cx.open_window(WindowOptions{window_bounds:Some(WindowBounds::Windowed(bounds)),..Default::default()},
+                          |window,cx|{ window.set_window_title(&format!("Lab {}",id)); cx.new(|_|State{id,on:false}) }).unwrap();
+                  }
+                  cx.activate(true);
+              });
+          }
+          RS
+            cp crates/gpui/examples/lab_multiwindow.rs "$out/fixture.rs"
+            cargo build --locked --release -p gpui --example lab_multiwindow 2>&1 | tee "$out/build.log"
+            realpath target/release/examples/lab_multiwindow > "$out/executable.txt"
+          fi
+          git diff --exit-code
+          cp Cargo.lock "$out/Cargo.lock"
+          mkdir -p "$RUNNER_TEMP/lab-paired/$ENGINE"
+          cp "$(cat "$out/executable.txt")" "$RUNNER_TEMP/lab-paired/$ENGINE/app"
+          printf '%s\n' "$RUNNER_TEMP/lab-paired/$ENGINE/app" > "$out/executable.txt"
+          cd "$GITHUB_WORKSPACE"
+          rm -rf upstream
+      - name: Verify native mouse input and normal AX window close
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/evidence"
+          cat > "$out/paired_probe.py" <<'PY'
+          import json, pathlib, subprocess, sys, time
+          import Quartz as Q
+          from AppKit import NSRunningApplication
+          from PIL import Image
+          out=pathlib.Path(sys.argv[1])
+          def owned(pid, onscreen=False):
+              flags=Q.kCGWindowListOptionOnScreenOnly if onscreen else Q.kCGWindowListOptionAll
+              return [w for w in (Q.CGWindowListCopyWindowInfo(flags,Q.kCGNullWindowID) or [])
+                      if int(w.get('kCGWindowOwnerPID',-1))==pid and int(w.get('kCGWindowLayer',-1))==0]
+          def wid(w): return int(w['kCGWindowNumber'])
+          def describe(w):
+              return {'id':wid(w),'bounds':dict(w['kCGWindowBounds']),'name':str(w.get('kCGWindowName',''))}
+          def capture(w,p):
+              subprocess.run(['screencapture','-x','-o','-l',str(wid(w)),str(p)],check=True,timeout=15)
+              with Image.open(p) as im:
+                  im=im.convert('RGB')
+                  x,y=im.width//2,im.height//2
+                  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+                  return {**describe(w),'capture_size':list(im.size),'center_rgb':[round(sum(c[i] for c in pix)/len(pix)) for i in range(3)]}
+          def matches(a,b): return max(abs(x-y) for x,y in zip(a,b))<=25
+          def axget(el,key):
+              err,val=Q.AXUIElementCopyAttributeValue(el,key,None)
+              assert err==0,('AX get',key,err)
+              return val
+          def axaction(el,key):
+              err=Q.AXUIElementPerformAction(el,key)
+              assert err==0,('AX action',key,err)
+          def axwindow(pid,role):
+              app=Q.AXUIElementCreateApplication(pid)
+              rows=axget(app,Q.kAXWindowsAttribute)
+              found=[w for w in rows if str(axget(w,Q.kAXTitleAttribute))=='Lab '+role]
+              assert len(found)==1,('AX title match',role,len(found))
+              return found[0]
+          def click(x,y):
+              for kind in (Q.kCGEventLeftMouseDown,Q.kCGEventLeftMouseUp):
+                  ev=Q.CGEventCreateMouseEvent(None,kind,(x,y),Q.kCGMouseButtonLeft)
+                  assert ev is not None
+                  Q.CGEventPost(Q.kCGHIDEventTap,ev)
+                  time.sleep(.1)
+          def trial(engine):
+              path=out/engine/'trial-0';path.mkdir()
+              r={'engine':engine,'status':'fail','stages':[],'window_observations':[],'capture_errors':[]}
+              proc=None
+              try:
+                  with (path/'native.log').open('w') as log:
+                      proc=subprocess.Popen([(out/engine/'executable.txt').read_text().strip()],stdout=log,stderr=subprocess.STDOUT,cwd=str(path))
+                      expected={'A':[255,0,0],'B':[0,0,255]}
+                      ids={}
+                      deadline=time.monotonic()+60
+                      activated=False
+                      while time.monotonic()<deadline:
+                          assert proc.poll() is None,('early exit',proc.returncode)
+                          rows=owned(proc.pid,True)
+                          r['window_observations'].append([describe(w) for w in rows])
+                          candidates=[w for w in rows if 470<=w['kCGWindowBounds']['Width']<=490 and 430<=w['kCGWindowBounds']['Height']<=480]
+                          if len(candidates)==2:
+                              try:
+                                  caps=[capture(w,path/('ready-'+str(i)+'.png')) for i,w in enumerate(candidates)]
+                                  ids={role:c['id'] for role,color in expected.items() for c in caps if matches(c['center_rgb'],color)}
+                                  if len(ids)==2 and len(set(ids.values()))==2: break
+                              except (OSError,subprocess.SubprocessError) as exc:
+                                  r['capture_errors'].append(repr(exc))
+                          if not activated and deadline-time.monotonic()<55:
+                              app=NSRunningApplication.runningApplicationWithProcessIdentifier_(proc.pid)
+                              if app is not None: app.activateWithOptions_(1<<1)
+                              activated=True
+                          time.sleep(.25)
+                      assert len(ids)==2 and len(set(ids.values()))==2,'ready windows missing'
+                      r['ids']=dict(ids)
+                      r['ax_trusted']=bool(Q.AXIsProcessTrusted())
+                      r['post_event_access']=bool(Q.CGPreflightPostEventAccess())
+                      def current(role):
+                          rows=[w for w in owned(proc.pid,True) if wid(w)==ids[role]]
+                          assert len(rows)==1,('visible window missing',role)
+                          return rows[0]
+                      def events():
+                          return [line.split('LAB_EVENT ',1)[1].strip() for line in (path/'native.log').read_text(errors='replace').splitlines() if 'LAB_EVENT ' in line]
+                      def observe(stage):
+                          assert proc.poll() is None,('app exited',proc.returncode)
+                          rows={role:capture(current(role),path/(stage+'-'+role+'.png')) for role in ids}
+                          r['stages'].append({'stage':stage,'windows':rows,'expected':dict(expected)})
+                          assert all(matches(rows[k]['center_rgb'],expected[k]) for k in ids),('color mismatch',stage,rows,expected)
+                      observed=[]
+                      def toggle(role,on,stage):
+                          axaction(axwindow(proc.pid,role),Q.kAXRaiseAction)
+                          time.sleep(.3)
+                          w=current(role);b=w['kCGWindowBounds'];x=b['X']+b['Width']/2;y=b['Y']+b['Height']/2
+                          rows=owned(proc.pid,True)
+                          # CGWindowList returns front-to-back; require target first among overlapping app windows.
+                          overlapping=[wid(z) for z in rows if z['kCGWindowBounds']['X']<=x<z['kCGWindowBounds']['X']+z['kCGWindowBounds']['Width'] and z['kCGWindowBounds']['Y']<=y<z['kCGWindowBounds']['Y']+z['kCGWindowBounds']['Height']]
+                          assert overlapping and overlapping[0]==ids[role],('raise did not expose target',role,overlapping)
+                          click(x,y)
+                          observed.append(role+' '+str(on).lower())
+                          deadline=time.monotonic()+5
+                          while events()!=observed and time.monotonic()<deadline: time.sleep(.1)
+                          r['events']=events()
+                          assert r['events']==observed,('event mismatch',r['events'],observed)
+                          expected[role]=([0,255,0] if on else [255,0,0]) if role=='A' else ([255,255,0] if on else [0,0,255])
+                          time.sleep(.3)
+                          observe(stage)
+                      observe('baseline')
+                      app=NSRunningApplication.runningApplicationWithProcessIdentifier_(proc.pid)
+                      assert app is not None
+                      app.activateWithOptions_(1<<1)
+                      assert r['ax_trusted'] and r['post_event_access'],'runner AX or event permission unavailable'
+                      toggle('A',True,'click-A-on')
+                      toggle('B',True,'click-B-on')
+                      toggle('A',False,'click-A-off')
+                      toggle('B',False,'click-B-off')
+                      closed=ids['A']
+                      axaction(axget(axwindow(proc.pid,'A'),Q.kAXCloseButtonAttribute),Q.kAXPressAction)
+                      deadline=time.monotonic()+10
+                      while any(wid(w)==closed for w in owned(proc.pid)) and time.monotonic()<deadline: time.sleep(.1)
+                      r['closed_A_removed']=not any(wid(w)==closed for w in owned(proc.pid))
+                      assert r['closed_A_removed'],'closed A remains in Quartz window list'
+                      del ids['A'];del expected['A']
+                      observe('after-close-A')
+                      toggle('B',True,'survivor-B-on')
+                      toggle('B',False,'survivor-B-off')
+                      assert events()==observed
+                      r['status']='pass'
+              except Exception as e:
+                  r['error']=repr(e)
+              finally:
+                  if proc is not None and proc.poll() is None:
+                      proc.terminate()
+                      try: proc.wait(timeout=5)
+                      except subprocess.TimeoutExpired: proc.kill();proc.wait()
+                  (path/'result.json').write_text(json.dumps(r,indent=2))
+              return r
+          results=[]
+          scope='Same hosted macOS runner and R60 public two-window fixture, named windows for AX targeting. Native CG mouse events, AXRaise/close button AXPress, independent captured colors, exact event order, removal of A from Quartz and continued B input. Outer bounds recorded, no equal client area, timing, GPU or security claim. Permission failure is an environment limitation.'
+          for engine in ['rune','gpui']:
+              row=trial(engine);results.append(row)
+              (out/'paired.json').write_text(json.dumps({'scope':scope,'results':results},indent=2))
+              print(engine,row['status'],row.get('error',''),flush=True)
+          assert all(r['status']=='pass' for r in results),'see paired.json'
+          PY
+          python -m py_compile "$out/paired_probe.py"
+          python "$out/paired_probe.py" "$out" 2>&1 | tee "$out/paired-probe.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: window-lifecycle-macos
+          path: evidence/
+          if-no-files-found: warn
+  persist:
+    needs: native
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: window-lifecycle-macos
+          path: incoming
+      - name: Append macOS lifecycle evidence including failures
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.native.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          mkdir -p incoming
+          printf '{"run_id":"%s","attempt":"%s","lab_sha":"%s","job_result":"%s"}\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$RESULT" > incoming/run.json
+          branch=bench/rune-gpui-results
+          git clone --depth 1 --branch "$branch" "https://github.com/$GITHUB_REPOSITORY.git" history
+          cd history
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          dest="runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for i in 1 2 3 4 5; do
+            git fetch --depth=1 origin "$branch"
+            git reset --hard FETCH_HEAD
+            test ! -e "$dest"
+            mkdir -p "$dest"
+            cp -a "$GITHUB_WORKSPACE/incoming/." "$dest/"
+            git add "$dest"
+            git commit -m "bench: archive R64 native macOS lifecycle evidence $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
