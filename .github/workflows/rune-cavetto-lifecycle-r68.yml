@@ -1,0 +1,274 @@
+name: Rune Cavetto mounted Surface isolation (R68)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rune-cavetto-lifecycle-r68.yml'
+permissions:
+  contents: read
+concurrency:
+  group: rune-cavetto-lifecycle-r68
+  cancel-in-progress: false
+jobs:
+  paired:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+      CARGO_INCREMENTAL: '0'
+      RUST_LOG: info
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Toolchain and software Vulkan
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          sudo apt-get update
+          sudo apt-get install -y libxcb1-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev xvfb pkg-config clang libssl-dev libfontconfig1-dev libfreetype6-dev libx11-dev libxext-dev libxkbcommon-dev libwayland-dev libvulkan1 mesa-vulkan-drivers vulkan-tools libasound2-dev libudev-dev
+          rustup toolchain install 1.99.1 --profile minimal
+          python -m pip install psutil==7.1.3
+          icd=$(find /usr/share/vulkan/icd.d -name '*lvp*x86_64*.json' -print -quit)
+          if [ -z "$icd" ]; then icd=$(find /usr/share/vulkan/icd.d -name '*lvp*.json' -print -quit); fi
+          test -n "$icd"
+          echo "VK_ICD_FILENAMES=$icd" >> "$GITHUB_ENV"
+          VK_ICD_FILENAMES="$icd" vulkaninfo --summary > evidence/vulkan.txt 2>&1
+          lscpu > evidence/cpu.txt
+      - uses: actions/cache/restore@v4
+        id: rust-cache
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            engine-work/rune-fixture/target
+          key: cavetto-rune-lifecycle-r68-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('experiments/rune-gpui/pins.json') }}-${{ hashFiles('experiments/rune-gpui/cavetto_rune_bridge.rs','experiments/rune-gpui/cavetto_rune_bridge.py') }}
+          restore-keys: |
+            cavetto-rune-lifecycle-r67-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('experiments/rune-gpui/pins.json') }}-
+            cavetto-rune-bridge-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('experiments/rune-gpui/pins.json') }}-
+            verify-paired-cache-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('experiments/rune-gpui/pins.json') }}-
+      - name: Generate and execute R68 mounted Surface fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("experiments/rune-gpui")
+          out=Path("evidence")
+          src=(p/"cavetto_rune_bridge.rs").read_text()
+          anchor="fn main() {"
+          assert src.count(anchor)==1
+          rs=src.split(anchor)[0]+r'''
+          fn main() {
+              use cavetto_scene_mutation::WebSurfaces;
+              const A:u64=(1u64<<32)|2;
+              const B:u64=(2u64<<32)|2;
+              fn provider(bg:&str)->Value { json!([
+                  ["create",1,"fragment","",""],["create",2,"element","box",""],
+                  ["attr",2,"id","button"],["attr",2,"width",40],["attr",2,"height",30],
+                  ["attr",2,"background",bg],["event",2,"click",true],["insert",1,2,null]
+              ]) }
+              fn key(id:u64)->String { format!("mounted-{id}") }
+              fn tree(scene:&Scene,n:u64,ids:&mut IdMap)->TreeSpec {
+                  let node=scene.node(n).unwrap();
+                  let (kind,props)=if n==1 {
+                      (NodeKind::Col,NodeProps{w_full:true,h_full:true,..Default::default()})
+                  } else if n==2 || n==3 {
+                      (NodeKind::Col,NodeProps{w:Some(40.),h:Some(40.),..Default::default()})
+                  } else {
+                      (NodeKind::Box,NodeProps{
+                          w:Some(node.attrs["width"].as_f64().unwrap() as f32),
+                          h:Some(node.attrs["height"].as_f64().unwrap() as f32),
+                          fill:Some(ColorSpec::Hex(node.attrs["background"].as_str().unwrap().into())),
+                          on_press:scene.has_listener(n,"click"),..Default::default()
+                      })
+                  };
+                  let mut spec=TreeSpec::new(ids.intern(n),kind).props(props).key(key(n));
+                  for child in &node.children { spec=spec.child(tree(scene,*child,ids)); }
+                  spec
+              }
+              fn publish(host:&mut HeadlessEmbed,scene:&Scene,ids:&mut IdMap) {
+                  host.replace_tree(tree(scene,1,ids)).unwrap();
+                  for _ in 0..120 { host.frame(1./60.); }
+                  assert!(host.drain_events().is_empty(),"unexpected event on publication");
+              }
+              fn matches(host:&HeadlessEmbed, color:[f32;4])->Vec<[f32;4]> {
+                  host.runtime().instances().iter().filter(|q|
+                      q.rect.iter().all(|v|v.is_finite()) &&
+                      (q.rect[2]-40.).abs()<0.01 && (q.rect[3]-30.).abs()<0.01 &&
+                      q.fill.iter().zip(color).all(|(a,b)|(*a-b).abs()<0.02)
+                  ).map(|q|q.rect).collect()
+              }
+              fn rect(host:&HeadlessEmbed,color:[f32;4])->[f32;4] {
+                  let got=matches(host,color);
+                  assert_eq!(got.len(),1,"expected one painted rectangle for {color:?}, got {got:?}");
+                  let r=got[0];
+                  assert!(r[0]>=0. && r[1]>=0. && r[0]+r[2]<=100.01 && r[1]+r[3]<=100.01);
+                  r
+              }
+              fn hit(host:&mut HeadlessEmbed,r:[f32;4])->(Vec<EmbedEvent>,[f32;2]) {
+                  assert!(host.drain_events().is_empty());
+                  let p=[r[0]+r[2]/2.,r[1]+r[3]/2.];
+                  host.pointer_move(p[0],p[1]); host.pointer_down(p[0],p[1]); host.pointer_up(p[0],p[1]);
+                  host.frame(1./60.);
+                  (host.drain_events(),p)
+              }
+              fn check_hit(host:&mut HeadlessEmbed,scene:&Scene,ids:&IdMap,r:[f32;4],want:u64) {
+                  let (ev,p)=hit(host,r);
+                  assert_eq!(ev,vec![EmbedEvent::Press{id:ids.local(want),key:Some(key(want))}]);
+                  let actual=match &ev[0] {EmbedEvent::Press{id,..}=>ids.original(*id).unwrap(),_=>unreachable!()};
+                  let mut seq=0;
+                  let chain=build_dispatch_chain(scene,actual,"click","surface-test",Some(p),None,None,None,None,1,&mut seq,Some(7),false,0);
+                  assert_eq!(chain.len(),1,"provider input escaped into shell");
+                  assert_eq!(chain[0].target_node_id,want);
+                  assert_eq!(chain[0].public_id.as_deref(),Some("button"));
+                  assert_eq!(chain[0].scene_revision,scene.revision());
+              }
+              let mut sources=WebSurfaces::default();
+              let mut scene=Scene::default();
+              let mut ids=IdMap::default();
+              let mut host=HeadlessEmbed::new((100.,100.),Env::new(true,1.));
+              let both=json!([{"slot":"left","surface":1},{"slot":"right","surface":2}]);
+              let right=json!([{"slot":"right","surface":2}]);
+              let shell=json!([
+                  ["create",1,"fragment","",""],["event",1,"click",true],
+                  ["create",2,"element","column",""],["attr",2,"id","left"],
+                  ["event",2,"click",true],["insert",1,2,null],
+                  ["create",3,"element","column",""],["attr",3,"id","right"],
+                  ["event",3,"click",true],["insert",1,3,null]
+              ]);
+              sources.commit(&mut scene,&json!({"mounts":both,"surfaces":[[shell],[provider("#0000ff")],[provider("#ff0000")]]})).unwrap();
+              assert_eq!(scene.node(A).unwrap().parent,Some(2));
+              assert_eq!(scene.node(B).unwrap().parent,Some(3));
+              assert!(!scene.same_surface(A,B));
+              assert!(scene.matches_surface_control(A,"button",scene.revision()));
+              assert!(scene.matches_surface_control(B,"button",scene.revision()));
+              assert_eq!(scene.resolve_surface_target(A,Some(B),None),None);
+              publish(&mut host,&scene,&mut ids);
+              let ar=rect(&host,[0.,0.,1.,1.]);
+              let br=rect(&host,[1.,0.,0.,1.]);
+              assert!(ar[1]+ar[3]<=br[1]+0.01,"slots overlap or are out of order");
+              assert_ne!(ids.local(A),ids.local(B));
+              check_hit(&mut host,&scene,&ids,ar,A);
+              check_hit(&mut host,&scene,&ids,br,B);
+              let before=scene.snapshot().unwrap();
+              let rev=scene.revision();
+              let bad=json!({"mounts":[{"slot":"left","surface":1},{"slot":"right","surface":1}],
+                  "surfaces":[[],[[["attr",2,"background","#ffffff"]]],[]]});
+              assert!(sources.commit(&mut scene,&bad).is_err());
+              assert_eq!(scene.revision(),rev);
+              assert_eq!(scene.snapshot().unwrap(),before);
+              // Republish unchanged sources to detect private-state leakage after failed group.
+              sources.commit(&mut scene,&json!({"mounts":both,"surfaces":[[],[],[]]})).unwrap();
+              assert_eq!(scene.node(A).unwrap().attrs["background"],json!("#0000ff"));
+              publish(&mut host,&scene,&mut ids);
+              assert!(same_rect(rect(&host,[0.,0.,1.,1.]),ar));
+              assert!(same_rect(rect(&host,[1.,0.,0.,1.]),br));
+              check_hit(&mut host,&scene,&ids,ar,A);
+              check_hit(&mut host,&scene,&ids,br,B);
+              // Unmount A, while B remains present in the same fixed slot.
+              sources.commit(&mut scene,&json!({"mounts":right,"surfaces":[[],[],[]]})).unwrap();
+              assert!(scene.node(A).is_none());
+              assert!(!scene.matches_surface_control(A,"button",scene.revision()));
+              publish(&mut host,&scene,&mut ids);
+              assert!(matches(&host,[0.,0.,1.,1.]).is_empty());
+              assert!(hit(&mut host,ar).0.is_empty(),"unmounted control still hit");
+              assert!(same_rect(rect(&host,[1.,0.,0.,1.]),br));
+              check_hit(&mut host,&scene,&ids,br,B);
+              // Update the hidden private provider, then remount without recreating its Scene.
+              sources.commit(&mut scene,&json!({"mounts":right,"surfaces":[[],[[["attr",2,"background","#00ff00"]]],[]]})).unwrap();
+              assert!(scene.node(A).is_none());
+              publish(&mut host,&scene,&mut ids);
+              assert!(matches(&host,[0.,1.,0.,1.]).is_empty());
+              check_hit(&mut host,&scene,&ids,br,B);
+              let old_a=ids.local(A);
+              sources.commit(&mut scene,&json!({"mounts":both,"surfaces":[[],[],[]]})).unwrap();
+              assert_eq!(scene.node(A).unwrap().attrs["background"],json!("#00ff00"));
+              publish(&mut host,&scene,&mut ids);
+              assert_eq!(ids.local(A),old_a);
+              assert!(same_rect(rect(&host,[0.,1.,0.,1.]),ar));
+              assert!(same_rect(rect(&host,[1.,0.,0.,1.]),br));
+              check_hit(&mut host,&scene,&ids,ar,A);
+              check_hit(&mut host,&scene,&ids,br,B);
+              assert_eq!(host.dropped_events(),0);
+              println!("{}",json!({"status":"pass","scope":"actual WebSurfaces grouped Scene publication and bounded Rune headless full-tree replacement; no VM, native present, incremental adapter, permission enforcement or GPUI pairing",
+                  "stages":{"initial_distinct_input":true,"failed_group_public_private_rollback":true,"unmount_old_hit_absent":true,"hidden_update_not_painted":true,"remount_state_and_identity":true,"survivor_geometry_input":true,"no_shell_bubble":true},
+                  "rect_a":ar,"rect_b":br,"scene_ids":[A,B],"rune_ids":[ids.local(A).0,ids.local(B).0],"dropped_events":0}));
+          }
+          '''
+          (p/"cavetto_rune_lifecycle_r68.rs").write_text(rs)
+          driver=(p/"cavetto_rune_bridge.py").read_text()
+          assert driver.count('d3570cc095b9d5b8c6c1c8ae689e320605c059a9')==1
+          driver=driver.replace('d3570cc095b9d5b8c6c1c8ae689e320605c059a9','967a90322246d42e68f1006b31271a87ba77dd33')
+          driver=driver.replace('cavetto_rune_bridge.rs','cavetto_rune_lifecycle_r68.rs')
+          driver=driver.replace('"reference_run": 50601710084','"reference_run": 50999950651')
+          driver=driver.replace('actual Scene/HostEvent, headless Rune, narrow fixture subset; not production backend or paired benchmark','R68 current pinned Cavetto WebSurfaces grouped mount, hidden state, and input routing; no production backend or paired benchmark')
+          start=driver.index('    assert result["status"]')
+          end=driver.index('if __name__',start)
+          driver=driver[:start]+'''    assert result["status"]=="pass" and len(result["stages"])==7 and all(result["stages"].values())
+              base.write("bridge-result.json",result)
+          '''+driver[end:]
+          (p/"cavetto_rune_lifecycle_r68.py").write_text(driver)
+          compile(driver,"cavetto_rune_lifecycle_r68.py","exec")
+          out.mkdir(exist_ok=True)
+          (out/"fixture.rs").write_text(rs)
+          (out/"driver.py").write_text(driver)
+          
+          PY
+          python experiments/rune-gpui/cavetto_rune_lifecycle_r68.py
+      - uses: actions/cache/save@v4
+        if: always() && steps.rust-cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            engine-work/rune-fixture/target
+          key: cavetto-rune-lifecycle-r68-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('experiments/rune-gpui/pins.json') }}-${{ hashFiles('experiments/rune-gpui/cavetto_rune_bridge.rs','experiments/rune-gpui/cavetto_rune_bridge.py') }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cavetto-rune-lifecycle-r68-linux
+          path: evidence/
+          if-no-files-found: warn
+  persist:
+    needs: paired
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cavetto-rune-lifecycle-r68-*
+          path: incoming
+      - name: Append independently with optimistic retry
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.paired.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          mkdir -p incoming
+          printf '{"run_id":"%s","attempt":"%s","lab_sha":"%s","job_result":"%s"}\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$RESULT" > incoming/run.json
+          branch=bench/rune-gpui-results
+          git clone --depth 1 --branch "$branch" "https://github.com/$GITHUB_REPOSITORY.git" history
+          cd history
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          dest="runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for i in 1 2 3 4 5; do
+            git fetch --depth=1 origin "$branch"
+            git reset --hard FETCH_HEAD
+            test ! -e "$dest"
+            mkdir -p "$dest"
+            cp -a "$GITHUB_WORKSPACE/incoming/." "$dest/"
+            git add "$dest"
+            git commit -m "bench: archive R68 Cavetto Rune mounted Surface isolation $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
