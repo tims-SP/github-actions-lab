@@ -1,0 +1,11 @@
+# R59 final / R60 macOS window geometry correction (2026-12-22)
+
+Q02 remains open. [R59 run](https://github.com/tims-SP/github-actions-lab/actions/runs/50924813210) completed with failure after 26m15s; both builds and persistence succeeded. [Raw evidence](../runs/50924813210-1/paired-native-macos/paired.json) archived in c6850870b7034659b23693545faa9b7a5df8b7e5.
+
+All six measured Rune processes showed two visible named windows, both 420x400 Quartz outer bounds, with first simultaneous observation at 1.022–1.227 s; all six had zero accepted candidates throughout sampled observations. The driver accepted heights 180–360 only. Thus the timeout is explained by the observation filter, not absence of windows. The actual rendering colors were not asserted on these failed trials. The default minimum size explanation is consistent with observed bounds, but this report does not claim independent verification of the pinned implementation of that minimum.
+
+GPUI six measured trials passed: actual Quartz bounds 320x268, median readiness 585.356 ms, median per-trial idle CPU 0.805% of one core, median per-trial median RSS 46.133 MiB, 126 samples. No paired ratio is valid. Warmups excluded.
+
+[R60 driver commit](https://github.com/tims-SP/github-actions-lab/commit/7f1347b30274f0be7f66b1d716c93781b156424e) changes both requested sizes to 480x440, black backgrounds for color-space neutrality, candidate window dimensions to width 470–490 / height 430–480; preserves the two distinct center colors, stable window IDs, final correctness assertions, alternating launch order and idle samples. [R60 run](https://github.com/tims-SP/github-actions-lab/actions/runs/50934828345) was observed queued. No result yet. Compare actual drawable geometry before treating performance as matched; Quartz bounds include native decorations and do not establish equal client area. No upstream or Cavetto modifications. No explicit rerun dispatched. Main head and its push runs checked; repository-wide active-run listing unavailable through public lookup in this round. Same workflow has a concurrency group with cancel-in-progress false.
+
+Neither run establishes physical GPU, cold start, input or power evidence. Q01–Q13 final acceptance remains open.
