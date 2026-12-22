@@ -1,0 +1,183 @@
+name: R79 GPUI macOS native media pixel oracle
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/gpui-native-pixels-r79.yml']
+permissions:
+  contents: read
+concurrency:
+  group: gpui-native-pixels-r79
+  cancel-in-progress: false
+jobs:
+  media:
+    runs-on: macos-15-intel
+    timeout-minutes: 180
+    env:
+      CARGO_BUILD_JOBS: '2'
+      CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: native-paired-macos-v1-${{ hashFiles('experiments/rune-gpui/pins.json') }}
+      - name: Record environment and pinned unmodified source
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/evidence"
+          mkdir -p "$out"
+          cp experiments/rune-gpui/pins.json "$out/"
+          sw_vers > "$out/os.txt"
+          system_profiler SPDisplaysDataType > "$out/video.txt"
+          rust=$(jq -r .rust experiments/rune-gpui/pins.json)
+          rustup toolchain install "$rust" --profile minimal
+          rustc +"$rust" -Vv > "$out/rustc.txt"
+          repo=$(jq -r .gpui.repo experiments/rune-gpui/pins.json)
+          sha=$(jq -r .gpui.sha experiments/rune-gpui/pins.json)
+          git init upstream
+          git -C upstream fetch --depth=1 "$repo" "$sha"
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = "$sha"
+          git -C upstream rev-parse HEAD > "$out/upstream-sha.txt"
+          cp upstream/crates/gpui_apple/src/metal_renderer.rs "$out/"
+          cp upstream/crates/gpui_apple/src/shaders.metal "$out/"
+      - name: GPUI upstream CoreVideo test and independent R77-matched NV12 pixel oracle
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/evidence"
+          rust=$(jq -r .rust experiments/rune-gpui/pins.json)
+          cd upstream
+          mkdir -p crates/gpui_apple/examples
+          cat > crates/gpui_apple/examples/lab_native_media_r79.rs <<'RS'
+          use gpui::{Bounds, ContentMask, DevicePixels, PaintSurface, PlatformHeadlessRenderer, Point, ScaledPixels, Scene, size};
+          use gpui_apple::metal_renderer::MetalHeadlessRenderer;
+          use objc2_core_foundation::{CFDictionary, CFRetained, CFType};
+          use objc2_core_video::{CVPixelBufferCreate, CVPixelBufferGetBaseAddressOfPlane, CVPixelBufferGetBytesPerRowOfPlane, CVPixelBufferGetHeightOfPlane, CVPixelBufferLockBaseAddress, CVPixelBufferLockFlags, CVPixelBufferUnlockBaseAddress, kCVPixelBufferIOSurfacePropertiesKey, kCVPixelFormatType_420YpCbCr8BiPlanarFullRange, kCVReturnSuccess};
+          use std::{ptr, slice, fs};
+          fn main() {
+              let out=std::env::args().nth(1).expect("output directory");
+              let mut renderer=MetalHeadlessRenderer::new().expect("Metal renderer");
+              for phase in 0..3usize {
+                  let attributes=CFDictionary::from_slices(
+                      &[unsafe { kCVPixelBufferIOSurfacePropertiesKey }],
+                      &[&*CFDictionary::<CFType, CFType>::empty()]);
+                  let mut raw=ptr::null_mut();
+                  assert_eq!(unsafe { CVPixelBufferCreate(None,64,32,kCVPixelFormatType_420YpCbCr8BiPlanarFullRange,Some(attributes.as_opaque()),ptr::NonNull::from(&mut raw)) },kCVReturnSuccess);
+                  let buffer=unsafe { CFRetained::from_raw(ptr::NonNull::new(raw).unwrap()) };
+                  let mut expected=Vec::new();
+                  unsafe {
+                      assert_eq!(CVPixelBufferLockBaseAddress(&buffer,CVPixelBufferLockFlags::empty()),kCVReturnSuccess);
+                      for plane in 0..2 {
+                          let stride=CVPixelBufferGetBytesPerRowOfPlane(&buffer,plane);
+                          let height=CVPixelBufferGetHeightOfPlane(&buffer,plane);
+                          assert_eq!(height,if plane==0 {32} else {16});
+                          assert!(stride>=64);
+                          let address=CVPixelBufferGetBaseAddressOfPlane(&buffer,plane).cast::<u8>();
+                          assert!(!address.is_null());
+                          let bytes=slice::from_raw_parts_mut(address,stride*height);
+                          bytes.fill(128);
+                          if plane==0 {
+                              for y in 0..32 { for x in 0..64 {
+                                  let v=((x*13+y*61+phase*37)%256) as u8;
+                                  bytes[y*stride+x]=v;
+                                  expected.extend_from_slice(&[v,v,v,255]);
+                              }}
+                          }
+                      }
+                      assert_eq!(CVPixelBufferUnlockBaseAddress(&buffer,CVPixelBufferLockFlags::empty()),kCVReturnSuccess);
+                  }
+                  let bounds=Bounds{origin:Point::default(),size:size(ScaledPixels(64.),ScaledPixels(32.))};
+                  let mut scene=Scene::default();
+                  scene.insert_primitive(PaintSurface{order:0,bounds,content_mask:ContentMask{bounds},image_buffer:buffer});
+                  scene.finish();
+                  let image=renderer.render_scene_to_image(&scene,size(DevicePixels(64),DevicePixels(32))).expect("Metal surface render/readback");
+                  assert_eq!(image.dimensions(),(64,32));
+                  let actual=image.into_raw();
+                  fs::write(format!("{out}/nv12full-{phase}.rgba"),&actual).unwrap();
+                  fs::write(format!("{out}/nv12full-expected-{phase}.rgba"),&expected).unwrap();
+                  assert_eq!(actual.len(),expected.len());
+                  let max=actual.iter().zip(&expected).map(|(a,b)|a.abs_diff(*b)).max().unwrap();
+                  let errors=actual.iter().zip(&expected).enumerate().filter(|(i,(a,b))|a.abs_diff(**b)>if i%4==3 {0} else {2}).count();
+                  println!("{{\"phase\":{phase},\"pixels\":2048,\"max_channel_error\":{max},\"channel_errors\":{errors}}}");
+                  assert_eq!(errors,0,"NV12 phase {phase}");
+              }
+          }
+          RS
+          cp crates/gpui_apple/examples/lab_native_media_r79.rs "$out/fixture.rs"
+          set +e
+          cargo +"$rust" test --locked --release -p gpui_apple --lib metal_renderer::tests::render_core_video_surface -- --nocapture --test-threads=1 2>&1 | tee "$out/upstream-test.log"
+          test_rc=$?
+          cargo +"$rust" run --locked --release -p gpui_apple --features bench-support --example lab_native_media_r79 -- "$out" > "$out/stdout.jsonl" 2> "$out/fixture.log"
+          fixture_rc=$?
+          set -e
+          printf '%s\n' "$test_rc" > "$out/upstream-exit.txt"
+          printf '%s\n' "$fixture_rc" > "$out/fixture-exit.txt"
+          cp Cargo.lock "$out/"
+          git diff --exit-code
+          python3 - "$out" <<'PY'
+          import pathlib,json,re,sys
+          p=pathlib.Path(sys.argv[1])
+          log=(p/'upstream-test.log').read_text(errors='replace')
+          test_rc=int((p/'upstream-exit.txt').read_text())
+          fixture_rc=int((p/'fixture-exit.txt').read_text())
+          rows=[]
+          for line in (p/'stdout.jsonl').read_text(errors='replace').splitlines():
+              try: rows.append(json.loads(line))
+              except ValueError: pass
+          upstream_ok=test_rc==0 and bool(re.search(r'test .*::render_core_video_surface \.\.\. ok',log)) and bool(re.search(r'test result: ok\. 1 passed; 0 failed; 0 ignored;',log))
+          fixture_ok=fixture_rc==0 and len(rows)==3 and {r.get('phase') for r in rows}=={0,1,2} and all(r.get('pixels')==2048 and r.get('channel_errors')==0 for r in rows)
+          ok=upstream_ok and fixture_ok
+          (p/'summary.json').write_text(json.dumps(dict(status='pass' if ok else 'failed',upstream_ok=upstream_ok,fixture_ok=fixture_ok,upstream_exit=test_rc,fixture_exit=fixture_rc,frames=rows,scope='Pinned GPUI Apple headless Metal public PaintSurface, native IOSurface NV12 full-range, matching R77 neutral-chroma pattern and size. Separate hosted run, functional oracle only; no paired performance or hardware zero-copy claim.'),indent=2))
+          assert ok
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gpui-native-pixels-r79-macos
+          path: evidence/
+          if-no-files-found: warn
+  persist:
+    needs: media
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: gpui-native-pixels-r79-*
+          path: incoming
+      - name: Archive evidence including failures
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.media.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          mkdir -p incoming
+          printf '{"run_id":"%s","attempt":"%s","lab_sha":"%s","job_result":"%s"}\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$RESULT" > incoming/run.json
+          branch=bench/rune-gpui-results
+          git clone --depth 1 --branch "$branch" "https://github.com/$GITHUB_REPOSITORY.git" history
+          cd history
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          dest="runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for i in 1 2 3 4 5; do
+            git fetch --depth=1 origin "$branch"
+            git reset --hard FETCH_HEAD
+            test ! -e "$dest"
+            mkdir -p "$dest"
+            cp -a "$GITHUB_WORKSPACE/incoming/." "$dest/"
+            git add "$dest"
+            git commit -m "bench: archive R79 GPUI native media evidence $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
