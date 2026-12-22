@@ -1,0 +1,81 @@
+{
+  "scope": "Same hosted macOS runner and R60 public two-window fixture, named windows for AX targeting. Native CG mouse events, AXRaise/close button AXPress, independent captured colors, exact event order, removal of A from Quartz and continued B input. Outer bounds recorded, no equal client area, timing, GPU or security claim. Permission failure is an environment limitation.",
+  "results": [
+    {
+      "engine": "rune",
+      "status": "fail",
+      "stages": [],
+      "window_observations": [
+        [],
+        [],
+        [],
+        [],
+        [
+          {
+            "id": 25,
+            "bounds": {
+              "X": 272.0,
+              "Height": 440.0,
+              "Y": 86.0,
+              "Width": 480.0
+            },
+            "name": "Lab B"
+          },
+          {
+            "id": 24,
+            "bounds": {
+              "X": 272.0,
+              "Height": 440.0,
+              "Y": 86.0,
+              "Width": 480.0
+            },
+            "name": "Lab A"
+          }
+        ]
+      ],
+      "capture_errors": [],
+      "ids": {
+        "A": 24,
+        "B": 25
+      },
+      "error": "AttributeError('AXIsProcessTrusted')"
+    },
+    {
+      "engine": "gpui",
+      "status": "fail",
+      "stages": [],
+      "window_observations": [
+        [],
+        [],
+        [
+          {
+            "id": 34,
+            "bounds": {
+              "X": 272.0,
+              "Height": 468.0,
+              "Y": 147.0,
+              "Width": 480.0
+            },
+            "name": "Lab B"
+          },
+          {
+            "id": 33,
+            "bounds": {
+              "X": 272.0,
+              "Height": 468.0,
+              "Y": 147.0,
+              "Width": 480.0
+            },
+            "name": "Lab A"
+          }
+        ]
+      ],
+      "capture_errors": [],
+      "ids": {
+        "A": 33,
+        "B": 34
+      },
+      "error": "AttributeError('AXIsProcessTrusted')"
+    }
+  ]
+}

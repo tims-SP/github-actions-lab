@@ -1,0 +1,37 @@
+{
+  "engine": "gpui",
+  "status": "fail",
+  "stages": [],
+  "window_observations": [
+    [],
+    [],
+    [
+      {
+        "id": 34,
+        "bounds": {
+          "X": 272.0,
+          "Height": 468.0,
+          "Y": 147.0,
+          "Width": 480.0
+        },
+        "name": "Lab B"
+      },
+      {
+        "id": 33,
+        "bounds": {
+          "X": 272.0,
+          "Height": 468.0,
+          "Y": 147.0,
+          "Width": 480.0
+        },
+        "name": "Lab A"
+      }
+    ]
+  ],
+  "capture_errors": [],
+  "ids": {
+    "A": 33,
+    "B": 34
+  },
+  "error": "AttributeError('AXIsProcessTrusted')"
+}
