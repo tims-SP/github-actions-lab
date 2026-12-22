@@ -1,0 +1,24 @@
+{
+  "lab_sha": "765b27c30a64dbe43b085cef90828ee9ed5a1f46",
+  "cavetto_sha": "967a90322246d42e68f1006b31271a87ba77dd33",
+  "pins": {
+    "rune": {
+      "repo": "https://github.com/anomalyco/rune.git",
+      "sha": "295c17c77be13f6477935de0b390af7b1debc760"
+    },
+    "gpui": {
+      "repo": "https://github.com/zed-industries/zed.git",
+      "sha": "610ea4b8de1c6e887f03563f067278002f41256e"
+    },
+    "rust": "1.99.1"
+  },
+  "rune_features": [
+    "full-runtime",
+    "text-full",
+    "retained-paint",
+    "headless"
+  ],
+  "default_features": false,
+  "reference_run": 50618924527,
+  "scope": "R66 current pinned Cavetto Scene, incremental removal and new identity creation, stale mutation rejection; no production backend or paired benchmark"
+}

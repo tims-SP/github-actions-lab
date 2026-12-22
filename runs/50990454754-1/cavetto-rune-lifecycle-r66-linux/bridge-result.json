@@ -1,0 +1,39 @@
+{
+  "cycles": [
+    {
+      "cycle": 0,
+      "new_hit_dispatch": true,
+      "new_rune_id": 3,
+      "new_scene_id": 12884901890,
+      "old_hit_empty": true,
+      "other_host_unchanged": true,
+      "removed_rune_id": 2,
+      "removed_scene_id": 8589934594,
+      "stale_patch_rejected": true
+    },
+    {
+      "cycle": 1,
+      "new_hit_dispatch": true,
+      "new_rune_id": 4,
+      "new_scene_id": 17179869186,
+      "old_hit_empty": true,
+      "other_host_unchanged": true,
+      "removed_rune_id": 3,
+      "removed_scene_id": 12884901890,
+      "stale_patch_rejected": true
+    },
+    {
+      "cycle": 2,
+      "new_hit_dispatch": true,
+      "new_rune_id": 5,
+      "new_scene_id": 21474836482,
+      "old_hit_empty": true,
+      "other_host_unchanged": true,
+      "removed_rune_id": 4,
+      "removed_scene_id": 17179869186,
+      "stale_patch_rejected": true
+    }
+  ],
+  "scope": "actual pinned Cavetto Scene and public Rune headless incremental remove/recreate; retained ID map does not reclaim IDs; no JS, native host, GPUI pairing or production integration",
+  "status": "pass"
+}
