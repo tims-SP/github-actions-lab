@@ -1,0 +1,138 @@
+name: R75 Rune browser demand-triggered Inter controls
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rune-web-diagnostic-r75.yml'
+permissions:
+  contents: read
+concurrency:
+  group: rune-web-diagnostic-r75
+  cancel-in-progress: false
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [rune]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      CARGO_BUILD_JOBS: '2'
+      CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Checkout pinned source and record environment
+        shell: bash
+        env:
+          ENGINE: ${{ matrix.engine }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence upstream
+          repo=$(jq -r --arg e "$ENGINE" '.[$e].repo' experiments/rune-gpui/pins.json)
+          sha=7ee62db4ecedbcb62578929f35c9ead219e7549e
+          git -C upstream init
+          git -C upstream fetch --depth=1 "$repo" "$sha"
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = "$sha"
+          cp experiments/rune-gpui/pins.json evidence/pins.json
+          jq -n --arg engine "$ENGINE" --arg sha "$sha" --arg lab "$GITHUB_SHA" '{engine:$engine, upstream_sha:$sha, lab_sha:$lab, scope:"R75 current Rune revision, separate from original pinned baseline R30; unchanged app, ASCII negative control and non-subset positive control, software GPU, no paired performance or physical device claim"}' > evidence/scope.json
+          google-chrome --version > evidence/chrome-version.txt
+          node --version > evidence/node-version.txt
+          lscpu > evidence/cpu.txt
+      - name: Rune WebAssembly build and actual Chromium functional proof
+        if: matrix.engine == 'rune'
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/evidence"
+          rust=$(jq -r '.rust' experiments/rune-gpui/pins.json)
+          rustup toolchain install "$rust" --profile minimal --target wasm32-unknown-unknown
+          export RUSTUP_TOOLCHAIN="$rust"
+          rustc -Vv > "$out/rustc.txt"
+          cd upstream
+          version=$(python3 -c 'import tomllib; print(next(p["version"] for p in tomllib.load(open("Cargo.lock","rb"))["package"] if p["name"]=="wasm-bindgen"))')
+          cargo install wasm-bindgen-cli --version "$version" --locked 2>&1 | tee "$out/wasm-bindgen-install.log"
+          wasm-bindgen --version > "$out/wasm-bindgen-version.txt"
+          bash scripts/web-build.sh web-hello --out target/web-proof-app 2>&1 | tee "$out/web-build.log"
+          cp Cargo.lock "$out/Cargo.lock"
+          find target/web-proof-app -type f -printf '%p %s\n' > "$out/web-files.txt"
+          npm install --prefix "$RUNNER_TEMP/rune-web-test" playwright@1.57.0 2>&1 | tee "$out/playwright-install.log"
+          export PLAYWRIGHT_MODULE="file://$RUNNER_TEMP/rune-web-test/node_modules/playwright/index.mjs"
+          export CHROMIUM_PATH="$(command -v google-chrome)"
+          export WEB_ENGINE=chromium
+          # Separate failing and previously unreachable stages without changing the upstream app.
+          mkdir -p "$out/upstream-scripts"
+          cp scripts/web-{smoke,input-smoke,clock-smoke}.mjs scripts/web-build.sh "$out/upstream-scripts/"
+          git rev-parse HEAD > "$out/upstream-sha.txt"
+          git diff --exit-code
+          driver="$GITHUB_WORKSPACE/experiments/rune-gpui/web-diagnostic-r75.mjs"
+          cp "$driver" "$out/"
+          cp target/web-proof-app/assets.json "$out/"
+          cp target/web-proof-app/index.html "$out/"
+          node --check "$driver"
+          failed=0
+          for test_case in 1:font-demand 1:font-demand-repeat; do
+            export LAB_DPR="${test_case%%:*}"
+            mode="${test_case#*:}"
+            dest="$out/dpr-$LAB_DPR/$mode"
+            mkdir -p "$dest"
+            set +e
+            timeout 180 node "$driver" "$mode" target/web-proof-app "$PWD" "$dest" 2>&1 | tee "$dest/run.log"
+            rc=${PIPESTATUS[0]}
+            set -e
+            printf '%s\n' "$rc" > "$dest/exit.txt"
+            if [ "$rc" -ne 0 ] || ! jq -e '.status == "pass"' "$dest/result.json" >/dev/null; then failed=1; fi
+          done
+          jq -n --argjson failed "$failed" '{status:(if $failed==0 then "pass" else "failed" end),scope:"two independent demand-triggered font controls; R72-R74 failures remain recorded"}' > "$out/summary.json"
+          test "$failed" -eq 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: web-diagnostic-r75-${{ matrix.engine }}
+          path: evidence/
+          if-no-files-found: warn
+  persist:
+    needs: browser
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: web-diagnostic-r75-*
+          path: incoming
+      - name: Archive evidence including failures
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.browser.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          mkdir -p incoming
+          printf '{"run_id":"%s","attempt":"%s","lab_sha":"%s","job_result":"%s"}\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$RESULT" > incoming/run.json
+          branch=bench/rune-gpui-results
+          git clone --depth 1 --branch "$branch" "https://github.com/$GITHUB_REPOSITORY.git" history
+          cd history
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          dest="runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for i in 1 2 3 4 5; do
+            git fetch --depth=1 origin "$branch"
+            git reset --hard FETCH_HEAD
+            test ! -e "$dest"
+            mkdir -p "$dest"
+            cp -a "$GITHUB_WORKSPACE/incoming/." "$dest/"
+            git add "$dest"
+            git commit -m "bench: archive R75 current Rune browser evidence $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
