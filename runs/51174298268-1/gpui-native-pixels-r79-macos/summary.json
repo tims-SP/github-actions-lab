@@ -1,0 +1,28 @@
+{
+  "status": "pass",
+  "upstream_ok": true,
+  "fixture_ok": true,
+  "upstream_exit": 0,
+  "fixture_exit": 0,
+  "frames": [
+    {
+      "phase": 0,
+      "pixels": 2048,
+      "max_channel_error": 1,
+      "channel_errors": 0
+    },
+    {
+      "phase": 1,
+      "pixels": 2048,
+      "max_channel_error": 1,
+      "channel_errors": 0
+    },
+    {
+      "phase": 2,
+      "pixels": 2048,
+      "max_channel_error": 1,
+      "channel_errors": 0
+    }
+  ],
+  "scope": "Pinned GPUI Apple headless Metal public PaintSurface, native IOSurface NV12 full-range, matching R77 neutral-chroma pattern and size. Separate hosted run, functional oracle only; no paired performance or hardware zero-copy claim."
+}
