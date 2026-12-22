@@ -1,0 +1,62 @@
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+rune pass 
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+/Users/runner/work/github-actions-lab/github-actions-lab/evidence/paired_probe.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+gpui pass 

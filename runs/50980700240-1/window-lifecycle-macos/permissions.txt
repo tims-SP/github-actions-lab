@@ -1,0 +1,6 @@
+pyobjc-framework-Quartz 13.1
+pyobjc-framework-ApplicationServices 13.1
+pyobjc-framework-Cocoa 13.1
+screen_capture_preflight True
+ax_trusted True
+post_event_access True
