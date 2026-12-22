@@ -1,0 +1,141 @@
+name: R81 Rune GPUI BT601 chroma correctness
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/native-paired-r81.yml']
+permissions:
+  contents: read
+concurrency:
+  group: native-paired-r81
+  cancel-in-progress: false
+jobs:
+  media:
+    # Match the successful R76 Intel virtual adapter; do not treat as ARM64 or hardware evidence.
+    runs-on: macos-15-intel
+    timeout-minutes: 180
+    env:
+      CARGO_BUILD_JOBS: '2'
+      CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: native-paired-macos-v1-${{ hashFiles('experiments/rune-gpui/pins.json') }}
+      - name: Record runner and build external Lab fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/evidence"
+          mkdir -p "$out" fixture/src
+          cp experiments/rune-gpui/pins.json "$out/"
+          cp experiments/rune-gpui/rune_native_r81.rs fixture/src/main.rs
+          cp fixture/src/main.rs "$out/fixture.rs"
+          sw_vers > "$out/os.txt"
+          system_profiler SPDisplaysDataType > "$out/video.txt"
+          rust=$(jq -r .rust experiments/rune-gpui/pins.json)
+          rustup toolchain install "$rust" --profile minimal
+          export RUSTUP_TOOLCHAIN="$rust"
+          rustc -Vv > "$out/rustc.txt"
+          repo=$(jq -r .rune.repo experiments/rune-gpui/pins.json)
+          sha=$(jq -r .rune.sha experiments/rune-gpui/pins.json)
+          git init upstream
+          git -C upstream fetch --depth=1 "$repo" "$sha"
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = "$sha"
+          git -C upstream rev-parse HEAD > "$out/upstream-sha.txt"
+          cat > fixture/Cargo.toml <<'TOML'
+          [package]
+          name = "native-media-r77"
+          version = "0.1.0"
+          edition = "2024"
+          [dependencies]
+          rune = { path = "../upstream/crates/rune", features = ["keys-overlay"] }
+          rune-gpu = { path = "../upstream/crates/rune-gpu", default-features = false }
+          [profile.release]
+          debug = 0
+          lto = false
+          TOML
+          cp fixture/Cargo.toml "$out/"
+          cp upstream/Cargo.lock fixture/Cargo.lock
+          cd fixture
+          cargo build --release -j 2 2>&1 | tee "$out/build.log"
+          cp Cargo.lock "$out/"
+          cd ..
+          git -C upstream diff --exit-code
+      - name: Build GPUI fixture on the same runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/evidence"
+          rust=$(jq -r .rust experiments/rune-gpui/pins.json)
+          repo=$(jq -r .gpui.repo experiments/rune-gpui/pins.json)
+          sha=$(jq -r .gpui.sha experiments/rune-gpui/pins.json)
+          git init gpui-upstream
+          git -C gpui-upstream fetch --depth=1 "$repo" "$sha"
+          git -C gpui-upstream checkout --detach FETCH_HEAD
+          test "$(git -C gpui-upstream rev-parse HEAD)" = "$sha"
+          git -C gpui-upstream rev-parse HEAD > "$out/gpui-upstream-sha.txt"
+          mkdir -p gpui-upstream/crates/gpui_apple/examples
+          cp experiments/rune-gpui/gpui_native_r81.rs gpui-upstream/crates/gpui_apple/examples/lab_native_media_r81.rs
+          cp experiments/rune-gpui/gpui_native_r81.rs "$out/gpui-fixture.rs"
+          cd gpui-upstream
+          cargo +"$rust" build --locked --release -p gpui_apple --features bench-support --example lab_native_media_r81 2>&1 | tee "$out/gpui-build.log"
+          cp Cargo.lock "$out/gpui-Cargo.lock"
+          git diff --exit-code
+      - name: Run independent BT601 chroma pixel oracle
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/evidence"
+          cp experiments/rune-gpui/native_pair_r81.py "$out/"
+          python3 experiments/rune-gpui/native_pair_r81.py "$out" "$GITHUB_WORKSPACE/fixture/target/release/native-media-r77" "$GITHUB_WORKSPACE/gpui-upstream/target/release/examples/lab_native_media_r81"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-paired-r81-macos
+          path: evidence/
+          if-no-files-found: warn
+  persist:
+    needs: media
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: native-paired-r81-*
+          path: incoming
+      - name: Archive evidence including failures
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.media.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          mkdir -p incoming
+          printf '{"run_id":"%s","attempt":"%s","lab_sha":"%s","job_result":"%s"}\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$RESULT" > incoming/run.json
+          branch=bench/rune-gpui-results
+          git clone --depth 1 --branch "$branch" "https://github.com/$GITHUB_REPOSITORY.git" history
+          cd history
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          dest="runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for i in 1 2 3 4 5; do
+            git fetch --depth=1 origin "$branch"
+            git reset --hard FETCH_HEAD
+            test ! -e "$dest"
+            mkdir -p "$dest"
+            cp -a "$GITHUB_WORKSPACE/incoming/." "$dest/"
+            git add "$dest"
+            git commit -m "bench: archive R81 paired native media readback evidence $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
