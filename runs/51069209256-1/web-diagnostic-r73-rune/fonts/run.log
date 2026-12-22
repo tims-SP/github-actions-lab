@@ -1,0 +1,4 @@
+page.waitForFunction: Timeout 30000ms exceeded.
+    at /home/runner/work/github-actions-lab/github-actions-lab/experiments/rune-gpui/web-diagnostic-r73.mjs:145:28 {
+  name: 'TimeoutError'
+}

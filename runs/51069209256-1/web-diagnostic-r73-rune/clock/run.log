@@ -1,0 +1,10 @@
+page.screenshot: Timeout 30000ms exceeded.
+Call log:
+  - taking page screenshot
+  - waiting for fonts to load...
+  - fonts loaded
+
+    at clockSmoke (/home/runner/work/github-actions-lab/github-actions-lab/upstream/scripts/web-clock-smoke.mjs:42:36)
+    at async file:///home/runner/work/github-actions-lab/github-actions-lab/experiments/rune-gpui/web-diagnostic-r73.mjs:48:27 {
+  name: 'TimeoutError'
+}

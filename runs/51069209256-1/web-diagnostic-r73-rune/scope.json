@@ -1,0 +1,6 @@
+{
+  "engine": "rune",
+  "upstream_sha": "7ee62db4ecedbcb62578929f35c9ead219e7549e",
+  "lab_sha": "4efbbd7f296658e1830af05f1a291d9ed0375cf0",
+  "scope": "R73 current Rune revision, separate from original pinned baseline R30; unchanged app, isolated Lab diagnostics, software GPU, no paired performance or physical device claim"
+}

@@ -1,0 +1,1 @@
+{"inputRegressions":"passed","checks":["stable editor focus","recomposition range","beforeinput Enter","multiline vs single-line","password sink and deletion","Tab to canvas","Escape shortcuts","outside dismiss","coalesced pointer frames","visibility","app title","nonfatal window requests"]}
