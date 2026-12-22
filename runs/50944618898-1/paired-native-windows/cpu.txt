@@ -1,0 +1,63 @@
+
+Availability                            : 3
+CpuStatus                               : 1
+CurrentVoltage                          : 11
+DeviceID                                : CPU0
+ErrorCleared                            : 
+ErrorDescription                        : 
+LastErrorCode                           : 
+LoadPercentage                          : 11
+Status                                  : OK
+StatusInfo                              : 3
+AddressWidth                            : 64
+DataWidth                               : 64
+ExtClock                                : 100
+L2CacheSize                             : 1024
+L2CacheSpeed                            : 
+MaxClockSpeed                           : 2445
+PowerManagementSupported                : False
+ProcessorType                           : 3
+Revision                                : 257
+SocketDesignation                       : None
+Version                                 : Model 1, Stepping 1
+VoltageCaps                             : 
+Caption                                 : AMD64 Family 25 Model 1 Stepping 1
+Description                             : AMD64 Family 25 Model 1 Stepping 1
+InstallDate                             : 
+Name                                    : AMD EPYC 7763 64-Core Processor                
+ConfigManagerErrorCode                  : 
+ConfigManagerUserConfig                 : 
+CreationClassName                       : Win32_Processor
+PNPDeviceID                             : 
+PowerManagementCapabilities             : 
+SystemCreationClassName                 : Win32_ComputerSystem
+SystemName                              : runnervm8z2it
+CurrentClockSpeed                       : 2445
+Family                                  : 107
+OtherFamilyDescription                  : 
+Role                                    : CPU
+Stepping                                : 1
+UniqueId                                : 
+UpgradeMethod                           : 6
+Architecture                            : 9
+AssetTag                                : None
+Characteristics                         : 252
+L3CacheSize                             : 32768
+L3CacheSpeed                            : 0
+Level                                   : 25
+Manufacturer                            : AuthenticAMD
+NumberOfCores                           : 2
+NumberOfEnabledCore                     : 2
+NumberOfLogicalProcessors               : 4
+PartNumber                              : None
+ProcessorId                             : 0000000000000000
+SecondLevelAddressTranslationExtensions : False
+SerialNumber                            : None
+ThreadCount                             : 4
+VirtualizationFirmwareEnabled           : True
+VMMonitorModeExtensions                 : False
+PSComputerName                          : 
+CimClass                                : root/cimv2:Win32_Processor
+CimInstanceProperties                   : {Caption, Description, InstallDate, Name…}
+CimSystemProperties                     : Microsoft.Management.Infrastructure.CimSystemProperties
+
