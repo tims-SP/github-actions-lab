@@ -1,0 +1,143 @@
+name: R77 Rune macOS native media pixel parity
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/rune-native-pixels-r77.yml']
+permissions:
+  contents: read
+concurrency:
+  group: rune-native-pixels-r77
+  cancel-in-progress: false
+jobs:
+  media:
+    # Match the successful R76 Intel virtual adapter; do not treat as ARM64 or hardware evidence.
+    runs-on: macos-15-intel
+    timeout-minutes: 120
+    env:
+      CARGO_BUILD_JOBS: '2'
+      CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: native-paired-macos-v1-${{ hashFiles('experiments/rune-gpui/pins.json') }}
+      - name: Record runner and build external Lab fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/evidence"
+          mkdir -p "$out" fixture/src
+          cp experiments/rune-gpui/pins.json "$out/"
+          cp experiments/rune-gpui/native_media_r77.rs fixture/src/main.rs
+          cp fixture/src/main.rs "$out/fixture.rs"
+          sw_vers > "$out/os.txt"
+          system_profiler SPDisplaysDataType > "$out/video.txt"
+          rust=$(jq -r .rust experiments/rune-gpui/pins.json)
+          rustup toolchain install "$rust" --profile minimal
+          export RUSTUP_TOOLCHAIN="$rust"
+          rustc -Vv > "$out/rustc.txt"
+          repo=$(jq -r .rune.repo experiments/rune-gpui/pins.json)
+          sha=$(jq -r .rune.sha experiments/rune-gpui/pins.json)
+          git init upstream
+          git -C upstream fetch --depth=1 "$repo" "$sha"
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = "$sha"
+          git -C upstream rev-parse HEAD > "$out/upstream-sha.txt"
+          cat > fixture/Cargo.toml <<'TOML'
+          [package]
+          name = "native-media-r77"
+          version = "0.1.0"
+          edition = "2024"
+          [dependencies]
+          rune = { path = "../upstream/crates/rune", features = ["keys-overlay"] }
+          rune-gpu = { path = "../upstream/crates/rune-gpu", default-features = false }
+          [profile.release]
+          debug = 0
+          lto = false
+          TOML
+          cp fixture/Cargo.toml "$out/"
+          cp upstream/Cargo.lock fixture/Cargo.lock
+          cd fixture
+          cargo build --release -j 2 2>&1 | tee "$out/build.log"
+          cp Cargo.lock "$out/"
+          cd ..
+          git -C upstream diff --exit-code
+      - name: Execute native import and byte upload with independent pixel oracle
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/evidence"
+          set +e
+          fixture/target/release/native-media-r77 "$out" > "$out/stdout.jsonl" 2> "$out/stderr.log"
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > "$out/exit.txt"
+          cat "$out/stderr.log"
+          cat "$out/stdout.jsonl"
+          test "$rc" -eq 0
+          python3 - "$out" <<'PY'
+          import json, pathlib, sys
+          p = pathlib.Path(sys.argv[1])
+          rows = [json.loads(l) for l in (p/'stdout.jsonl').read_text().splitlines() if l.startswith('{')]
+          assert {(r['format'],r['native'],r['phase']) for r in rows} == {(f,n,i) for f in ['bgra','nv12full'] for n in [False,True] for i in range(3)}
+          assert len(rows)==12 and all(r['pixels']==2048 and r['channel_errors']==0 for r in rows)
+          for f in ['bgra','nv12full']:
+              for i in range(3):
+                  a=(p/f'{f}-false-{i}.rgba').read_bytes()
+                  b=(p/f'{f}-true-{i}.rgba').read_bytes()
+                  ref=(p/f'{f}-expected-{i}.rgba').read_bytes()
+                  assert len(a)==len(b)==len(ref)==8192 and a==b
+                  assert all(abs(x-y)<=1 for x,y in zip(a,ref))
+              assert len({(p/f'{f}-true-{i}.rgba').read_bytes() for i in range(3)})==3
+          (p/'summary.json').write_text(json.dumps({'status':'pass','frames':len(rows),'pixels_checked':len(rows)*2048,'paired_native_byte_cases':6,'scope':'Rune-only virtual Metal pixel correctness, not decoder, physical GPU, zero-copy or GPUI pair'},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rune-native-pixels-r77-macos
+          path: evidence/
+          if-no-files-found: warn
+  persist:
+    needs: media
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rune-native-pixels-r77-*
+          path: incoming
+      - name: Archive evidence including failures
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.media.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          mkdir -p incoming
+          printf '{"run_id":"%s","attempt":"%s","lab_sha":"%s","job_result":"%s"}\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$RESULT" > incoming/run.json
+          branch=bench/rune-gpui-results
+          git clone --depth 1 --branch "$branch" "https://github.com/$GITHUB_REPOSITORY.git" history
+          cd history
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          dest="runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for i in 1 2 3 4 5; do
+            git fetch --depth=1 origin "$branch"
+            git reset --hard FETCH_HEAD
+            test ! -e "$dest"
+            mkdir -p "$dest"
+            cp -a "$GITHUB_WORKSPACE/incoming/." "$dest/"
+            git add "$dest"
+            git commit -m "bench: archive R77 native media pixel parity evidence $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
