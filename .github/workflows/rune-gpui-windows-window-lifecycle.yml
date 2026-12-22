@@ -1,4 +1,4 @@
-name: Rune GPUI Windows native window lifecycle (R62)
+name: Rune GPUI Windows native window lifecycle (R63)
 on:
   workflow_dispatch:
   push:
@@ -324,7 +324,7 @@ jobs:
                           result["stages"].append({"stage":stage,"windows":rows,"expected":dict(expected)})
                           assert proc.poll() is None,"process exited"
                           for name,row in rows.items():
-                              assert row["capture_size"]==[480,440],(stage,name,row)
+                              assert tuple(row["capture_size"])==(480,440),(stage,name,row)
                               assert max(abs(a-b) for a,b in zip(row["center_rgb"],expected[name]))<=25,(stage,name,row,expected[name])
                           check_events()
                       def click(name,on,stage):
@@ -422,7 +422,7 @@ jobs:
             mkdir -p "$dest"
             cp -a "$GITHUB_WORKSPACE/incoming/." "$dest/"
             git add "$dest"
-            git commit -m "bench: archive R62 Windows native window lifecycle evidence $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+            git commit -m "bench: archive R63 Windows native window lifecycle evidence $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
             if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
             sleep 5
           done
