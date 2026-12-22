@@ -1,0 +1,244 @@
+name: Rune Cavetto Scene incremental lifecycle (R66)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rune-cavetto-lifecycle-r66.yml'
+permissions:
+  contents: read
+concurrency:
+  group: rune-cavetto-lifecycle-r66
+  cancel-in-progress: false
+jobs:
+  paired:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+      CARGO_INCREMENTAL: '0'
+      RUST_LOG: info
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Toolchain and software Vulkan
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          sudo apt-get update
+          sudo apt-get install -y libxcb1-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev xvfb pkg-config clang libssl-dev libfontconfig1-dev libfreetype6-dev libx11-dev libxext-dev libxkbcommon-dev libwayland-dev libvulkan1 mesa-vulkan-drivers vulkan-tools libasound2-dev libudev-dev
+          rustup toolchain install 1.99.1 --profile minimal
+          python -m pip install psutil==7.1.3
+          icd=$(find /usr/share/vulkan/icd.d -name '*lvp*x86_64*.json' -print -quit)
+          if [ -z "$icd" ]; then icd=$(find /usr/share/vulkan/icd.d -name '*lvp*.json' -print -quit); fi
+          test -n "$icd"
+          echo "VK_ICD_FILENAMES=$icd" >> "$GITHUB_ENV"
+          VK_ICD_FILENAMES="$icd" vulkaninfo --summary > evidence/vulkan.txt 2>&1
+          lscpu > evidence/cpu.txt
+      - uses: actions/cache/restore@v4
+        id: rust-cache
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            engine-work/rune-fixture/target
+          key: cavetto-rune-lifecycle-r66-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('experiments/rune-gpui/pins.json') }}-${{ hashFiles('experiments/rune-gpui/cavetto_rune_bridge.rs','experiments/rune-gpui/cavetto_rune_bridge.py') }}
+          restore-keys: |
+            cavetto-rune-bridge-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('experiments/rune-gpui/pins.json') }}-
+            verify-paired-cache-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('experiments/rune-gpui/pins.json') }}-
+      - name: Generate and execute R66 incremental lifecycle fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("experiments/rune-gpui")
+          out=Path("evidence")
+          src=(p/"cavetto_rune_bridge.rs").read_text()
+          anchor="fn main() {"
+          assert src.count(anchor)==1
+          rs=src.split(anchor)[0]+r'''
+          fn main() {
+              let mut ids=IdMap::default();
+              let mut scene=create_scene("old-button","#0000ff");
+              let mut host=HeadlessEmbed::new((100.,100.),Env::new(true,1.));
+              host.replace_tree(node_spec(&scene,ROOT,&mut ids)).unwrap();
+              host.frame(0.);
+              let initial=assert_frame(&host,[0.,0.,1.,1.]);
+              let point=[initial[0]+20.,initial[1]+15.];
+              let old=ids.local(BUTTON);
+              let root=ids.local(ROOT);
+              let mut other_ids=IdMap::default();
+              let other_scene=create_scene("other-button","#00ff00");
+              let mut other=HeadlessEmbed::new((100.,100.),Env::new(true,1.));
+              other.replace_tree(node_spec(&other_scene,ROOT,&mut other_ids)).unwrap();
+              other.frame(0.);
+              let other_rect=assert_frame(&other,[0.,1.,0.,1.]);
+              fn click(host: &mut HeadlessEmbed,p:[f32;2]) -> Vec<EmbedEvent> {
+                  host.pointer_move(p[0],p[1]);
+                  host.pointer_down(p[0],p[1]);
+                  host.pointer_up(p[0],p[1]);
+                  host.frame(1./60.);
+                  host.drain_events()
+              }
+              assert_eq!(click(&mut host,point),vec![EmbedEvent::Press{id:old,key:Some("old-button".into())}]);
+              let mut shared=UiHostState::default();
+              shared.scene=scene.clone();
+              shared.generation=7;
+              shared.painted_generation=7;
+              shared.painted_scene_rev=scene.revision();
+              shared.painted_scene=Some(scene.clone());
+              assert!(shared.painted_input_scene(7,true).is_ok());
+              let mut records=Vec::new();
+              let mut previous_id=BUTTON;
+              let mut previous_local=old;
+              for i in 0..3u64 {
+                  batch(&mut scene,json!([["remove",ROOT,previous_id]]));
+                  assert!(scene.node(previous_id).is_none(),"removed node still exists in Scene");
+                  shared.scene=scene.clone();
+                  assert!(shared.painted_input_scene(7,true).is_err(),"pending revision accepted named input");
+                  let ops=[TreeOp::Remove{id:previous_local,recursive:true}];
+                  host.runtime_mut().update_if(|state,tx| {
+                      tx.instant();
+                      state.apply_ops(&ops,tx).expect("remove")
+                  });
+                  for _ in 0..4 { host.frame(1./60.); }
+                  assert!(!host.runtime().instances().iter().any(|q| same_rect(q.rect,initial)),
+                          "removed button still painted");
+                  assert!(click(&mut host,point).is_empty(),"removed button emitted event");
+                  let stale=host.apply_ops(&[TreeOp::PatchProps{id:previous_local,patch:PropsPatch{
+                      fill:PropChange::Set(ColorSpec::Hex("#ffffff".into())),..Default::default()
+                  }}]);
+                  assert!(stale.is_err(),"stale Rune mutation was accepted");
+                  let next_id=(3+i)*0x1_0000_0000+2;
+                  let key=format!("replacement-{i}");
+                  batch(&mut scene,json!([
+                      ["create",next_id,"element","box",""],
+                      ["attr",next_id,"id",key],
+                      ["attr",next_id,"width",40],
+                      ["attr",next_id,"height",30],
+                      ["attr",next_id,"background","#ff0000"],
+                      ["insert",ROOT,next_id,null],
+                      ["event",next_id,"click",true]
+                  ]));
+                  let next=ids.intern(next_id);
+                  assert_ne!(previous_local,next);
+                  assert_eq!(ids.original(next),Some(next_id));
+                  assert_eq!(ids.original(previous_local),Some(previous_id));
+                  assert!(scene.node(previous_id).is_none(),"stale ID no longer routable in actual Scene");
+                  let ops=[
+                      TreeOp::Create{id:next,kind:NodeKind::Box,key:Some(key.clone()),props:NodeProps{
+                          w:Some(40.),h:Some(30.),fill:Some(ColorSpec::Hex("#ff0000".into())),
+                          on_press:true,..Default::default()
+                      }},
+                      TreeOp::InsertChild{parent:root,child:next,index:None}
+                  ];
+                  host.runtime_mut().update_if(|state,tx| {
+                      tx.instant();
+                      state.apply_ops(&ops,tx).expect("recreate")
+                  });
+                  host.frame(1./60.);
+                  assert!(same_rect(assert_frame(&host,[1.,0.,0.,1.]),initial));
+                  shared.scene=scene.clone();
+                  shared.painted_scene=Some(scene.clone());
+                  shared.painted_scene_rev=scene.revision();
+                  assert!(shared.painted_input_scene(7,true).is_ok());
+                  let got=click(&mut host,point);
+                  assert_eq!(got,vec![EmbedEvent::Press{id:next,key:Some(key.clone())}]);
+                  let actual_id=match &got[0] { EmbedEvent::Press{id,..}=>ids.original(*id).unwrap(),_=>unreachable!() };
+                  let mut seq=0;
+                  let chain=build_dispatch_chain(&scene,actual_id,"click","a",Some(point),None,None,None,None,1,&mut seq,Some(7),false,0);
+                  assert_eq!(chain.len(),2);
+                  assert_eq!(chain[0].target_node_id,next_id);
+                  assert_eq!(chain[0].public_id.as_deref(),Some(key.as_str()));
+                  assert_eq!(chain[1].target_node_id,ROOT);
+                  assert!(same_rect(assert_frame(&other,[0.,1.,0.,1.]),other_rect));
+                  assert!(other.drain_events().is_empty());
+                  records.push(json!({"cycle":i,"removed_scene_id":previous_id,"removed_rune_id":previous_local.0,
+                      "new_scene_id":next_id,"new_rune_id":next.0,"stale_patch_rejected":true,
+                      "old_hit_empty":true,"new_hit_dispatch":true,"other_host_unchanged":true}));
+                  eprintln!("R66 cycle {i} passed");
+                  previous_id=next_id;
+                  previous_local=next;
+              }
+              assert_eq!(host.dropped_events(),0);
+              assert_eq!(other.dropped_events(),0);
+              println!("{}",json!({"status":"pass","cycles":records,"scope":"actual pinned Cavetto Scene and public Rune headless incremental remove/recreate; retained ID map does not reclaim IDs; no JS, native host, GPUI pairing or production integration"}));
+          }
+          '''
+          (p/"cavetto_rune_lifecycle_r66.rs").write_text(rs)
+          driver=(p/"cavetto_rune_bridge.py").read_text()
+          assert driver.count('d3570cc095b9d5b8c6c1c8ae689e320605c059a9')==1
+          driver=driver.replace('d3570cc095b9d5b8c6c1c8ae689e320605c059a9','967a90322246d42e68f1006b31271a87ba77dd33')
+          driver=driver.replace('cavetto_rune_bridge.rs','cavetto_rune_lifecycle_r66.rs')
+          driver=driver.replace('"reference_run": 50601710084','"reference_run": 50618924527')
+          driver=driver.replace('actual Scene/HostEvent, headless Rune, narrow fixture subset; not production backend or paired benchmark','R66 current pinned Cavetto Scene, incremental removal and new identity creation, stale mutation rejection; no production backend or paired benchmark')
+          start=driver.index('    assert result["status"]')
+          end=driver.index('if __name__',start)
+          driver=driver[:start]+'''    assert result["status"]=="pass" and len(result["cycles"])==3
+              base.write("bridge-result.json",result)
+          '''+driver[end:]
+          (p/"cavetto_rune_lifecycle_r66.py").write_text(driver)
+          compile(driver,"cavetto_rune_lifecycle_r66.py","exec")
+          out.mkdir(exist_ok=True)
+          (out/"fixture.rs").write_text(rs)
+          (out/"driver.py").write_text(driver)
+          
+          PY
+          python experiments/rune-gpui/cavetto_rune_lifecycle_r66.py
+      - uses: actions/cache/save@v4
+        if: always() && steps.rust-cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            engine-work/rune-fixture/target
+          key: cavetto-rune-lifecycle-r66-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('experiments/rune-gpui/pins.json') }}-${{ hashFiles('experiments/rune-gpui/cavetto_rune_bridge.rs','experiments/rune-gpui/cavetto_rune_bridge.py') }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cavetto-rune-lifecycle-r66-linux
+          path: evidence/
+          if-no-files-found: warn
+  persist:
+    needs: paired
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cavetto-rune-lifecycle-r66-*
+          path: incoming
+      - name: Append independently with optimistic retry
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.paired.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          mkdir -p incoming
+          printf '{"run_id":"%s","attempt":"%s","lab_sha":"%s","job_result":"%s"}\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$RESULT" > incoming/run.json
+          branch=bench/rune-gpui-results
+          git clone --depth 1 --branch "$branch" "https://github.com/$GITHUB_REPOSITORY.git" history
+          cd history
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          dest="runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for i in 1 2 3 4 5; do
+            git fetch --depth=1 origin "$branch"
+            git reset --hard FETCH_HEAD
+            test ! -e "$dest"
+            mkdir -p "$dest"
+            cp -a "$GITHUB_WORKSPACE/incoming/." "$dest/"
+            git add "$dest"
+            git commit -m "bench: archive R66 Cavetto Rune incremental lifecycle $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
