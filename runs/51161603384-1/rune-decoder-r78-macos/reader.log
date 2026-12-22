@@ -1,0 +1,131 @@
+   Compiling libc v0.2.191
+   Compiling rune-alloc v0.1.0 (/Users/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-alloc)
+   Compiling rune-motion v0.1.0 (/Users/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-motion)
+   Compiling rune-core v0.0.1 (/Users/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-core)
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+  --> crates/rune-core/src/hosted_surface.rs:32:14
+   |
+32 |             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |cur| {
+   |              ^^^^^^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+help: replace the use of the deprecated method
+   |
+32 -             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |cur| {
+32 +             .try_update(Ordering::Relaxed, Ordering::Relaxed, |cur| {
+   |
+
+   Compiling procwatch v0.1.0 (/Users/runner/work/github-actions-lab/github-actions-lab/upstream/crates/procwatch)
+   Compiling rune-objc v0.1.0 (/Users/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-objc)
+warning: `rune-core` (lib) generated 1 warning (run `cargo fix --lib -p rune-core` to apply 1 suggestion)
+   Compiling bytemuck v1.25.2
+   Compiling raw-window-handle v0.6.2
+   Compiling rune-shape v0.0.1 (/Users/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-shape)
+   Compiling rune-gpu v0.0.1 (/Users/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-gpu)
+   Compiling rune-deflate v0.1.0 (/Users/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-deflate)
+warning: associated function `from_attachments` is never used
+  --> crates/rune-gpu/src/bundle/check.rs:60:19
+   |
+33 | impl PassContext {
+   | ---------------- associated function in this implementation
+...
+60 |     pub(crate) fn from_attachments(
+   |                   ^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling rune-vector v0.0.1 (/Users/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-vector)
+   Compiling rune-wgsl v0.0.1 (/Users/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-wgsl)
+warning: unused import: `msl_fn_name`
+ --> crates/rune-wgsl/src/msl/helpers.rs:9:35
+  |
+9 | pub(super) use super::ptr_ident::{msl_fn_name, msl_ident};
+  |                                   ^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: type `MslHelperNames` is more private than the item `MslWriter::names`
+   --> crates/rune-wgsl/src/msl/mod.rs:164:5
+    |
+164 |     pub(super) names: MslHelperNames,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ field `MslWriter::names` is reachable at visibility `pub(crate)`
+    |
+note: but type `MslHelperNames` is only usable at visibility `pub(in crate::msl)`
+   --> crates/rune-wgsl/src/msl/ext_sizes.rs:23:1
+    |
+ 23 | pub(super) struct MslHelperNames {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = note: `#[warn(private_interfaces)]` on by default
+
+warning: `rune-gpu` (lib) generated 1 warning
+   Compiling rune-wgsl-gpu v0.0.1 (/Users/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-wgsl-gpu)
+   Compiling rune-staging v0.0.1 (/Users/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-staging)
+warning: `rune-wgsl` (lib) generated 2 warnings (run `cargo fix --lib -p rune-wgsl` to apply 1 suggestion)
+   Compiling rune-image v0.0.1 (/Users/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-image)
+   Compiling rune-media-surface v0.0.1 (/Users/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-media-surface)
+   Compiling rune-media-av v0.0.1 (/Users/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-media-av)
+warning: unused import: `TextTrackSpec`
+   --> crates/rune-media-av/src/video/web/state.rs:180:24
+    |
+180 |     TextTrackRegistry, TextTrackSpec, TrackReplaceOutcome, join_active_cues,
+    |                        ^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `0` is never read
+   --> crates/rune-media-av/src/audio/watcher/mod.rs:177:15
+    |
+177 |     CoreAudio(macos::CoreAudioWatcher),
+    |     --------- ^^^^^^^^^^^^^^^^^^^^^^^
+    |     |
+    |     field in this variant
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+    |
+177 -     CoreAudio(macos::CoreAudioWatcher),
+177 +     CoreAudio(()),
+    |
+
+warning: fields `delegate` and `queue` are never read
+   --> crates/rune-media-av/src/screen/apple/stream.rs:397:5
+    |
+395 | struct LiveStream {
+    |        ---------- fields in this struct
+396 |     stream: SendObjc,
+397 |     delegate: SendObjc,
+    |     ^^^^^^^^
+398 |     queue: SerialQueue,
+    |     ^^^^^
+
+warning: calls to `std::mem::drop` with a value that implements `Copy` does nothing
+   --> crates/rune-media-av/src/recorder/container.rs:130:9
+    |
+130 |         drop(write!(tmp_name, ".{pid}.{seq}.{nonce:016x}.tmp"));
+    |         ^^^^^-------------------------------------------------^
+    |              |
+    |              argument has type `Result<(), std::fmt::Error>`
+    |
+    = note: `#[warn(dropping_copy_types)]` on by default
+help: use `let _ = ...` to ignore the expression or result
+    |
+130 -         drop(write!(tmp_name, ".{pid}.{seq}.{nonce:016x}.tmp"));
+130 +         let _ = write!(tmp_name, ".{pid}.{seq}.{nonce:016x}.tmp");
+    |
+
+warning: `rune-media-av` (lib test) generated 4 warnings (run `cargo fix --lib -p rune-media-av --tests` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 4m 11s
+     Running unittests src/lib.rs (target/release/deps/rune_media_av-1713f5150f73251f)
+
+running 8 tests
+test video::macos::reader::tests::non_iosurface_bt709_bgra_converts_to_srgb_pixels ... ok
+test video::macos::reader::tests::rotated_clip_gpu::rotated_clip_buffers_draw_upright_like_its_poster ... ok
+test video::macos::reader::tests::rotated_clip_gpu::rotated_clip_on_metal ... ok
+test video::macos::reader::tests::rotated_clip_virtual_reader_preserves_orient_and_drawn_scale ... ok
+test video::macos::reader::tests::same_frame_cache_invalidates_when_drawn_size_grows ... ok
+test video::macos::reader::tests::sequential_play_and_direct_seek_land_on_same_exact_pts_across_loops_and_rates ... ok
+test video::macos::reader::tests::sequential_reader_matches_image_generator_srgb_pixels ... ok
+test video::macos::reader::tests::sequential_reader_scales_to_drawn_size_and_grows_only_on_expansion ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 791 filtered out; finished in 3.00s
+

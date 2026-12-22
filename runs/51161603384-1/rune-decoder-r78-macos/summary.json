@@ -1,0 +1,17 @@
+{
+  "status": "pass",
+  "exit": 0,
+  "tests": {
+    "sequential_reader_scales_to_drawn_size_and_grows_only_on_expansion": true,
+    "sequential_play_and_direct_seek_land_on_same_exact_pts_across_loops_and_rates": true,
+    "rotated_clip_virtual_reader_preserves_orient_and_drawn_scale": true,
+    "same_frame_cache_invalidates_when_drawn_size_grows": true,
+    "sequential_reader_matches_image_generator_srgb_pixels": true,
+    "non_iosurface_bt709_bgra_converts_to_srgb_pixels": true,
+    "rotated_clip_buffers_draw_upright_like_its_poster": true,
+    "rotated_clip_on_metal": true
+  },
+  "suite_ok": true,
+  "skip_lines": [],
+  "scope": "Unmodified pinned Rune upstream AVFoundation reader tests; real compressed fixture decode, virtual clock, GPU orientation on hosted Intel; not GPUI paired performance or hardware zero-copy proof"
+}
