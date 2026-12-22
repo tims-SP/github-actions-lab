@@ -1,0 +1,60 @@
+{
+  "dropped_events": 0,
+  "incremental_op_counts": [
+    0,
+    1,
+    0,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2
+  ],
+  "initial_tree_replacements": 1,
+  "rect_a": [
+    0.0,
+    0.0,
+    40.0,
+    30.0
+  ],
+  "rect_b": [
+    0.0,
+    40.0,
+    40.0,
+    30.0
+  ],
+  "rune_ids": [
+    3,
+    5
+  ],
+  "scene_ids": [
+    4294967298,
+    8589934594
+  ],
+  "scope": "actual WebSurfaces grouped Scene publication with one initial full-tree replacement and bounded incremental Rune leaf reparenting, geometry and listener operations; no VM, native present, general adapter, permission enforcement or GPUI pairing",
+  "shrunk_rect": [
+    0.0,
+    40.0,
+    20.0,
+    20.0
+  ],
+  "stages": {
+    "disabled_listener_no_press": true,
+    "failed_group_public_private_rollback": true,
+    "hidden_update_not_painted": true,
+    "initial_distinct_input": true,
+    "no_shell_bubble": true,
+    "remount_state_and_identity": true,
+    "resize_paint_and_hit": true,
+    "restore_listener_and_geometry": true,
+    "stale_patch_rejected": true,
+    "survivor_geometry_input": true,
+    "swap_back_stable_identity": true,
+    "swap_slots_stable_identity": true,
+    "unmount_old_hit_absent": true,
+    "visible_leaf_patch": true
+  },
+  "status": "pass"
+}
