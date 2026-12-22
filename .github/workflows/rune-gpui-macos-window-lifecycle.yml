@@ -1,4 +1,4 @@
-name: Rune GPUI macOS native window lifecycle (R64)
+name: Rune GPUI macOS native window lifecycle (R65)
 on:
   workflow_dispatch:
   push:
@@ -28,14 +28,30 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p evidence
-          python -m pip install pillow psutil pyobjc-framework-Quartz pyobjc-framework-Cocoa
+          python -m pip install pillow psutil pyobjc-framework-Quartz pyobjc-framework-Cocoa pyobjc-framework-ApplicationServices
           rustup toolchain install "$(jq -r .rust experiments/rune-gpui/pins.json)" --profile minimal
           sw_vers > evidence/os.txt
           sysctl -a 2>/dev/null | grep -E '^hw\.(model|machine|ncpu|memsize|physicalcpu|logicalcpu|optional.arm64):' > evidence/cpu.txt || true
           system_profiler SPDisplaysDataType > evidence/video.txt
           xcodebuild -version > evidence/xcode.txt
           scutil <<< 'show State:/Users/ConsoleUser' > evidence/session.txt
-          python -c 'import Quartz; print("screen_capture_preflight", Quartz.CGPreflightScreenCaptureAccess())' > evidence/permissions.txt 2>&1
+          python -u - <<'PY' 2>&1 | tee evidence/permissions.txt
+          import Quartz as Q
+          import ApplicationServices as AX
+          from importlib.metadata import version
+          for pkg in ("pyobjc-framework-Quartz", "pyobjc-framework-ApplicationServices", "pyobjc-framework-Cocoa"):
+              print(pkg, version(pkg))
+          for symbol in ("AXIsProcessTrusted", "AXUIElementCopyAttributeValue", "AXUIElementPerformAction", "AXUIElementCreateApplication", "kAXWindowsAttribute", "kAXTitleAttribute", "kAXRaiseAction", "kAXCloseButtonAttribute", "kAXPressAction"):
+              getattr(AX, symbol)
+          screen = bool(Q.CGPreflightScreenCaptureAccess())
+          trusted = bool(AX.AXIsProcessTrusted())
+          post = bool(Q.CGPreflightPostEventAccess())
+          print("screen_capture_preflight", screen)
+          print("ax_trusted", trusted)
+          print("post_event_access", post)
+          if not (screen and trusted and post):
+              raise SystemExit("Runner permission unavailable; environment blocked before compilation (not an engine failure)")
+          PY
       - uses: actions/cache@v4
         with:
           path: |
@@ -230,6 +246,7 @@ jobs:
           cat > "$out/paired_probe.py" <<'PY'
           import json, pathlib, subprocess, sys, time
           import Quartz as Q
+          import ApplicationServices as AX
           from AppKit import NSRunningApplication
           from PIL import Image
           out=pathlib.Path(sys.argv[1])
@@ -249,16 +266,16 @@ jobs:
                   return {**describe(w),'capture_size':list(im.size),'center_rgb':[round(sum(c[i] for c in pix)/len(pix)) for i in range(3)]}
           def matches(a,b): return max(abs(x-y) for x,y in zip(a,b))<=25
           def axget(el,key):
-              err,val=Q.AXUIElementCopyAttributeValue(el,key,None)
+              err,val=AX.AXUIElementCopyAttributeValue(el,key,None)
               assert err==0,('AX get',key,err)
               return val
           def axaction(el,key):
-              err=Q.AXUIElementPerformAction(el,key)
+              err=AX.AXUIElementPerformAction(el,key)
               assert err==0,('AX action',key,err)
           def axwindow(pid,role):
-              app=Q.AXUIElementCreateApplication(pid)
-              rows=axget(app,Q.kAXWindowsAttribute)
-              found=[w for w in rows if str(axget(w,Q.kAXTitleAttribute))=='Lab '+role]
+              app=AX.AXUIElementCreateApplication(pid)
+              rows=axget(app,AX.kAXWindowsAttribute)
+              found=[w for w in rows if str(axget(w,AX.kAXTitleAttribute))=='Lab '+role]
               assert len(found)==1,('AX title match',role,len(found))
               return found[0]
           def click(x,y):
@@ -297,7 +314,7 @@ jobs:
                           time.sleep(.25)
                       assert len(ids)==2 and len(set(ids.values()))==2,'ready windows missing'
                       r['ids']=dict(ids)
-                      r['ax_trusted']=bool(Q.AXIsProcessTrusted())
+                      r['ax_trusted']=bool(AX.AXIsProcessTrusted())
                       r['post_event_access']=bool(Q.CGPreflightPostEventAccess())
                       def current(role):
                           rows=[w for w in owned(proc.pid,True) if wid(w)==ids[role]]
@@ -312,7 +329,7 @@ jobs:
                           assert all(matches(rows[k]['center_rgb'],expected[k]) for k in ids),('color mismatch',stage,rows,expected)
                       observed=[]
                       def toggle(role,on,stage):
-                          axaction(axwindow(proc.pid,role),Q.kAXRaiseAction)
+                          axaction(axwindow(proc.pid,role),AX.kAXRaiseAction)
                           time.sleep(.3)
                           w=current(role);b=w['kCGWindowBounds'];x=b['X']+b['Width']/2;y=b['Y']+b['Height']/2
                           rows=owned(proc.pid,True)
@@ -338,7 +355,7 @@ jobs:
                       toggle('A',False,'click-A-off')
                       toggle('B',False,'click-B-off')
                       closed=ids['A']
-                      axaction(axget(axwindow(proc.pid,'A'),Q.kAXCloseButtonAttribute),Q.kAXPressAction)
+                      axaction(axget(axwindow(proc.pid,'A'),AX.kAXCloseButtonAttribute),AX.kAXPressAction)
                       deadline=time.monotonic()+10
                       while any(wid(w)==closed for w in owned(proc.pid)) and time.monotonic()<deadline: time.sleep(.1)
                       r['closed_A_removed']=not any(wid(w)==closed for w in owned(proc.pid))
@@ -408,7 +425,7 @@ jobs:
             mkdir -p "$dest"
             cp -a "$GITHUB_WORKSPACE/incoming/." "$dest/"
             git add "$dest"
-            git commit -m "bench: archive R64 native macOS lifecycle evidence $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+            git commit -m "bench: archive R65 native macOS lifecycle evidence $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
             if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
             sleep 5
           done
