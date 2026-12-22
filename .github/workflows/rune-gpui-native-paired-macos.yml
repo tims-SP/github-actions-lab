@@ -1,4 +1,4 @@
-name: Rune GPUI paired macOS native startup and idle resources (R59)
+name: Rune GPUI paired macOS native startup and idle resources (R60)
 on:
   workflow_dispatch:
   push:
@@ -74,7 +74,7 @@ jobs:
                   (_,false)=>(0.0,0.0,1.0), (_,true)=>(1.0,1.0,0.0),
               };
               el().w_full().h_full().center()
-                  .fill(Color {r:0.05,g:0.05,b:0.05,a:1.0})
+                  .fill(Color {r:0.0,g:0.0,b:0.0,a:1.0})
                   .child(el().size(100.0,80.0).fill(Color {r,g,b,a:1.0})
                       .key("toggle").hit().on_press(|s: &mut State, tx: &mut Tx| {
                           s.on=!s.on; tx.instant(); eprintln!("LAB_EVENT {} {}",s.id,s.on);
@@ -82,9 +82,9 @@ jobs:
           }
           fn main() {
               rune::run_windows(|_| vec![
-                  WindowSpec::new("A",AppSpec::new("Lab A",(320.0,240.0),init,view))
+                  WindowSpec::new("A",AppSpec::new("Lab A",(480.0,440.0),init,view))
                       .state(State{id:"A",on:false}),
-                  WindowSpec::new("B",AppSpec::new("Lab B",(320.0,240.0),init,view))
+                  WindowSpec::new("B",AppSpec::new("Lab B",(480.0,440.0),init,view))
                       .state(State{id:"B",on:false}),
               ]);
           }
@@ -103,7 +103,7 @@ jobs:
                       ("A",false)=>0xff0000, ("A",true)=>0x00ff00,
                       (_,false)=>0x0000ff, (_,true)=>0xffff00,
                   };
-                  div().size_full().flex().items_center().justify_center().bg(rgb(0x0d0d0d))
+                  div().size_full().flex().items_center().justify_center().bg(rgb(0x000000))
                       .child(div().id("toggle").w(px(100.)).h(px(80.)).bg(rgb(color))
                           .on_click(cx.listener(|s, _, _, cx| {
                               s.on=!s.on; eprintln!("LAB_EVENT {} {}",s.id,s.on); cx.notify();
@@ -113,7 +113,7 @@ jobs:
           fn main() {
               application().run(|cx: &mut App| {
                   for id in ["A","B"] {
-                      let bounds=Bounds::centered(None,size(px(320.),px(240.)),cx);
+                      let bounds=Bounds::centered(None,size(px(480.),px(440.)),cx);
                       cx.open_window(WindowOptions{window_bounds:Some(WindowBounds::Windowed(bounds)),..Default::default()},
                           |_,cx|cx.new(|_|State{id,on:false})).unwrap();
                   }
@@ -164,7 +164,7 @@ jobs:
                   (_,false)=>(0.0,0.0,1.0), (_,true)=>(1.0,1.0,0.0),
               };
               el().w_full().h_full().center()
-                  .fill(Color {r:0.05,g:0.05,b:0.05,a:1.0})
+                  .fill(Color {r:0.0,g:0.0,b:0.0,a:1.0})
                   .child(el().size(100.0,80.0).fill(Color {r,g,b,a:1.0})
                       .key("toggle").hit().on_press(|s: &mut State, tx: &mut Tx| {
                           s.on=!s.on; tx.instant(); eprintln!("LAB_EVENT {} {}",s.id,s.on);
@@ -172,9 +172,9 @@ jobs:
           }
           fn main() {
               rune::run_windows(|_| vec![
-                  WindowSpec::new("A",AppSpec::new("Lab A",(320.0,240.0),init,view))
+                  WindowSpec::new("A",AppSpec::new("Lab A",(480.0,440.0),init,view))
                       .state(State{id:"A",on:false}),
-                  WindowSpec::new("B",AppSpec::new("Lab B",(320.0,240.0),init,view))
+                  WindowSpec::new("B",AppSpec::new("Lab B",(480.0,440.0),init,view))
                       .state(State{id:"B",on:false}),
               ]);
           }
@@ -193,7 +193,7 @@ jobs:
                       ("A",false)=>0xff0000, ("A",true)=>0x00ff00,
                       (_,false)=>0x0000ff, (_,true)=>0xffff00,
                   };
-                  div().size_full().flex().items_center().justify_center().bg(rgb(0x0d0d0d))
+                  div().size_full().flex().items_center().justify_center().bg(rgb(0x000000))
                       .child(div().id("toggle").w(px(100.)).h(px(80.)).bg(rgb(color))
                           .on_click(cx.listener(|s, _, _, cx| {
                               s.on=!s.on; eprintln!("LAB_EVENT {} {}",s.id,s.on); cx.notify();
@@ -203,7 +203,7 @@ jobs:
           fn main() {
               application().run(|cx: &mut App| {
                   for id in ["A","B"] {
-                      let bounds=Bounds::centered(None,size(px(320.),px(240.)),cx);
+                      let bounds=Bounds::centered(None,size(px(480.),px(440.)),cx);
                       cx.open_window(WindowOptions{window_bounds:Some(WindowBounds::Windowed(bounds)),..Default::default()},
                           |_,cx|cx.new(|_|State{id,on:false})).unwrap();
                   }
@@ -246,7 +246,7 @@ jobs:
                   if int(w.get("kCGWindowOwnerPID",-1))!=pid or int(w.get("kCGWindowLayer",-1))!=0:
                       continue
                   b=w["kCGWindowBounds"]
-                  if 280<=b["Width"]<=480 and 180<=b["Height"]<=360:
+                  if 470<=b["Width"]<=490 and 430<=b["Height"]<=480:
                       found.append(w)
               return sorted(found,key=lambda w:int(w["kCGWindowNumber"]))
           def capture(w,p):
@@ -323,7 +323,7 @@ jobs:
               return result
           order=["rune","gpui"]+["rune","gpui","gpui","rune"]*3
           results=[]
-          scope="Same hosted macOS runner and R38 matched two-window fixture. One excluded warmup each, six measured launches each. PID-owned Quartz window capture, center color correctness, observed readiness includes capture/polling; 10s process-only idle CPU/RSS/thread samples. R59 records all PID-owned windows, activation policy and process state; one activation attempt after 5s if not ready. Assisted readiness must not be pooled with unassisted readiness. Not cold start, physical GPU verification, power, scanout or input evidence. Do not compare timing with Linux readiness polling."
+          scope="Same hosted macOS runner and R38-derived two-window fixture; both request 480x440 to exceed observed Rune 420x400 minimum. Quartz outer bounds are recorded; do not claim equal client area or a fair resource ratio if actual drawable sizes differ. One excluded warmup each, six measured launches each. PID-owned Quartz window capture, center color correctness, observed readiness includes capture/polling; 10s process-only idle CPU/RSS/thread samples. R60 records all PID-owned windows, activation policy and process state; one activation attempt after 5s if not ready. Assisted readiness must not be pooled with unassisted readiness. Not cold start, physical GPU verification, power, scanout or input evidence. Do not compare timing with Linux readiness polling."
           for i,engine in enumerate(order):
               label=("warmup-" if i<2 else "trial-")+str(i)
               row=trial(engine,label)
@@ -375,7 +375,7 @@ jobs:
             mkdir -p "$dest"
             cp -a "$GITHUB_WORKSPACE/incoming/." "$dest/"
             git add "$dest"
-            git commit -m "bench: archive R59 paired macOS native resource evidence $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+            git commit -m "bench: archive R60 paired macOS native resource evidence $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
             if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
             sleep 5
           done
