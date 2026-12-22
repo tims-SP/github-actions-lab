@@ -1,0 +1,10 @@
+# R64 final / R65 macOS AX bindings
+
+2026-12-22. Scope Q01/Q10: same pinned native two-window fixture, independent screenshots, actual native input and close lifecycle.
+
+- R64 main: 49d83c77b1b1500341cd26975542f37dad6e30c3; [run 50971860129](https://github.com/tims-SP/github-actions-lab/actions/runs/50971860129), native job 157358923790 failed at step 8; persist job 157368573475 succeeded. Wall duration 20m04s. Both release builds succeeded.
+- Raw evidence: [paired.json](../runs/50971860129-1/window-lifecycle-macos/paired.json), [permissions.txt](../runs/50971860129-1/window-lifecycle-macos/permissions.txt), [driver](../runs/50971860129-1/window-lifecycle-macos/paired_probe.py). Both applications created two visible windows and passed the initial center-color matching used to assign window IDs. Rune bounds 480x440, GPUI 480x468. Both failed with AttributeError('AXIsProcessTrusted') before lifecycle stages; no mouse or close assertions executed. Screen capture preflight true; actual AX and post-event permissions unknown. This is a Lab driver failure, not an engine failure.
+- R65: [8fb6b09](https://github.com/tims-SP/github-actions-lab/commit/8fb6b0953ae4b4b5ef7bc485511ea84cfca85d1f). Install pyobjc-framework-ApplicationServices; use ApplicationServices for all AX symbols, Quartz for CG. [PyObjC HIServices notes](https://pyobjc.readthedocs.io/en/latest/apinotes/HIServices.html) confirm the module. Preflight all required AX symbols, package versions, screen capture, AX trust and CG event posting before expensive compilation. If denied, archive environment evidence and stop before compilation, not classify either engine as failing. No relaxed assertions or changes to upstream engine or Cavetto. R65 runtime verification pending; no claim of passing.
+- Active run check: R64 completed, main HEAD push had only R64; no workflow_dispatch or schedule runs on that SHA. Global Actions listing was unavailable, so only commit-scoped status was confirmed. No manual duplicate dispatch.
+
+Q01/Q10 macOS lifecycle remains open. Q01-Q13 overall incomplete.
