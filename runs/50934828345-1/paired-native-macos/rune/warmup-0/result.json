@@ -1,0 +1,233 @@
+{
+  "engine": "rune",
+  "label": "warmup-0",
+  "status": "pass",
+  "samples": [
+    {
+      "t": 1075.267886041,
+      "cpu_s": 0.405727584,
+      "rss_bytes": 64913408,
+      "threads": 7
+    },
+    {
+      "t": 1075.9174505,
+      "cpu_s": 0.41998016,
+      "rss_bytes": 64913408,
+      "threads": 7
+    },
+    {
+      "t": 1076.302089,
+      "cpu_s": 0.42390728,
+      "rss_bytes": 64913408,
+      "threads": 7
+    },
+    {
+      "t": 1076.771262166,
+      "cpu_s": 0.43010547200000004,
+      "rss_bytes": 64913408,
+      "threads": 7
+    },
+    {
+      "t": 1077.411824625,
+      "cpu_s": 0.43839424000000005,
+      "rss_bytes": 64913408,
+      "threads": 7
+    },
+    {
+      "t": 1077.843278625,
+      "cpu_s": 0.445638624,
+      "rss_bytes": 64913408,
+      "threads": 7
+    },
+    {
+      "t": 1078.339327333,
+      "cpu_s": 0.45436496,
+      "rss_bytes": 64913408,
+      "threads": 7
+    },
+    {
+      "t": 1078.8132715,
+      "cpu_s": 0.46202584,
+      "rss_bytes": 64913408,
+      "threads": 7
+    },
+    {
+      "t": 1079.271406958,
+      "cpu_s": 0.46821662399999997,
+      "rss_bytes": 64913408,
+      "threads": 7
+    },
+    {
+      "t": 1079.84285675,
+      "cpu_s": 0.477045792,
+      "rss_bytes": 64913408,
+      "threads": 7
+    },
+    {
+      "t": 1080.342973833,
+      "cpu_s": 0.484927664,
+      "rss_bytes": 64913408,
+      "threads": 7
+    },
+    {
+      "t": 1080.841987625,
+      "cpu_s": 0.490486368,
+      "rss_bytes": 64913408,
+      "threads": 7
+    },
+    {
+      "t": 1081.42407825,
+      "cpu_s": 0.503523136,
+      "rss_bytes": 64913408,
+      "threads": 7
+    },
+    {
+      "t": 1081.88183775,
+      "cpu_s": 0.51096616,
+      "rss_bytes": 64913408,
+      "threads": 7
+    },
+    {
+      "t": 1082.355237708,
+      "cpu_s": 0.517950608,
+      "rss_bytes": 64913408,
+      "threads": 7
+    },
+    {
+      "t": 1082.860644083,
+      "cpu_s": 0.524036368,
+      "rss_bytes": 64913408,
+      "threads": 7
+    },
+    {
+      "t": 1083.365987375,
+      "cpu_s": 0.53127992,
+      "rss_bytes": 64913408,
+      "threads": 7
+    },
+    {
+      "t": 1083.917437625,
+      "cpu_s": 0.539423136,
+      "rss_bytes": 64913408,
+      "threads": 7
+    },
+    {
+      "t": 1084.360933916,
+      "cpu_s": 0.54280144,
+      "rss_bytes": 64897024,
+      "threads": 6
+    },
+    {
+      "t": 1084.890020541,
+      "cpu_s": 0.5429204000000001,
+      "rss_bytes": 64897024,
+      "threads": 6
+    },
+    {
+      "t": 1085.373335791,
+      "cpu_s": 0.5429204000000001,
+      "rss_bytes": 64897024,
+      "threads": 6
+    }
+  ],
+  "capture_errors": [],
+  "window_observations": [
+    {
+      "elapsed_s": 0.027901541000119323,
+      "owned": [],
+      "candidate_ids": [],
+      "activation_policy": null,
+      "active": null,
+      "rss_bytes": 4653056,
+      "threads": 1
+    },
+    {
+      "elapsed_s": 1.093787250000105,
+      "owned": [
+        {
+          "id": 24,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 272.0,
+            "Height": 440.0,
+            "Y": 86.0,
+            "Width": 480.0
+          },
+          "name": "Lab A",
+          "alpha": 1.0
+        },
+        {
+          "id": 25,
+          "layer": 0,
+          "onscreen": true,
+          "bounds": {
+            "X": 272.0,
+            "Height": 440.0,
+            "Y": 86.0,
+            "Width": 480.0
+          },
+          "name": "Lab B",
+          "alpha": 1.0
+        }
+      ],
+      "candidate_ids": [
+        24,
+        25
+      ],
+      "activation_policy": 0,
+      "active": false,
+      "rss_bytes": 55394304,
+      "threads": 4
+    }
+  ],
+  "activation_attempted": false,
+  "ready_observed_ms": 1681.4360830001078,
+  "ready_colors": [
+    [
+      255,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      255
+    ]
+  ],
+  "windows": [
+    {
+      "id": 24,
+      "bounds": {
+        "X": 272.0,
+        "Height": 440.0,
+        "Y": 86.0,
+        "Width": 480.0
+      }
+    },
+    {
+      "id": 25,
+      "bounds": {
+        "X": 272.0,
+        "Height": 440.0,
+        "Y": 86.0,
+        "Width": 480.0
+      }
+    }
+  ],
+  "idle_cpu_one_core_pct": 1.3576121735700186,
+  "idle_rss_median_bytes": 64913408,
+  "idle_rss_peak_bytes": 64913408,
+  "final_colors": [
+    [
+      255,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      255
+    ]
+  ]
+}
