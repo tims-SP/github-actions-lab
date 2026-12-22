@@ -1,0 +1,7 @@
+{
+  "status": "pass",
+  "cases": 5,
+  "measured_frames": 1050,
+  "gpu_timestamp_samples": 0,
+  "scope": "Rune-only native synthetic preallocated CVPixelBuffer import/submission/completion on hosted macOS; no pixel readback, decoder, physical GPU, proven zero-copy or GPUI pair"
+}

@@ -1,0 +1,4 @@
+hw.ncpu: 4
+hw.memsize: 15032385536
+hw.physicalcpu: 4
+hw.logicalcpu: 4
