@@ -1,0 +1,23 @@
+
+$ ['git', 'init']
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/github-actions-lab/github-actions-lab/engine-work/rune/.git/
+
+$ ['git', 'fetch', '--depth=1', 'https://github.com/anomalyco/rune.git', '295c17c77be13f6477935de0b390af7b1debc760']
+From https://github.com/anomalyco/rune
+ * branch              295c17c77be13f6477935de0b390af7b1debc760 -> FETCH_HEAD
+
+$ ['git', 'checkout', '--detach', 'FETCH_HEAD']
+HEAD is now at 295c17c7 android: wire rune-notify lifecycle, permissions, and tap intents (#10281)

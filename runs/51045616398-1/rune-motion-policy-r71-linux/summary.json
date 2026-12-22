@@ -1,0 +1,328 @@
+{
+  "all_settled": true,
+  "explicit_instant_all_first_frame": true,
+  "scope": "Rune public headless transaction semantics; simulated frame dt, not wall clock or paired benchmark",
+  "status": "observed",
+  "rows": [
+    {
+      "explicit_instant": false,
+      "final_stable_from_frame": 24,
+      "first_frame_correct": false,
+      "geometry_patch": false,
+      "hz": 60,
+      "reduced_motion": false,
+      "rep": 0,
+      "settled": true
+    },
+    {
+      "explicit_instant": false,
+      "final_stable_from_frame": 24,
+      "first_frame_correct": false,
+      "geometry_patch": false,
+      "hz": 60,
+      "reduced_motion": false,
+      "rep": 1,
+      "settled": true
+    },
+    {
+      "explicit_instant": false,
+      "final_stable_from_frame": 26,
+      "first_frame_correct": false,
+      "geometry_patch": true,
+      "hz": 60,
+      "reduced_motion": false,
+      "rep": 0,
+      "settled": true
+    },
+    {
+      "explicit_instant": false,
+      "final_stable_from_frame": 26,
+      "first_frame_correct": false,
+      "geometry_patch": true,
+      "hz": 60,
+      "reduced_motion": false,
+      "rep": 1,
+      "settled": true
+    },
+    {
+      "explicit_instant": true,
+      "final_stable_from_frame": 1,
+      "first_frame_correct": true,
+      "geometry_patch": false,
+      "hz": 60,
+      "reduced_motion": false,
+      "rep": 0,
+      "settled": true
+    },
+    {
+      "explicit_instant": true,
+      "final_stable_from_frame": 1,
+      "first_frame_correct": true,
+      "geometry_patch": false,
+      "hz": 60,
+      "reduced_motion": false,
+      "rep": 1,
+      "settled": true
+    },
+    {
+      "explicit_instant": true,
+      "final_stable_from_frame": 1,
+      "first_frame_correct": true,
+      "geometry_patch": true,
+      "hz": 60,
+      "reduced_motion": false,
+      "rep": 0,
+      "settled": true
+    },
+    {
+      "explicit_instant": true,
+      "final_stable_from_frame": 1,
+      "first_frame_correct": true,
+      "geometry_patch": true,
+      "hz": 60,
+      "reduced_motion": false,
+      "rep": 1,
+      "settled": true
+    },
+    {
+      "explicit_instant": false,
+      "final_stable_from_frame": 11,
+      "first_frame_correct": false,
+      "geometry_patch": false,
+      "hz": 60,
+      "reduced_motion": true,
+      "rep": 0,
+      "settled": true
+    },
+    {
+      "explicit_instant": false,
+      "final_stable_from_frame": 11,
+      "first_frame_correct": false,
+      "geometry_patch": false,
+      "hz": 60,
+      "reduced_motion": true,
+      "rep": 1,
+      "settled": true
+    },
+    {
+      "explicit_instant": false,
+      "final_stable_from_frame": 11,
+      "first_frame_correct": false,
+      "geometry_patch": true,
+      "hz": 60,
+      "reduced_motion": true,
+      "rep": 0,
+      "settled": true
+    },
+    {
+      "explicit_instant": false,
+      "final_stable_from_frame": 11,
+      "first_frame_correct": false,
+      "geometry_patch": true,
+      "hz": 60,
+      "reduced_motion": true,
+      "rep": 1,
+      "settled": true
+    },
+    {
+      "explicit_instant": true,
+      "final_stable_from_frame": 1,
+      "first_frame_correct": true,
+      "geometry_patch": false,
+      "hz": 60,
+      "reduced_motion": true,
+      "rep": 0,
+      "settled": true
+    },
+    {
+      "explicit_instant": true,
+      "final_stable_from_frame": 1,
+      "first_frame_correct": true,
+      "geometry_patch": false,
+      "hz": 60,
+      "reduced_motion": true,
+      "rep": 1,
+      "settled": true
+    },
+    {
+      "explicit_instant": true,
+      "final_stable_from_frame": 1,
+      "first_frame_correct": true,
+      "geometry_patch": true,
+      "hz": 60,
+      "reduced_motion": true,
+      "rep": 0,
+      "settled": true
+    },
+    {
+      "explicit_instant": true,
+      "final_stable_from_frame": 1,
+      "first_frame_correct": true,
+      "geometry_patch": true,
+      "hz": 60,
+      "reduced_motion": true,
+      "rep": 1,
+      "settled": true
+    },
+    {
+      "explicit_instant": false,
+      "final_stable_from_frame": 47,
+      "first_frame_correct": false,
+      "geometry_patch": false,
+      "hz": 120,
+      "reduced_motion": false,
+      "rep": 0,
+      "settled": true
+    },
+    {
+      "explicit_instant": false,
+      "final_stable_from_frame": 47,
+      "first_frame_correct": false,
+      "geometry_patch": false,
+      "hz": 120,
+      "reduced_motion": false,
+      "rep": 1,
+      "settled": true
+    },
+    {
+      "explicit_instant": false,
+      "final_stable_from_frame": 52,
+      "first_frame_correct": false,
+      "geometry_patch": true,
+      "hz": 120,
+      "reduced_motion": false,
+      "rep": 0,
+      "settled": true
+    },
+    {
+      "explicit_instant": false,
+      "final_stable_from_frame": 52,
+      "first_frame_correct": false,
+      "geometry_patch": true,
+      "hz": 120,
+      "reduced_motion": false,
+      "rep": 1,
+      "settled": true
+    },
+    {
+      "explicit_instant": true,
+      "final_stable_from_frame": 1,
+      "first_frame_correct": true,
+      "geometry_patch": false,
+      "hz": 120,
+      "reduced_motion": false,
+      "rep": 0,
+      "settled": true
+    },
+    {
+      "explicit_instant": true,
+      "final_stable_from_frame": 1,
+      "first_frame_correct": true,
+      "geometry_patch": false,
+      "hz": 120,
+      "reduced_motion": false,
+      "rep": 1,
+      "settled": true
+    },
+    {
+      "explicit_instant": true,
+      "final_stable_from_frame": 1,
+      "first_frame_correct": true,
+      "geometry_patch": true,
+      "hz": 120,
+      "reduced_motion": false,
+      "rep": 0,
+      "settled": true
+    },
+    {
+      "explicit_instant": true,
+      "final_stable_from_frame": 1,
+      "first_frame_correct": true,
+      "geometry_patch": true,
+      "hz": 120,
+      "reduced_motion": false,
+      "rep": 1,
+      "settled": true
+    },
+    {
+      "explicit_instant": false,
+      "final_stable_from_frame": 21,
+      "first_frame_correct": false,
+      "geometry_patch": false,
+      "hz": 120,
+      "reduced_motion": true,
+      "rep": 0,
+      "settled": true
+    },
+    {
+      "explicit_instant": false,
+      "final_stable_from_frame": 21,
+      "first_frame_correct": false,
+      "geometry_patch": false,
+      "hz": 120,
+      "reduced_motion": true,
+      "rep": 1,
+      "settled": true
+    },
+    {
+      "explicit_instant": false,
+      "final_stable_from_frame": 21,
+      "first_frame_correct": false,
+      "geometry_patch": true,
+      "hz": 120,
+      "reduced_motion": true,
+      "rep": 0,
+      "settled": true
+    },
+    {
+      "explicit_instant": false,
+      "final_stable_from_frame": 21,
+      "first_frame_correct": false,
+      "geometry_patch": true,
+      "hz": 120,
+      "reduced_motion": true,
+      "rep": 1,
+      "settled": true
+    },
+    {
+      "explicit_instant": true,
+      "final_stable_from_frame": 1,
+      "first_frame_correct": true,
+      "geometry_patch": false,
+      "hz": 120,
+      "reduced_motion": true,
+      "rep": 0,
+      "settled": true
+    },
+    {
+      "explicit_instant": true,
+      "final_stable_from_frame": 1,
+      "first_frame_correct": true,
+      "geometry_patch": false,
+      "hz": 120,
+      "reduced_motion": true,
+      "rep": 1,
+      "settled": true
+    },
+    {
+      "explicit_instant": true,
+      "final_stable_from_frame": 1,
+      "first_frame_correct": true,
+      "geometry_patch": true,
+      "hz": 120,
+      "reduced_motion": true,
+      "rep": 0,
+      "settled": true
+    },
+    {
+      "explicit_instant": true,
+      "final_stable_from_frame": 1,
+      "first_frame_correct": true,
+      "geometry_patch": true,
+      "hz": 120,
+      "reduced_motion": true,
+      "rep": 1,
+      "settled": true
+    }
+  ]
+}

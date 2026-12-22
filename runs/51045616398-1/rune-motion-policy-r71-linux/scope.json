@@ -1,0 +1,19 @@
+{
+  "pins": {
+    "rune": {
+      "repo": "https://github.com/anomalyco/rune.git",
+      "sha": "295c17c77be13f6477935de0b390af7b1debc760"
+    },
+    "gpui": {
+      "repo": "https://github.com/zed-industries/zed.git",
+      "sha": "610ea4b8de1c6e887f03563f067278002f41256e"
+    },
+    "rust": "1.99.1"
+  },
+  "lab_sha": "ca04a5f2944c29599fe812f5b99f327d18fbdd19",
+  "reference_runs": [
+    50523005693,
+    50575438055
+  ],
+  "scope": "isolated Rune public convenience vs explicit instant, reduced-motion true/false, color-only vs geometry+color, 60/120 Hz simulated dt, two fresh hosts per case; no paired benchmark"
+}
