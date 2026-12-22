@@ -1,0 +1,4 @@
+D:\a\github-actions-lab\github-actions-lab\evidence\paired_probe.py:45: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+rune trial-0 pass 
+gpui trial-1 pass 

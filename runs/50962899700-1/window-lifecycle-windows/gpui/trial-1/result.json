@@ -1,0 +1,419 @@
+{
+  "engine": "gpui",
+  "label": "trial-1",
+  "status": "pass",
+  "samples": [],
+  "errors": [],
+  "window_observations": [
+    {
+      "elapsed_s": 0.015000000000100044,
+      "handles": [],
+      "candidates": []
+    }
+  ],
+  "ready_observed_ms": 672.0000000000255,
+  "ready": [
+    {
+      "handle": 196964,
+      "client_rect": [
+        272,
+        152,
+        752,
+        592
+      ],
+      "capture_size": [
+        480,
+        440
+      ],
+      "center_rgb": [
+        255,
+        0,
+        0
+      ]
+    },
+    {
+      "handle": 458774,
+      "client_rect": [
+        272,
+        152,
+        752,
+        592
+      ],
+      "capture_size": [
+        480,
+        440
+      ],
+      "center_rgb": [
+        0,
+        0,
+        255
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "stage": "baseline",
+      "windows": {
+        "A": {
+          "handle": 196964,
+          "client_rect": [
+            272,
+            152,
+            752,
+            592
+          ],
+          "capture_size": [
+            480,
+            440
+          ],
+          "center_rgb": [
+            255,
+            0,
+            0
+          ]
+        },
+        "B": {
+          "handle": 458774,
+          "client_rect": [
+            272,
+            152,
+            752,
+            592
+          ],
+          "capture_size": [
+            480,
+            440
+          ],
+          "center_rgb": [
+            0,
+            0,
+            255
+          ]
+        }
+      },
+      "expected": {
+        "A": [
+          255,
+          0,
+          0
+        ],
+        "B": [
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "stage": "click-A-on",
+      "windows": {
+        "A": {
+          "handle": 196964,
+          "client_rect": [
+            272,
+            152,
+            752,
+            592
+          ],
+          "capture_size": [
+            480,
+            440
+          ],
+          "center_rgb": [
+            0,
+            255,
+            0
+          ]
+        },
+        "B": {
+          "handle": 458774,
+          "client_rect": [
+            272,
+            152,
+            752,
+            592
+          ],
+          "capture_size": [
+            480,
+            440
+          ],
+          "center_rgb": [
+            0,
+            0,
+            255
+          ]
+        }
+      },
+      "expected": {
+        "A": [
+          0,
+          255,
+          0
+        ],
+        "B": [
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "stage": "click-B-on",
+      "windows": {
+        "A": {
+          "handle": 196964,
+          "client_rect": [
+            272,
+            152,
+            752,
+            592
+          ],
+          "capture_size": [
+            480,
+            440
+          ],
+          "center_rgb": [
+            0,
+            255,
+            0
+          ]
+        },
+        "B": {
+          "handle": 458774,
+          "client_rect": [
+            272,
+            152,
+            752,
+            592
+          ],
+          "capture_size": [
+            480,
+            440
+          ],
+          "center_rgb": [
+            255,
+            255,
+            0
+          ]
+        }
+      },
+      "expected": {
+        "A": [
+          0,
+          255,
+          0
+        ],
+        "B": [
+          255,
+          255,
+          0
+        ]
+      }
+    },
+    {
+      "stage": "click-A-off",
+      "windows": {
+        "A": {
+          "handle": 196964,
+          "client_rect": [
+            272,
+            152,
+            752,
+            592
+          ],
+          "capture_size": [
+            480,
+            440
+          ],
+          "center_rgb": [
+            255,
+            0,
+            0
+          ]
+        },
+        "B": {
+          "handle": 458774,
+          "client_rect": [
+            272,
+            152,
+            752,
+            592
+          ],
+          "capture_size": [
+            480,
+            440
+          ],
+          "center_rgb": [
+            255,
+            255,
+            0
+          ]
+        }
+      },
+      "expected": {
+        "A": [
+          255,
+          0,
+          0
+        ],
+        "B": [
+          255,
+          255,
+          0
+        ]
+      }
+    },
+    {
+      "stage": "click-B-off",
+      "windows": {
+        "A": {
+          "handle": 196964,
+          "client_rect": [
+            272,
+            152,
+            752,
+            592
+          ],
+          "capture_size": [
+            480,
+            440
+          ],
+          "center_rgb": [
+            255,
+            0,
+            0
+          ]
+        },
+        "B": {
+          "handle": 458774,
+          "client_rect": [
+            272,
+            152,
+            752,
+            592
+          ],
+          "capture_size": [
+            480,
+            440
+          ],
+          "center_rgb": [
+            0,
+            0,
+            255
+          ]
+        }
+      },
+      "expected": {
+        "A": [
+          255,
+          0,
+          0
+        ],
+        "B": [
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "stage": "after-close-A",
+      "windows": {
+        "B": {
+          "handle": 458774,
+          "client_rect": [
+            272,
+            152,
+            752,
+            592
+          ],
+          "capture_size": [
+            480,
+            440
+          ],
+          "center_rgb": [
+            0,
+            0,
+            255
+          ]
+        }
+      },
+      "expected": {
+        "B": [
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "stage": "survivor-B-on",
+      "windows": {
+        "B": {
+          "handle": 458774,
+          "client_rect": [
+            272,
+            152,
+            752,
+            592
+          ],
+          "capture_size": [
+            480,
+            440
+          ],
+          "center_rgb": [
+            255,
+            255,
+            0
+          ]
+        }
+      },
+      "expected": {
+        "B": [
+          255,
+          255,
+          0
+        ]
+      }
+    },
+    {
+      "stage": "survivor-B-off",
+      "windows": {
+        "B": {
+          "handle": 458774,
+          "client_rect": [
+            272,
+            152,
+            752,
+            592
+          ],
+          "capture_size": [
+            480,
+            440
+          ],
+          "center_rgb": [
+            0,
+            0,
+            255
+          ]
+        }
+      },
+      "expected": {
+        "B": [
+          0,
+          0,
+          255
+        ]
+      }
+    }
+  ],
+  "events": [
+    "A true",
+    "B true",
+    "A false",
+    "B false",
+    "B true",
+    "B false"
+  ],
+  "closed_A_destroyed": true
+}
