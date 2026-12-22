@@ -1,0 +1,395 @@
+name: Rune GPUI paired Windows native startup and idle resources (R61)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rune-gpui-native-paired-windows.yml'
+permissions:
+  contents: read
+concurrency:
+  group: rune-gpui-native-paired-windows
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: windows-2025
+    timeout-minutes: 180
+    env:
+      CARGO_BUILD_JOBS: '2'
+      CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+      CARGO_INCREMENTAL: '0'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Windows environment
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force evidence | Out-Null
+          Get-CimInstance Win32_Processor | Format-List * | Out-File evidence/cpu.txt
+          Get-CimInstance Win32_VideoController | Format-List * | Out-File evidence/video.txt
+          Get-Process -Id $PID | Select-Object Id,SessionId | Out-File evidence/session.txt
+          python -m pip install pillow==13.0.0 psutil==7.2.2 pyautogui==0.9.54
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: native-paired-windows-v1-${{ hashFiles('experiments/rune-gpui/pins.json') }}
+      - name: Build rune two-window fixture on pinned public APIs
+        shell: bash
+        env:
+          ENGINE: rune
+        run: |
+          set -euo pipefail
+          out="$(pwd)/evidence/$ENGINE"
+          mkdir -p "$out"
+          rust=$(jq -r .rust experiments/rune-gpui/pins.json)
+          rustup toolchain install "$rust" --profile minimal
+          export RUSTUP_TOOLCHAIN="$rust"
+          rustc -Vv > "$out/rustc.txt"
+          cp experiments/rune-gpui/pins.json "$out/pins.json"
+          repo=$(jq -r --arg e "$ENGINE" '.[$e].repo' experiments/rune-gpui/pins.json)
+          sha=$(jq -r --arg e "$ENGINE" '.[$e].sha' experiments/rune-gpui/pins.json)
+          git init upstream
+          git -C upstream fetch --depth=1 "$repo" "$sha"
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = "$sha"
+          cd upstream
+          if [ "$ENGINE" = rune ]; then
+            mkdir -p examples/hello/src/bin
+            cat > examples/hello/src/bin/lab_multiwindow.rs <<'RS'
+          #![forbid(unsafe_code)]
+          use rune::{AppSpec, Color, Cx, El, Tx, WindowSpec, el};
+          struct State { id: &'static str, on: bool }
+          fn init() -> State { State { id: "A", on: false } }
+          fn view(s: &State, _: &mut Cx<State>) -> El {
+              let (r,g,b) = match (s.id,s.on) {
+                  ("A",false)=>(1.0,0.0,0.0), ("A",true)=>(0.0,1.0,0.0),
+                  (_,false)=>(0.0,0.0,1.0), (_,true)=>(1.0,1.0,0.0),
+              };
+              el().w_full().h_full().center()
+                  .fill(Color {r:0.0,g:0.0,b:0.0,a:1.0})
+                  .child(el().size(100.0,80.0).fill(Color {r,g,b,a:1.0})
+                      .key("toggle").hit().on_press(|s: &mut State, tx: &mut Tx| {
+                          s.on=!s.on; tx.instant(); eprintln!("LAB_EVENT {} {}",s.id,s.on);
+                      }))
+          }
+          fn main() {
+              rune::run_windows(|_| vec![
+                  WindowSpec::new("A",AppSpec::new("Lab A",(480.0,440.0),init,view))
+                      .state(State{id:"A",on:false}),
+                  WindowSpec::new("B",AppSpec::new("Lab B",(480.0,440.0),init,view))
+                      .state(State{id:"B",on:false}),
+              ]);
+          }
+          RS
+            cp examples/hello/src/bin/lab_multiwindow.rs "$out/fixture.rs"
+            cargo build --locked --release -p hello --bin lab_multiwindow 2>&1 | tee "$out/build.log"
+            realpath target/release/lab_multiwindow.exe > "$out/executable.txt"
+          else
+            cat > crates/gpui/examples/lab_multiwindow.rs <<'RS'
+          use gpui::{App, Bounds, Context, Window, WindowBounds, WindowOptions, div, prelude::*, px, rgb, size};
+          use gpui_platform::application;
+          struct State { id: &'static str, on: bool }
+          impl Render for State {
+              fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+                  let color=match (self.id,self.on) {
+                      ("A",false)=>0xff0000, ("A",true)=>0x00ff00,
+                      (_,false)=>0x0000ff, (_,true)=>0xffff00,
+                  };
+                  div().size_full().flex().items_center().justify_center().bg(rgb(0x000000))
+                      .child(div().id("toggle").w(px(100.)).h(px(80.)).bg(rgb(color))
+                          .on_click(cx.listener(|s, _, _, cx| {
+                              s.on=!s.on; eprintln!("LAB_EVENT {} {}",s.id,s.on); cx.notify();
+                          })))
+              }
+          }
+          fn main() {
+              application().run(|cx: &mut App| {
+                  for id in ["A","B"] {
+                      let bounds=Bounds::centered(None,size(px(480.),px(440.)),cx);
+                      cx.open_window(WindowOptions{window_bounds:Some(WindowBounds::Windowed(bounds)),..Default::default()},
+                          |_,cx|cx.new(|_|State{id,on:false})).unwrap();
+                  }
+                  cx.activate(true);
+              });
+          }
+          RS
+            cp crates/gpui/examples/lab_multiwindow.rs "$out/fixture.rs"
+            cargo build --locked --release -p gpui --example lab_multiwindow 2>&1 | tee "$out/build.log"
+            realpath target/release/examples/lab_multiwindow.exe > "$out/executable.txt"
+          fi
+          git diff --exit-code
+          cp Cargo.lock "$out/Cargo.lock"
+          dest="$(cygpath -u "$RUNNER_TEMP")/lab-paired/$ENGINE"
+          mkdir -p "$dest"
+          cp "$(cat "$out/executable.txt")" "$dest/app.exe"
+          cygpath -w "$dest/app.exe" > "$out/executable.txt"
+          cd ..
+          rm -rf upstream
+      - name: Build gpui two-window fixture on pinned public APIs
+        shell: bash
+        env:
+          ENGINE: gpui
+        run: |
+          set -euo pipefail
+          out="$(pwd)/evidence/$ENGINE"
+          mkdir -p "$out"
+          rust=$(jq -r .rust experiments/rune-gpui/pins.json)
+          rustup toolchain install "$rust" --profile minimal
+          export RUSTUP_TOOLCHAIN="$rust"
+          rustc -Vv > "$out/rustc.txt"
+          cp experiments/rune-gpui/pins.json "$out/pins.json"
+          repo=$(jq -r --arg e "$ENGINE" '.[$e].repo' experiments/rune-gpui/pins.json)
+          sha=$(jq -r --arg e "$ENGINE" '.[$e].sha' experiments/rune-gpui/pins.json)
+          git init upstream
+          git -C upstream fetch --depth=1 "$repo" "$sha"
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = "$sha"
+          cd upstream
+          if [ "$ENGINE" = rune ]; then
+            mkdir -p examples/hello/src/bin
+            cat > examples/hello/src/bin/lab_multiwindow.rs <<'RS'
+          #![forbid(unsafe_code)]
+          use rune::{AppSpec, Color, Cx, El, Tx, WindowSpec, el};
+          struct State { id: &'static str, on: bool }
+          fn init() -> State { State { id: "A", on: false } }
+          fn view(s: &State, _: &mut Cx<State>) -> El {
+              let (r,g,b) = match (s.id,s.on) {
+                  ("A",false)=>(1.0,0.0,0.0), ("A",true)=>(0.0,1.0,0.0),
+                  (_,false)=>(0.0,0.0,1.0), (_,true)=>(1.0,1.0,0.0),
+              };
+              el().w_full().h_full().center()
+                  .fill(Color {r:0.0,g:0.0,b:0.0,a:1.0})
+                  .child(el().size(100.0,80.0).fill(Color {r,g,b,a:1.0})
+                      .key("toggle").hit().on_press(|s: &mut State, tx: &mut Tx| {
+                          s.on=!s.on; tx.instant(); eprintln!("LAB_EVENT {} {}",s.id,s.on);
+                      }))
+          }
+          fn main() {
+              rune::run_windows(|_| vec![
+                  WindowSpec::new("A",AppSpec::new("Lab A",(480.0,440.0),init,view))
+                      .state(State{id:"A",on:false}),
+                  WindowSpec::new("B",AppSpec::new("Lab B",(480.0,440.0),init,view))
+                      .state(State{id:"B",on:false}),
+              ]);
+          }
+          RS
+            cp examples/hello/src/bin/lab_multiwindow.rs "$out/fixture.rs"
+            cargo build --locked --release -p hello --bin lab_multiwindow 2>&1 | tee "$out/build.log"
+            realpath target/release/lab_multiwindow.exe > "$out/executable.txt"
+          else
+            cat > crates/gpui/examples/lab_multiwindow.rs <<'RS'
+          use gpui::{App, Bounds, Context, Window, WindowBounds, WindowOptions, div, prelude::*, px, rgb, size};
+          use gpui_platform::application;
+          struct State { id: &'static str, on: bool }
+          impl Render for State {
+              fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+                  let color=match (self.id,self.on) {
+                      ("A",false)=>0xff0000, ("A",true)=>0x00ff00,
+                      (_,false)=>0x0000ff, (_,true)=>0xffff00,
+                  };
+                  div().size_full().flex().items_center().justify_center().bg(rgb(0x000000))
+                      .child(div().id("toggle").w(px(100.)).h(px(80.)).bg(rgb(color))
+                          .on_click(cx.listener(|s, _, _, cx| {
+                              s.on=!s.on; eprintln!("LAB_EVENT {} {}",s.id,s.on); cx.notify();
+                          })))
+              }
+          }
+          fn main() {
+              application().run(|cx: &mut App| {
+                  for id in ["A","B"] {
+                      let bounds=Bounds::centered(None,size(px(480.),px(440.)),cx);
+                      cx.open_window(WindowOptions{window_bounds:Some(WindowBounds::Windowed(bounds)),..Default::default()},
+                          |_,cx|cx.new(|_|State{id,on:false})).unwrap();
+                  }
+                  cx.activate(true);
+              });
+          }
+          RS
+            cp crates/gpui/examples/lab_multiwindow.rs "$out/fixture.rs"
+            cargo build --locked --release -p gpui --example lab_multiwindow 2>&1 | tee "$out/build.log"
+            realpath target/release/examples/lab_multiwindow.exe > "$out/executable.txt"
+          fi
+          git diff --exit-code
+          cp Cargo.lock "$out/Cargo.lock"
+          dest="$(cygpath -u "$RUNNER_TEMP")/lab-paired/$ENGINE"
+          mkdir -p "$dest"
+          cp "$(cat "$out/executable.txt")" "$dest/app.exe"
+          cygpath -w "$dest/app.exe" > "$out/executable.txt"
+          cd ..
+          rm -rf upstream
+      - name: Alternate matched native launches on this runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > evidence/paired_probe.py <<'PY'
+          import ctypes as c, ctypes.wintypes as w, json, pathlib, subprocess, time, statistics
+          import psutil
+          from PIL import ImageGrab
+          import pyautogui as gui
+          out=pathlib.Path("evidence").resolve()
+          u=c.WinDLL("user32",use_last_error=True)
+          u.SetProcessDPIAware()
+          u.GetForegroundWindow.restype=w.HWND
+          u.GetWindowThreadProcessId.argtypes=[w.HWND,c.POINTER(w.DWORD)]
+          u.GetClientRect.argtypes=[w.HWND,c.POINTER(w.RECT)]
+          u.ClientToScreen.argtypes=[w.HWND,c.POINTER(w.POINT)]
+          u.IsWindowVisible.argtypes=[w.HWND]
+          u.IsIconic.argtypes=[w.HWND]
+          u.SetForegroundWindow.argtypes=[w.HWND]
+          u.ShowWindow.argtypes=[w.HWND,c.c_int]
+          cb=c.WINFUNCTYPE(w.BOOL,w.HWND,w.LPARAM)
+          u.EnumWindows.argtypes=[cb,w.LPARAM]
+          def windows(pid):
+              found=[]
+              @cb
+              def visit(h,l):
+                  owner=w.DWORD()
+                  u.GetWindowThreadProcessId(h,c.byref(owner))
+                  if owner.value==pid and u.IsWindowVisible(h) and not u.IsIconic(h):
+                      found.append(h)
+                  return True
+              u.EnumWindows(visit,0)
+              return sorted(found)
+          def rect(h):
+              r=w.RECT(); p=w.POINT(0,0)
+              if not u.GetClientRect(h,c.byref(r)) or not u.ClientToScreen(h,c.byref(p)):
+                  raise OSError("client rect failed")
+              return (p.x,p.y,p.x+r.right,p.y+r.bottom)
+          def capture(h,path):
+              u.ShowWindow(h,9)
+              u.SetForegroundWindow(h)
+              time.sleep(.2)
+              if u.GetForegroundWindow()!=h: raise RuntimeError("not foreground")
+              box=rect(h); sw,sh=gui.size()
+              if not (0<=box[0]<box[2]<=sw and 0<=box[1]<box[3]<=sh):
+                  raise RuntimeError("client outside primary screen: "+str(box))
+              im=ImageGrab.grab(bbox=box).convert("RGB")
+              im.save(path)
+              x,y=im.width//2,im.height//2
+              pixels=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+              return {"handle":int(h),"client_rect":box,"capture_size":im.size,"center_rgb":[round(sum(p[i] for p in pixels)/len(pixels)) for i in range(3)]}
+          def valid(rows):
+              return len(rows)==2 and all(any(max(abs(a-b) for a,b in zip(r["center_rgb"],e))<=25 for r in rows) for e in ([255,0,0],[0,0,255]))
+          def trial(engine,label):
+              path=out/engine/label; path.mkdir()
+              result={"engine":engine,"label":label,"status":"fail","samples":[],"errors":[],"window_observations":[]}
+              proc=None
+              try:
+                  with (path/"native.log").open("w",encoding="utf8") as log:
+                      t0=time.monotonic()
+                      proc=subprocess.Popen([(out/engine/"executable.txt").read_text().strip()],stdout=log,stderr=subprocess.STDOUT,cwd=path)
+                      p=psutil.Process(proc.pid)
+                      next_diag=0
+                      while time.monotonic()-t0<60:
+                          assert proc.poll() is None,("app exited",proc.returncode)
+                          hs=windows(proc.pid)
+                          candidates=[]
+                          for h in hs:
+                              try:
+                                  b=rect(h)
+                                  if 200<=b[2]-b[0]<=1200 and 200<=b[3]-b[1]<=1000: candidates.append(h)
+                              except OSError as e: result["errors"].append(repr(e))
+                          elapsed=time.monotonic()-t0
+                          if elapsed>=next_diag:
+                              result["window_observations"].append({"elapsed_s":elapsed,"handles":hs,"candidates":candidates})
+                              next_diag=elapsed+1
+                          if len(candidates)==2:
+                              try:
+                                  rows=[capture(h,path/("ready-"+str(i)+".png")) for i,h in enumerate(candidates)]
+                                  if valid(rows):
+                                      result.update(ready_observed_ms=(time.monotonic()-t0)*1000,ready=rows)
+                                      break
+                              except Exception as e: result["errors"].append(repr(e))
+                          time.sleep(.1)
+                      assert "ready" in result,"two PID-owned colored foreground clients not observed"
+                      # Standardize which colored window is foreground during idle.
+                      blue=min(result["ready"],key=lambda r:sum(abs(a-b) for a,b in zip(r["center_rgb"],[0,0,255])))
+                      u.SetForegroundWindow(blue["handle"])
+                      time.sleep(2)
+                      assert u.GetForegroundWindow()==blue["handle"],"blue window not foreground"
+                      start=time.monotonic()
+                      for i in range(21):
+                          time.sleep(max(0,start+i*.5-time.monotonic()))
+                          assert proc.poll() is None and u.GetForegroundWindow()==blue["handle"],"idle foreground lost"
+                          cpu=p.cpu_times()
+                          result["samples"].append({"t":time.monotonic(),"cpu_s":cpu.user+cpu.system,"rss_bytes":p.memory_info().rss,"threads":p.num_threads()})
+                      first,last=result["samples"][0],result["samples"][-1]
+                      result.update(idle_cpu_one_core_pct=100*(last["cpu_s"]-first["cpu_s"])/(last["t"]-first["t"]),idle_rss_median_bytes=statistics.median(s["rss_bytes"] for s in result["samples"]))
+                      assert set(candidates).issubset(windows(proc.pid)),"window identity changed"
+                      result["final"]=[capture(h,path/("final-"+str(i)+".png")) for i,h in enumerate(candidates)]
+                      assert valid(result["final"]),"final colors invalid"
+                      assert [r["capture_size"] for r in result["ready"]]==[r["capture_size"] for r in result["final"]],"client geometry changed"
+                      result["status"]="pass"
+              except Exception as exc:
+                  result["error"]=repr(exc)
+              finally:
+                  if proc is not None and proc.poll() is None:
+                      proc.terminate()
+                      try: proc.wait(timeout=5)
+                      except subprocess.TimeoutExpired: proc.kill();proc.wait()
+                  (path/"result.json").write_text(json.dumps(result,indent=2))
+              return result
+          order=["rune","gpui"]+["rune","gpui","gpui","rune"]*3
+          results=[]
+          scope="One hosted Windows runner, same R60 two-window fixture, one excluded warmup each, ABBA x3, 10s process-only idle. Readiness includes forced foreground and screen capture; not first present or cold start. Record real client pixels; unequal client sizes prohibit fair resource ratio. No physical GPU, power or input claim."
+          for i,engine in enumerate(order):
+              label=("warmup-" if i<2 else "trial-")+str(i)
+              row=trial(engine,label)
+              results.append(row)
+              (out/"paired.json").write_text(json.dumps({"scope":scope,"results":results},indent=2))
+              print(engine,label,row["status"],row.get("error",""),flush=True)
+              time.sleep(1)
+          assert all(r["status"]=="pass" for r in results),"one or more trials failed; see paired.json"
+          PY
+          python -m py_compile evidence/paired_probe.py
+          python evidence/paired_probe.py 2>&1 | tee evidence/paired-probe.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paired-native-windows
+          path: evidence/
+          if-no-files-found: warn
+  persist:
+    needs: native
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: paired-native-windows
+          path: incoming
+      - name: Append paired native resource evidence including failures
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.native.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          mkdir -p incoming
+          printf '{"run_id":"%s","attempt":"%s","lab_sha":"%s","job_result":"%s"}\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$RESULT" > incoming/run.json
+          branch=bench/rune-gpui-results
+          git clone --depth 1 --branch "$branch" "https://github.com/$GITHUB_REPOSITORY.git" history
+          cd history
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          dest="runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for i in 1 2 3 4 5; do
+            git fetch --depth=1 origin "$branch"
+            git reset --hard FETCH_HEAD
+            test ! -e "$dest"
+            mkdir -p "$dest"
+            cp -a "$GITHUB_WORKSPACE/incoming/." "$dest/"
+            git add "$dest"
+            git commit -m "bench: archive R61 paired Windows native resource evidence $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
