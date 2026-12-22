@@ -1,0 +1,18 @@
+node_rect=None; draw list count=1; expected fill=[0.0, 0.0, 1.0, 1.0]
+draw rect=[0.0, 0.0, 40.0, 30.0], fill=[0.0, 0.0, 0.99999994, 1.0]
+node_rect=None; draw list count=1; expected fill=[0.0, 0.0, 1.0, 1.0]
+draw rect=[0.0, 0.0, 40.0, 30.0], fill=[0.0, 0.0, 0.99999994, 1.0]
+node_rect=None; draw list count=1; expected fill=[1.0, 0.0, 0.0, 1.0]
+draw rect=[0.0, 0.0, 40.0, 30.0], fill=[0.99999994, 0.0, 0.0, 1.0]
+R67 cycle 0 passed
+node_rect=None; draw list count=1; expected fill=[1.0, 0.0, 0.0, 1.0]
+draw rect=[0.0, 0.0, 40.0, 30.0], fill=[0.99999994, 0.0, 0.0, 1.0]
+node_rect=None; draw list count=1; expected fill=[0.0, 0.0, 1.0, 1.0]
+draw rect=[0.0, 0.0, 40.0, 30.0], fill=[0.0, 0.0, 0.99999994, 1.0]
+R67 cycle 1 passed
+node_rect=None; draw list count=1; expected fill=[0.0, 0.0, 1.0, 1.0]
+draw rect=[0.0, 0.0, 40.0, 30.0], fill=[0.0, 0.0, 0.99999994, 1.0]
+node_rect=None; draw list count=1; expected fill=[1.0, 0.0, 0.0, 1.0]
+draw rect=[0.0, 0.0, 40.0, 30.0], fill=[0.99999994, 0.0, 0.0, 1.0]
+R67 cycle 2 passed
+{"cycles":[{"cycle":0,"hit_and_recovery":true,"invalid_first":false,"rune_draw_rollback":true,"scene_rollback":true},{"cycle":1,"hit_and_recovery":true,"invalid_first":true,"rune_draw_rollback":true,"scene_rollback":true},{"cycle":2,"hit_and_recovery":true,"invalid_first":false,"rune_draw_rollback":true,"scene_rollback":true}],"scope":"independent actual Scene batch rollback and public Rune headless patch rejection, draw-list and input recovery; no cross-runtime transaction, JS, native host or GPUI comparison","status":"pass"}

@@ -1,0 +1,27 @@
+{
+  "cycles": [
+    {
+      "cycle": 0,
+      "hit_and_recovery": true,
+      "invalid_first": false,
+      "rune_draw_rollback": true,
+      "scene_rollback": true
+    },
+    {
+      "cycle": 1,
+      "hit_and_recovery": true,
+      "invalid_first": true,
+      "rune_draw_rollback": true,
+      "scene_rollback": true
+    },
+    {
+      "cycle": 2,
+      "hit_and_recovery": true,
+      "invalid_first": false,
+      "rune_draw_rollback": true,
+      "scene_rollback": true
+    }
+  ],
+  "scope": "independent actual Scene batch rollback and public Rune headless patch rejection, draw-list and input recovery; no cross-runtime transaction, JS, native host or GPUI comparison",
+  "status": "pass"
+}
