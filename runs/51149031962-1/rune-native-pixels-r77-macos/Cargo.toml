@@ -1,0 +1,10 @@
+[package]
+name = "native-media-r77"
+version = "0.1.0"
+edition = "2024"
+[dependencies]
+rune = { path = "../upstream/crates/rune", features = ["keys-overlay"] }
+rune-gpu = { path = "../upstream/crates/rune-gpu", default-features = false }
+[profile.release]
+debug = 0
+lto = false

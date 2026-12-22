@@ -1,0 +1,12 @@
+{"format":"bgra","native":false,"phase":0,"pixels":2048,"channel_errors":0}
+{"format":"bgra","native":false,"phase":1,"pixels":2048,"channel_errors":0}
+{"format":"bgra","native":false,"phase":2,"pixels":2048,"channel_errors":0}
+{"format":"bgra","native":true,"phase":0,"pixels":2048,"channel_errors":0}
+{"format":"bgra","native":true,"phase":1,"pixels":2048,"channel_errors":0}
+{"format":"bgra","native":true,"phase":2,"pixels":2048,"channel_errors":0}
+{"format":"nv12full","native":false,"phase":0,"pixels":2048,"channel_errors":0}
+{"format":"nv12full","native":false,"phase":1,"pixels":2048,"channel_errors":0}
+{"format":"nv12full","native":false,"phase":2,"pixels":2048,"channel_errors":0}
+{"format":"nv12full","native":true,"phase":0,"pixels":2048,"channel_errors":0}
+{"format":"nv12full","native":true,"phase":1,"pixels":2048,"channel_errors":0}
+{"format":"nv12full","native":true,"phase":2,"pixels":2048,"channel_errors":0}

@@ -1,0 +1,7 @@
+{
+  "status": "pass",
+  "frames": 12,
+  "pixels_checked": 24576,
+  "paired_native_byte_cases": 6,
+  "scope": "Rune-only virtual Metal pixel correctness, not decoder, physical GPU, zero-copy or GPUI pair"
+}
