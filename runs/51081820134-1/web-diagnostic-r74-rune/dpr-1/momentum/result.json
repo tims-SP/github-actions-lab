@@ -1,0 +1,1560 @@
+{
+  "mode": "momentum",
+  "dpr": 1,
+  "status": "pass",
+  "failure": null,
+  "observations": [
+    {
+      "label": "idle",
+      "beforeIdle": {
+        "submits": 3,
+        "rafs": 11
+      },
+      "afterIdle": {
+        "submits": 3,
+        "rafs": 11
+      }
+    },
+    {
+      "label": "release",
+      "dispatch": [
+        {
+          "type": "touchStart",
+          "y": 180,
+          "start": 3613.905004,
+          "end": 3709.209423
+        },
+        {
+          "type": "touchMove",
+          "y": 210,
+          "start": 3709.217375,
+          "end": 3722.423021
+        },
+        {
+          "type": "touchMove",
+          "y": 240,
+          "start": 3742.242354,
+          "end": 3955.389166
+        },
+        {
+          "type": "touchMove",
+          "y": 270,
+          "start": 3971.927331,
+          "end": 4179.056499
+        },
+        {
+          "type": "touchMove",
+          "y": 300,
+          "start": 4195.552161,
+          "end": 4205.412609
+        },
+        {
+          "type": "touchMove",
+          "y": 330,
+          "start": 4221.807701,
+          "end": 4423.136998
+        },
+        {
+          "type": "touchMove",
+          "y": 360,
+          "start": 4440.052193,
+          "end": 4890.314928
+        },
+        {
+          "type": "touchMove",
+          "y": 390,
+          "start": 4907.116895,
+          "end": 4927.309973
+        },
+        {
+          "type": "touchMove",
+          "y": 420,
+          "start": 4944.01095,
+          "end": 5148.449539
+        },
+        {
+          "type": "touchMove",
+          "y": 450,
+          "start": 5165.183264,
+          "end": 5384.400372
+        },
+        {
+          "type": "touchMove",
+          "y": 480,
+          "start": 5400.209273,
+          "end": 5605.072533
+        },
+        {
+          "type": "touchEnd",
+          "y": 480,
+          "start": 5621.758738,
+          "end": 5833.029607
+        }
+      ],
+      "release": {
+        "submits": 13,
+        "rafs": 23
+      }
+    },
+    {
+      "label": "post-release",
+      "proof": {
+        "submits": 14,
+        "rafs": 180,
+        "gpuErrors": []
+      },
+      "pointer": [
+        {
+          "type": "pointerdown",
+          "t": 2914.5999999999767,
+          "eventTime": 2828,
+          "y": 180,
+          "target": "CANVAS",
+          "submits": 3,
+          "rafs": 11
+        },
+        {
+          "type": "touchstart",
+          "t": 2917.0999999999767,
+          "eventTime": 2828,
+          "y": 180,
+          "target": "CANVAS",
+          "submits": 3,
+          "rafs": 12
+        },
+        {
+          "type": "pointermove",
+          "t": 2934.9000000000233,
+          "eventTime": 2923,
+          "y": 210,
+          "target": "CANVAS",
+          "submits": 3,
+          "rafs": 12
+        },
+        {
+          "type": "touchmove",
+          "t": 2935.5999999999767,
+          "eventTime": 2923,
+          "y": 210,
+          "target": "CANVAS",
+          "submits": 3,
+          "rafs": 13
+        },
+        {
+          "type": "pointermove",
+          "t": 3168.3000000000466,
+          "eventTime": 2956.5,
+          "y": 240,
+          "target": "CANVAS",
+          "submits": 4,
+          "rafs": 13
+        },
+        {
+          "type": "touchmove",
+          "t": 3168.9000000000233,
+          "eventTime": 2956.5,
+          "y": 240,
+          "target": "CANVAS",
+          "submits": 4,
+          "rafs": 14
+        },
+        {
+          "type": "pointermove",
+          "t": 3401.5,
+          "eventTime": 3188.5,
+          "y": 270,
+          "target": "CANVAS",
+          "submits": 5,
+          "rafs": 14
+        },
+        {
+          "type": "touchmove",
+          "t": 3401.9000000000233,
+          "eventTime": 3188.5,
+          "y": 270,
+          "target": "CANVAS",
+          "submits": 5,
+          "rafs": 15
+        },
+        {
+          "type": "pointermove",
+          "t": 3628.20000000007,
+          "eventTime": 3412.0999999999767,
+          "y": 300,
+          "target": "CANVAS",
+          "submits": 6,
+          "rafs": 15
+        },
+        {
+          "type": "touchmove",
+          "t": 3628.70000000007,
+          "eventTime": 3412.0999999999767,
+          "y": 300,
+          "target": "CANVAS",
+          "submits": 6,
+          "rafs": 16
+        },
+        {
+          "type": "pointermove",
+          "t": 3637.0999999999767,
+          "eventTime": 3435.5999999999767,
+          "y": 330,
+          "target": "CANVAS",
+          "submits": 7,
+          "rafs": 16
+        },
+        {
+          "type": "touchmove",
+          "t": 3637.5,
+          "eventTime": 3435.5999999999767,
+          "y": 330,
+          "target": "CANVAS",
+          "submits": 7,
+          "rafs": 17
+        },
+        {
+          "type": "pointermove",
+          "t": 4118.20000000007,
+          "eventTime": 3655.5,
+          "y": 360,
+          "target": "CANVAS",
+          "submits": 8,
+          "rafs": 17
+        },
+        {
+          "type": "touchmove",
+          "t": 4118.70000000007,
+          "eventTime": 3655.5,
+          "y": 360,
+          "target": "CANVAS",
+          "submits": 8,
+          "rafs": 18
+        },
+        {
+          "type": "pointermove",
+          "t": 4346.099999999977,
+          "eventTime": 4121.20000000007,
+          "y": 390,
+          "target": "CANVAS",
+          "submits": 9,
+          "rafs": 18
+        },
+        {
+          "type": "touchmove",
+          "t": 4346.599999999977,
+          "eventTime": 4121.20000000007,
+          "y": 390,
+          "target": "CANVAS",
+          "submits": 9,
+          "rafs": 19
+        },
+        {
+          "type": "pointermove",
+          "t": 4368.5,
+          "eventTime": 4158.5,
+          "y": 420,
+          "target": "CANVAS",
+          "submits": 10,
+          "rafs": 19
+        },
+        {
+          "type": "touchmove",
+          "t": 4369,
+          "eventTime": 4158.5,
+          "y": 420,
+          "target": "CANVAS",
+          "submits": 10,
+          "rafs": 20
+        },
+        {
+          "type": "pointermove",
+          "t": 4601.599999999977,
+          "eventTime": 4379.599999999977,
+          "y": 450,
+          "target": "CANVAS",
+          "submits": 11,
+          "rafs": 20
+        },
+        {
+          "type": "touchmove",
+          "t": 4602.099999999977,
+          "eventTime": 4379.599999999977,
+          "y": 450,
+          "target": "CANVAS",
+          "submits": 11,
+          "rafs": 21
+        },
+        {
+          "type": "pointermove",
+          "t": 4819.20000000007,
+          "eventTime": 4614.20000000007,
+          "y": 480,
+          "target": "CANVAS",
+          "submits": 12,
+          "rafs": 21
+        },
+        {
+          "type": "touchmove",
+          "t": 4819.599999999977,
+          "eventTime": 4614.20000000007,
+          "y": 480,
+          "target": "CANVAS",
+          "submits": 12,
+          "rafs": 22
+        },
+        {
+          "type": "pointerup",
+          "t": 5047.800000000047,
+          "eventTime": 4837.5,
+          "y": 480,
+          "target": "CANVAS",
+          "submits": 13,
+          "rafs": 22
+        },
+        {
+          "type": "touchend",
+          "t": 5048.800000000047,
+          "eventTime": 4837.5,
+          "y": 480,
+          "target": "CANVAS",
+          "submits": 13,
+          "rafs": 23
+        }
+      ],
+      "focus": "CANVAS",
+      "resources": [
+        {
+          "name": "http://127.0.0.1:37435/app.js?v=035cc31bb1ebfa76",
+          "startTime": 42.90000000002328,
+          "responseEnd": 48.70000000006985,
+          "responseStatus": 200,
+          "transferSize": 140628
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-7c094e1d19adb37f/src/platform/web/cpu_canvas.js",
+          "startTime": 53.800000000046566,
+          "responseEnd": 70.59999999997672,
+          "responseStatus": 200,
+          "transferSize": 3498
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-7c094e1d19adb37f/src/platform/web/bridge.js",
+          "startTime": 53.800000000046566,
+          "responseEnd": 68.09999999997672,
+          "responseStatus": 200,
+          "transferSize": 413040
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-7c094e1d19adb37f/src/platform/web/cpu_canvas_gl.js",
+          "startTime": 54,
+          "responseEnd": 71.20000000006985,
+          "responseStatus": 200,
+          "transferSize": 13497
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-7c094e1d19adb37f/src/platform/web/health.js",
+          "startTime": 54,
+          "responseEnd": 71.30000000004657,
+          "responseStatus": 200,
+          "transferSize": 17477
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-7c094e1d19adb37f/src/platform/web/islands/js_bridge.js",
+          "startTime": 54.09999999997672,
+          "responseEnd": 71.5,
+          "responseStatus": 200,
+          "transferSize": 5022
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-7c094e1d19adb37f/src/platform/web/pipelines.js",
+          "startTime": 54.20000000006985,
+          "responseEnd": 71.59999999997672,
+          "responseStatus": 200,
+          "transferSize": 20467
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-gpu-1b40f635d1fb848f/src/webgpu/hot.js",
+          "startTime": 54.20000000006985,
+          "responseEnd": 76.30000000004657,
+          "responseStatus": 200,
+          "transferSize": 4162
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-7c094e1d19adb37f/src/platform/web/platform.js",
+          "startTime": 54.20000000006985,
+          "responseEnd": 71.90000000002328,
+          "responseStatus": 200,
+          "transferSize": 82198
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-spell-9f26356939819120/src/web.js",
+          "startTime": 54.20000000006985,
+          "responseEnd": 78.59999999997672,
+          "responseStatus": 200,
+          "transferSize": 24934
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-image-3950c42d701d833f/src/from_url.js",
+          "startTime": 54.20000000006985,
+          "responseEnd": 78.70000000006985,
+          "responseStatus": 200,
+          "transferSize": 30736
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-text-b7d88d1f12cbe2ec/src/segmenter/web.js",
+          "startTime": 54.300000000046566,
+          "responseEnd": 79,
+          "responseStatus": 200,
+          "transferSize": 1251
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-text-fonts-2d59b01339a5614b/src/fonts/platform_text.js",
+          "startTime": 54.300000000046566,
+          "responseEnd": 79.70000000006985,
+          "responseStatus": 200,
+          "transferSize": 14174
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-text-raster-9c899fc6b4393b66/src/raster/browser_platform.js",
+          "startTime": 54.300000000046566,
+          "responseEnd": 79.59999999997672,
+          "responseStatus": 200,
+          "transferSize": 640
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-window-76afe33f46884a63/inline0.js",
+          "startTime": 54.300000000046566,
+          "responseEnd": 80.90000000002328,
+          "responseStatus": 200,
+          "transferSize": 436
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/web-hello-3aa4ed06be3d130a/inline0.js",
+          "startTime": 54.300000000046566,
+          "responseEnd": 82.59999999997672,
+          "responseStatus": 200,
+          "transferSize": 521
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/web-hello-3aa4ed06be3d130a/inline3.js",
+          "startTime": 54.40000000002328,
+          "responseEnd": 83.5,
+          "responseStatus": 200,
+          "transferSize": 849
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/web-hello-3aa4ed06be3d130a/inline4.js",
+          "startTime": 54.40000000002328,
+          "responseEnd": 83.80000000004657,
+          "responseStatus": 200,
+          "transferSize": 1749
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/web-hello-3aa4ed06be3d130a/inline9.js",
+          "startTime": 54.40000000002328,
+          "responseEnd": 84.09999999997672,
+          "responseStatus": 200,
+          "transferSize": 631
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/web-hello-3aa4ed06be3d130a/inline1.js",
+          "startTime": 54.5,
+          "responseEnd": 84.20000000006985,
+          "responseStatus": 200,
+          "transferSize": 407
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/web-hello-3aa4ed06be3d130a/inline2.js",
+          "startTime": 54.5,
+          "responseEnd": 84.30000000004657,
+          "responseStatus": 200,
+          "transferSize": 396
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/web-hello-3aa4ed06be3d130a/inline8.js",
+          "startTime": 54.5,
+          "responseEnd": 86.5,
+          "responseStatus": 200,
+          "transferSize": 415
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/web-hello-3aa4ed06be3d130a/inline7.js",
+          "startTime": 54.5,
+          "responseEnd": 87,
+          "responseStatus": 200,
+          "transferSize": 413
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/web-hello-3aa4ed06be3d130a/inline5.js",
+          "startTime": 54.59999999997672,
+          "responseEnd": 86.90000000002328,
+          "responseStatus": 200,
+          "transferSize": 409
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/web-hello-3aa4ed06be3d130a/inline6.js",
+          "startTime": 54.59999999997672,
+          "responseEnd": 87.30000000004657,
+          "responseStatus": 200,
+          "transferSize": 411
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/web-hello-3aa4ed06be3d130a/inline10.js",
+          "startTime": 54.70000000006985,
+          "responseEnd": 87.09999999997672,
+          "responseStatus": 200,
+          "transferSize": 405
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-7c094e1d19adb37f/src/platform/web/service_worker.js",
+          "startTime": 54.70000000006985,
+          "responseEnd": 87.5,
+          "responseStatus": 200,
+          "transferSize": 11336
+        },
+        {
+          "name": "http://127.0.0.1:37435/app_bg.wasm?v=9cd3fb8f0f776cd8",
+          "startTime": 96.70000000006985,
+          "responseEnd": 199.59999999997672,
+          "responseStatus": 200,
+          "transferSize": 24494115
+        },
+        {
+          "name": "http://127.0.0.1:37435/favicon.ico",
+          "startTime": 98.70000000006985,
+          "responseEnd": 102.40000000002328,
+          "responseStatus": 404,
+          "transferSize": 300
+        }
+      ]
+    },
+    {
+      "label": "momentum",
+      "changed": true,
+      "postReleaseSubmit": true
+    },
+    {
+      "label": "final",
+      "proof": {
+        "submits": 14,
+        "rafs": 180,
+        "gpuErrors": []
+      },
+      "pointer": [
+        {
+          "type": "pointerdown",
+          "t": 2914.5999999999767,
+          "eventTime": 2828,
+          "y": 180,
+          "target": "CANVAS",
+          "submits": 3,
+          "rafs": 11
+        },
+        {
+          "type": "touchstart",
+          "t": 2917.0999999999767,
+          "eventTime": 2828,
+          "y": 180,
+          "target": "CANVAS",
+          "submits": 3,
+          "rafs": 12
+        },
+        {
+          "type": "pointermove",
+          "t": 2934.9000000000233,
+          "eventTime": 2923,
+          "y": 210,
+          "target": "CANVAS",
+          "submits": 3,
+          "rafs": 12
+        },
+        {
+          "type": "touchmove",
+          "t": 2935.5999999999767,
+          "eventTime": 2923,
+          "y": 210,
+          "target": "CANVAS",
+          "submits": 3,
+          "rafs": 13
+        },
+        {
+          "type": "pointermove",
+          "t": 3168.3000000000466,
+          "eventTime": 2956.5,
+          "y": 240,
+          "target": "CANVAS",
+          "submits": 4,
+          "rafs": 13
+        },
+        {
+          "type": "touchmove",
+          "t": 3168.9000000000233,
+          "eventTime": 2956.5,
+          "y": 240,
+          "target": "CANVAS",
+          "submits": 4,
+          "rafs": 14
+        },
+        {
+          "type": "pointermove",
+          "t": 3401.5,
+          "eventTime": 3188.5,
+          "y": 270,
+          "target": "CANVAS",
+          "submits": 5,
+          "rafs": 14
+        },
+        {
+          "type": "touchmove",
+          "t": 3401.9000000000233,
+          "eventTime": 3188.5,
+          "y": 270,
+          "target": "CANVAS",
+          "submits": 5,
+          "rafs": 15
+        },
+        {
+          "type": "pointermove",
+          "t": 3628.20000000007,
+          "eventTime": 3412.0999999999767,
+          "y": 300,
+          "target": "CANVAS",
+          "submits": 6,
+          "rafs": 15
+        },
+        {
+          "type": "touchmove",
+          "t": 3628.70000000007,
+          "eventTime": 3412.0999999999767,
+          "y": 300,
+          "target": "CANVAS",
+          "submits": 6,
+          "rafs": 16
+        },
+        {
+          "type": "pointermove",
+          "t": 3637.0999999999767,
+          "eventTime": 3435.5999999999767,
+          "y": 330,
+          "target": "CANVAS",
+          "submits": 7,
+          "rafs": 16
+        },
+        {
+          "type": "touchmove",
+          "t": 3637.5,
+          "eventTime": 3435.5999999999767,
+          "y": 330,
+          "target": "CANVAS",
+          "submits": 7,
+          "rafs": 17
+        },
+        {
+          "type": "pointermove",
+          "t": 4118.20000000007,
+          "eventTime": 3655.5,
+          "y": 360,
+          "target": "CANVAS",
+          "submits": 8,
+          "rafs": 17
+        },
+        {
+          "type": "touchmove",
+          "t": 4118.70000000007,
+          "eventTime": 3655.5,
+          "y": 360,
+          "target": "CANVAS",
+          "submits": 8,
+          "rafs": 18
+        },
+        {
+          "type": "pointermove",
+          "t": 4346.099999999977,
+          "eventTime": 4121.20000000007,
+          "y": 390,
+          "target": "CANVAS",
+          "submits": 9,
+          "rafs": 18
+        },
+        {
+          "type": "touchmove",
+          "t": 4346.599999999977,
+          "eventTime": 4121.20000000007,
+          "y": 390,
+          "target": "CANVAS",
+          "submits": 9,
+          "rafs": 19
+        },
+        {
+          "type": "pointermove",
+          "t": 4368.5,
+          "eventTime": 4158.5,
+          "y": 420,
+          "target": "CANVAS",
+          "submits": 10,
+          "rafs": 19
+        },
+        {
+          "type": "touchmove",
+          "t": 4369,
+          "eventTime": 4158.5,
+          "y": 420,
+          "target": "CANVAS",
+          "submits": 10,
+          "rafs": 20
+        },
+        {
+          "type": "pointermove",
+          "t": 4601.599999999977,
+          "eventTime": 4379.599999999977,
+          "y": 450,
+          "target": "CANVAS",
+          "submits": 11,
+          "rafs": 20
+        },
+        {
+          "type": "touchmove",
+          "t": 4602.099999999977,
+          "eventTime": 4379.599999999977,
+          "y": 450,
+          "target": "CANVAS",
+          "submits": 11,
+          "rafs": 21
+        },
+        {
+          "type": "pointermove",
+          "t": 4819.20000000007,
+          "eventTime": 4614.20000000007,
+          "y": 480,
+          "target": "CANVAS",
+          "submits": 12,
+          "rafs": 21
+        },
+        {
+          "type": "touchmove",
+          "t": 4819.599999999977,
+          "eventTime": 4614.20000000007,
+          "y": 480,
+          "target": "CANVAS",
+          "submits": 12,
+          "rafs": 22
+        },
+        {
+          "type": "pointerup",
+          "t": 5047.800000000047,
+          "eventTime": 4837.5,
+          "y": 480,
+          "target": "CANVAS",
+          "submits": 13,
+          "rafs": 22
+        },
+        {
+          "type": "touchend",
+          "t": 5048.800000000047,
+          "eventTime": 4837.5,
+          "y": 480,
+          "target": "CANVAS",
+          "submits": 13,
+          "rafs": 23
+        }
+      ],
+      "focus": "CANVAS",
+      "resources": [
+        {
+          "name": "http://127.0.0.1:37435/app.js?v=035cc31bb1ebfa76",
+          "startTime": 42.90000000002328,
+          "responseEnd": 48.70000000006985,
+          "responseStatus": 200,
+          "transferSize": 140628
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-7c094e1d19adb37f/src/platform/web/cpu_canvas.js",
+          "startTime": 53.800000000046566,
+          "responseEnd": 70.59999999997672,
+          "responseStatus": 200,
+          "transferSize": 3498
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-7c094e1d19adb37f/src/platform/web/bridge.js",
+          "startTime": 53.800000000046566,
+          "responseEnd": 68.09999999997672,
+          "responseStatus": 200,
+          "transferSize": 413040
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-7c094e1d19adb37f/src/platform/web/cpu_canvas_gl.js",
+          "startTime": 54,
+          "responseEnd": 71.20000000006985,
+          "responseStatus": 200,
+          "transferSize": 13497
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-7c094e1d19adb37f/src/platform/web/health.js",
+          "startTime": 54,
+          "responseEnd": 71.30000000004657,
+          "responseStatus": 200,
+          "transferSize": 17477
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-7c094e1d19adb37f/src/platform/web/islands/js_bridge.js",
+          "startTime": 54.09999999997672,
+          "responseEnd": 71.5,
+          "responseStatus": 200,
+          "transferSize": 5022
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-7c094e1d19adb37f/src/platform/web/pipelines.js",
+          "startTime": 54.20000000006985,
+          "responseEnd": 71.59999999997672,
+          "responseStatus": 200,
+          "transferSize": 20467
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-gpu-1b40f635d1fb848f/src/webgpu/hot.js",
+          "startTime": 54.20000000006985,
+          "responseEnd": 76.30000000004657,
+          "responseStatus": 200,
+          "transferSize": 4162
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-7c094e1d19adb37f/src/platform/web/platform.js",
+          "startTime": 54.20000000006985,
+          "responseEnd": 71.90000000002328,
+          "responseStatus": 200,
+          "transferSize": 82198
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-spell-9f26356939819120/src/web.js",
+          "startTime": 54.20000000006985,
+          "responseEnd": 78.59999999997672,
+          "responseStatus": 200,
+          "transferSize": 24934
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-image-3950c42d701d833f/src/from_url.js",
+          "startTime": 54.20000000006985,
+          "responseEnd": 78.70000000006985,
+          "responseStatus": 200,
+          "transferSize": 30736
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-text-b7d88d1f12cbe2ec/src/segmenter/web.js",
+          "startTime": 54.300000000046566,
+          "responseEnd": 79,
+          "responseStatus": 200,
+          "transferSize": 1251
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-text-fonts-2d59b01339a5614b/src/fonts/platform_text.js",
+          "startTime": 54.300000000046566,
+          "responseEnd": 79.70000000006985,
+          "responseStatus": 200,
+          "transferSize": 14174
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-text-raster-9c899fc6b4393b66/src/raster/browser_platform.js",
+          "startTime": 54.300000000046566,
+          "responseEnd": 79.59999999997672,
+          "responseStatus": 200,
+          "transferSize": 640
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-window-76afe33f46884a63/inline0.js",
+          "startTime": 54.300000000046566,
+          "responseEnd": 80.90000000002328,
+          "responseStatus": 200,
+          "transferSize": 436
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/web-hello-3aa4ed06be3d130a/inline0.js",
+          "startTime": 54.300000000046566,
+          "responseEnd": 82.59999999997672,
+          "responseStatus": 200,
+          "transferSize": 521
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/web-hello-3aa4ed06be3d130a/inline3.js",
+          "startTime": 54.40000000002328,
+          "responseEnd": 83.5,
+          "responseStatus": 200,
+          "transferSize": 849
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/web-hello-3aa4ed06be3d130a/inline4.js",
+          "startTime": 54.40000000002328,
+          "responseEnd": 83.80000000004657,
+          "responseStatus": 200,
+          "transferSize": 1749
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/web-hello-3aa4ed06be3d130a/inline9.js",
+          "startTime": 54.40000000002328,
+          "responseEnd": 84.09999999997672,
+          "responseStatus": 200,
+          "transferSize": 631
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/web-hello-3aa4ed06be3d130a/inline1.js",
+          "startTime": 54.5,
+          "responseEnd": 84.20000000006985,
+          "responseStatus": 200,
+          "transferSize": 407
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/web-hello-3aa4ed06be3d130a/inline2.js",
+          "startTime": 54.5,
+          "responseEnd": 84.30000000004657,
+          "responseStatus": 200,
+          "transferSize": 396
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/web-hello-3aa4ed06be3d130a/inline8.js",
+          "startTime": 54.5,
+          "responseEnd": 86.5,
+          "responseStatus": 200,
+          "transferSize": 415
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/web-hello-3aa4ed06be3d130a/inline7.js",
+          "startTime": 54.5,
+          "responseEnd": 87,
+          "responseStatus": 200,
+          "transferSize": 413
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/web-hello-3aa4ed06be3d130a/inline5.js",
+          "startTime": 54.59999999997672,
+          "responseEnd": 86.90000000002328,
+          "responseStatus": 200,
+          "transferSize": 409
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/web-hello-3aa4ed06be3d130a/inline6.js",
+          "startTime": 54.59999999997672,
+          "responseEnd": 87.30000000004657,
+          "responseStatus": 200,
+          "transferSize": 411
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/web-hello-3aa4ed06be3d130a/inline10.js",
+          "startTime": 54.70000000006985,
+          "responseEnd": 87.09999999997672,
+          "responseStatus": 200,
+          "transferSize": 405
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-7c094e1d19adb37f/src/platform/web/service_worker.js",
+          "startTime": 54.70000000006985,
+          "responseEnd": 87.5,
+          "responseStatus": 200,
+          "transferSize": 11336
+        },
+        {
+          "name": "http://127.0.0.1:37435/app_bg.wasm?v=9cd3fb8f0f776cd8",
+          "startTime": 96.70000000006985,
+          "responseEnd": 199.59999999997672,
+          "responseStatus": 200,
+          "transferSize": 24494115
+        },
+        {
+          "name": "http://127.0.0.1:37435/favicon.ico",
+          "startTime": 98.70000000006985,
+          "responseEnd": 102.40000000002328,
+          "responseStatus": 404,
+          "transferSize": 300
+        }
+      ]
+    },
+    {
+      "label": "cleanup",
+      "proof": {
+        "submits": 14,
+        "rafs": 180,
+        "gpuErrors": []
+      },
+      "pointer": [
+        {
+          "type": "pointerdown",
+          "t": 2914.5999999999767,
+          "eventTime": 2828,
+          "y": 180,
+          "target": "CANVAS",
+          "submits": 3,
+          "rafs": 11
+        },
+        {
+          "type": "touchstart",
+          "t": 2917.0999999999767,
+          "eventTime": 2828,
+          "y": 180,
+          "target": "CANVAS",
+          "submits": 3,
+          "rafs": 12
+        },
+        {
+          "type": "pointermove",
+          "t": 2934.9000000000233,
+          "eventTime": 2923,
+          "y": 210,
+          "target": "CANVAS",
+          "submits": 3,
+          "rafs": 12
+        },
+        {
+          "type": "touchmove",
+          "t": 2935.5999999999767,
+          "eventTime": 2923,
+          "y": 210,
+          "target": "CANVAS",
+          "submits": 3,
+          "rafs": 13
+        },
+        {
+          "type": "pointermove",
+          "t": 3168.3000000000466,
+          "eventTime": 2956.5,
+          "y": 240,
+          "target": "CANVAS",
+          "submits": 4,
+          "rafs": 13
+        },
+        {
+          "type": "touchmove",
+          "t": 3168.9000000000233,
+          "eventTime": 2956.5,
+          "y": 240,
+          "target": "CANVAS",
+          "submits": 4,
+          "rafs": 14
+        },
+        {
+          "type": "pointermove",
+          "t": 3401.5,
+          "eventTime": 3188.5,
+          "y": 270,
+          "target": "CANVAS",
+          "submits": 5,
+          "rafs": 14
+        },
+        {
+          "type": "touchmove",
+          "t": 3401.9000000000233,
+          "eventTime": 3188.5,
+          "y": 270,
+          "target": "CANVAS",
+          "submits": 5,
+          "rafs": 15
+        },
+        {
+          "type": "pointermove",
+          "t": 3628.20000000007,
+          "eventTime": 3412.0999999999767,
+          "y": 300,
+          "target": "CANVAS",
+          "submits": 6,
+          "rafs": 15
+        },
+        {
+          "type": "touchmove",
+          "t": 3628.70000000007,
+          "eventTime": 3412.0999999999767,
+          "y": 300,
+          "target": "CANVAS",
+          "submits": 6,
+          "rafs": 16
+        },
+        {
+          "type": "pointermove",
+          "t": 3637.0999999999767,
+          "eventTime": 3435.5999999999767,
+          "y": 330,
+          "target": "CANVAS",
+          "submits": 7,
+          "rafs": 16
+        },
+        {
+          "type": "touchmove",
+          "t": 3637.5,
+          "eventTime": 3435.5999999999767,
+          "y": 330,
+          "target": "CANVAS",
+          "submits": 7,
+          "rafs": 17
+        },
+        {
+          "type": "pointermove",
+          "t": 4118.20000000007,
+          "eventTime": 3655.5,
+          "y": 360,
+          "target": "CANVAS",
+          "submits": 8,
+          "rafs": 17
+        },
+        {
+          "type": "touchmove",
+          "t": 4118.70000000007,
+          "eventTime": 3655.5,
+          "y": 360,
+          "target": "CANVAS",
+          "submits": 8,
+          "rafs": 18
+        },
+        {
+          "type": "pointermove",
+          "t": 4346.099999999977,
+          "eventTime": 4121.20000000007,
+          "y": 390,
+          "target": "CANVAS",
+          "submits": 9,
+          "rafs": 18
+        },
+        {
+          "type": "touchmove",
+          "t": 4346.599999999977,
+          "eventTime": 4121.20000000007,
+          "y": 390,
+          "target": "CANVAS",
+          "submits": 9,
+          "rafs": 19
+        },
+        {
+          "type": "pointermove",
+          "t": 4368.5,
+          "eventTime": 4158.5,
+          "y": 420,
+          "target": "CANVAS",
+          "submits": 10,
+          "rafs": 19
+        },
+        {
+          "type": "touchmove",
+          "t": 4369,
+          "eventTime": 4158.5,
+          "y": 420,
+          "target": "CANVAS",
+          "submits": 10,
+          "rafs": 20
+        },
+        {
+          "type": "pointermove",
+          "t": 4601.599999999977,
+          "eventTime": 4379.599999999977,
+          "y": 450,
+          "target": "CANVAS",
+          "submits": 11,
+          "rafs": 20
+        },
+        {
+          "type": "touchmove",
+          "t": 4602.099999999977,
+          "eventTime": 4379.599999999977,
+          "y": 450,
+          "target": "CANVAS",
+          "submits": 11,
+          "rafs": 21
+        },
+        {
+          "type": "pointermove",
+          "t": 4819.20000000007,
+          "eventTime": 4614.20000000007,
+          "y": 480,
+          "target": "CANVAS",
+          "submits": 12,
+          "rafs": 21
+        },
+        {
+          "type": "touchmove",
+          "t": 4819.599999999977,
+          "eventTime": 4614.20000000007,
+          "y": 480,
+          "target": "CANVAS",
+          "submits": 12,
+          "rafs": 22
+        },
+        {
+          "type": "pointerup",
+          "t": 5047.800000000047,
+          "eventTime": 4837.5,
+          "y": 480,
+          "target": "CANVAS",
+          "submits": 13,
+          "rafs": 22
+        },
+        {
+          "type": "touchend",
+          "t": 5048.800000000047,
+          "eventTime": 4837.5,
+          "y": 480,
+          "target": "CANVAS",
+          "submits": 13,
+          "rafs": 23
+        }
+      ],
+      "focus": "CANVAS",
+      "resources": [
+        {
+          "name": "http://127.0.0.1:37435/app.js?v=035cc31bb1ebfa76",
+          "startTime": 42.90000000002328,
+          "responseEnd": 48.70000000006985,
+          "responseStatus": 200,
+          "transferSize": 140628
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-7c094e1d19adb37f/src/platform/web/cpu_canvas.js",
+          "startTime": 53.800000000046566,
+          "responseEnd": 70.59999999997672,
+          "responseStatus": 200,
+          "transferSize": 3498
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-7c094e1d19adb37f/src/platform/web/bridge.js",
+          "startTime": 53.800000000046566,
+          "responseEnd": 68.09999999997672,
+          "responseStatus": 200,
+          "transferSize": 413040
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-7c094e1d19adb37f/src/platform/web/cpu_canvas_gl.js",
+          "startTime": 54,
+          "responseEnd": 71.20000000006985,
+          "responseStatus": 200,
+          "transferSize": 13497
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-7c094e1d19adb37f/src/platform/web/health.js",
+          "startTime": 54,
+          "responseEnd": 71.30000000004657,
+          "responseStatus": 200,
+          "transferSize": 17477
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-7c094e1d19adb37f/src/platform/web/islands/js_bridge.js",
+          "startTime": 54.09999999997672,
+          "responseEnd": 71.5,
+          "responseStatus": 200,
+          "transferSize": 5022
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-7c094e1d19adb37f/src/platform/web/pipelines.js",
+          "startTime": 54.20000000006985,
+          "responseEnd": 71.59999999997672,
+          "responseStatus": 200,
+          "transferSize": 20467
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-gpu-1b40f635d1fb848f/src/webgpu/hot.js",
+          "startTime": 54.20000000006985,
+          "responseEnd": 76.30000000004657,
+          "responseStatus": 200,
+          "transferSize": 4162
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-7c094e1d19adb37f/src/platform/web/platform.js",
+          "startTime": 54.20000000006985,
+          "responseEnd": 71.90000000002328,
+          "responseStatus": 200,
+          "transferSize": 82198
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-spell-9f26356939819120/src/web.js",
+          "startTime": 54.20000000006985,
+          "responseEnd": 78.59999999997672,
+          "responseStatus": 200,
+          "transferSize": 24934
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-image-3950c42d701d833f/src/from_url.js",
+          "startTime": 54.20000000006985,
+          "responseEnd": 78.70000000006985,
+          "responseStatus": 200,
+          "transferSize": 30736
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-text-b7d88d1f12cbe2ec/src/segmenter/web.js",
+          "startTime": 54.300000000046566,
+          "responseEnd": 79,
+          "responseStatus": 200,
+          "transferSize": 1251
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-text-fonts-2d59b01339a5614b/src/fonts/platform_text.js",
+          "startTime": 54.300000000046566,
+          "responseEnd": 79.70000000006985,
+          "responseStatus": 200,
+          "transferSize": 14174
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-text-raster-9c899fc6b4393b66/src/raster/browser_platform.js",
+          "startTime": 54.300000000046566,
+          "responseEnd": 79.59999999997672,
+          "responseStatus": 200,
+          "transferSize": 640
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-window-76afe33f46884a63/inline0.js",
+          "startTime": 54.300000000046566,
+          "responseEnd": 80.90000000002328,
+          "responseStatus": 200,
+          "transferSize": 436
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/web-hello-3aa4ed06be3d130a/inline0.js",
+          "startTime": 54.300000000046566,
+          "responseEnd": 82.59999999997672,
+          "responseStatus": 200,
+          "transferSize": 521
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/web-hello-3aa4ed06be3d130a/inline3.js",
+          "startTime": 54.40000000002328,
+          "responseEnd": 83.5,
+          "responseStatus": 200,
+          "transferSize": 849
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/web-hello-3aa4ed06be3d130a/inline4.js",
+          "startTime": 54.40000000002328,
+          "responseEnd": 83.80000000004657,
+          "responseStatus": 200,
+          "transferSize": 1749
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/web-hello-3aa4ed06be3d130a/inline9.js",
+          "startTime": 54.40000000002328,
+          "responseEnd": 84.09999999997672,
+          "responseStatus": 200,
+          "transferSize": 631
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/web-hello-3aa4ed06be3d130a/inline1.js",
+          "startTime": 54.5,
+          "responseEnd": 84.20000000006985,
+          "responseStatus": 200,
+          "transferSize": 407
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/web-hello-3aa4ed06be3d130a/inline2.js",
+          "startTime": 54.5,
+          "responseEnd": 84.30000000004657,
+          "responseStatus": 200,
+          "transferSize": 396
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/web-hello-3aa4ed06be3d130a/inline8.js",
+          "startTime": 54.5,
+          "responseEnd": 86.5,
+          "responseStatus": 200,
+          "transferSize": 415
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/web-hello-3aa4ed06be3d130a/inline7.js",
+          "startTime": 54.5,
+          "responseEnd": 87,
+          "responseStatus": 200,
+          "transferSize": 413
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/web-hello-3aa4ed06be3d130a/inline5.js",
+          "startTime": 54.59999999997672,
+          "responseEnd": 86.90000000002328,
+          "responseStatus": 200,
+          "transferSize": 409
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/web-hello-3aa4ed06be3d130a/inline6.js",
+          "startTime": 54.59999999997672,
+          "responseEnd": 87.30000000004657,
+          "responseStatus": 200,
+          "transferSize": 411
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/web-hello-3aa4ed06be3d130a/inline10.js",
+          "startTime": 54.70000000006985,
+          "responseEnd": 87.09999999997672,
+          "responseStatus": 200,
+          "transferSize": 405
+        },
+        {
+          "name": "http://127.0.0.1:37435/snippets/rune-7c094e1d19adb37f/src/platform/web/service_worker.js",
+          "startTime": 54.70000000006985,
+          "responseEnd": 87.5,
+          "responseStatus": 200,
+          "transferSize": 11336
+        },
+        {
+          "name": "http://127.0.0.1:37435/app_bg.wasm?v=9cd3fb8f0f776cd8",
+          "startTime": 96.70000000006985,
+          "responseEnd": 199.59999999997672,
+          "responseStatus": 200,
+          "transferSize": 24494115
+        },
+        {
+          "name": "http://127.0.0.1:37435/favicon.ico",
+          "startTime": 98.70000000006985,
+          "responseEnd": 102.40000000002328,
+          "responseStatus": 404,
+          "transferSize": 300
+        }
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "url": "/",
+      "status": 200,
+      "ms": 794.117875
+    },
+    {
+      "url": "/app.js?v=035cc31bb1ebfa76",
+      "status": 200,
+      "ms": 832.695784
+    },
+    {
+      "url": "/snippets/rune-7c094e1d19adb37f/src/platform/web/bridge.js",
+      "status": 200,
+      "ms": 849.632649
+    },
+    {
+      "url": "/snippets/rune-7c094e1d19adb37f/src/platform/web/cpu_canvas.js",
+      "status": 200,
+      "ms": 856.169469
+    },
+    {
+      "url": "/snippets/rune-7c094e1d19adb37f/src/platform/web/cpu_canvas_gl.js",
+      "status": 200,
+      "ms": 856.435785
+    },
+    {
+      "url": "/snippets/rune-7c094e1d19adb37f/src/platform/web/health.js",
+      "status": 200,
+      "ms": 856.610745
+    },
+    {
+      "url": "/snippets/rune-7c094e1d19adb37f/src/platform/web/islands/js_bridge.js",
+      "status": 200,
+      "ms": 856.7154
+    },
+    {
+      "url": "/snippets/rune-7c094e1d19adb37f/src/platform/web/pipelines.js",
+      "status": 200,
+      "ms": 856.801759
+    },
+    {
+      "url": "/snippets/rune-7c094e1d19adb37f/src/platform/web/platform.js",
+      "status": 200,
+      "ms": 857.177377
+    },
+    {
+      "url": "/snippets/rune-gpu-1b40f635d1fb848f/src/webgpu/hot.js",
+      "status": 200,
+      "ms": 858.581145
+    },
+    {
+      "url": "/snippets/rune-image-3950c42d701d833f/src/from_url.js",
+      "status": 200,
+      "ms": 859.108529
+    },
+    {
+      "url": "/snippets/rune-spell-9f26356939819120/src/web.js",
+      "status": 200,
+      "ms": 859.224572
+    },
+    {
+      "url": "/snippets/rune-text-b7d88d1f12cbe2ec/src/segmenter/web.js",
+      "status": 200,
+      "ms": 864.306368
+    },
+    {
+      "url": "/snippets/rune-text-fonts-2d59b01339a5614b/src/fonts/platform_text.js",
+      "status": 200,
+      "ms": 864.437373
+    },
+    {
+      "url": "/snippets/rune-text-raster-9c899fc6b4393b66/src/raster/browser_platform.js",
+      "status": 200,
+      "ms": 865.467034
+    },
+    {
+      "url": "/snippets/rune-window-76afe33f46884a63/inline0.js",
+      "status": 200,
+      "ms": 866.833265
+    },
+    {
+      "url": "/snippets/web-hello-3aa4ed06be3d130a/inline0.js",
+      "status": 200,
+      "ms": 868.64556
+    },
+    {
+      "url": "/snippets/web-hello-3aa4ed06be3d130a/inline3.js",
+      "status": 200,
+      "ms": 868.70561
+    },
+    {
+      "url": "/snippets/web-hello-3aa4ed06be3d130a/inline4.js",
+      "status": 200,
+      "ms": 868.763816
+    },
+    {
+      "url": "/snippets/web-hello-3aa4ed06be3d130a/inline9.js",
+      "status": 200,
+      "ms": 869.140717
+    },
+    {
+      "url": "/snippets/web-hello-3aa4ed06be3d130a/inline1.js",
+      "status": 200,
+      "ms": 869.265853
+    },
+    {
+      "url": "/snippets/web-hello-3aa4ed06be3d130a/inline2.js",
+      "status": 200,
+      "ms": 869.41885
+    },
+    {
+      "url": "/snippets/web-hello-3aa4ed06be3d130a/inline8.js",
+      "status": 200,
+      "ms": 872.502195
+    },
+    {
+      "url": "/snippets/web-hello-3aa4ed06be3d130a/inline5.js",
+      "status": 200,
+      "ms": 872.604668
+    },
+    {
+      "url": "/snippets/web-hello-3aa4ed06be3d130a/inline7.js",
+      "status": 200,
+      "ms": 872.682954
+    },
+    {
+      "url": "/snippets/web-hello-3aa4ed06be3d130a/inline10.js",
+      "status": 200,
+      "ms": 872.752858
+    },
+    {
+      "url": "/snippets/rune-7c094e1d19adb37f/src/platform/web/service_worker.js",
+      "status": 200,
+      "ms": 873.06342
+    },
+    {
+      "url": "/snippets/web-hello-3aa4ed06be3d130a/inline6.js",
+      "status": 200,
+      "ms": 873.153694
+    },
+    {
+      "url": "/favicon.ico",
+      "status": 404,
+      "ms": 888.375268
+    },
+    {
+      "url": "/app_bg.wasm?v=9cd3fb8f0f776cd8",
+      "status": 200,
+      "ms": 904.426341
+    }
+  ],
+  "errors": [
+    {
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ],
+  "scope": "resolution and fixture diagnostic; software GPU, not full upstream smoke or paired performance"
+}

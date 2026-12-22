@@ -1,0 +1,385 @@
+{
+  "mode": "fonts-main",
+  "dpr": 1,
+  "status": "failed",
+  "failure": {
+    "message": "page.waitForFunction: Timeout 30000ms exceeded.",
+    "stack": "page.waitForFunction: Timeout 30000ms exceeded.\n    at /home/runner/work/github-actions-lab/github-actions-lab/experiments/rune-gpui/web-diagnostic-r74.mjs:134:24"
+  },
+  "observations": [
+    {
+      "label": "cleanup",
+      "proof": {
+        "submits": 4,
+        "rafs": 1705,
+        "gpuErrors": []
+      },
+      "pointer": [],
+      "focus": "CANVAS",
+      "resources": [
+        {
+          "name": "http://127.0.0.1:43657/app.js?v=035cc31bb1ebfa76",
+          "startTime": 30.099999999976717,
+          "responseEnd": 38.199999999953434,
+          "responseStatus": 200,
+          "transferSize": 140628
+        },
+        {
+          "name": "http://127.0.0.1:43657/snippets/rune-7c094e1d19adb37f/src/platform/web/bridge.js",
+          "startTime": 41.699999999953434,
+          "responseEnd": 66.09999999997672,
+          "responseStatus": 200,
+          "transferSize": 413040
+        },
+        {
+          "name": "http://127.0.0.1:43657/snippets/rune-7c094e1d19adb37f/src/platform/web/cpu_canvas.js",
+          "startTime": 41.800000000046566,
+          "responseEnd": 65.59999999997672,
+          "responseStatus": 200,
+          "transferSize": 3498
+        },
+        {
+          "name": "http://127.0.0.1:43657/snippets/rune-7c094e1d19adb37f/src/platform/web/cpu_canvas_gl.js",
+          "startTime": 41.800000000046566,
+          "responseEnd": 66.19999999995343,
+          "responseStatus": 200,
+          "transferSize": 13497
+        },
+        {
+          "name": "http://127.0.0.1:43657/snippets/rune-7c094e1d19adb37f/src/platform/web/health.js",
+          "startTime": 41.90000000002328,
+          "responseEnd": 66.30000000004657,
+          "responseStatus": 200,
+          "transferSize": 17477
+        },
+        {
+          "name": "http://127.0.0.1:43657/snippets/rune-7c094e1d19adb37f/src/platform/web/pipelines.js",
+          "startTime": 42,
+          "responseEnd": 66.40000000002328,
+          "responseStatus": 200,
+          "transferSize": 20467
+        },
+        {
+          "name": "http://127.0.0.1:43657/snippets/rune-7c094e1d19adb37f/src/platform/web/islands/js_bridge.js",
+          "startTime": 42,
+          "responseEnd": 66.40000000002328,
+          "responseStatus": 200,
+          "transferSize": 5022
+        },
+        {
+          "name": "http://127.0.0.1:43657/snippets/rune-gpu-1b40f635d1fb848f/src/webgpu/hot.js",
+          "startTime": 42.09999999997672,
+          "responseEnd": 77.59999999997672,
+          "responseStatus": 200,
+          "transferSize": 4162
+        },
+        {
+          "name": "http://127.0.0.1:43657/snippets/rune-text-b7d88d1f12cbe2ec/src/segmenter/web.js",
+          "startTime": 42.09999999997672,
+          "responseEnd": 78,
+          "responseStatus": 200,
+          "transferSize": 1251
+        },
+        {
+          "name": "http://127.0.0.1:43657/snippets/rune-image-3950c42d701d833f/src/from_url.js",
+          "startTime": 42.09999999997672,
+          "responseEnd": 81.19999999995343,
+          "responseStatus": 200,
+          "transferSize": 30736
+        },
+        {
+          "name": "http://127.0.0.1:43657/snippets/rune-spell-9f26356939819120/src/web.js",
+          "startTime": 42.09999999997672,
+          "responseEnd": 81.80000000004657,
+          "responseStatus": 200,
+          "transferSize": 24934
+        },
+        {
+          "name": "http://127.0.0.1:43657/snippets/rune-7c094e1d19adb37f/src/platform/web/platform.js",
+          "startTime": 42.09999999997672,
+          "responseEnd": 83.40000000002328,
+          "responseStatus": 200,
+          "transferSize": 82198
+        },
+        {
+          "name": "http://127.0.0.1:43657/snippets/rune-text-fonts-2d59b01339a5614b/src/fonts/platform_text.js",
+          "startTime": 42.09999999997672,
+          "responseEnd": 82.5,
+          "responseStatus": 200,
+          "transferSize": 14174
+        },
+        {
+          "name": "http://127.0.0.1:43657/snippets/rune-text-raster-9c899fc6b4393b66/src/raster/browser_platform.js",
+          "startTime": 42.09999999997672,
+          "responseEnd": 88.30000000004657,
+          "responseStatus": 200,
+          "transferSize": 640
+        },
+        {
+          "name": "http://127.0.0.1:43657/snippets/rune-window-76afe33f46884a63/inline0.js",
+          "startTime": 42.199999999953434,
+          "responseEnd": 88.5,
+          "responseStatus": 200,
+          "transferSize": 436
+        },
+        {
+          "name": "http://127.0.0.1:43657/snippets/web-hello-3aa4ed06be3d130a/inline0.js",
+          "startTime": 42.300000000046566,
+          "responseEnd": 88.69999999995343,
+          "responseStatus": 200,
+          "transferSize": 521
+        },
+        {
+          "name": "http://127.0.0.1:43657/snippets/web-hello-3aa4ed06be3d130a/inline3.js",
+          "startTime": 42.300000000046566,
+          "responseEnd": 89,
+          "responseStatus": 200,
+          "transferSize": 849
+        },
+        {
+          "name": "http://127.0.0.1:43657/snippets/web-hello-3aa4ed06be3d130a/inline4.js",
+          "startTime": 42.300000000046566,
+          "responseEnd": 89.30000000004657,
+          "responseStatus": 200,
+          "transferSize": 1749
+        },
+        {
+          "name": "http://127.0.0.1:43657/snippets/web-hello-3aa4ed06be3d130a/inline9.js",
+          "startTime": 42.300000000046566,
+          "responseEnd": 89.30000000004657,
+          "responseStatus": 200,
+          "transferSize": 631
+        },
+        {
+          "name": "http://127.0.0.1:43657/snippets/web-hello-3aa4ed06be3d130a/inline2.js",
+          "startTime": 42.300000000046566,
+          "responseEnd": 94.69999999995343,
+          "responseStatus": 200,
+          "transferSize": 396
+        },
+        {
+          "name": "http://127.0.0.1:43657/snippets/web-hello-3aa4ed06be3d130a/inline1.js",
+          "startTime": 42.300000000046566,
+          "responseEnd": 94.5,
+          "responseStatus": 200,
+          "transferSize": 407
+        },
+        {
+          "name": "http://127.0.0.1:43657/snippets/web-hello-3aa4ed06be3d130a/inline7.js",
+          "startTime": 42.40000000002328,
+          "responseEnd": 94.69999999995343,
+          "responseStatus": 200,
+          "transferSize": 413
+        },
+        {
+          "name": "http://127.0.0.1:43657/snippets/web-hello-3aa4ed06be3d130a/inline8.js",
+          "startTime": 42.5,
+          "responseEnd": 94.80000000004657,
+          "responseStatus": 200,
+          "transferSize": 415
+        },
+        {
+          "name": "http://127.0.0.1:43657/snippets/web-hello-3aa4ed06be3d130a/inline6.js",
+          "startTime": 42.5,
+          "responseEnd": 94.90000000002328,
+          "responseStatus": 200,
+          "transferSize": 411
+        },
+        {
+          "name": "http://127.0.0.1:43657/snippets/web-hello-3aa4ed06be3d130a/inline5.js",
+          "startTime": 42.5,
+          "responseEnd": 95,
+          "responseStatus": 200,
+          "transferSize": 409
+        },
+        {
+          "name": "http://127.0.0.1:43657/snippets/web-hello-3aa4ed06be3d130a/inline10.js",
+          "startTime": 42.5,
+          "responseEnd": 98.09999999997672,
+          "responseStatus": 200,
+          "transferSize": 405
+        },
+        {
+          "name": "http://127.0.0.1:43657/snippets/rune-7c094e1d19adb37f/src/platform/web/service_worker.js",
+          "startTime": 42.59999999997672,
+          "responseEnd": 98.5,
+          "responseStatus": 200,
+          "transferSize": 11336
+        },
+        {
+          "name": "http://127.0.0.1:43657/app_bg.wasm?v=9cd3fb8f0f776cd8",
+          "startTime": 109.5,
+          "responseEnd": 237.59999999997672,
+          "responseStatus": 200,
+          "transferSize": 24494115
+        },
+        {
+          "name": "http://127.0.0.1:43657/favicon.ico",
+          "startTime": 112.69999999995343,
+          "responseEnd": 117.19999999995343,
+          "responseStatus": 404,
+          "transferSize": 300
+        }
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "url": "/",
+      "status": 200,
+      "ms": 474.683263
+    },
+    {
+      "url": "/app.js?v=035cc31bb1ebfa76",
+      "status": 200,
+      "ms": 497.104425
+    },
+    {
+      "url": "/snippets/rune-7c094e1d19adb37f/src/platform/web/bridge.js",
+      "status": 200,
+      "ms": 516.45405
+    },
+    {
+      "url": "/snippets/rune-7c094e1d19adb37f/src/platform/web/cpu_canvas.js",
+      "status": 200,
+      "ms": 519.728716
+    },
+    {
+      "url": "/snippets/rune-7c094e1d19adb37f/src/platform/web/cpu_canvas_gl.js",
+      "status": 200,
+      "ms": 520.054091
+    },
+    {
+      "url": "/snippets/rune-7c094e1d19adb37f/src/platform/web/health.js",
+      "status": 200,
+      "ms": 520.223242
+    },
+    {
+      "url": "/snippets/rune-7c094e1d19adb37f/src/platform/web/islands/js_bridge.js",
+      "status": 200,
+      "ms": 520.36236
+    },
+    {
+      "url": "/snippets/rune-7c094e1d19adb37f/src/platform/web/pipelines.js",
+      "status": 200,
+      "ms": 520.49013
+    },
+    {
+      "url": "/snippets/rune-7c094e1d19adb37f/src/platform/web/platform.js",
+      "status": 200,
+      "ms": 532.715145
+    },
+    {
+      "url": "/snippets/rune-gpu-1b40f635d1fb848f/src/webgpu/hot.js",
+      "status": 200,
+      "ms": 533.057054
+    },
+    {
+      "url": "/snippets/rune-image-3950c42d701d833f/src/from_url.js",
+      "status": 200,
+      "ms": 533.285454
+    },
+    {
+      "url": "/snippets/rune-spell-9f26356939819120/src/web.js",
+      "status": 200,
+      "ms": 533.423249
+    },
+    {
+      "url": "/snippets/rune-text-b7d88d1f12cbe2ec/src/segmenter/web.js",
+      "status": 200,
+      "ms": 533.522607
+    },
+    {
+      "url": "/snippets/rune-text-fonts-2d59b01339a5614b/src/fonts/platform_text.js",
+      "status": 200,
+      "ms": 534.064314
+    },
+    {
+      "url": "/snippets/rune-text-raster-9c899fc6b4393b66/src/raster/browser_platform.js",
+      "status": 200,
+      "ms": 546.374601
+    },
+    {
+      "url": "/snippets/rune-window-76afe33f46884a63/inline0.js",
+      "status": 200,
+      "ms": 546.516052
+    },
+    {
+      "url": "/snippets/web-hello-3aa4ed06be3d130a/inline0.js",
+      "status": 200,
+      "ms": 546.643672
+    },
+    {
+      "url": "/snippets/web-hello-3aa4ed06be3d130a/inline3.js",
+      "status": 200,
+      "ms": 546.697161
+    },
+    {
+      "url": "/snippets/web-hello-3aa4ed06be3d130a/inline4.js",
+      "status": 200,
+      "ms": 546.749239
+    },
+    {
+      "url": "/snippets/web-hello-3aa4ed06be3d130a/inline9.js",
+      "status": 200,
+      "ms": 546.791482
+    },
+    {
+      "url": "/snippets/web-hello-3aa4ed06be3d130a/inline1.js",
+      "status": 200,
+      "ms": 553.177912
+    },
+    {
+      "url": "/snippets/web-hello-3aa4ed06be3d130a/inline2.js",
+      "status": 200,
+      "ms": 553.294275
+    },
+    {
+      "url": "/snippets/web-hello-3aa4ed06be3d130a/inline7.js",
+      "status": 200,
+      "ms": 553.350319
+    },
+    {
+      "url": "/snippets/web-hello-3aa4ed06be3d130a/inline8.js",
+      "status": 200,
+      "ms": 553.393473
+    },
+    {
+      "url": "/snippets/web-hello-3aa4ed06be3d130a/inline6.js",
+      "status": 200,
+      "ms": 553.437939
+    },
+    {
+      "url": "/snippets/web-hello-3aa4ed06be3d130a/inline5.js",
+      "status": 200,
+      "ms": 553.482165
+    },
+    {
+      "url": "/snippets/web-hello-3aa4ed06be3d130a/inline10.js",
+      "status": 200,
+      "ms": 557.421406
+    },
+    {
+      "url": "/snippets/rune-7c094e1d19adb37f/src/platform/web/service_worker.js",
+      "status": 200,
+      "ms": 557.573522
+    },
+    {
+      "url": "/favicon.ico",
+      "status": 404,
+      "ms": 576.5764
+    },
+    {
+      "url": "/app_bg.wasm?v=9cd3fb8f0f776cd8",
+      "status": 200,
+      "ms": 599.78761
+    }
+  ],
+  "errors": [
+    {
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ],
+  "scope": "resolution and fixture diagnostic; software GPU, not full upstream smoke or paired performance"
+}
