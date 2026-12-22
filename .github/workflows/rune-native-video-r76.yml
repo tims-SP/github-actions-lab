@@ -1,0 +1,128 @@
+name: R76 Rune macOS native video surface import
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/rune-native-video-r76.yml']
+permissions:
+  contents: read
+concurrency:
+  group: rune-native-video-r76
+  cancel-in-progress: false
+jobs:
+  media:
+    runs-on: macos-15
+    timeout-minutes: 120
+    env:
+      CARGO_BUILD_JOBS: '2'
+      CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: native-paired-macos-v1-${{ hashFiles('experiments/rune-gpui/pins.json') }}
+      - name: Record runner and build unmodified pinned video fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/evidence"
+          mkdir -p "$out"
+          cp experiments/rune-gpui/pins.json "$out/"
+          sw_vers > "$out/os.txt"
+          system_profiler SPDisplaysDataType > "$out/video.txt"
+          sysctl -a 2>/dev/null | grep -E '^hw\.(model|machine|ncpu|memsize|physicalcpu|logicalcpu|optional.arm64):' > "$out/cpu.txt" || true
+          xcodebuild -version > "$out/xcode.txt"
+          rust=$(jq -r .rust experiments/rune-gpui/pins.json)
+          rustup toolchain install "$rust" --profile minimal
+          export RUSTUP_TOOLCHAIN="$rust"
+          rustc -Vv > "$out/rustc.txt"
+          repo=$(jq -r .rune.repo experiments/rune-gpui/pins.json)
+          sha=$(jq -r .rune.sha experiments/rune-gpui/pins.json)
+          git init upstream
+          git -C upstream fetch --depth=1 "$repo" "$sha"
+          git -C upstream checkout --detach FETCH_HEAD
+          cd upstream
+          test "$(git rev-parse HEAD)" = "$sha"
+          git rev-parse HEAD > "$out/upstream-sha.txt"
+          cp examples/video-tiles/src/{main,bench}.rs "$out/"
+          cp examples/video-tiles/Cargo.toml "$out/fixture-Cargo.toml"
+          cp Cargo.lock "$out/Cargo.lock"
+          cargo build --locked --release -p video-tiles 2>&1 | tee "$out/build.log"
+          git diff --exit-code
+      - name: Execute actual native surface import and GPU submission
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/evidence"
+          cd upstream
+          # Upstream preallocates three PixelBuffers per tile, then pushes handles.
+          # No physical GPU, decoder, pixel oracle or paired performance claim.
+          set +e
+          target/release/video-tiles --bench-native > "$out/stdout.jsonl" 2> "$out/stderr.log"
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > "$out/exit.txt"
+          cat "$out/stderr.log"
+          cat "$out/stdout.jsonl"
+          test "$rc" -eq 0
+          python3 - "$out" <<'PY'
+          import json, pathlib, sys
+          p = pathlib.Path(sys.argv[1])
+          rows = [json.loads(l) for l in (p/'stdout.jsonl').read_text().splitlines() if l.startswith('{')]
+          expected = [(1,1920,1080),(4,1920,1080),(9,1920,1080),(1,3840,2160),(1,5120,2880)]
+          assert [(r['tiles'],*r['source']) for r in rows] == expected
+          for r in rows:
+              assert r['hz'] == 60 and r['warmup_runs'] == 1 and len(r['runs']) == 7
+              assert all(x['gpu_samples'] in (0,30) and x['cpu_p50_ms'] >= 0 and x['cpu_p95_ms'] >= x['cpu_p50_ms'] for x in r['runs'])
+              assert all((x['gpu_samples'] == 0 and x['gpu_p50_ms'] is None) or (x['gpu_samples'] == 30 and x['gpu_p50_ms'] is not None and x['gpu_p95_ms'] >= x['gpu_p50_ms'] >= 0) for x in r['runs'])
+          (p/'summary.json').write_text(json.dumps({'status':'pass','cases':len(rows),'measured_frames':len(rows)*7*30,'gpu_timestamp_samples':sum(x['gpu_samples'] for r in rows for x in r['runs']),'scope':'Rune-only native synthetic preallocated CVPixelBuffer import/submission/completion on hosted macOS; no pixel readback, decoder, physical GPU, proven zero-copy or GPUI pair'},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rune-native-video-r76-macos
+          path: evidence/
+          if-no-files-found: warn
+  persist:
+    needs: media
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rune-native-video-r76-*
+          path: incoming
+      - name: Archive evidence including failures
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.media.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          mkdir -p incoming
+          printf '{"run_id":"%s","attempt":"%s","lab_sha":"%s","job_result":"%s"}\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$RESULT" > incoming/run.json
+          branch=bench/rune-gpui-results
+          git clone --depth 1 --branch "$branch" "https://github.com/$GITHUB_REPOSITORY.git" history
+          cd history
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          dest="runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for i in 1 2 3 4 5; do
+            git fetch --depth=1 origin "$branch"
+            git reset --hard FETCH_HEAD
+            test ! -e "$dest"
+            mkdir -p "$dest"
+            cp -a "$GITHUB_WORKSPACE/incoming/." "$dest/"
+            git add "$dest"
+            git commit -m "bench: archive R76 native video surface evidence $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
