@@ -1,0 +1,365 @@
+name: R97 Rune native reopen pacing A/B resource retention
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rune-gpui-window-reopen-r97.yml'
+permissions:
+  contents: read
+concurrency:
+  group: rune-gpui-window-reopen-r97
+  cancel-in-progress: false
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [rune]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      CARGO_BUILD_JOBS: '2'
+      CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+      CARGO_INCREMENTAL: '0'
+      WGPU_BACKEND: vulkan
+      WGPU_ADAPTER_NAME: llvmpipe
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Native Linux prerequisites
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          sudo apt-get update
+          sudo apt-get install -y pkg-config clang libssl-dev libfontconfig1-dev libfreetype6-dev libx11-dev libxext-dev libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libvulkan1 mesa-vulkan-drivers vulkan-tools libasound2-dev libudev-dev libxcb1-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxinerama-dev libxi-dev libxcursor-dev libxrandr-dev libxkbfile-dev xvfb xauth xdotool imagemagick fonts-dejavu-core
+          python -m pip install pillow psutil python-xlib
+          rustup toolchain install "$(jq -r .rust experiments/rune-gpui/pins.json)" --profile minimal
+          lscpu > evidence/cpu.txt
+          icd=$(find /usr/share/vulkan/icd.d -name '*lvp*.json' -print -quit)
+          test -n "$icd"
+          echo "VK_ICD_FILENAMES=$icd" >> "$GITHUB_ENV"
+          VK_ICD_FILENAMES="$icd" vulkaninfo --summary > evidence/vulkan.txt 2>&1
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: native-linux-v1-${{ matrix.engine }}-${{ hashFiles('experiments/rune-gpui/pins.json') }}
+      - name: Build same two-window Lab fixture on pinned public APIs
+        shell: bash
+        env:
+          ENGINE: ${{ matrix.engine }}
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/evidence"
+          rust=$(jq -r .rust experiments/rune-gpui/pins.json)
+          export RUSTUP_TOOLCHAIN="$rust"
+          rustc -Vv > "$out/rustc.txt"
+          cp experiments/rune-gpui/pins.json "$out/pins.json"
+          repo=$(jq -r --arg e "$ENGINE" '.[$e].repo' experiments/rune-gpui/pins.json)
+          sha=$(jq -r --arg e "$ENGINE" '.[$e].sha' experiments/rune-gpui/pins.json)
+          git init upstream
+          git -C upstream fetch --depth=1 "$repo" "$sha"
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = "$sha"
+          cd upstream
+          if [ "$ENGINE" = rune ]; then
+            mkdir -p examples/hello/src/bin
+            cat > examples/hello/src/bin/lab_multiwindow.rs <<'RS'
+          #![forbid(unsafe_code)]
+          use rune::{AppSpec, Color, Cx, El, Tx, WindowSpec, el};
+          struct State { id: &'static str, on: bool }
+          fn init() -> State { State { id: "A", on: false } }
+          fn view(s: &State, _: &mut Cx<State>) -> El {
+              let (r,g,b) = match (s.id,s.on) {
+                  ("A",false)=>(1.0,0.0,0.0), ("A",true)=>(0.0,1.0,0.0),
+                  (_,false)=>(0.0,0.0,1.0), (_,true)=>(1.0,1.0,0.0),
+              };
+              el().w_full().h_full().center()
+                  .fill(Color {r:0.0,g:0.0,b:0.0,a:1.0})
+                  .child(el().size(100.0,80.0).fill(Color {r,g,b,a:1.0})
+                      .key("toggle").hit().on_press(|s: &mut State, tx: &mut Tx| {
+                          s.on=!s.on; tx.instant(); eprintln!("LAB_EVENT {} {}",s.id,s.on);
+                          if s.id=="B" && s.on {
+                              rune::open_window(WindowSpec::new("A",AppSpec::new("Lab A",(320.0,240.0),init,view))
+                                  .state(State{id:"A",on:false}));
+                              eprintln!("LAB_OPEN A");
+                          }
+                      }))
+          }
+          fn main() {
+              rune::run_windows(|_| vec![
+                  WindowSpec::new("A",AppSpec::new("Lab A",(320.0,240.0),init,view))
+                      .state(State{id:"A",on:false}),
+                  WindowSpec::new("B",AppSpec::new("Lab B",(320.0,240.0),init,view))
+                      .state(State{id:"B",on:false}),
+              ]);
+          }
+          RS
+            cp examples/hello/src/bin/lab_multiwindow.rs "$out/fixture.rs"
+            cargo build --locked --release -p hello --bin lab_multiwindow 2>&1 | tee "$out/build.log"
+            realpath target/release/lab_multiwindow > "$out/executable.txt"
+          else
+            cat > crates/gpui/examples/lab_multiwindow.rs <<'RS'
+          use gpui::{App, Bounds, Context, Window, WindowBounds, WindowOptions, div, prelude::*, px, rgb, size};
+          use gpui_platform::application;
+          struct State { id: &'static str, on: bool }
+          impl Render for State {
+              fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+                  let color=match (self.id,self.on) {
+                      ("A",false)=>0xff0000, ("A",true)=>0x00ff00,
+                      (_,false)=>0x0000ff, (_,true)=>0xffff00,
+                  };
+                  div().size_full().flex().items_center().justify_center().bg(rgb(0x000000))
+                      .child(div().id("toggle").w(px(100.)).h(px(80.)).bg(rgb(color))
+                          .on_click(cx.listener(|s, _, _, cx| {
+                              s.on=!s.on; eprintln!("LAB_EVENT {} {}",s.id,s.on); cx.notify();
+                              if s.id=="B" && s.on {
+                                  let bounds=Bounds::centered(None,size(px(320.),px(240.)),cx);
+                                  cx.open_window(WindowOptions{window_bounds:Some(WindowBounds::Windowed(bounds)),..Default::default()},
+                                      |_,cx|cx.new(|_|State{id:"A",on:false})).unwrap();
+                                  eprintln!("LAB_OPEN A");
+                              }
+                          })))
+              }
+          }
+          fn main() {
+              application().run(|cx: &mut App| {
+                  for id in ["A","B"] {
+                      let bounds=Bounds::centered(None,size(px(320.),px(240.)),cx);
+                      cx.open_window(WindowOptions{window_bounds:Some(WindowBounds::Windowed(bounds)),..Default::default()},
+                          |_,cx|cx.new(|_|State{id,on:false})).unwrap();
+                  }
+                  cx.activate(true);
+              });
+          }
+          RS
+            cp crates/gpui/examples/lab_multiwindow.rs "$out/fixture.rs"
+            cargo build --locked --release -p gpui --example lab_multiwindow 2>&1 | tee "$out/build.log"
+            realpath target/release/examples/lab_multiwindow > "$out/executable.txt"
+          fi
+          git diff --exit-code
+          cp Cargo.lock "$out/Cargo.lock"
+      - name: Repeated X11 WM close, surviving B opens fresh A, verify independent input
+        shell: bash
+        env:
+          ENGINE: ${{ matrix.engine }}
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/evidence"
+          cat > "$out/probe.py" <<'PY'
+          import json, os, pathlib, subprocess, sys, time
+          import psutil
+          from PIL import Image
+          from Xlib import X, display, protocol
+          out=pathlib.Path(sys.argv[1])
+          engine=os.environ["ENGINE"]
+          mode=os.environ["LAB_PACING"]
+          assert mode in ("no_checkpoint","checkpoint")
+          started=time.monotonic()
+          def cmd(*args):
+              return subprocess.check_output(args,text=True,timeout=15).strip()
+          def visible():
+              try: return set(cmd("xdotool","search","--onlyvisible","--name",".*").splitlines())
+              except subprocess.CalledProcessError: return set()
+          def geometry(w):
+              return dict(s.split("=",1) for s in cmd("xdotool","getwindowgeometry","--shell",w).splitlines() if "=" in s)
+          def capture(w,label):
+              p=out/(label+".png")
+              subprocess.run(["import","-window",w,str(p)],check=True,timeout=15)
+              with Image.open(p) as im:
+                  im=im.convert("RGB")
+                  x,y=im.width//2,im.height//2
+                  pix=list(im.crop((x-5,y-5,x+6,y+6)).getdata())
+                  return [round(sum(p[i] for p in pix)/len(pix)) for i in range(3)]
+          def match(a,b): return max(abs(x-y) for x,y in zip(a,b))<=25
+          red,green,blue,yellow=[255,0,0],[0,255,0],[0,0,255],[255,255,0]
+          before=visible()
+          log=(out/"native.log").open("w")
+          proc=subprocess.Popen([(out/"executable.txt").read_text().strip()],stdout=log,stderr=subprocess.STDOUT)
+          p=psutil.Process(proc.pid)
+          result={"engine":engine,"status":"fail","scope":"12 sequential WM close/reopen cycles per fresh native X11 process, same runner ABBA pacing comparison; public API fixture and identical assertions; no physical GPU or leak verdict","pacing":mode,"cycles":[],"observations":[],"idle_checkpoints":[]}
+          def save(): (out/"result.json").write_text(json.dumps(result,indent=2))
+          def wait(fn,label,timeout=20):
+              deadline=time.monotonic()+timeout
+              while time.monotonic()<deadline:
+                  assert proc.poll() is None,("app exited",proc.returncode)
+                  v=fn()
+                  if v: return v
+                  time.sleep(.15)
+              raise AssertionError(("timeout",label))
+          def candidates():
+              found=[]
+              for w in sorted(visible()-before):
+                  g=geometry(w)
+                  if 280<=int(g["WIDTH"])<=480 and 180<=int(g["HEIGHT"])<=360: found.append(w)
+              return found
+          def move(w,x):
+              cmd("xdotool","windowmove",w,str(x),"100")
+          def check(w,expected,label):
+              def f():
+                  if w not in visible(): return False
+                  c=capture(w,label)
+                  return c if match(c,expected) else False
+              c=wait(f,label)
+              result["observations"].append({"label":label,"window":w,"actual":c,"expected":expected})
+              save()
+          def click(w):
+              g=geometry(w)
+              cmd("xdotool","windowfocus","--sync",w)
+              cmd("xdotool","mousemove","--window",w,str(int(g["WIDTH"])//2),str(int(g["HEIGHT"])//2),"click","1")
+          def close(w):
+              d=display.Display()
+              try:
+                  protocols=d.intern_atom("WM_PROTOCOLS")
+                  delete=d.intern_atom("WM_DELETE_WINDOW")
+                  wa=d.create_resource_object("window",int(w))
+                  assert delete in (wa.get_wm_protocols() or []),"WM_DELETE_WINDOW not advertised"
+                  wa.send_event(protocol.event.ClientMessage(window=wa,client_type=protocols,data=(32,[delete,X.CurrentTime,0,0,0])),event_mask=X.NoEventMask)
+                  d.sync()
+              finally: d.close()
+              wait(lambda:w not in visible(),"closed A")
+          def resource():
+              time.sleep(.5)
+              m=p.memory_full_info()
+              return {"rss_bytes":m.rss,"pss_bytes":m.pss,"uss_bytes":m.uss,"threads":p.num_threads(),"fds":p.num_fds(),"elapsed_s":time.monotonic()-started}
+          def events():
+              log.flush()
+              return [l.strip() for l in (out/"native.log").read_text(errors="replace").splitlines() if l.startswith(("LAB_EVENT ","LAB_OPEN "))]
+          try:
+              def initial():
+                  ws=candidates()
+                  if len(ws)!=2:return False
+                  for i,w in enumerate(ws):move(w,80+480*i)
+                  cs=[capture(w,"initial-"+str(i)) for i,w in enumerate(ws)]
+                  a=[w for w,c in zip(ws,cs) if match(c,red)]
+                  b=[w for w,c in zip(ws,cs) if match(c,blue)]
+                  return (a[0],b[0]) if len(a)==len(b)==1 else False
+              a,b=wait(initial,"initial distinct A/B",45)
+              move(a,80);move(b,560)
+              check(a,red,"initial-A");check(b,blue,"initial-B")
+              result["baseline_resources"]=resource()
+              def idle_checkpoint(label, seconds):
+                  time.sleep(seconds)
+                  assert proc.poll() is None,("app exited during idle",proc.returncode)
+                  result["idle_checkpoints"].append({"label":label,"seconds":seconds,"resources":resource()})
+                  save()
+              expected=[]
+              for i in range(12):
+                  old=a
+                  close(old)
+                  check(b,blue,f"{i}-closed-B")
+                  assert set(candidates())=={b},("unexpected windows after close",candidates())
+                  closed=resource()
+                  if mode=="checkpoint" and i in (0,5,11):
+                      idle_checkpoint(f"{i}-closed-idle",5)
+                  click(b)
+                  expected+=["LAB_EVENT B true","LAB_OPEN A"]
+                  def reopened():
+                      ws=[w for w in candidates() if w!=b]
+                      return ws[0] if len(ws)==1 else False
+                  a=wait(reopened,f"{i}-new-A")
+                  move(a,80)
+                  check(a,red,f"{i}-fresh-A")
+                  check(b,yellow,f"{i}-open-B")
+                  assert set(candidates())=={a,b},("unexpected window count",candidates())
+                  click(a)
+                  expected.append("LAB_EVENT A true")
+                  check(a,green,f"{i}-clicked-A")
+                  check(b,yellow,f"{i}-A-isolation-B")
+                  click(b)
+                  expected.append("LAB_EVENT B false")
+                  check(b,blue,f"{i}-reset-B")
+                  check(a,green,f"{i}-B-isolation-A")
+                  actual=events()
+                  assert actual==expected,(actual,expected)
+                  result["cycles"].append({"index":i,"closed_id":old,"reopened_id":a,"B_id":b,"closed_resources":closed,"reopened_resources":resource(),"events":actual})
+                  save()
+              close(a)
+              check(b,blue,"final-B")
+              assert set(candidates())=={b}
+              result["final_closed_resources"]=resource()
+              idle_checkpoint("final-closed-idle",30)
+              check(b,blue,"final-idle-B")
+              result["status"]="pass"
+          except Exception as e:
+              result["error"]=repr(e)
+              raise
+          finally:
+              save()
+              if proc.poll() is None:
+                  proc.terminate()
+                  try: proc.wait(timeout=5)
+                  except subprocess.TimeoutExpired: proc.kill();proc.wait()
+              log.close()
+          PY
+          python -m py_compile "$out/probe.py"
+          unset WAYLAND_DISPLAY
+          export XDG_SESSION_TYPE=x11
+          export XDG_RUNTIME_DIR="$RUNNER_TEMP/xdg"
+          mkdir -p "$XDG_RUNTIME_DIR"
+          chmod 700 "$XDG_RUNTIME_DIR"
+          cd upstream
+          rc=0
+          i=0
+          for pacing in no_checkpoint checkpoint checkpoint no_checkpoint; do
+            i=$((i+1))
+            trial="$out/trial-$i-$pacing"
+            mkdir -p "$trial"
+            cp "$out/executable.txt" "$trial/"
+            if LAB_PACING="$pacing" xvfb-run -a -s '-screen 0 1280x960x24 +extension RANDR' python "$out/probe.py" "$trial" 2>&1 | tee "$trial/probe.log"; then
+              :
+            else
+              rc=1
+            fi
+          done
+          exit "$rc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: window-reopen-r97-linux-${{ matrix.engine }}
+          path: evidence/
+          if-no-files-found: warn
+  persist:
+    needs: native
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: window-reopen-r97-linux-*
+          path: incoming
+      - name: Append R97 reopen evidence including failures
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.native.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          mkdir -p incoming
+          printf '{"run_id":"%s","attempt":"%s","lab_sha":"%s","job_result":"%s"}\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$RESULT" > incoming/run.json
+          branch=bench/rune-gpui-results
+          git clone --depth 1 --branch "$branch" "https://github.com/$GITHUB_REPOSITORY.git" history
+          cd history
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          dest="runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for i in 1 2 3 4 5; do
+            git fetch --depth=1 origin "$branch"
+            git reset --hard FETCH_HEAD
+            test ! -e "$dest"
+            mkdir -p "$dest"
+            cp -a "$GITHUB_WORKSPACE/incoming/." "$dest/"
+            git add "$dest"
+            git commit -m "bench: archive R97 native reopen evidence $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
