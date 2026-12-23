@@ -1,0 +1,25 @@
+rune: the window stays on the CPU renderer for now (try 1 of 3): no GPU gave a device
+LAB_EVENT B true
+LAB_OPEN A
+LAB_EVENT A true
+LAB_EVENT B false
+LAB_EVENT B true
+LAB_OPEN A
+LAB_EVENT A true
+LAB_EVENT B false
+LAB_EVENT B true
+LAB_OPEN A
+LAB_EVENT A true
+LAB_EVENT B false
+LAB_EVENT B true
+LAB_OPEN A
+LAB_EVENT A true
+LAB_EVENT B false
+LAB_EVENT B true
+LAB_OPEN A
+LAB_EVENT A true
+LAB_EVENT B false
+LAB_EVENT B true
+LAB_OPEN A
+LAB_EVENT A true
+LAB_EVENT B false

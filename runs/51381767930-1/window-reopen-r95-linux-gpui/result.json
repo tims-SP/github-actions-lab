@@ -1,0 +1,827 @@
+{
+  "engine": "gpui",
+  "status": "pass",
+  "scope": "six sequential WM close/reopen cycles in one native X11 process, public app APIs, independent screenshot and event assertions, RSS observations only; separate runners, no paired timing or physical GPU",
+  "cycles": [
+    {
+      "index": 0,
+      "closed_id": "2097153",
+      "reopened_id": "2097163",
+      "B_id": "2097158",
+      "closed_resources": {
+        "rss_bytes": 133599232,
+        "threads": 23
+      },
+      "reopened_resources": {
+        "rss_bytes": 140390400,
+        "threads": 25
+      },
+      "events": [
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false"
+      ]
+    },
+    {
+      "index": 1,
+      "closed_id": "2097163",
+      "reopened_id": "2097168",
+      "B_id": "2097158",
+      "closed_resources": {
+        "rss_bytes": 139386880,
+        "threads": 23
+      },
+      "reopened_resources": {
+        "rss_bytes": 142696448,
+        "threads": 25
+      },
+      "events": [
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false"
+      ]
+    },
+    {
+      "index": 2,
+      "closed_id": "2097168",
+      "reopened_id": "2097173",
+      "B_id": "2097158",
+      "closed_resources": {
+        "rss_bytes": 141565952,
+        "threads": 23
+      },
+      "reopened_resources": {
+        "rss_bytes": 143572992,
+        "threads": 25
+      },
+      "events": [
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false"
+      ]
+    },
+    {
+      "index": 3,
+      "closed_id": "2097173",
+      "reopened_id": "2097178",
+      "B_id": "2097158",
+      "closed_resources": {
+        "rss_bytes": 142090240,
+        "threads": 23
+      },
+      "reopened_resources": {
+        "rss_bytes": 144326656,
+        "threads": 25
+      },
+      "events": [
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false"
+      ]
+    },
+    {
+      "index": 4,
+      "closed_id": "2097178",
+      "reopened_id": "2097183",
+      "B_id": "2097158",
+      "closed_resources": {
+        "rss_bytes": 142811136,
+        "threads": 23
+      },
+      "reopened_resources": {
+        "rss_bytes": 144691200,
+        "threads": 25
+      },
+      "events": [
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false"
+      ]
+    },
+    {
+      "index": 5,
+      "closed_id": "2097183",
+      "reopened_id": "2097188",
+      "B_id": "2097158",
+      "closed_resources": {
+        "rss_bytes": 143175680,
+        "threads": 23
+      },
+      "reopened_resources": {
+        "rss_bytes": 144814080,
+        "threads": 25
+      },
+      "events": [
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "label": "initial-A",
+      "window": "2097153",
+      "actual": [
+        255,
+        0,
+        0
+      ],
+      "expected": [
+        255,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "initial-B",
+      "window": "2097158",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "0-closed-B",
+      "window": "2097158",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "0-fresh-A",
+      "window": "2097163",
+      "actual": [
+        255,
+        0,
+        0
+      ],
+      "expected": [
+        255,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "0-open-B",
+      "window": "2097158",
+      "actual": [
+        255,
+        255,
+        0
+      ],
+      "expected": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "0-clicked-A",
+      "window": "2097163",
+      "actual": [
+        0,
+        255,
+        0
+      ],
+      "expected": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "0-A-isolation-B",
+      "window": "2097158",
+      "actual": [
+        255,
+        255,
+        0
+      ],
+      "expected": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "0-reset-B",
+      "window": "2097158",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "0-B-isolation-A",
+      "window": "2097163",
+      "actual": [
+        0,
+        255,
+        0
+      ],
+      "expected": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "1-closed-B",
+      "window": "2097158",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "1-fresh-A",
+      "window": "2097168",
+      "actual": [
+        255,
+        0,
+        0
+      ],
+      "expected": [
+        255,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "1-open-B",
+      "window": "2097158",
+      "actual": [
+        255,
+        255,
+        0
+      ],
+      "expected": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "1-clicked-A",
+      "window": "2097168",
+      "actual": [
+        0,
+        255,
+        0
+      ],
+      "expected": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "1-A-isolation-B",
+      "window": "2097158",
+      "actual": [
+        255,
+        255,
+        0
+      ],
+      "expected": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "1-reset-B",
+      "window": "2097158",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "1-B-isolation-A",
+      "window": "2097168",
+      "actual": [
+        0,
+        255,
+        0
+      ],
+      "expected": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "2-closed-B",
+      "window": "2097158",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "2-fresh-A",
+      "window": "2097173",
+      "actual": [
+        255,
+        0,
+        0
+      ],
+      "expected": [
+        255,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "2-open-B",
+      "window": "2097158",
+      "actual": [
+        255,
+        255,
+        0
+      ],
+      "expected": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "2-clicked-A",
+      "window": "2097173",
+      "actual": [
+        0,
+        255,
+        0
+      ],
+      "expected": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "2-A-isolation-B",
+      "window": "2097158",
+      "actual": [
+        255,
+        255,
+        0
+      ],
+      "expected": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "2-reset-B",
+      "window": "2097158",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "2-B-isolation-A",
+      "window": "2097173",
+      "actual": [
+        0,
+        255,
+        0
+      ],
+      "expected": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "3-closed-B",
+      "window": "2097158",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "3-fresh-A",
+      "window": "2097178",
+      "actual": [
+        255,
+        0,
+        0
+      ],
+      "expected": [
+        255,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "3-open-B",
+      "window": "2097158",
+      "actual": [
+        255,
+        255,
+        0
+      ],
+      "expected": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "3-clicked-A",
+      "window": "2097178",
+      "actual": [
+        0,
+        255,
+        0
+      ],
+      "expected": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "3-A-isolation-B",
+      "window": "2097158",
+      "actual": [
+        255,
+        255,
+        0
+      ],
+      "expected": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "3-reset-B",
+      "window": "2097158",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "3-B-isolation-A",
+      "window": "2097178",
+      "actual": [
+        0,
+        255,
+        0
+      ],
+      "expected": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "4-closed-B",
+      "window": "2097158",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "4-fresh-A",
+      "window": "2097183",
+      "actual": [
+        255,
+        0,
+        0
+      ],
+      "expected": [
+        255,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "4-open-B",
+      "window": "2097158",
+      "actual": [
+        255,
+        255,
+        0
+      ],
+      "expected": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "4-clicked-A",
+      "window": "2097183",
+      "actual": [
+        0,
+        255,
+        0
+      ],
+      "expected": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "4-A-isolation-B",
+      "window": "2097158",
+      "actual": [
+        255,
+        255,
+        0
+      ],
+      "expected": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "4-reset-B",
+      "window": "2097158",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "4-B-isolation-A",
+      "window": "2097183",
+      "actual": [
+        0,
+        255,
+        0
+      ],
+      "expected": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "5-closed-B",
+      "window": "2097158",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "5-fresh-A",
+      "window": "2097188",
+      "actual": [
+        255,
+        0,
+        0
+      ],
+      "expected": [
+        255,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "5-open-B",
+      "window": "2097158",
+      "actual": [
+        255,
+        255,
+        0
+      ],
+      "expected": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "5-clicked-A",
+      "window": "2097188",
+      "actual": [
+        0,
+        255,
+        0
+      ],
+      "expected": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "5-A-isolation-B",
+      "window": "2097158",
+      "actual": [
+        255,
+        255,
+        0
+      ],
+      "expected": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "5-reset-B",
+      "window": "2097158",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "5-B-isolation-A",
+      "window": "2097188",
+      "actual": [
+        0,
+        255,
+        0
+      ],
+      "expected": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "final-B",
+      "window": "2097158",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    }
+  ],
+  "baseline_resources": {
+    "rss_bytes": 134172672,
+    "threads": 25
+  },
+  "final_closed_resources": {
+    "rss_bytes": 143335424,
+    "threads": 23
+  }
+}
