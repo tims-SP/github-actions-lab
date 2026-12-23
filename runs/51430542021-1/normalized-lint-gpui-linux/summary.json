@@ -1,0 +1,40 @@
+{
+  "engine": "gpui",
+  "pin": "610ea4b8de1c6e887f03563f067278002f41256e",
+  "lab_sha": "5170fb77cf04959b1e860795e015997dda5cef8d",
+  "rust": "1.99.1",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "features": "test-support",
+  "package_id": "path+file:///home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/gpui#0.2.2",
+  "lock_sha256": "9b9d5703b85431edeac3e7a217d2788b3de96cdce0985675272cca060c9dd395",
+  "command": [
+    "cargo",
+    "+1.99.1",
+    "clippy",
+    "--locked",
+    "-p",
+    "gpui",
+    "--lib",
+    "--no-default-features",
+    "--features",
+    "test-support",
+    "-j",
+    "2",
+    "--message-format=json",
+    "--no-deps",
+    "--",
+    "--force-warn",
+    "clippy::correctness",
+    "--force-warn",
+    "clippy::suspicious"
+  ],
+  "scope": "Primary library only, same forced correctness/suspicious groups. Different feature sets and upstream lint attributes remain; not a normalized whole-engine quality score or test coverage measure.",
+  "exit_code": 0,
+  "lock_unchanged": true,
+  "build_finished": [
+    true
+  ],
+  "primary_diagnostic_counts": [],
+  "other_compiler_messages": 0,
+  "status": "completed"
+}

@@ -1,0 +1,46 @@
+    Updating crates.io index
+    Updating git repository `https://github.com/anomalyco/psychoscript`
+ Downloading crates ...
+  Downloaded bytemuck v1.25.2
+  Downloaded raw-window-handle v0.6.2
+  Downloaded libc v0.2.191
+   Compiling libc v0.2.191
+    Checking rune-alloc v0.1.0 (/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-alloc)
+    Checking rune-motion v0.1.0 (/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-motion)
+    Checking procwatch v0.1.0 (/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/procwatch)
+    Checking bytemuck v1.25.2
+    Checking rune-deflate v0.1.0 (/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-deflate)
+    Checking rune-core v0.0.1 (/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-core)
+    Checking rune-wayland v0.0.1 (/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-wayland)
+    Checking rune-unicode v0.1.0 (/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-unicode)
+    Checking rune-shape v0.0.1 (/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-shape)
+    Checking rune-paint v0.0.1 (/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-paint)
+    Checking rune-text-types v0.0.1 (/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-text-types)
+    Checking rune-vector v0.0.1 (/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-vector)
+    Checking rune-image v0.0.1 (/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-image)
+    Checking raw-window-handle v0.6.2
+    Checking rune-font v0.1.0 (/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-font)
+    Checking rune-vk-ffi v0.0.1 (/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-vk-ffi)
+    Checking rune-text-fonts v0.0.1 (/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-text-fonts)
+    Checking rune-gpu v0.0.1 (/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-gpu)
+    Checking rune-present v0.0.1 (/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-present)
+    Checking rune-svg v0.0.1 (/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-svg)
+    Checking rune-staging v0.0.1 (/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-staging)
+    Checking rune-text-raster v0.0.1 (/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-text-raster)
+    Checking rune-transfer v0.0.1 (/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-transfer)
+    Checking rune-justify v0.1.0 (/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-justify)
+    Checking rune-layout v0.0.1 (/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-layout)
+    Checking rune-text v0.0.1 (/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-text)
+    Checking rune-el v0.0.1 (/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-el)
+    Checking rune-render-core v0.0.1 (/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-render-core)
+    Checking rune-xkb v0.1.0 (/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-xkb)
+    Checking rune-window v0.0.1 (/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-window)
+    Checking rune-unix v0.1.0 (/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-unix)
+    Checking rune-runtime v0.0.1 (/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-runtime)
+    Checking rune-host v0.0.1 (/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-host)
+    Checking rune-runtime-a11y v0.0.1 (/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-runtime-a11y)
+    Checking rune-runtime-paint v0.0.1 (/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-runtime-paint)
+    Checking rune-devtools v0.0.1 (/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-devtools)
+    Checking rune-shell v0.0.1 (/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune-shell)
+    Checking rune v0.0.1 (/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 35.64s

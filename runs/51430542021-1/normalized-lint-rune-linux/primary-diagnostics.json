@@ -1,0 +1,705 @@
+[
+  {
+    "reason": "compiler-message",
+    "package_id": "path+file:///home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune#0.0.1",
+    "manifest_path": "/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune/Cargo.toml",
+    "target": {
+      "kind": [
+        "lib"
+      ],
+      "crate_types": [
+        "lib"
+      ],
+      "name": "rune",
+      "src_path": "/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune/src/lib.rs",
+      "edition": "2024",
+      "doc": true,
+      "doctest": true,
+      "test": true
+    },
+    "message": {
+      "rendered": "warning: unused import: `rune_el::flight::*`\n --> crates/rune/src/flight.rs:1:9\n  |\n1 | pub use rune_el::flight::*;\n  |         ^^^^^^^^^^^^^^^^^^\n  |\n  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default\n\n",
+      "$message_type": "diagnostic",
+      "children": [
+        {
+          "children": [],
+          "code": null,
+          "level": "note",
+          "message": "`#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default",
+          "rendered": null,
+          "spans": []
+        },
+        {
+          "children": [],
+          "code": null,
+          "level": "help",
+          "message": "remove the whole `use` item",
+          "rendered": null,
+          "spans": [
+            {
+              "byte_end": 28,
+              "byte_start": 0,
+              "column_end": 29,
+              "column_start": 1,
+              "expansion": null,
+              "file_name": "crates/rune/src/flight.rs",
+              "is_primary": true,
+              "label": null,
+              "line_end": 1,
+              "line_start": 1,
+              "suggested_replacement": "",
+              "suggestion_applicability": "MachineApplicable",
+              "text": [
+                {
+                  "highlight_end": 29,
+                  "highlight_start": 1,
+                  "text": "pub use rune_el::flight::*;"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "level": "warning",
+      "message": "unused import: `rune_el::flight::*`",
+      "spans": [
+        {
+          "byte_end": 26,
+          "byte_start": 8,
+          "column_end": 27,
+          "column_start": 9,
+          "expansion": null,
+          "file_name": "crates/rune/src/flight.rs",
+          "is_primary": true,
+          "label": null,
+          "line_end": 1,
+          "line_start": 1,
+          "suggested_replacement": null,
+          "suggestion_applicability": null,
+          "text": [
+            {
+              "highlight_end": 27,
+              "highlight_start": 9,
+              "text": "pub use rune_el::flight::*;"
+            }
+          ]
+        }
+      ],
+      "code": {
+        "code": "unused_imports",
+        "explanation": null
+      }
+    }
+  },
+  {
+    "reason": "compiler-message",
+    "package_id": "path+file:///home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune#0.0.1",
+    "manifest_path": "/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune/Cargo.toml",
+    "target": {
+      "kind": [
+        "lib"
+      ],
+      "crate_types": [
+        "lib"
+      ],
+      "name": "rune",
+      "src_path": "/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune/src/lib.rs",
+      "edition": "2024",
+      "doc": true,
+      "doctest": true,
+      "test": true
+    },
+    "message": {
+      "rendered": "warning: unused imports: `PendingLookUp`, `macos_placement`, and `sanitize_term`\n --> crates/rune/src/look_up.rs:4:35\n  |\n4 | pub(crate) use rune_el::look_up::{PendingLookUp, macos_placement, sanitize_term};\n  |                                   ^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^\n\n",
+      "$message_type": "diagnostic",
+      "children": [
+        {
+          "children": [],
+          "code": null,
+          "level": "help",
+          "message": "remove the whole `use` item",
+          "rendered": null,
+          "spans": [
+            {
+              "byte_end": 204,
+              "byte_start": 122,
+              "column_end": 1,
+              "column_start": 1,
+              "expansion": null,
+              "file_name": "crates/rune/src/look_up.rs",
+              "is_primary": true,
+              "label": null,
+              "line_end": 5,
+              "line_start": 4,
+              "suggested_replacement": "",
+              "suggestion_applicability": "MachineApplicable",
+              "text": [
+                {
+                  "highlight_end": 82,
+                  "highlight_start": 1,
+                  "text": "pub(crate) use rune_el::look_up::{PendingLookUp, macos_placement, sanitize_term};"
+                },
+                {
+                  "highlight_end": 1,
+                  "highlight_start": 1,
+                  "text": ""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "level": "warning",
+      "message": "unused imports: `PendingLookUp`, `macos_placement`, and `sanitize_term`",
+      "spans": [
+        {
+          "byte_end": 169,
+          "byte_start": 156,
+          "column_end": 48,
+          "column_start": 35,
+          "expansion": null,
+          "file_name": "crates/rune/src/look_up.rs",
+          "is_primary": true,
+          "label": null,
+          "line_end": 4,
+          "line_start": 4,
+          "suggested_replacement": null,
+          "suggestion_applicability": null,
+          "text": [
+            {
+              "highlight_end": 48,
+              "highlight_start": 35,
+              "text": "pub(crate) use rune_el::look_up::{PendingLookUp, macos_placement, sanitize_term};"
+            }
+          ]
+        },
+        {
+          "byte_end": 186,
+          "byte_start": 171,
+          "column_end": 65,
+          "column_start": 50,
+          "expansion": null,
+          "file_name": "crates/rune/src/look_up.rs",
+          "is_primary": true,
+          "label": null,
+          "line_end": 4,
+          "line_start": 4,
+          "suggested_replacement": null,
+          "suggestion_applicability": null,
+          "text": [
+            {
+              "highlight_end": 65,
+              "highlight_start": 50,
+              "text": "pub(crate) use rune_el::look_up::{PendingLookUp, macos_placement, sanitize_term};"
+            }
+          ]
+        },
+        {
+          "byte_end": 201,
+          "byte_start": 188,
+          "column_end": 80,
+          "column_start": 67,
+          "expansion": null,
+          "file_name": "crates/rune/src/look_up.rs",
+          "is_primary": true,
+          "label": null,
+          "line_end": 4,
+          "line_start": 4,
+          "suggested_replacement": null,
+          "suggestion_applicability": null,
+          "text": [
+            {
+              "highlight_end": 80,
+              "highlight_start": 67,
+              "text": "pub(crate) use rune_el::look_up::{PendingLookUp, macos_placement, sanitize_term};"
+            }
+          ]
+        }
+      ],
+      "code": {
+        "code": "unused_imports",
+        "explanation": null
+      }
+    }
+  },
+  {
+    "reason": "compiler-message",
+    "package_id": "path+file:///home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune#0.0.1",
+    "manifest_path": "/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune/Cargo.toml",
+    "target": {
+      "kind": [
+        "lib"
+      ],
+      "crate_types": [
+        "lib"
+      ],
+      "name": "rune",
+      "src_path": "/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune/src/lib.rs",
+      "edition": "2024",
+      "doc": true,
+      "doctest": true,
+      "test": true
+    },
+    "message": {
+      "rendered": "warning: unused import: `input::cursor`\n   --> crates/rune/src/lib.rs:233:16\n    |\n233 | pub(crate) use input::cursor;\n    |                ^^^^^^^^^^^^^\n\n",
+      "$message_type": "diagnostic",
+      "children": [
+        {
+          "children": [],
+          "code": null,
+          "level": "help",
+          "message": "remove the whole `use` item",
+          "rendered": null,
+          "spans": [
+            {
+              "byte_end": 6795,
+              "byte_start": 6732,
+              "column_end": 1,
+              "column_start": 1,
+              "expansion": null,
+              "file_name": "crates/rune/src/lib.rs",
+              "is_primary": true,
+              "label": null,
+              "line_end": 234,
+              "line_start": 232,
+              "suggested_replacement": "",
+              "suggestion_applicability": "MachineApplicable",
+              "text": [
+                {
+                  "highlight_end": 33,
+                  "highlight_start": 1,
+                  "text": "#[cfg(feature = \"full-runtime\")]"
+                },
+                {
+                  "highlight_end": 30,
+                  "highlight_start": 1,
+                  "text": "pub(crate) use input::cursor;"
+                },
+                {
+                  "highlight_end": 1,
+                  "highlight_start": 1,
+                  "text": "#[cfg(feature = \"full-runtime\")]"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "level": "warning",
+      "message": "unused import: `input::cursor`",
+      "spans": [
+        {
+          "byte_end": 6793,
+          "byte_start": 6780,
+          "column_end": 29,
+          "column_start": 16,
+          "expansion": null,
+          "file_name": "crates/rune/src/lib.rs",
+          "is_primary": true,
+          "label": null,
+          "line_end": 233,
+          "line_start": 233,
+          "suggested_replacement": null,
+          "suggestion_applicability": null,
+          "text": [
+            {
+              "highlight_end": 29,
+              "highlight_start": 16,
+              "text": "pub(crate) use input::cursor;"
+            }
+          ]
+        }
+      ],
+      "code": {
+        "code": "unused_imports",
+        "explanation": null
+      }
+    }
+  },
+  {
+    "reason": "compiler-message",
+    "package_id": "path+file:///home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune#0.0.1",
+    "manifest_path": "/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune/Cargo.toml",
+    "target": {
+      "kind": [
+        "lib"
+      ],
+      "crate_types": [
+        "lib"
+      ],
+      "name": "rune",
+      "src_path": "/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune/src/lib.rs",
+      "edition": "2024",
+      "doc": true,
+      "doctest": true,
+      "test": true
+    },
+    "message": {
+      "rendered": "warning: unused import: `quit::relaunch`\n   --> crates/rune/src/lib.rs:236:16\n    |\n236 | pub(crate) use quit::relaunch;\n    |                ^^^^^^^^^^^^^^\n\n",
+      "$message_type": "diagnostic",
+      "children": [
+        {
+          "children": [],
+          "code": null,
+          "level": "help",
+          "message": "remove the whole `use` item",
+          "rendered": null,
+          "spans": [
+            {
+              "byte_end": 6895,
+              "byte_start": 6795,
+              "column_end": 1,
+              "column_start": 1,
+              "expansion": null,
+              "file_name": "crates/rune/src/lib.rs",
+              "is_primary": true,
+              "label": null,
+              "line_end": 237,
+              "line_start": 234,
+              "suggested_replacement": "",
+              "suggestion_applicability": "MachineApplicable",
+              "text": [
+                {
+                  "highlight_end": 33,
+                  "highlight_start": 1,
+                  "text": "#[cfg(feature = \"full-runtime\")]"
+                },
+                {
+                  "highlight_end": 36,
+                  "highlight_start": 1,
+                  "text": "#[cfg(not(target_arch = \"wasm32\"))]"
+                },
+                {
+                  "highlight_end": 31,
+                  "highlight_start": 1,
+                  "text": "pub(crate) use quit::relaunch;"
+                },
+                {
+                  "highlight_end": 1,
+                  "highlight_start": 1,
+                  "text": "#[cfg(feature = \"full-runtime\")]"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "level": "warning",
+      "message": "unused import: `quit::relaunch`",
+      "spans": [
+        {
+          "byte_end": 6893,
+          "byte_start": 6879,
+          "column_end": 30,
+          "column_start": 16,
+          "expansion": null,
+          "file_name": "crates/rune/src/lib.rs",
+          "is_primary": true,
+          "label": null,
+          "line_end": 236,
+          "line_start": 236,
+          "suggested_replacement": null,
+          "suggestion_applicability": null,
+          "text": [
+            {
+              "highlight_end": 30,
+              "highlight_start": 16,
+              "text": "pub(crate) use quit::relaunch;"
+            }
+          ]
+        }
+      ],
+      "code": {
+        "code": "unused_imports",
+        "explanation": null
+      }
+    }
+  },
+  {
+    "reason": "compiler-message",
+    "package_id": "path+file:///home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune#0.0.1",
+    "manifest_path": "/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune/Cargo.toml",
+    "target": {
+      "kind": [
+        "lib"
+      ],
+      "crate_types": [
+        "lib"
+      ],
+      "name": "rune",
+      "src_path": "/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune/src/lib.rs",
+      "edition": "2024",
+      "doc": true,
+      "doctest": true,
+      "test": true
+    },
+    "message": {
+      "rendered": "warning: unused import: `rune_core::cold`\n   --> crates/rune/src/lib.rs:238:16\n    |\n238 | pub(crate) use rune_core::cold;\n    |                ^^^^^^^^^^^^^^^\n\n",
+      "$message_type": "diagnostic",
+      "children": [
+        {
+          "children": [],
+          "code": null,
+          "level": "help",
+          "message": "remove the whole `use` item",
+          "rendered": null,
+          "spans": [
+            {
+              "byte_end": 6960,
+              "byte_start": 6895,
+              "column_end": 1,
+              "column_start": 1,
+              "expansion": null,
+              "file_name": "crates/rune/src/lib.rs",
+              "is_primary": true,
+              "label": null,
+              "line_end": 239,
+              "line_start": 237,
+              "suggested_replacement": "",
+              "suggestion_applicability": "MachineApplicable",
+              "text": [
+                {
+                  "highlight_end": 33,
+                  "highlight_start": 1,
+                  "text": "#[cfg(feature = \"full-runtime\")]"
+                },
+                {
+                  "highlight_end": 32,
+                  "highlight_start": 1,
+                  "text": "pub(crate) use rune_core::cold;"
+                },
+                {
+                  "highlight_end": 1,
+                  "highlight_start": 1,
+                  "text": "#[cfg(feature = \"full-runtime\")]"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "level": "warning",
+      "message": "unused import: `rune_core::cold`",
+      "spans": [
+        {
+          "byte_end": 6958,
+          "byte_start": 6943,
+          "column_end": 31,
+          "column_start": 16,
+          "expansion": null,
+          "file_name": "crates/rune/src/lib.rs",
+          "is_primary": true,
+          "label": null,
+          "line_end": 238,
+          "line_start": 238,
+          "suggested_replacement": null,
+          "suggestion_applicability": null,
+          "text": [
+            {
+              "highlight_end": 31,
+              "highlight_start": 16,
+              "text": "pub(crate) use rune_core::cold;"
+            }
+          ]
+        }
+      ],
+      "code": {
+        "code": "unused_imports",
+        "explanation": null
+      }
+    }
+  },
+  {
+    "reason": "compiler-message",
+    "package_id": "path+file:///home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune#0.0.1",
+    "manifest_path": "/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune/Cargo.toml",
+    "target": {
+      "kind": [
+        "lib"
+      ],
+      "crate_types": [
+        "lib"
+      ],
+      "name": "rune",
+      "src_path": "/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune/src/lib.rs",
+      "edition": "2024",
+      "doc": true,
+      "doctest": true,
+      "test": true
+    },
+    "message": {
+      "rendered": "warning: unused import: `tooling::virtual_desktop as desktop`\n   --> crates/rune/src/lib.rs:269:16\n    |\n269 | pub(crate) use tooling::virtual_desktop as desktop;\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n",
+      "$message_type": "diagnostic",
+      "children": [
+        {
+          "children": [],
+          "code": null,
+          "level": "help",
+          "message": "remove the whole `use` item",
+          "rendered": null,
+          "spans": [
+            {
+              "byte_end": 8086,
+              "byte_start": 8001,
+              "column_end": 1,
+              "column_start": 1,
+              "expansion": null,
+              "file_name": "crates/rune/src/lib.rs",
+              "is_primary": true,
+              "label": null,
+              "line_end": 270,
+              "line_start": 268,
+              "suggested_replacement": "",
+              "suggestion_applicability": "MachineApplicable",
+              "text": [
+                {
+                  "highlight_end": 33,
+                  "highlight_start": 1,
+                  "text": "#[cfg(feature = \"full-runtime\")]"
+                },
+                {
+                  "highlight_end": 52,
+                  "highlight_start": 1,
+                  "text": "pub(crate) use tooling::virtual_desktop as desktop;"
+                },
+                {
+                  "highlight_end": 1,
+                  "highlight_start": 1,
+                  "text": "#[cfg(feature = \"full-runtime\")]"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "level": "warning",
+      "message": "unused import: `tooling::virtual_desktop as desktop`",
+      "spans": [
+        {
+          "byte_end": 8084,
+          "byte_start": 8049,
+          "column_end": 51,
+          "column_start": 16,
+          "expansion": null,
+          "file_name": "crates/rune/src/lib.rs",
+          "is_primary": true,
+          "label": null,
+          "line_end": 269,
+          "line_start": 269,
+          "suggested_replacement": null,
+          "suggestion_applicability": null,
+          "text": [
+            {
+              "highlight_end": 51,
+              "highlight_start": 16,
+              "text": "pub(crate) use tooling::virtual_desktop as desktop;"
+            }
+          ]
+        }
+      ],
+      "code": {
+        "code": "unused_imports",
+        "explanation": null
+      }
+    }
+  },
+  {
+    "reason": "compiler-message",
+    "package_id": "path+file:///home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune#0.0.1",
+    "manifest_path": "/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune/Cargo.toml",
+    "target": {
+      "kind": [
+        "lib"
+      ],
+      "crate_types": [
+        "lib"
+      ],
+      "name": "rune",
+      "src_path": "/home/runner/work/github-actions-lab/github-actions-lab/upstream/crates/rune/src/lib.rs",
+      "edition": "2024",
+      "doc": true,
+      "doctest": true,
+      "test": true
+    },
+    "message": {
+      "rendered": "warning: unused import: `window::spec::downcast_scene_windows`\n   --> crates/rune/src/lib.rs:272:16\n    |\n272 | pub(crate) use window::spec::downcast_scene_windows;\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n",
+      "$message_type": "diagnostic",
+      "children": [
+        {
+          "children": [],
+          "code": null,
+          "level": "help",
+          "message": "remove the whole `use` item",
+          "rendered": null,
+          "spans": [
+            {
+              "byte_end": 8208,
+              "byte_start": 8086,
+              "column_end": 1,
+              "column_start": 1,
+              "expansion": null,
+              "file_name": "crates/rune/src/lib.rs",
+              "is_primary": true,
+              "label": null,
+              "line_end": 273,
+              "line_start": 270,
+              "suggested_replacement": "",
+              "suggestion_applicability": "MachineApplicable",
+              "text": [
+                {
+                  "highlight_end": 33,
+                  "highlight_start": 1,
+                  "text": "#[cfg(feature = \"full-runtime\")]"
+                },
+                {
+                  "highlight_end": 36,
+                  "highlight_start": 1,
+                  "text": "#[cfg(not(target_arch = \"wasm32\"))]"
+                },
+                {
+                  "highlight_end": 53,
+                  "highlight_start": 1,
+                  "text": "pub(crate) use window::spec::downcast_scene_windows;"
+                },
+                {
+                  "highlight_end": 1,
+                  "highlight_start": 1,
+                  "text": "#[cfg(feature = \"full-runtime\")]"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "level": "warning",
+      "message": "unused import: `window::spec::downcast_scene_windows`",
+      "spans": [
+        {
+          "byte_end": 8206,
+          "byte_start": 8170,
+          "column_end": 52,
+          "column_start": 16,
+          "expansion": null,
+          "file_name": "crates/rune/src/lib.rs",
+          "is_primary": true,
+          "label": null,
+          "line_end": 272,
+          "line_start": 272,
+          "suggested_replacement": null,
+          "suggestion_applicability": null,
+          "text": [
+            {
+              "highlight_end": 52,
+              "highlight_start": 16,
+              "text": "pub(crate) use window::spec::downcast_scene_windows;"
+            }
+          ]
+        }
+      ],
+      "code": {
+        "code": "unused_imports",
+        "explanation": null
+      }
+    }
+  }
+]
