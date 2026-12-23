@@ -1,0 +1,4 @@
+
+thread 'main' (15805) panicked at /home/runner/work/github-actions-lab/github-actions-lab/engine-work/gpui/crates/gpui/src/app/entity_map.rs:192:36:
+cannot update masonry_fixture::Gallery while it is already being updated
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
