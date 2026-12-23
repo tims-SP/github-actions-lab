@@ -1,0 +1,61 @@
+{
+  "status": "pass",
+  "scope": "Rune-only offscreen Vulkan backdrop blur invariants; not exact Gaussian oracle, not physical GPU or GPUI comparison",
+  "cases": [
+    {
+      "case": "baseline",
+      "pass_": true,
+      "outside_checked": 786432,
+      "outside_bad": 0,
+      "alpha_bad": 0,
+      "seam": null
+    },
+    {
+      "case": "blur",
+      "pass_": true,
+      "outside_checked": 783984,
+      "outside_bad": 0,
+      "alpha_bad": 0,
+      "seam": [
+        120,
+        0,
+        135,
+        255
+      ]
+    },
+    {
+      "case": "moved",
+      "pass_": true,
+      "outside_checked": 783984,
+      "outside_bad": 0,
+      "alpha_bad": 0,
+      "seam": [
+        120,
+        0,
+        135,
+        255
+      ]
+    },
+    {
+      "case": "wide",
+      "pass_": true,
+      "outside_checked": 783984,
+      "outside_bad": 0,
+      "alpha_bad": 0,
+      "seam": [
+        124,
+        0,
+        131,
+        255
+      ]
+    },
+    {
+      "case": "uniform",
+      "pass_": true,
+      "outside_checked": 786432,
+      "outside_bad": 0,
+      "alpha_bad": 0,
+      "seam": null
+    }
+  ]
+}
