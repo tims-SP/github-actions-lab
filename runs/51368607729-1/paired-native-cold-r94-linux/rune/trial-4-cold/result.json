@@ -1,0 +1,68 @@
+{
+  "engine": "rune",
+  "label": "trial-4-cold",
+  "mode": "cold",
+  "status": "pass",
+  "samples": [],
+  "cache_before": {
+    "MemAvailable": "15246288 kB",
+    "Buffers": "6980 kB",
+    "Cached": "431084 kB",
+    "SReclaimable": "28696 kB"
+  },
+  "cache_after": {
+    "MemAvailable": "15226400 kB",
+    "Buffers": "388 kB",
+    "Cached": "325060 kB",
+    "SReclaimable": "28520 kB"
+  },
+  "ready_observed_ms": 353.85559399992417,
+  "ready_colors": [
+    [
+      255,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      255
+    ]
+  ],
+  "windows": [
+    {
+      "WINDOW": "4194305",
+      "X": "80",
+      "Y": "100",
+      "WIDTH": "320",
+      "HEIGHT": "240",
+      "SCREEN": "0"
+    },
+    {
+      "WINDOW": "4194312",
+      "X": "560",
+      "Y": "100",
+      "WIDTH": "320",
+      "HEIGHT": "240",
+      "SCREEN": "0"
+    }
+  ],
+  "ready_resources": {
+    "t": 1148.514218134,
+    "cpu_s": 0.12,
+    "rss_bytes": 113971200,
+    "threads": 21
+  },
+  "final_colors": [
+    [
+      255,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      255
+    ]
+  ]
+}

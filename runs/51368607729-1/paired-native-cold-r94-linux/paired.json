@@ -1,0 +1,1093 @@
+{
+  "scope": "same runner and matched two-window fixture; cold explicitly drops Linux page/dentry/inode caches and uses a fresh XDG_CACHE_HOME; warm immediately follows with the same cache. X11 software Vulkan observed readiness includes polling/moving/capture; no cold OS boot, first scanout, or physical GPU claim",
+  "results": [
+    {
+      "engine": "rune",
+      "label": "trial-0-cold",
+      "mode": "cold",
+      "status": "pass",
+      "samples": [],
+      "cache_before": {
+        "MemAvailable": "15077760 kB",
+        "Buffers": "135412 kB",
+        "Cached": "3986224 kB",
+        "SReclaimable": "225076 kB"
+      },
+      "cache_after": {
+        "MemAvailable": "15173040 kB",
+        "Buffers": "3868 kB",
+        "Cached": "324732 kB",
+        "SReclaimable": "33244 kB"
+      },
+      "ready_observed_ms": 601.7499750000752,
+      "ready_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ],
+      "windows": [
+        {
+          "WINDOW": "2097153",
+          "X": "80",
+          "Y": "100",
+          "WIDTH": "320",
+          "HEIGHT": "240",
+          "SCREEN": "0"
+        },
+        {
+          "WINDOW": "2097160",
+          "X": "560",
+          "Y": "100",
+          "WIDTH": "320",
+          "HEIGHT": "240",
+          "SCREEN": "0"
+        }
+      ],
+      "ready_resources": {
+        "t": 1134.307345468,
+        "cpu_s": 0.31,
+        "rss_bytes": 148934656,
+        "threads": 22
+      },
+      "final_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "engine": "rune",
+      "label": "trial-0-warm",
+      "mode": "warm",
+      "status": "pass",
+      "samples": [],
+      "cache_before": {
+        "MemAvailable": "15201244 kB",
+        "Buffers": "10796 kB",
+        "Cached": "432556 kB",
+        "SReclaimable": "33244 kB"
+      },
+      "cache_after": {
+        "MemAvailable": "15201244 kB",
+        "Buffers": "10796 kB",
+        "Cached": "432556 kB",
+        "SReclaimable": "33244 kB"
+      },
+      "ready_observed_ms": 133.82688000001508,
+      "ready_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ],
+      "windows": [
+        {
+          "WINDOW": "4194305",
+          "X": "80",
+          "Y": "100",
+          "WIDTH": "320",
+          "HEIGHT": "240",
+          "SCREEN": "0"
+        },
+        {
+          "WINDOW": "4194312",
+          "X": "560",
+          "Y": "100",
+          "WIDTH": "320",
+          "HEIGHT": "240",
+          "SCREEN": "0"
+        }
+      ],
+      "ready_resources": {
+        "t": 1135.788194379,
+        "cpu_s": 0.15,
+        "rss_bytes": 123187200,
+        "threads": 21
+      },
+      "final_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "engine": "gpui",
+      "label": "trial-1-cold",
+      "mode": "cold",
+      "status": "pass",
+      "samples": [],
+      "cache_before": {
+        "MemAvailable": "15220096 kB",
+        "Buffers": "10808 kB",
+        "Cached": "432592 kB",
+        "SReclaimable": "33244 kB"
+      },
+      "cache_after": {
+        "MemAvailable": "15217968 kB",
+        "Buffers": "484 kB",
+        "Cached": "324660 kB",
+        "SReclaimable": "30052 kB"
+      },
+      "ready_observed_ms": 817.6498580000953,
+      "ready_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ],
+      "windows": [
+        {
+          "WINDOW": "2097153",
+          "X": "80",
+          "Y": "100",
+          "WIDTH": "320",
+          "HEIGHT": "240",
+          "SCREEN": "0"
+        },
+        {
+          "WINDOW": "2097158",
+          "X": "560",
+          "Y": "100",
+          "WIDTH": "320",
+          "HEIGHT": "240",
+          "SCREEN": "0"
+        }
+      ],
+      "ready_resources": {
+        "t": 1138.079890567,
+        "cpu_s": 0.41000000000000003,
+        "rss_bytes": 133332992,
+        "threads": 26
+      },
+      "final_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "engine": "gpui",
+      "label": "trial-1-warm",
+      "mode": "warm",
+      "status": "pass",
+      "samples": [],
+      "cache_before": {
+        "MemAvailable": "15270188 kB",
+        "Buffers": "7736 kB",
+        "Cached": "439092 kB",
+        "SReclaimable": "30052 kB"
+      },
+      "cache_after": {
+        "MemAvailable": "15270188 kB",
+        "Buffers": "7736 kB",
+        "Cached": "439092 kB",
+        "SReclaimable": "30052 kB"
+      },
+      "ready_observed_ms": 222.39644699993733,
+      "ready_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ],
+      "windows": [
+        {
+          "WINDOW": "4194305",
+          "X": "80",
+          "Y": "100",
+          "WIDTH": "320",
+          "HEIGHT": "240",
+          "SCREEN": "0"
+        },
+        {
+          "WINDOW": "4194310",
+          "X": "560",
+          "Y": "100",
+          "WIDTH": "320",
+          "HEIGHT": "240",
+          "SCREEN": "0"
+        }
+      ],
+      "ready_resources": {
+        "t": 1139.610864421,
+        "cpu_s": 0.16,
+        "rss_bytes": 125300736,
+        "threads": 27
+      },
+      "final_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "engine": "gpui",
+      "label": "trial-2-cold",
+      "mode": "cold",
+      "status": "pass",
+      "samples": [],
+      "cache_before": {
+        "MemAvailable": "15260536 kB",
+        "Buffers": "7744 kB",
+        "Cached": "439120 kB",
+        "SReclaimable": "30052 kB"
+      },
+      "cache_after": {
+        "MemAvailable": "15258556 kB",
+        "Buffers": "728 kB",
+        "Cached": "325004 kB",
+        "SReclaimable": "29228 kB"
+      },
+      "ready_observed_ms": 752.4680899998657,
+      "ready_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ],
+      "windows": [
+        {
+          "WINDOW": "2097153",
+          "X": "80",
+          "Y": "100",
+          "WIDTH": "320",
+          "HEIGHT": "240",
+          "SCREEN": "0"
+        },
+        {
+          "WINDOW": "2097158",
+          "X": "560",
+          "Y": "100",
+          "WIDTH": "320",
+          "HEIGHT": "240",
+          "SCREEN": "0"
+        }
+      ],
+      "ready_resources": {
+        "t": 1141.785806561,
+        "cpu_s": 0.39,
+        "rss_bytes": 133918720,
+        "threads": 26
+      },
+      "final_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "engine": "gpui",
+      "label": "trial-2-warm",
+      "mode": "warm",
+      "status": "pass",
+      "samples": [],
+      "cache_before": {
+        "MemAvailable": "15284968 kB",
+        "Buffers": "7216 kB",
+        "Cached": "439012 kB",
+        "SReclaimable": "29164 kB"
+      },
+      "cache_after": {
+        "MemAvailable": "15284968 kB",
+        "Buffers": "7216 kB",
+        "Cached": "439012 kB",
+        "SReclaimable": "29164 kB"
+      },
+      "ready_observed_ms": 221.57255299998724,
+      "ready_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ],
+      "windows": [
+        {
+          "WINDOW": "4194305",
+          "X": "80",
+          "Y": "100",
+          "WIDTH": "320",
+          "HEIGHT": "240",
+          "SCREEN": "0"
+        },
+        {
+          "WINDOW": "4194310",
+          "X": "560",
+          "Y": "100",
+          "WIDTH": "320",
+          "HEIGHT": "240",
+          "SCREEN": "0"
+        }
+      ],
+      "ready_resources": {
+        "t": 1143.315142436,
+        "cpu_s": 0.15,
+        "rss_bytes": 125534208,
+        "threads": 27
+      },
+      "final_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "engine": "rune",
+      "label": "trial-3-cold",
+      "mode": "cold",
+      "status": "pass",
+      "samples": [],
+      "cache_before": {
+        "MemAvailable": "15271236 kB",
+        "Buffers": "7592 kB",
+        "Cached": "438944 kB",
+        "SReclaimable": "29164 kB"
+      },
+      "cache_after": {
+        "MemAvailable": "15270892 kB",
+        "Buffers": "432 kB",
+        "Cached": "325000 kB",
+        "SReclaimable": "29164 kB"
+      },
+      "ready_observed_ms": 555.7864610000252,
+      "ready_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ],
+      "windows": [
+        {
+          "WINDOW": "2097153",
+          "X": "80",
+          "Y": "100",
+          "WIDTH": "320",
+          "HEIGHT": "240",
+          "SCREEN": "0"
+        },
+        {
+          "WINDOW": "2097160",
+          "X": "560",
+          "Y": "100",
+          "WIDTH": "320",
+          "HEIGHT": "240",
+          "SCREEN": "0"
+        }
+      ],
+      "ready_resources": {
+        "t": 1145.245295158,
+        "cpu_s": 0.16999999999999998,
+        "rss_bytes": 129921024,
+        "threads": 21
+      },
+      "final_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "engine": "rune",
+      "label": "trial-3-warm",
+      "mode": "warm",
+      "status": "pass",
+      "samples": [],
+      "cache_before": {
+        "MemAvailable": "15286588 kB",
+        "Buffers": "6972 kB",
+        "Cached": "430820 kB",
+        "SReclaimable": "28696 kB"
+      },
+      "cache_after": {
+        "MemAvailable": "15286588 kB",
+        "Buffers": "6972 kB",
+        "Cached": "430820 kB",
+        "SReclaimable": "28696 kB"
+      },
+      "ready_observed_ms": 133.3602450001763,
+      "ready_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ],
+      "windows": [
+        {
+          "WINDOW": "4194305",
+          "X": "80",
+          "Y": "100",
+          "WIDTH": "320",
+          "HEIGHT": "240",
+          "SCREEN": "0"
+        },
+        {
+          "WINDOW": "4194312",
+          "X": "560",
+          "Y": "100",
+          "WIDTH": "320",
+          "HEIGHT": "240",
+          "SCREEN": "0"
+        }
+      ],
+      "ready_resources": {
+        "t": 1146.688109113,
+        "cpu_s": 0.15,
+        "rss_bytes": 123269120,
+        "threads": 21
+      },
+      "final_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "engine": "rune",
+      "label": "trial-4-cold",
+      "mode": "cold",
+      "status": "pass",
+      "samples": [],
+      "cache_before": {
+        "MemAvailable": "15246288 kB",
+        "Buffers": "6980 kB",
+        "Cached": "431084 kB",
+        "SReclaimable": "28696 kB"
+      },
+      "cache_after": {
+        "MemAvailable": "15226400 kB",
+        "Buffers": "388 kB",
+        "Cached": "325060 kB",
+        "SReclaimable": "28520 kB"
+      },
+      "ready_observed_ms": 353.85559399992417,
+      "ready_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ],
+      "windows": [
+        {
+          "WINDOW": "4194305",
+          "X": "80",
+          "Y": "100",
+          "WIDTH": "320",
+          "HEIGHT": "240",
+          "SCREEN": "0"
+        },
+        {
+          "WINDOW": "4194312",
+          "X": "560",
+          "Y": "100",
+          "WIDTH": "320",
+          "HEIGHT": "240",
+          "SCREEN": "0"
+        }
+      ],
+      "ready_resources": {
+        "t": 1148.514218134,
+        "cpu_s": 0.12,
+        "rss_bytes": 113971200,
+        "threads": 21
+      },
+      "final_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "engine": "rune",
+      "label": "trial-4-warm",
+      "mode": "warm",
+      "status": "pass",
+      "samples": [],
+      "cache_before": {
+        "MemAvailable": "15301764 kB",
+        "Buffers": "7056 kB",
+        "Cached": "431392 kB",
+        "SReclaimable": "28392 kB"
+      },
+      "cache_after": {
+        "MemAvailable": "15301764 kB",
+        "Buffers": "7056 kB",
+        "Cached": "431392 kB",
+        "SReclaimable": "28392 kB"
+      },
+      "ready_observed_ms": 117.86908600015522,
+      "ready_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ],
+      "windows": [
+        {
+          "WINDOW": "4194305",
+          "X": "80",
+          "Y": "100",
+          "WIDTH": "320",
+          "HEIGHT": "240",
+          "SCREEN": "0"
+        },
+        {
+          "WINDOW": "4194312",
+          "X": "560",
+          "Y": "100",
+          "WIDTH": "320",
+          "HEIGHT": "240",
+          "SCREEN": "0"
+        }
+      ],
+      "ready_resources": {
+        "t": 1149.974182813,
+        "cpu_s": 0.14,
+        "rss_bytes": 122544128,
+        "threads": 21
+      },
+      "final_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "engine": "gpui",
+      "label": "trial-5-cold",
+      "mode": "cold",
+      "status": "pass",
+      "samples": [],
+      "cache_before": {
+        "MemAvailable": "15257892 kB",
+        "Buffers": "7464 kB",
+        "Cached": "431728 kB",
+        "SReclaimable": "28392 kB"
+      },
+      "cache_after": {
+        "MemAvailable": "15253344 kB",
+        "Buffers": "408 kB",
+        "Cached": "325048 kB",
+        "SReclaimable": "28392 kB"
+      },
+      "ready_observed_ms": 907.7094640001633,
+      "ready_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ],
+      "windows": [
+        {
+          "WINDOW": "2097153",
+          "X": "80",
+          "Y": "100",
+          "WIDTH": "320",
+          "HEIGHT": "240",
+          "SCREEN": "0"
+        },
+        {
+          "WINDOW": "2097158",
+          "X": "560",
+          "Y": "100",
+          "WIDTH": "320",
+          "HEIGHT": "240",
+          "SCREEN": "0"
+        }
+      ],
+      "ready_resources": {
+        "t": 1152.555555471,
+        "cpu_s": 0.39,
+        "rss_bytes": 133103616,
+        "threads": 26
+      },
+      "final_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "engine": "gpui",
+      "label": "trial-5-warm",
+      "mode": "warm",
+      "status": "pass",
+      "samples": [],
+      "cache_before": {
+        "MemAvailable": "15276152 kB",
+        "Buffers": "7828 kB",
+        "Cached": "439136 kB",
+        "SReclaimable": "28288 kB"
+      },
+      "cache_after": {
+        "MemAvailable": "15276152 kB",
+        "Buffers": "7828 kB",
+        "Cached": "439136 kB",
+        "SReclaimable": "28288 kB"
+      },
+      "ready_observed_ms": 223.28457100002197,
+      "ready_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ],
+      "windows": [
+        {
+          "WINDOW": "4194305",
+          "X": "80",
+          "Y": "100",
+          "WIDTH": "320",
+          "HEIGHT": "240",
+          "SCREEN": "0"
+        },
+        {
+          "WINDOW": "4194310",
+          "X": "560",
+          "Y": "100",
+          "WIDTH": "320",
+          "HEIGHT": "240",
+          "SCREEN": "0"
+        }
+      ],
+      "ready_resources": {
+        "t": 1154.087044111,
+        "cpu_s": 0.16,
+        "rss_bytes": 125751296,
+        "threads": 27
+      },
+      "final_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "engine": "gpui",
+      "label": "trial-6-cold",
+      "mode": "cold",
+      "status": "pass",
+      "samples": [],
+      "cache_before": {
+        "MemAvailable": "15255744 kB",
+        "Buffers": "7840 kB",
+        "Cached": "439172 kB",
+        "SReclaimable": "28288 kB"
+      },
+      "cache_after": {
+        "MemAvailable": "15229960 kB",
+        "Buffers": "420 kB",
+        "Cached": "325056 kB",
+        "SReclaimable": "28288 kB"
+      },
+      "ready_observed_ms": 981.59289299997,
+      "ready_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ],
+      "windows": [
+        {
+          "WINDOW": "2097153",
+          "X": "80",
+          "Y": "100",
+          "WIDTH": "320",
+          "HEIGHT": "240",
+          "SCREEN": "0"
+        },
+        {
+          "WINDOW": "2097158",
+          "X": "560",
+          "Y": "100",
+          "WIDTH": "320",
+          "HEIGHT": "240",
+          "SCREEN": "0"
+        }
+      ],
+      "ready_resources": {
+        "t": 1156.442401079,
+        "cpu_s": 0.39999999999999997,
+        "rss_bytes": 133148672,
+        "threads": 26
+      },
+      "final_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "engine": "gpui",
+      "label": "trial-6-warm",
+      "mode": "warm",
+      "status": "pass",
+      "samples": [],
+      "cache_before": {
+        "MemAvailable": "15260924 kB",
+        "Buffers": "8108 kB",
+        "Cached": "439208 kB",
+        "SReclaimable": "28188 kB"
+      },
+      "cache_after": {
+        "MemAvailable": "15260924 kB",
+        "Buffers": "8108 kB",
+        "Cached": "439208 kB",
+        "SReclaimable": "28188 kB"
+      },
+      "ready_observed_ms": 223.71694799994657,
+      "ready_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ],
+      "windows": [
+        {
+          "WINDOW": "4194305",
+          "X": "80",
+          "Y": "100",
+          "WIDTH": "320",
+          "HEIGHT": "240",
+          "SCREEN": "0"
+        },
+        {
+          "WINDOW": "4194310",
+          "X": "560",
+          "Y": "100",
+          "WIDTH": "320",
+          "HEIGHT": "240",
+          "SCREEN": "0"
+        }
+      ],
+      "ready_resources": {
+        "t": 1157.974652031,
+        "cpu_s": 0.16,
+        "rss_bytes": 125411328,
+        "threads": 27
+      },
+      "final_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "engine": "rune",
+      "label": "trial-7-cold",
+      "mode": "cold",
+      "status": "pass",
+      "samples": [],
+      "cache_before": {
+        "MemAvailable": "15270536 kB",
+        "Buffers": "8216 kB",
+        "Cached": "439244 kB",
+        "SReclaimable": "28188 kB"
+      },
+      "cache_after": {
+        "MemAvailable": "15244256 kB",
+        "Buffers": "428 kB",
+        "Cached": "325232 kB",
+        "SReclaimable": "28192 kB"
+      },
+      "ready_observed_ms": 350.2219839999725,
+      "ready_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ],
+      "windows": [
+        {
+          "WINDOW": "4194305",
+          "X": "80",
+          "Y": "100",
+          "WIDTH": "320",
+          "HEIGHT": "240",
+          "SCREEN": "0"
+        },
+        {
+          "WINDOW": "4194312",
+          "X": "560",
+          "Y": "100",
+          "WIDTH": "320",
+          "HEIGHT": "240",
+          "SCREEN": "0"
+        }
+      ],
+      "ready_resources": {
+        "t": 1159.69932441,
+        "cpu_s": 0.15000000000000002,
+        "rss_bytes": 127397888,
+        "threads": 21
+      },
+      "final_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "engine": "rune",
+      "label": "trial-7-warm",
+      "mode": "warm",
+      "status": "pass",
+      "samples": [],
+      "cache_before": {
+        "MemAvailable": "15305256 kB",
+        "Buffers": "6960 kB",
+        "Cached": "430876 kB",
+        "SReclaimable": "28068 kB"
+      },
+      "cache_after": {
+        "MemAvailable": "15305256 kB",
+        "Buffers": "6960 kB",
+        "Cached": "430876 kB",
+        "SReclaimable": "28068 kB"
+      },
+      "ready_observed_ms": 119.1113590000441,
+      "ready_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ],
+      "windows": [
+        {
+          "WINDOW": "4194305",
+          "X": "80",
+          "Y": "100",
+          "WIDTH": "320",
+          "HEIGHT": "240",
+          "SCREEN": "0"
+        },
+        {
+          "WINDOW": "4194312",
+          "X": "560",
+          "Y": "100",
+          "WIDTH": "320",
+          "HEIGHT": "240",
+          "SCREEN": "0"
+        }
+      ],
+      "ready_resources": {
+        "t": 1161.128035152,
+        "cpu_s": 0.14,
+        "rss_bytes": 122892288,
+        "threads": 21
+      },
+      "final_colors": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ]
+    }
+  ]
+}

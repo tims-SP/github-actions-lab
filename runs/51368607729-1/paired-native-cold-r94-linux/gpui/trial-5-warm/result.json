@@ -1,0 +1,68 @@
+{
+  "engine": "gpui",
+  "label": "trial-5-warm",
+  "mode": "warm",
+  "status": "pass",
+  "samples": [],
+  "cache_before": {
+    "MemAvailable": "15276152 kB",
+    "Buffers": "7828 kB",
+    "Cached": "439136 kB",
+    "SReclaimable": "28288 kB"
+  },
+  "cache_after": {
+    "MemAvailable": "15276152 kB",
+    "Buffers": "7828 kB",
+    "Cached": "439136 kB",
+    "SReclaimable": "28288 kB"
+  },
+  "ready_observed_ms": 223.28457100002197,
+  "ready_colors": [
+    [
+      255,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      255
+    ]
+  ],
+  "windows": [
+    {
+      "WINDOW": "4194305",
+      "X": "80",
+      "Y": "100",
+      "WIDTH": "320",
+      "HEIGHT": "240",
+      "SCREEN": "0"
+    },
+    {
+      "WINDOW": "4194310",
+      "X": "560",
+      "Y": "100",
+      "WIDTH": "320",
+      "HEIGHT": "240",
+      "SCREEN": "0"
+    }
+  ],
+  "ready_resources": {
+    "t": 1154.087044111,
+    "cpu_s": 0.16,
+    "rss_bytes": 125751296,
+    "threads": 27
+  },
+  "final_colors": [
+    [
+      255,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      255
+    ]
+  ]
+}
