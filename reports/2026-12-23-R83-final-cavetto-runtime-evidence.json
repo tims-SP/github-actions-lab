@@ -1,0 +1,2287 @@
+{
+  "source": {
+    "repository": "tims-SP/Cavetto",
+    "run_id": 50926256537,
+    "job_id": 157207035116,
+    "commit": "967a90322246d42e68f1006b31271a87ba77dd33",
+    "url": "https://github.com/tims-SP/Cavetto/actions/runs/50926256537/job/157207035116"
+  },
+  "scope": "Existing Cavetto CI; Rune production path, not a new Lab run or GPUI comparison. Duplicate summary markers retained; not independent trials.",
+  "records": [
+    {
+      "marker": "TS_RUNTIME_SUITE_PASS",
+      "timestamp": "2026-12-22T00:02:12.7978415Z",
+      "payload": {
+        "schema": "cavetto-standard-suite/v2",
+        "commit_sha": "967a90322246d42e68f1006b31271a87ba77dd33",
+        "ci_run_id": "50926256537",
+        "mode": "full",
+        "platform": "web",
+        "arch": "wasm32",
+        "backend": "rune",
+        "execution_mode": "web-wasi-worker",
+        "framework": "solid",
+        "db5_backend": "native_sqlite_wal",
+        "lease_epoch": 2,
+        "post_reload_generation": "gen-3",
+        "frame_capture_ok": true,
+        "effects_frame": null,
+        "os_smoke": {
+          "coop_coep": true,
+          "engine": "spidermonkey-worker",
+          "browser": "firefox",
+          "png_size": [
+            1280,
+            800
+          ],
+          "max_stddev": 65.95,
+          "canvas": {
+            "region": [
+              8,
+              143,
+              1272,
+              792
+            ],
+            "max_stddev": 23.5,
+            "rgb_sha256": "40a31a1a5f8cada2379262b10060adee553fe7fa0e68b36a691a2b6288dd43dc"
+          },
+          "browser_db5_backend": "web_opfs_worker",
+          "xdotool_clicks": 3,
+          "fetch_gateway_verified": true,
+          "db5_reload_persisted": true,
+          "renderer": "cpu",
+          "webgpu_api_present": false,
+          "gpu_fallback": {
+            "reason": "WebGPU adapter unavailable (HTTPS and WebGPU are required): navigator.gpu unavailable",
+            "stage": "init"
+          },
+          "first_frame_ms": 5358.6,
+          "frames_painted": 3,
+          "browser_tree_rss_kib": 1867984,
+          "ua_memory_bytes": null,
+          "ua_memory_unavailable": "measureUserAgentSpecificMemory_unavailable",
+          "js_heap_bytes": null
+        },
+        "first_frame_ms": 1256.48,
+        "process_rss_kib": null,
+        "sdk_action_rtt_us": {
+          "samples": 14,
+          "min_us": 46310,
+          "p50_us": 55929,
+          "p90_us": 99078,
+          "p95_us": 99078,
+          "p99_us": 108883,
+          "max_us": 108883,
+          "mean_us": 65590.4,
+          "stddev_us": 20584.6
+        },
+        "host_benchmark": {
+          "mode": "sdk_host_input_fallback",
+          "framework": "solid",
+          "steps": 10,
+          "confirmed_frames": [
+            {
+              "event_sequence": 8,
+              "store_sequence": 98,
+              "scene_revision": 2,
+              "frame_id": "web-frame-52",
+              "rtt_us": 99078
+            },
+            {
+              "event_sequence": 9,
+              "store_sequence": 108,
+              "scene_revision": 3,
+              "frame_id": "web-frame-54",
+              "rtt_us": 46310
+            },
+            {
+              "event_sequence": 10,
+              "store_sequence": 118,
+              "scene_revision": 4,
+              "frame_id": "web-frame-56",
+              "rtt_us": 55929
+            },
+            {
+              "event_sequence": 11,
+              "store_sequence": 128,
+              "scene_revision": 5,
+              "frame_id": "web-frame-58",
+              "rtt_us": 61089
+            },
+            {
+              "event_sequence": 12,
+              "store_sequence": 138,
+              "scene_revision": 6,
+              "frame_id": "web-frame-60",
+              "rtt_us": 46764
+            },
+            {
+              "event_sequence": 13,
+              "store_sequence": 148,
+              "scene_revision": 7,
+              "frame_id": "web-frame-62",
+              "rtt_us": 53010
+            },
+            {
+              "event_sequence": 14,
+              "store_sequence": 158,
+              "scene_revision": 8,
+              "frame_id": "web-frame-64",
+              "rtt_us": 51638
+            },
+            {
+              "event_sequence": 15,
+              "store_sequence": 168,
+              "scene_revision": 9,
+              "frame_id": "web-frame-66",
+              "rtt_us": 55576
+            },
+            {
+              "event_sequence": 16,
+              "store_sequence": 178,
+              "scene_revision": 10,
+              "frame_id": "web-frame-67",
+              "rtt_us": 49646
+            },
+            {
+              "event_sequence": 17,
+              "store_sequence": 188,
+              "scene_revision": 11,
+              "frame_id": "web-frame-69",
+              "rtt_us": 49843
+            }
+          ],
+          "dropped_or_overwritten": 0,
+          "t4_gpu_present_latency_ms": null
+        },
+        "scenario_replay": {
+          "replays": 5,
+          "total_ms": 2732.43,
+          "events_recorded": 100,
+          "latency_us": {
+            "samples": 5,
+            "min_us": 165772,
+            "p50_us": 169365,
+            "p90_us": 295434,
+            "p95_us": 295434,
+            "p99_us": 295434,
+            "max_us": 295434,
+            "mean_us": 195798.6,
+            "stddev_us": 50110.3
+          }
+        },
+        "t4_gpu_present_latency_ms": null
+      }
+    },
+    {
+      "marker": "TS_RUNTIME_SUITE_PASS",
+      "timestamp": "2026-12-22T00:02:20.6253032Z",
+      "payload": {
+        "schema": "cavetto-standard-suite/v2",
+        "commit_sha": "967a90322246d42e68f1006b31271a87ba77dd33",
+        "ci_run_id": "50926256537",
+        "mode": "full",
+        "platform": "linux",
+        "arch": "x86_64",
+        "backend": "rune",
+        "execution_mode": "native-window",
+        "framework": "solid",
+        "db5_backend": "native_sqlite_wal",
+        "lease_epoch": 2,
+        "post_reload_generation": "gen-3",
+        "frame_capture_ok": true,
+        "effects_frame": null,
+        "os_smoke": {
+          "slice2_rune_host_input": {
+            "type_focused_input": true,
+            "double_click_dispatched": true,
+            "covered_overlay_blocked_underneath": true,
+            "framework_invoke_not_required_host": true,
+            "framework_invoke_frame": "frame-18",
+            "framework_invoke_receipt": "complete",
+            "blank_point_not_required": true,
+            "blank_point_frame": "complete"
+          },
+          "xdotool_click": [
+            51,
+            62
+          ],
+          "screenshot": {
+            "sha256": "d8568e28b1db1c4f8aa1147cb857b9f3a1040fcea01904d38437a24042e99a71",
+            "width": 960,
+            "height": 680,
+            "max_stddev": 67.91
+          },
+          "mcp_verified": true,
+          "scope_debug_verified": false
+        },
+        "first_frame_ms": 173.849261,
+        "process_rss_kib": 215840,
+        "sdk_action_rtt_us": {
+          "samples": 4,
+          "min_us": 42573,
+          "p50_us": 51044,
+          "p90_us": 51799,
+          "p95_us": 51799,
+          "p99_us": 51799,
+          "max_us": 51799,
+          "mean_us": 47967.8,
+          "stddev_us": 3726
+        },
+        "host_benchmark": {
+          "dropped_or_overwritten": 0,
+          "elapsed_ms": 122.86,
+          "framework": "solid",
+          "matched_op_count": 500,
+          "max_us": 5458,
+          "mean_us": 4263.6,
+          "mode": "interactive_host_action",
+          "p50_us": 4202,
+          "p95_us": 4571,
+          "p99_us": 5458,
+          "process_rss_kib": 201812,
+          "steps": 20,
+          "t0_to_t1_p50_us": 731,
+          "t1_to_t2_p50_us": 1272,
+          "t2_to_t3_p50_us": 2220,
+          "t4_gpu_present_latency_ms": null
+        },
+        "scenario_replay": {
+          "replays": 20,
+          "total_ms": 2563.46,
+          "events_recorded": 100,
+          "latency_us": {
+            "samples": 20,
+            "min_us": 54761,
+            "p50_us": 56030,
+            "p90_us": 57283,
+            "p95_us": 57334,
+            "p99_us": 57864,
+            "max_us": 57864,
+            "mean_us": 56159.4,
+            "stddev_us": 865.2
+          }
+        },
+        "t4_gpu_present_latency_ms": null
+      }
+    },
+    {
+      "marker": "TS_RUNTIME_SUITE_PASS",
+      "timestamp": "2026-12-22T00:02:21.7954141Z",
+      "payload": {
+        "schema": "cavetto-standard-suite/v2",
+        "commit_sha": "967a90322246d42e68f1006b31271a87ba77dd33",
+        "ci_run_id": "50926256537",
+        "mode": "bench",
+        "platform": "linux",
+        "arch": "x86_64",
+        "backend": "rune",
+        "execution_mode": "native-window",
+        "framework": "solid",
+        "db5_backend": "native_sqlite_wal",
+        "lease_epoch": 1,
+        "post_reload_generation": null,
+        "frame_capture_ok": false,
+        "effects_frame": null,
+        "os_smoke": null,
+        "first_frame_ms": 195.974431,
+        "process_rss_kib": 175536,
+        "sdk_action_rtt_us": {
+          "samples": 0,
+          "min_us": 0,
+          "p50_us": 0,
+          "p90_us": 0,
+          "p95_us": 0,
+          "p99_us": 0,
+          "max_us": 0,
+          "mean_us": 0,
+          "stddev_us": 0
+        },
+        "host_benchmark": {
+          "dropped_or_overwritten": 0,
+          "elapsed_ms": 56.33,
+          "framework": "solid",
+          "matched_op_count": 90,
+          "max_us": 3580,
+          "mean_us": 1537.1,
+          "mode": "matched_workload_step",
+          "p50_us": 1474,
+          "p95_us": 1991,
+          "p99_us": 3580,
+          "process_rss_kib": 175520,
+          "steps": 30,
+          "t0_to_t1_p50_us": 252,
+          "t1_to_t2_p50_us": 366,
+          "t2_to_t3_p50_us": 788,
+          "t4_gpu_present_latency_ms": null
+        },
+        "scenario_replay": null,
+        "t4_gpu_present_latency_ms": null
+      }
+    },
+    {
+      "marker": "TS_RUNTIME_SUITE_PASS",
+      "timestamp": "2026-12-22T00:02:33.1871884Z",
+      "payload": {
+        "schema": "cavetto-standard-suite/v2",
+        "commit_sha": "967a90322246d42e68f1006b31271a87ba77dd33",
+        "ci_run_id": "50926256537",
+        "mode": "full",
+        "platform": "linux",
+        "arch": "x86_64",
+        "backend": "rune",
+        "execution_mode": "native-window",
+        "framework": "uikit",
+        "db5_backend": "native_sqlite_wal",
+        "lease_epoch": 2,
+        "post_reload_generation": null,
+        "frame_capture_ok": true,
+        "effects_frame": {
+          "backend": "rune",
+          "drawn_backdrop_blur_nodes": 1,
+          "drawn_content_blur_nodes": 3,
+          "drawn_frames": 55,
+          "drawn_group_opacity_nodes": 3,
+          "drawn_nodes": 76,
+          "first_frame_ms": 2143.461081,
+          "generation": 2,
+          "last_paint_gap_us": 13591,
+          "motion_gaps": 0,
+          "render_path": {
+            "adapted_transforms": 0,
+            "cpu_content_blurs": 0,
+            "drawn_live_proxies": 0,
+            "omitted_content_blurs": 0,
+            "renderer": "gpu",
+            "tier": "SoftwareGpu"
+          },
+          "revision": 5,
+          "virtual_lists": [],
+          "visible_scene_nodes": 69
+        },
+        "os_smoke": {
+          "xdotool_click": [
+            140,
+            77
+          ],
+          "screenshot": {
+            "sha256": "de11b9a08e66619d84d90e3135a37a567dde501e63032a4bc89505789224ee68",
+            "width": 960,
+            "height": 680,
+            "max_stddev": 20.05
+          },
+          "mcp_verified": true,
+          "scope_debug_verified": false,
+          "compositor_e2e": {
+            "rotated_hit_verified": true,
+            "untransformed_decoy_missed": true,
+            "render_stats": {
+              "backend": "rune",
+              "drawn_backdrop_blur_nodes": 1,
+              "drawn_content_blur_nodes": 3,
+              "drawn_frames": 23,
+              "drawn_group_opacity_nodes": 3,
+              "drawn_nodes": 76,
+              "first_frame_ms": 2143.461081,
+              "generation": 1,
+              "last_paint_gap_us": 12405,
+              "motion_gaps": 0,
+              "render_path": {
+                "adapted_transforms": 0,
+                "cpu_content_blurs": 0,
+                "drawn_live_proxies": 0,
+                "omitted_content_blurs": 0,
+                "renderer": "gpu",
+                "tier": "SoftwareGpu"
+              },
+              "revision": 5,
+              "virtual_lists": [],
+              "visible_scene_nodes": 69
+            },
+            "requested_renderer": "gpu",
+            "drawn_renderers": [
+              {
+                "renderer": "gpu",
+                "tier": "SoftwareGpu",
+                "drawn_frames": 23
+              },
+              {
+                "renderer": "gpu",
+                "tier": "SoftwareGpu",
+                "drawn_frames": 25
+              },
+              {
+                "renderer": "gpu",
+                "tier": "SoftwareGpu",
+                "drawn_frames": 28
+              }
+            ],
+            "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+            "sample_bounds": {
+              "transform-stage": {
+                "coordinateSpace": "window-logical",
+                "height": 136,
+                "scaleFactor": 1,
+                "width": 240,
+                "x": 30,
+                "y": 421.25
+              },
+              "crisp-sibling": {
+                "coordinateSpace": "window-logical",
+                "height": 48,
+                "scaleFactor": 1,
+                "width": 112,
+                "x": 30,
+                "y": 198.5
+              },
+              "content-blur-auto": {
+                "coordinateSpace": "window-logical",
+                "height": 48,
+                "scaleFactor": 1,
+                "width": 112,
+                "x": 158,
+                "y": 198.5
+              },
+              "backdrop-stage": {
+                "coordinateSpace": "window-logical",
+                "height": 48,
+                "scaleFactor": 1,
+                "width": 112,
+                "x": 30,
+                "y": 277.5
+              },
+              "opacity-group": {
+                "coordinateSpace": "window-logical",
+                "height": 48,
+                "scaleFactor": 1,
+                "width": 112,
+                "x": 158,
+                "y": 277.5
+              }
+            },
+            "screenshot": {
+              "sha256": "5b2897c43a8b4bdb232399cd982353093fcad341a4fb2056e214fb72d4458561",
+              "width": 960,
+              "height": 680,
+              "max_stddev": 29.07
+            },
+            "samples": {
+              "reference_edge": 224,
+              "filtered_edges": {
+                "content-blur-auto": {
+                  "near": 84.34,
+                  "far": 224
+                },
+                "backdrop-stage": {
+                  "near": 94.67,
+                  "far": 224
+                }
+              },
+              "rotation": {
+                "background": [
+                  27,
+                  28,
+                  26
+                ],
+                "original": [
+                  27,
+                  28,
+                  26
+                ],
+                "transformed": [
+                  130,
+                  157,
+                  137
+                ]
+              },
+              "group_opacity": {
+                "red": [
+                  147,
+                  20,
+                  19
+                ],
+                "overlap": [
+                  19,
+                  20,
+                  147
+                ],
+                "blue": [
+                  19,
+                  20,
+                  147
+                ]
+              }
+            }
+          },
+          "scroll_stage_y": [
+            421.25,
+            344,
+            421.25
+          ],
+          "slice2_rune_host_input": {
+            "blank_point_not_required": true,
+            "blank_point_frame": "complete"
+          }
+        },
+        "first_frame_ms": 2143.461081,
+        "process_rss_kib": 432156,
+        "sdk_action_rtt_us": {
+          "samples": 25,
+          "min_us": 31493,
+          "p50_us": 51338,
+          "p90_us": 54689,
+          "p95_us": 60818,
+          "p99_us": 96679,
+          "max_us": 96679,
+          "mean_us": 52312.1,
+          "stddev_us": 10346.6
+        },
+        "host_benchmark": {
+          "mode": "sdk_ui_act_fallback",
+          "framework": "uikit",
+          "steps": 20,
+          "confirmed_frames": [
+            {
+              "event_sequence": 9,
+              "store_sequence": 92,
+              "scene_revision": 7,
+              "frame_id": "frame-62",
+              "rtt_us": 47732
+            },
+            {
+              "event_sequence": 10,
+              "store_sequence": 102,
+              "scene_revision": 8,
+              "frame_id": "frame-66",
+              "rtt_us": 60818
+            },
+            {
+              "event_sequence": 11,
+              "store_sequence": 112,
+              "scene_revision": 9,
+              "frame_id": "frame-70",
+              "rtt_us": 51307
+            },
+            {
+              "event_sequence": 12,
+              "store_sequence": 122,
+              "scene_revision": 10,
+              "frame_id": "frame-74",
+              "rtt_us": 48880
+            },
+            {
+              "event_sequence": 13,
+              "store_sequence": 132,
+              "scene_revision": 11,
+              "frame_id": "frame-78",
+              "rtt_us": 54689
+            },
+            {
+              "event_sequence": 14,
+              "store_sequence": 142,
+              "scene_revision": 12,
+              "frame_id": "frame-82",
+              "rtt_us": 48200
+            },
+            {
+              "event_sequence": 15,
+              "store_sequence": 152,
+              "scene_revision": 13,
+              "frame_id": "frame-86",
+              "rtt_us": 52972
+            },
+            {
+              "event_sequence": 16,
+              "store_sequence": 162,
+              "scene_revision": 14,
+              "frame_id": "frame-90",
+              "rtt_us": 49011
+            },
+            {
+              "event_sequence": 17,
+              "store_sequence": 172,
+              "scene_revision": 15,
+              "frame_id": "frame-94",
+              "rtt_us": 53530
+            },
+            {
+              "event_sequence": 18,
+              "store_sequence": 182,
+              "scene_revision": 16,
+              "frame_id": "frame-98",
+              "rtt_us": 47871
+            },
+            {
+              "event_sequence": 19,
+              "store_sequence": 192,
+              "scene_revision": 17,
+              "frame_id": "frame-102",
+              "rtt_us": 52116
+            },
+            {
+              "event_sequence": 20,
+              "store_sequence": 202,
+              "scene_revision": 18,
+              "frame_id": "frame-106",
+              "rtt_us": 54643
+            },
+            {
+              "event_sequence": 21,
+              "store_sequence": 212,
+              "scene_revision": 19,
+              "frame_id": "frame-110",
+              "rtt_us": 49621
+            },
+            {
+              "event_sequence": 22,
+              "store_sequence": 222,
+              "scene_revision": 20,
+              "frame_id": "frame-113",
+              "rtt_us": 51338
+            },
+            {
+              "event_sequence": 23,
+              "store_sequence": 232,
+              "scene_revision": 21,
+              "frame_id": "frame-118",
+              "rtt_us": 53904
+            },
+            {
+              "event_sequence": 24,
+              "store_sequence": 242,
+              "scene_revision": 22,
+              "frame_id": "frame-122",
+              "rtt_us": 46485
+            },
+            {
+              "event_sequence": 25,
+              "store_sequence": 252,
+              "scene_revision": 23,
+              "frame_id": "frame-126",
+              "rtt_us": 53311
+            },
+            {
+              "event_sequence": 26,
+              "store_sequence": 262,
+              "scene_revision": 24,
+              "frame_id": "frame-130",
+              "rtt_us": 46792
+            },
+            {
+              "event_sequence": 27,
+              "store_sequence": 272,
+              "scene_revision": 25,
+              "frame_id": "frame-134",
+              "rtt_us": 52603
+            },
+            {
+              "event_sequence": 28,
+              "store_sequence": 282,
+              "scene_revision": 26,
+              "frame_id": "frame-138",
+              "rtt_us": 49584
+            }
+          ],
+          "dropped_or_overwritten": 0,
+          "t4_gpu_present_latency_ms": null
+        },
+        "scenario_replay": null,
+        "t4_gpu_present_latency_ms": null
+      }
+    },
+    {
+      "marker": "XVFB_E2E_PASS",
+      "timestamp": "2026-12-22T00:02:33.2011780Z",
+      "payload": {
+        "schema": "cavetto-standard-suite/v2",
+        "commit_sha": "967a90322246d42e68f1006b31271a87ba77dd33",
+        "ci_run_id": "50926256537",
+        "mode": "full",
+        "platform": "linux",
+        "arch": "x86_64",
+        "backend": "rune",
+        "execution_mode": "native-window",
+        "framework": "solid",
+        "db5_backend": "native_sqlite_wal",
+        "lease_epoch": 2,
+        "post_reload_generation": "gen-3",
+        "frame_capture_ok": true,
+        "effects_frame": null,
+        "os_smoke": {
+          "slice2_rune_host_input": {
+            "type_focused_input": true,
+            "double_click_dispatched": true,
+            "covered_overlay_blocked_underneath": true,
+            "framework_invoke_not_required_host": true,
+            "framework_invoke_frame": "frame-18",
+            "framework_invoke_receipt": "complete",
+            "blank_point_not_required": true,
+            "blank_point_frame": "complete"
+          },
+          "xdotool_click": [
+            51,
+            62
+          ],
+          "screenshot": {
+            "sha256": "d8568e28b1db1c4f8aa1147cb857b9f3a1040fcea01904d38437a24042e99a71",
+            "width": 960,
+            "height": 680,
+            "max_stddev": 67.91
+          },
+          "mcp_verified": true,
+          "scope_debug_verified": false
+        },
+        "first_frame_ms": 173.849261,
+        "process_rss_kib": 215840,
+        "sdk_action_rtt_us": {
+          "samples": 4,
+          "min_us": 42573,
+          "p50_us": 51044,
+          "p90_us": 51799,
+          "p95_us": 51799,
+          "p99_us": 51799,
+          "max_us": 51799,
+          "mean_us": 47967.8,
+          "stddev_us": 3726
+        },
+        "host_benchmark": {
+          "dropped_or_overwritten": 0,
+          "elapsed_ms": 122.86,
+          "framework": "solid",
+          "matched_op_count": 500,
+          "max_us": 5458,
+          "mean_us": 4263.6,
+          "mode": "interactive_host_action",
+          "p50_us": 4202,
+          "p95_us": 4571,
+          "p99_us": 5458,
+          "process_rss_kib": 201812,
+          "steps": 20,
+          "t0_to_t1_p50_us": 731,
+          "t1_to_t2_p50_us": 1272,
+          "t2_to_t3_p50_us": 2220,
+          "t4_gpu_present_latency_ms": null
+        },
+        "scenario_replay": {
+          "replays": 20,
+          "total_ms": 2563.46,
+          "events_recorded": 100,
+          "latency_us": {
+            "samples": 20,
+            "min_us": 54761,
+            "p50_us": 56030,
+            "p90_us": 57283,
+            "p95_us": 57334,
+            "p99_us": 57864,
+            "max_us": 57864,
+            "mean_us": 56159.4,
+            "stddev_us": 865.2
+          }
+        },
+        "t4_gpu_present_latency_ms": null
+      }
+    },
+    {
+      "marker": "XVFB_E2E_PASS",
+      "timestamp": "2026-12-22T00:02:33.2025804Z",
+      "payload": {
+        "schema": "cavetto-standard-suite/v2",
+        "commit_sha": "967a90322246d42e68f1006b31271a87ba77dd33",
+        "ci_run_id": "50926256537",
+        "mode": "bench",
+        "platform": "linux",
+        "arch": "x86_64",
+        "backend": "rune",
+        "execution_mode": "native-window",
+        "framework": "solid",
+        "db5_backend": "native_sqlite_wal",
+        "lease_epoch": 1,
+        "post_reload_generation": null,
+        "frame_capture_ok": false,
+        "effects_frame": null,
+        "os_smoke": null,
+        "first_frame_ms": 195.974431,
+        "process_rss_kib": 175536,
+        "sdk_action_rtt_us": {
+          "samples": 0,
+          "min_us": 0,
+          "p50_us": 0,
+          "p90_us": 0,
+          "p95_us": 0,
+          "p99_us": 0,
+          "max_us": 0,
+          "mean_us": 0,
+          "stddev_us": 0
+        },
+        "host_benchmark": {
+          "dropped_or_overwritten": 0,
+          "elapsed_ms": 56.33,
+          "framework": "solid",
+          "matched_op_count": 90,
+          "max_us": 3580,
+          "mean_us": 1537.1,
+          "mode": "matched_workload_step",
+          "p50_us": 1474,
+          "p95_us": 1991,
+          "p99_us": 3580,
+          "process_rss_kib": 175520,
+          "steps": 30,
+          "t0_to_t1_p50_us": 252,
+          "t1_to_t2_p50_us": 366,
+          "t2_to_t3_p50_us": 788,
+          "t4_gpu_present_latency_ms": null
+        },
+        "scenario_replay": null,
+        "t4_gpu_present_latency_ms": null
+      }
+    },
+    {
+      "marker": "XVFB_E2E_PASS",
+      "timestamp": "2026-12-22T00:02:33.2553953Z",
+      "payload": {
+        "schema": "cavetto-standard-suite/v2",
+        "commit_sha": "967a90322246d42e68f1006b31271a87ba77dd33",
+        "ci_run_id": "50926256537",
+        "mode": "full",
+        "platform": "linux",
+        "arch": "x86_64",
+        "backend": "rune",
+        "execution_mode": "native-window",
+        "framework": "uikit",
+        "db5_backend": "native_sqlite_wal",
+        "lease_epoch": 2,
+        "post_reload_generation": null,
+        "frame_capture_ok": true,
+        "effects_frame": {
+          "backend": "rune",
+          "drawn_backdrop_blur_nodes": 1,
+          "drawn_content_blur_nodes": 3,
+          "drawn_frames": 55,
+          "drawn_group_opacity_nodes": 3,
+          "drawn_nodes": 76,
+          "first_frame_ms": 2143.461081,
+          "generation": 2,
+          "last_paint_gap_us": 13591,
+          "motion_gaps": 0,
+          "render_path": {
+            "adapted_transforms": 0,
+            "cpu_content_blurs": 0,
+            "drawn_live_proxies": 0,
+            "omitted_content_blurs": 0,
+            "renderer": "gpu",
+            "tier": "SoftwareGpu"
+          },
+          "revision": 5,
+          "virtual_lists": [],
+          "visible_scene_nodes": 69
+        },
+        "os_smoke": {
+          "xdotool_click": [
+            140,
+            77
+          ],
+          "screenshot": {
+            "sha256": "de11b9a08e66619d84d90e3135a37a567dde501e63032a4bc89505789224ee68",
+            "width": 960,
+            "height": 680,
+            "max_stddev": 20.05
+          },
+          "mcp_verified": true,
+          "scope_debug_verified": false,
+          "compositor_e2e": {
+            "rotated_hit_verified": true,
+            "untransformed_decoy_missed": true,
+            "render_stats": {
+              "backend": "rune",
+              "drawn_backdrop_blur_nodes": 1,
+              "drawn_content_blur_nodes": 3,
+              "drawn_frames": 23,
+              "drawn_group_opacity_nodes": 3,
+              "drawn_nodes": 76,
+              "first_frame_ms": 2143.461081,
+              "generation": 1,
+              "last_paint_gap_us": 12405,
+              "motion_gaps": 0,
+              "render_path": {
+                "adapted_transforms": 0,
+                "cpu_content_blurs": 0,
+                "drawn_live_proxies": 0,
+                "omitted_content_blurs": 0,
+                "renderer": "gpu",
+                "tier": "SoftwareGpu"
+              },
+              "revision": 5,
+              "virtual_lists": [],
+              "visible_scene_nodes": 69
+            },
+            "requested_renderer": "gpu",
+            "drawn_renderers": [
+              {
+                "renderer": "gpu",
+                "tier": "SoftwareGpu",
+                "drawn_frames": 23
+              },
+              {
+                "renderer": "gpu",
+                "tier": "SoftwareGpu",
+                "drawn_frames": 25
+              },
+              {
+                "renderer": "gpu",
+                "tier": "SoftwareGpu",
+                "drawn_frames": 28
+              }
+            ],
+            "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+            "sample_bounds": {
+              "transform-stage": {
+                "coordinateSpace": "window-logical",
+                "height": 136,
+                "scaleFactor": 1,
+                "width": 240,
+                "x": 30,
+                "y": 421.25
+              },
+              "crisp-sibling": {
+                "coordinateSpace": "window-logical",
+                "height": 48,
+                "scaleFactor": 1,
+                "width": 112,
+                "x": 30,
+                "y": 198.5
+              },
+              "content-blur-auto": {
+                "coordinateSpace": "window-logical",
+                "height": 48,
+                "scaleFactor": 1,
+                "width": 112,
+                "x": 158,
+                "y": 198.5
+              },
+              "backdrop-stage": {
+                "coordinateSpace": "window-logical",
+                "height": 48,
+                "scaleFactor": 1,
+                "width": 112,
+                "x": 30,
+                "y": 277.5
+              },
+              "opacity-group": {
+                "coordinateSpace": "window-logical",
+                "height": 48,
+                "scaleFactor": 1,
+                "width": 112,
+                "x": 158,
+                "y": 277.5
+              }
+            },
+            "screenshot": {
+              "sha256": "5b2897c43a8b4bdb232399cd982353093fcad341a4fb2056e214fb72d4458561",
+              "width": 960,
+              "height": 680,
+              "max_stddev": 29.07
+            },
+            "samples": {
+              "reference_edge": 224,
+              "filtered_edges": {
+                "content-blur-auto": {
+                  "near": 84.34,
+                  "far": 224
+                },
+                "backdrop-stage": {
+                  "near": 94.67,
+                  "far": 224
+                }
+              },
+              "rotation": {
+                "background": [
+                  27,
+                  28,
+                  26
+                ],
+                "original": [
+                  27,
+                  28,
+                  26
+                ],
+                "transformed": [
+                  130,
+                  157,
+                  137
+                ]
+              },
+              "group_opacity": {
+                "red": [
+                  147,
+                  20,
+                  19
+                ],
+                "overlap": [
+                  19,
+                  20,
+                  147
+                ],
+                "blue": [
+                  19,
+                  20,
+                  147
+                ]
+              }
+            }
+          },
+          "scroll_stage_y": [
+            421.25,
+            344,
+            421.25
+          ],
+          "slice2_rune_host_input": {
+            "blank_point_not_required": true,
+            "blank_point_frame": "complete"
+          }
+        },
+        "first_frame_ms": 2143.461081,
+        "process_rss_kib": 432156,
+        "sdk_action_rtt_us": {
+          "samples": 25,
+          "min_us": 31493,
+          "p50_us": 51338,
+          "p90_us": 54689,
+          "p95_us": 60818,
+          "p99_us": 96679,
+          "max_us": 96679,
+          "mean_us": 52312.1,
+          "stddev_us": 10346.6
+        },
+        "host_benchmark": {
+          "mode": "sdk_ui_act_fallback",
+          "framework": "uikit",
+          "steps": 20,
+          "confirmed_frames": [
+            {
+              "event_sequence": 9,
+              "store_sequence": 92,
+              "scene_revision": 7,
+              "frame_id": "frame-62",
+              "rtt_us": 47732
+            },
+            {
+              "event_sequence": 10,
+              "store_sequence": 102,
+              "scene_revision": 8,
+              "frame_id": "frame-66",
+              "rtt_us": 60818
+            },
+            {
+              "event_sequence": 11,
+              "store_sequence": 112,
+              "scene_revision": 9,
+              "frame_id": "frame-70",
+              "rtt_us": 51307
+            },
+            {
+              "event_sequence": 12,
+              "store_sequence": 122,
+              "scene_revision": 10,
+              "frame_id": "frame-74",
+              "rtt_us": 48880
+            },
+            {
+              "event_sequence": 13,
+              "store_sequence": 132,
+              "scene_revision": 11,
+              "frame_id": "frame-78",
+              "rtt_us": 54689
+            },
+            {
+              "event_sequence": 14,
+              "store_sequence": 142,
+              "scene_revision": 12,
+              "frame_id": "frame-82",
+              "rtt_us": 48200
+            },
+            {
+              "event_sequence": 15,
+              "store_sequence": 152,
+              "scene_revision": 13,
+              "frame_id": "frame-86",
+              "rtt_us": 52972
+            },
+            {
+              "event_sequence": 16,
+              "store_sequence": 162,
+              "scene_revision": 14,
+              "frame_id": "frame-90",
+              "rtt_us": 49011
+            },
+            {
+              "event_sequence": 17,
+              "store_sequence": 172,
+              "scene_revision": 15,
+              "frame_id": "frame-94",
+              "rtt_us": 53530
+            },
+            {
+              "event_sequence": 18,
+              "store_sequence": 182,
+              "scene_revision": 16,
+              "frame_id": "frame-98",
+              "rtt_us": 47871
+            },
+            {
+              "event_sequence": 19,
+              "store_sequence": 192,
+              "scene_revision": 17,
+              "frame_id": "frame-102",
+              "rtt_us": 52116
+            },
+            {
+              "event_sequence": 20,
+              "store_sequence": 202,
+              "scene_revision": 18,
+              "frame_id": "frame-106",
+              "rtt_us": 54643
+            },
+            {
+              "event_sequence": 21,
+              "store_sequence": 212,
+              "scene_revision": 19,
+              "frame_id": "frame-110",
+              "rtt_us": 49621
+            },
+            {
+              "event_sequence": 22,
+              "store_sequence": 222,
+              "scene_revision": 20,
+              "frame_id": "frame-113",
+              "rtt_us": 51338
+            },
+            {
+              "event_sequence": 23,
+              "store_sequence": 232,
+              "scene_revision": 21,
+              "frame_id": "frame-118",
+              "rtt_us": 53904
+            },
+            {
+              "event_sequence": 24,
+              "store_sequence": 242,
+              "scene_revision": 22,
+              "frame_id": "frame-122",
+              "rtt_us": 46485
+            },
+            {
+              "event_sequence": 25,
+              "store_sequence": 252,
+              "scene_revision": 23,
+              "frame_id": "frame-126",
+              "rtt_us": 53311
+            },
+            {
+              "event_sequence": 26,
+              "store_sequence": 262,
+              "scene_revision": 24,
+              "frame_id": "frame-130",
+              "rtt_us": 46792
+            },
+            {
+              "event_sequence": 27,
+              "store_sequence": 272,
+              "scene_revision": 25,
+              "frame_id": "frame-134",
+              "rtt_us": 52603
+            },
+            {
+              "event_sequence": 28,
+              "store_sequence": 282,
+              "scene_revision": 26,
+              "frame_id": "frame-138",
+              "rtt_us": 49584
+            }
+          ],
+          "dropped_or_overwritten": 0,
+          "t4_gpu_present_latency_ms": null
+        },
+        "scenario_replay": null,
+        "t4_gpu_present_latency_ms": null
+      }
+    },
+    {
+      "marker": "TS_RUNTIME_SUITE_PASS",
+      "timestamp": "2026-12-22T00:03:01.1517757Z",
+      "payload": {
+        "schema": "cavetto-standard-suite/v2",
+        "commit_sha": "967a90322246d42e68f1006b31271a87ba77dd33",
+        "ci_run_id": "50926256537",
+        "mode": "full",
+        "platform": "web",
+        "arch": "wasm32",
+        "backend": "rune",
+        "execution_mode": "web-wasi-worker",
+        "framework": "solid",
+        "db5_backend": "native_sqlite_wal",
+        "lease_epoch": 2,
+        "post_reload_generation": "gen-3",
+        "frame_capture_ok": true,
+        "effects_frame": null,
+        "os_smoke": {
+          "coop_coep": true,
+          "engine": "spidermonkey-worker",
+          "browser": "chromium",
+          "png_size": [
+            1280,
+            800
+          ],
+          "max_stddev": 63.6,
+          "canvas": {
+            "region": [
+              8,
+              128,
+              1272,
+              792
+            ],
+            "max_stddev": 23.29,
+            "rgb_sha256": "40670d51ba0df9ebe59d68fe20a5e70a4035cc2596b0b2d4bcb153033cc0b504"
+          },
+          "browser_db5_backend": "web_opfs_worker",
+          "xdotool_clicks": 3,
+          "fetch_gateway_verified": true,
+          "db5_reload_persisted": true,
+          "renderer": "cpu",
+          "webgpu_api_present": true,
+          "gpu_fallback": {
+            "reason": "WebGPU adapter unavailable (HTTPS and WebGPU are required): No suitable graphics adapter found; noop not requested, vulkan not requested, metal not requested, dx12 not requested, gl not requested, webgpu found no adapters",
+            "stage": "init"
+          },
+          "first_frame_ms": 3877.9,
+          "frames_painted": 3,
+          "browser_tree_rss_kib": 1796284,
+          "ua_memory_bytes": null,
+          "ua_memory_unavailable": "pending_timeout",
+          "js_heap_bytes": 25742624
+        },
+        "first_frame_ms": 544.075,
+        "process_rss_kib": null,
+        "sdk_action_rtt_us": {
+          "samples": 14,
+          "min_us": 44029,
+          "p50_us": 92553,
+          "p90_us": 146930,
+          "p95_us": 146930,
+          "p99_us": 283954,
+          "max_us": 283954,
+          "mean_us": 102109.8,
+          "stddev_us": 56518.3
+        },
+        "host_benchmark": {
+          "mode": "sdk_host_input_fallback",
+          "framework": "solid",
+          "steps": 10,
+          "confirmed_frames": [
+            {
+              "event_sequence": 8,
+              "store_sequence": 98,
+              "scene_revision": 2,
+              "frame_id": "web-frame-49",
+              "rtt_us": 103515
+            },
+            {
+              "event_sequence": 9,
+              "store_sequence": 108,
+              "scene_revision": 3,
+              "frame_id": "web-frame-51",
+              "rtt_us": 101241
+            },
+            {
+              "event_sequence": 10,
+              "store_sequence": 118,
+              "scene_revision": 4,
+              "frame_id": "web-frame-53",
+              "rtt_us": 92553
+            },
+            {
+              "event_sequence": 11,
+              "store_sequence": 128,
+              "scene_revision": 5,
+              "frame_id": "web-frame-55",
+              "rtt_us": 61344
+            },
+            {
+              "event_sequence": 12,
+              "store_sequence": 138,
+              "scene_revision": 6,
+              "frame_id": "web-frame-57",
+              "rtt_us": 86487
+            },
+            {
+              "event_sequence": 13,
+              "store_sequence": 148,
+              "scene_revision": 7,
+              "frame_id": "web-frame-59",
+              "rtt_us": 67047
+            },
+            {
+              "event_sequence": 14,
+              "store_sequence": 158,
+              "scene_revision": 8,
+              "frame_id": "web-frame-61",
+              "rtt_us": 79147
+            },
+            {
+              "event_sequence": 15,
+              "store_sequence": 168,
+              "scene_revision": 9,
+              "frame_id": "web-frame-62",
+              "rtt_us": 44029
+            },
+            {
+              "event_sequence": 16,
+              "store_sequence": 178,
+              "scene_revision": 10,
+              "frame_id": "web-frame-64",
+              "rtt_us": 55656
+            },
+            {
+              "event_sequence": 17,
+              "store_sequence": 188,
+              "scene_revision": 11,
+              "frame_id": "web-frame-66",
+              "rtt_us": 91511
+            }
+          ],
+          "dropped_or_overwritten": 0,
+          "t4_gpu_present_latency_ms": null
+        },
+        "scenario_replay": {
+          "replays": 5,
+          "total_ms": 2107.52,
+          "events_recorded": 100,
+          "latency_us": {
+            "samples": 5,
+            "min_us": 110494,
+            "p50_us": 124795,
+            "p90_us": 179160,
+            "p95_us": 179160,
+            "p99_us": 179160,
+            "max_us": 179160,
+            "mean_us": 138557.2,
+            "stddev_us": 25860.5
+          }
+        },
+        "t4_gpu_present_latency_ms": null
+      }
+    },
+    {
+      "marker": "LIVE_INTERVENTION_REPLAY_E2E_PASS",
+      "timestamp": "2026-12-22T00:03:08.0684314Z",
+      "payload": {
+        "ok": true,
+        "suite": "pr20-pr21-live-e2e",
+        "testRunId": "trun-383ed040-e1d7-43ea-bf11-f1892d5c5863",
+        "recordingId": "rec-a75e6365-3353-4fd0-bf84-708d2d959943",
+        "replayId": "rpl-bfa87e53-9995-4fab-a22f-522ef2315c17",
+        "forkReplayId": "rpl-84d82dc1-4606-4ac8-babc-0481036dfee9",
+        "hmrStatus": "committed"
+      }
+    },
+    {
+      "marker": "WEB_CHROME_E2E_PASS",
+      "timestamp": "2026-12-22T00:03:14.5403817Z",
+      "payload": {
+        "schema": "cavetto-standard-suite/v2",
+        "commit_sha": "967a90322246d42e68f1006b31271a87ba77dd33",
+        "ci_run_id": "50926256537",
+        "mode": "full",
+        "platform": "web",
+        "arch": "wasm32",
+        "backend": "rune",
+        "execution_mode": "web-wasi-worker",
+        "framework": "solid",
+        "db5_backend": "native_sqlite_wal",
+        "lease_epoch": 2,
+        "post_reload_generation": "gen-3",
+        "frame_capture_ok": true,
+        "effects_frame": null,
+        "os_smoke": {
+          "coop_coep": true,
+          "engine": "spidermonkey-worker",
+          "browser": "chromium",
+          "png_size": [
+            1280,
+            800
+          ],
+          "max_stddev": 63.6,
+          "canvas": {
+            "region": [
+              8,
+              128,
+              1272,
+              792
+            ],
+            "max_stddev": 23.29,
+            "rgb_sha256": "40670d51ba0df9ebe59d68fe20a5e70a4035cc2596b0b2d4bcb153033cc0b504"
+          },
+          "browser_db5_backend": "web_opfs_worker",
+          "xdotool_clicks": 3,
+          "fetch_gateway_verified": true,
+          "db5_reload_persisted": true,
+          "renderer": "cpu",
+          "webgpu_api_present": true,
+          "gpu_fallback": {
+            "reason": "WebGPU adapter unavailable (HTTPS and WebGPU are required): No suitable graphics adapter found; noop not requested, vulkan not requested, metal not requested, dx12 not requested, gl not requested, webgpu found no adapters",
+            "stage": "init"
+          },
+          "first_frame_ms": 3877.9,
+          "frames_painted": 3,
+          "browser_tree_rss_kib": 1796284,
+          "ua_memory_bytes": null,
+          "ua_memory_unavailable": "pending_timeout",
+          "js_heap_bytes": 25742624
+        },
+        "first_frame_ms": 3877.9,
+        "process_rss_kib": null,
+        "sdk_action_rtt_us": {
+          "samples": 14,
+          "min_us": 44029,
+          "p50_us": 92553,
+          "p90_us": 146930,
+          "p95_us": 146930,
+          "p99_us": 283954,
+          "max_us": 283954,
+          "mean_us": 102109.8,
+          "stddev_us": 56518.3
+        },
+        "host_benchmark": {
+          "mode": "sdk_host_input_fallback",
+          "framework": "solid",
+          "steps": 10,
+          "confirmed_frames": [
+            {
+              "event_sequence": 8,
+              "store_sequence": 98,
+              "scene_revision": 2,
+              "frame_id": "web-frame-49",
+              "rtt_us": 103515
+            },
+            {
+              "event_sequence": 9,
+              "store_sequence": 108,
+              "scene_revision": 3,
+              "frame_id": "web-frame-51",
+              "rtt_us": 101241
+            },
+            {
+              "event_sequence": 10,
+              "store_sequence": 118,
+              "scene_revision": 4,
+              "frame_id": "web-frame-53",
+              "rtt_us": 92553
+            },
+            {
+              "event_sequence": 11,
+              "store_sequence": 128,
+              "scene_revision": 5,
+              "frame_id": "web-frame-55",
+              "rtt_us": 61344
+            },
+            {
+              "event_sequence": 12,
+              "store_sequence": 138,
+              "scene_revision": 6,
+              "frame_id": "web-frame-57",
+              "rtt_us": 86487
+            },
+            {
+              "event_sequence": 13,
+              "store_sequence": 148,
+              "scene_revision": 7,
+              "frame_id": "web-frame-59",
+              "rtt_us": 67047
+            },
+            {
+              "event_sequence": 14,
+              "store_sequence": 158,
+              "scene_revision": 8,
+              "frame_id": "web-frame-61",
+              "rtt_us": 79147
+            },
+            {
+              "event_sequence": 15,
+              "store_sequence": 168,
+              "scene_revision": 9,
+              "frame_id": "web-frame-62",
+              "rtt_us": 44029
+            },
+            {
+              "event_sequence": 16,
+              "store_sequence": 178,
+              "scene_revision": 10,
+              "frame_id": "web-frame-64",
+              "rtt_us": 55656
+            },
+            {
+              "event_sequence": 17,
+              "store_sequence": 188,
+              "scene_revision": 11,
+              "frame_id": "web-frame-66",
+              "rtt_us": 91511
+            }
+          ],
+          "dropped_or_overwritten": 0,
+          "t4_gpu_present_latency_ms": null
+        },
+        "scenario_replay": {
+          "replays": 5,
+          "total_ms": 2107.52,
+          "events_recorded": 100,
+          "latency_us": {
+            "samples": 5,
+            "min_us": 110494,
+            "p50_us": 124795,
+            "p90_us": 179160,
+            "p95_us": 179160,
+            "p99_us": 179160,
+            "max_us": 179160,
+            "mean_us": 138557.2,
+            "stddev_us": 25860.5
+          }
+        },
+        "t4_gpu_present_latency_ms": null,
+        "browser": "chromium",
+        "wasm_rune_web": true,
+        "coop_coep": true,
+        "spidermonkey_worker": true,
+        "browser_tree_rss_kib": 1796284,
+        "ua_memory_bytes": null,
+        "spidermonkey_debug_info": {
+          "target": {
+            "backend": "rune",
+            "build_profile": "web-wasi-debug",
+            "engine": "spidermonkey",
+            "engine_version": "JavaScript-C153.9.0",
+            "execution_mode": "web-wasi-worker",
+            "framework": "solid",
+            "generation_id": "gen-2",
+            "scope_debug_supported": false,
+            "source_breakpoints_supported": false
+          },
+          "scopeDebugSupported": false,
+          "unsupportedCommands": {
+            "snapshot": "UNSUPPORTED_CAPABILITY",
+            "set-variable": "UNSUPPORTED_CAPABILITY",
+            "eval-frame": "UNSUPPORTED_CAPABILITY",
+            "breakpoint": "UNSUPPORTED_CAPABILITY"
+          }
+        },
+        "fetch_gateway_verified": true,
+        "db5_reload_persisted": true
+      }
+    },
+    {
+      "marker": "TS_RUNTIME_SUITE_PASS",
+      "timestamp": "2026-12-22T00:03:16.1938396Z",
+      "payload": {
+        "schema": "cavetto-standard-suite/v2",
+        "commit_sha": "967a90322246d42e68f1006b31271a87ba77dd33",
+        "ci_run_id": "50926256537",
+        "mode": "full",
+        "platform": "web",
+        "arch": "wasm32",
+        "backend": "rune",
+        "execution_mode": "web-wasi-worker",
+        "framework": "redux",
+        "db5_backend": "native_sqlite_wal",
+        "lease_epoch": 4,
+        "post_reload_generation": "gen-3",
+        "frame_capture_ok": true,
+        "effects_frame": null,
+        "os_smoke": {
+          "coop_coep": true,
+          "engine": "spidermonkey-worker",
+          "browser": "chromium",
+          "png_size": [
+            1280,
+            800
+          ],
+          "max_stddev": 106.68,
+          "canvas": {
+            "region": [
+              8,
+              128,
+              1272,
+              792
+            ],
+            "max_stddev": 106.97,
+            "rgb_sha256": "8d868c6369efaad2c4592df0a963fb5805760fbec5e85e31e538d961d7787c0d"
+          },
+          "browser_db5_backend": "web_opfs_worker",
+          "xdotool_clicks": 3,
+          "fetch_gateway_verified": false,
+          "db5_reload_persisted": false,
+          "renderer": "cpu",
+          "webgpu_api_present": true,
+          "gpu_fallback": {
+            "reason": "WebGPU adapter unavailable (HTTPS and WebGPU are required): No suitable graphics adapter found; noop not requested, vulkan not requested, metal not requested, dx12 not requested, gl not requested, webgpu found no adapters",
+            "stage": "init"
+          },
+          "first_frame_ms": 1579.255,
+          "frames_painted": 37,
+          "browser_tree_rss_kib": 1866456,
+          "ua_memory_bytes": null,
+          "ua_memory_unavailable": "pending_timeout",
+          "js_heap_bytes": 16101115
+        },
+        "first_frame_ms": 1579.255,
+        "process_rss_kib": null,
+        "sdk_action_rtt_us": {
+          "samples": 14,
+          "min_us": 35770,
+          "p50_us": 64456,
+          "p90_us": 116865,
+          "p95_us": 116865,
+          "p99_us": 156067,
+          "max_us": 156067,
+          "mean_us": 75002.3,
+          "stddev_us": 32992.5
+        },
+        "host_benchmark": {
+          "mode": "sdk_host_input_fallback",
+          "framework": "redux",
+          "steps": 10,
+          "confirmed_frames": [
+            {
+              "event_sequence": 8,
+              "store_sequence": 148,
+              "scene_revision": 2,
+              "frame_id": "web-frame-55",
+              "rtt_us": 82414
+            },
+            {
+              "event_sequence": 9,
+              "store_sequence": 158,
+              "scene_revision": 3,
+              "frame_id": "web-frame-57",
+              "rtt_us": 56904
+            },
+            {
+              "event_sequence": 10,
+              "store_sequence": 168,
+              "scene_revision": 4,
+              "frame_id": "web-frame-59",
+              "rtt_us": 87300
+            },
+            {
+              "event_sequence": 11,
+              "store_sequence": 178,
+              "scene_revision": 5,
+              "frame_id": "web-frame-61",
+              "rtt_us": 156067
+            },
+            {
+              "event_sequence": 12,
+              "store_sequence": 188,
+              "scene_revision": 6,
+              "frame_id": "web-frame-63",
+              "rtt_us": 44944
+            },
+            {
+              "event_sequence": 13,
+              "store_sequence": 198,
+              "scene_revision": 7,
+              "frame_id": "web-frame-64",
+              "rtt_us": 42573
+            },
+            {
+              "event_sequence": 14,
+              "store_sequence": 208,
+              "scene_revision": 8,
+              "frame_id": "web-frame-66",
+              "rtt_us": 58654
+            },
+            {
+              "event_sequence": 15,
+              "store_sequence": 218,
+              "scene_revision": 9,
+              "frame_id": "web-frame-67",
+              "rtt_us": 45088
+            },
+            {
+              "event_sequence": 16,
+              "store_sequence": 228,
+              "scene_revision": 10,
+              "frame_id": "web-frame-68",
+              "rtt_us": 35770
+            },
+            {
+              "event_sequence": 17,
+              "store_sequence": 238,
+              "scene_revision": 11,
+              "frame_id": "web-frame-70",
+              "rtt_us": 64456
+            }
+          ],
+          "dropped_or_overwritten": 0,
+          "t4_gpu_present_latency_ms": null
+        },
+        "scenario_replay": null,
+        "t4_gpu_present_latency_ms": null
+      }
+    },
+    {
+      "marker": "WEB_CHROME_E2E_PASS",
+      "timestamp": "2026-12-22T00:03:29.2464686Z",
+      "payload": {
+        "schema": "cavetto-standard-suite/v2",
+        "commit_sha": "967a90322246d42e68f1006b31271a87ba77dd33",
+        "ci_run_id": "50926256537",
+        "mode": "full",
+        "platform": "web",
+        "arch": "wasm32",
+        "backend": "rune",
+        "execution_mode": "web-wasi-worker",
+        "framework": "redux",
+        "db5_backend": "native_sqlite_wal",
+        "lease_epoch": 4,
+        "post_reload_generation": "gen-3",
+        "frame_capture_ok": true,
+        "effects_frame": null,
+        "os_smoke": {
+          "coop_coep": true,
+          "engine": "spidermonkey-worker",
+          "browser": "chromium",
+          "png_size": [
+            1280,
+            800
+          ],
+          "max_stddev": 106.68,
+          "canvas": {
+            "region": [
+              8,
+              128,
+              1272,
+              792
+            ],
+            "max_stddev": 106.97,
+            "rgb_sha256": "8d868c6369efaad2c4592df0a963fb5805760fbec5e85e31e538d961d7787c0d"
+          },
+          "browser_db5_backend": "web_opfs_worker",
+          "xdotool_clicks": 3,
+          "fetch_gateway_verified": false,
+          "db5_reload_persisted": false,
+          "renderer": "cpu",
+          "webgpu_api_present": true,
+          "gpu_fallback": {
+            "reason": "WebGPU adapter unavailable (HTTPS and WebGPU are required): No suitable graphics adapter found; noop not requested, vulkan not requested, metal not requested, dx12 not requested, gl not requested, webgpu found no adapters",
+            "stage": "init"
+          },
+          "first_frame_ms": 1579.255,
+          "frames_painted": 37,
+          "browser_tree_rss_kib": 1866456,
+          "ua_memory_bytes": null,
+          "ua_memory_unavailable": "pending_timeout",
+          "js_heap_bytes": 16101115
+        },
+        "first_frame_ms": 1579.255,
+        "process_rss_kib": null,
+        "sdk_action_rtt_us": {
+          "samples": 14,
+          "min_us": 35770,
+          "p50_us": 64456,
+          "p90_us": 116865,
+          "p95_us": 116865,
+          "p99_us": 156067,
+          "max_us": 156067,
+          "mean_us": 75002.3,
+          "stddev_us": 32992.5
+        },
+        "host_benchmark": {
+          "mode": "sdk_host_input_fallback",
+          "framework": "redux",
+          "steps": 10,
+          "confirmed_frames": [
+            {
+              "event_sequence": 8,
+              "store_sequence": 148,
+              "scene_revision": 2,
+              "frame_id": "web-frame-55",
+              "rtt_us": 82414
+            },
+            {
+              "event_sequence": 9,
+              "store_sequence": 158,
+              "scene_revision": 3,
+              "frame_id": "web-frame-57",
+              "rtt_us": 56904
+            },
+            {
+              "event_sequence": 10,
+              "store_sequence": 168,
+              "scene_revision": 4,
+              "frame_id": "web-frame-59",
+              "rtt_us": 87300
+            },
+            {
+              "event_sequence": 11,
+              "store_sequence": 178,
+              "scene_revision": 5,
+              "frame_id": "web-frame-61",
+              "rtt_us": 156067
+            },
+            {
+              "event_sequence": 12,
+              "store_sequence": 188,
+              "scene_revision": 6,
+              "frame_id": "web-frame-63",
+              "rtt_us": 44944
+            },
+            {
+              "event_sequence": 13,
+              "store_sequence": 198,
+              "scene_revision": 7,
+              "frame_id": "web-frame-64",
+              "rtt_us": 42573
+            },
+            {
+              "event_sequence": 14,
+              "store_sequence": 208,
+              "scene_revision": 8,
+              "frame_id": "web-frame-66",
+              "rtt_us": 58654
+            },
+            {
+              "event_sequence": 15,
+              "store_sequence": 218,
+              "scene_revision": 9,
+              "frame_id": "web-frame-67",
+              "rtt_us": 45088
+            },
+            {
+              "event_sequence": 16,
+              "store_sequence": 228,
+              "scene_revision": 10,
+              "frame_id": "web-frame-68",
+              "rtt_us": 35770
+            },
+            {
+              "event_sequence": 17,
+              "store_sequence": 238,
+              "scene_revision": 11,
+              "frame_id": "web-frame-70",
+              "rtt_us": 64456
+            }
+          ],
+          "dropped_or_overwritten": 0,
+          "t4_gpu_present_latency_ms": null
+        },
+        "scenario_replay": null,
+        "t4_gpu_present_latency_ms": null,
+        "browser": "chromium",
+        "wasm_rune_web": true,
+        "coop_coep": true,
+        "spidermonkey_worker": true,
+        "browser_tree_rss_kib": 1866456,
+        "ua_memory_bytes": null,
+        "spidermonkey_debug_info": null,
+        "fetch_gateway_verified": false,
+        "db5_reload_persisted": false
+      }
+    },
+    {
+      "marker": "TS_RUNTIME_SUITE_PASS",
+      "timestamp": "2026-12-22T00:03:31.4878689Z",
+      "payload": {
+        "schema": "cavetto-standard-suite/v2",
+        "commit_sha": "967a90322246d42e68f1006b31271a87ba77dd33",
+        "ci_run_id": "50926256537",
+        "mode": "full",
+        "platform": "web",
+        "arch": "wasm32",
+        "backend": "rune",
+        "execution_mode": "web-wasi-worker",
+        "framework": "uikit",
+        "db5_backend": "native_sqlite_wal",
+        "lease_epoch": 2,
+        "post_reload_generation": null,
+        "frame_capture_ok": true,
+        "effects_frame": {
+          "backend": "rune",
+          "drawn_backdrop_blur_nodes": 1,
+          "drawn_content_blur_nodes": 1,
+          "drawn_frames": 202,
+          "drawn_group_opacity_nodes": 3,
+          "generation": 1,
+          "memory": null,
+          "ok": true,
+          "presentedAt": null,
+          "render_path": {
+            "adapted_transforms": 0,
+            "cpu_content_blurs": 1,
+            "drawn_live_proxies": 0,
+            "omitted_content_blurs": 0,
+            "renderer": "cpu",
+            "tier": "SoftwareCpu"
+          },
+          "revision": 12,
+          "virtual_lists": [],
+          "visible_scene_nodes": 69
+        },
+        "os_smoke": {
+          "coop_coep": true,
+          "engine": "spidermonkey-worker",
+          "browser": "chromium",
+          "png_size": [
+            1280,
+            800
+          ],
+          "max_stddev": 62.34,
+          "canvas": {
+            "region": [
+              8,
+              128,
+              1272,
+              792
+            ],
+            "max_stddev": 21.56,
+            "rgb_sha256": "827d41fbc00b1ad0d7e43728a37a8bfd0aa46bb9c8abe7ebc6387a315f55854c"
+          },
+          "browser_db5_backend": "web_opfs_worker",
+          "xdotool_clicks": 6,
+          "fetch_gateway_verified": false,
+          "db5_reload_persisted": false,
+          "renderer": "cpu",
+          "webgpu_api_present": true,
+          "gpu_fallback": {
+            "reason": "WebGPU adapter unavailable (HTTPS and WebGPU are required): No suitable graphics adapter found; noop not requested, vulkan not requested, metal not requested, dx12 not requested, gl not requested, webgpu found no adapters",
+            "stage": "init"
+          },
+          "first_frame_ms": 1601.345,
+          "frames_painted": 188,
+          "browser_tree_rss_kib": 1891392,
+          "ua_memory_bytes": null,
+          "ua_memory_unavailable": "pending_timeout",
+          "js_heap_bytes": 15701913
+        },
+        "first_frame_ms": 1601.345,
+        "process_rss_kib": null,
+        "sdk_action_rtt_us": {
+          "samples": 15,
+          "min_us": 91742,
+          "p50_us": 110552,
+          "p90_us": 138061,
+          "p95_us": 138061,
+          "p99_us": 145714,
+          "max_us": 145714,
+          "mean_us": 113231.1,
+          "stddev_us": 17895.4
+        },
+        "host_benchmark": {
+          "mode": "sdk_ui_act_fallback",
+          "framework": "uikit",
+          "steps": 10,
+          "confirmed_frames": [
+            {
+              "event_sequence": 6,
+              "store_sequence": 112,
+              "scene_revision": 14,
+              "frame_id": "web-frame-211",
+              "rtt_us": 94669
+            },
+            {
+              "event_sequence": 7,
+              "store_sequence": 122,
+              "scene_revision": 15,
+              "frame_id": "web-frame-218",
+              "rtt_us": 119182
+            },
+            {
+              "event_sequence": 8,
+              "store_sequence": 132,
+              "scene_revision": 16,
+              "frame_id": "web-frame-225",
+              "rtt_us": 92578
+            },
+            {
+              "event_sequence": 9,
+              "store_sequence": 142,
+              "scene_revision": 17,
+              "frame_id": "web-frame-232",
+              "rtt_us": 127819
+            },
+            {
+              "event_sequence": 10,
+              "store_sequence": 152,
+              "scene_revision": 18,
+              "frame_id": "web-frame-240",
+              "rtt_us": 99083
+            },
+            {
+              "event_sequence": 11,
+              "store_sequence": 162,
+              "scene_revision": 19,
+              "frame_id": "web-frame-247",
+              "rtt_us": 134430
+            },
+            {
+              "event_sequence": 12,
+              "store_sequence": 172,
+              "scene_revision": 20,
+              "frame_id": "web-frame-254",
+              "rtt_us": 91742
+            },
+            {
+              "event_sequence": 13,
+              "store_sequence": 182,
+              "scene_revision": 21,
+              "frame_id": "web-frame-261",
+              "rtt_us": 138061
+            },
+            {
+              "event_sequence": 14,
+              "store_sequence": 192,
+              "scene_revision": 22,
+              "frame_id": "web-frame-268",
+              "rtt_us": 113767
+            },
+            {
+              "event_sequence": 15,
+              "store_sequence": 202,
+              "scene_revision": 23,
+              "frame_id": "web-frame-276",
+              "rtt_us": 131472
+            }
+          ],
+          "dropped_or_overwritten": 0,
+          "t4_gpu_present_latency_ms": null
+        },
+        "scenario_replay": null,
+        "t4_gpu_present_latency_ms": null
+      }
+    },
+    {
+      "marker": "WEB_CHROME_E2E_PASS",
+      "timestamp": "2026-12-22T00:03:31.6118531Z",
+      "payload": {
+        "schema": "cavetto-standard-suite/v2",
+        "commit_sha": "967a90322246d42e68f1006b31271a87ba77dd33",
+        "ci_run_id": "50926256537",
+        "mode": "full",
+        "platform": "web",
+        "arch": "wasm32",
+        "backend": "rune",
+        "execution_mode": "web-wasi-worker",
+        "framework": "uikit",
+        "db5_backend": "native_sqlite_wal",
+        "lease_epoch": 2,
+        "post_reload_generation": null,
+        "frame_capture_ok": true,
+        "effects_frame": {
+          "backend": "rune",
+          "drawn_backdrop_blur_nodes": 1,
+          "drawn_content_blur_nodes": 1,
+          "drawn_frames": 202,
+          "drawn_group_opacity_nodes": 3,
+          "generation": 1,
+          "memory": null,
+          "ok": true,
+          "presentedAt": null,
+          "render_path": {
+            "adapted_transforms": 0,
+            "cpu_content_blurs": 1,
+            "drawn_live_proxies": 0,
+            "omitted_content_blurs": 0,
+            "renderer": "cpu",
+            "tier": "SoftwareCpu"
+          },
+          "revision": 12,
+          "virtual_lists": [],
+          "visible_scene_nodes": 69
+        },
+        "os_smoke": {
+          "coop_coep": true,
+          "engine": "spidermonkey-worker",
+          "browser": "chromium",
+          "png_size": [
+            1280,
+            800
+          ],
+          "max_stddev": 62.34,
+          "canvas": {
+            "region": [
+              8,
+              128,
+              1272,
+              792
+            ],
+            "max_stddev": 21.56,
+            "rgb_sha256": "827d41fbc00b1ad0d7e43728a37a8bfd0aa46bb9c8abe7ebc6387a315f55854c"
+          },
+          "browser_db5_backend": "web_opfs_worker",
+          "xdotool_clicks": 6,
+          "fetch_gateway_verified": false,
+          "db5_reload_persisted": false,
+          "renderer": "cpu",
+          "webgpu_api_present": true,
+          "gpu_fallback": {
+            "reason": "WebGPU adapter unavailable (HTTPS and WebGPU are required): No suitable graphics adapter found; noop not requested, vulkan not requested, metal not requested, dx12 not requested, gl not requested, webgpu found no adapters",
+            "stage": "init"
+          },
+          "first_frame_ms": 1601.345,
+          "frames_painted": 188,
+          "browser_tree_rss_kib": 1891392,
+          "ua_memory_bytes": null,
+          "ua_memory_unavailable": "pending_timeout",
+          "js_heap_bytes": 15701913
+        },
+        "first_frame_ms": 1601.345,
+        "process_rss_kib": null,
+        "sdk_action_rtt_us": {
+          "samples": 15,
+          "min_us": 91742,
+          "p50_us": 110552,
+          "p90_us": 138061,
+          "p95_us": 138061,
+          "p99_us": 145714,
+          "max_us": 145714,
+          "mean_us": 113231.1,
+          "stddev_us": 17895.4
+        },
+        "host_benchmark": {
+          "mode": "sdk_ui_act_fallback",
+          "framework": "uikit",
+          "steps": 10,
+          "confirmed_frames": [
+            {
+              "event_sequence": 6,
+              "store_sequence": 112,
+              "scene_revision": 14,
+              "frame_id": "web-frame-211",
+              "rtt_us": 94669
+            },
+            {
+              "event_sequence": 7,
+              "store_sequence": 122,
+              "scene_revision": 15,
+              "frame_id": "web-frame-218",
+              "rtt_us": 119182
+            },
+            {
+              "event_sequence": 8,
+              "store_sequence": 132,
+              "scene_revision": 16,
+              "frame_id": "web-frame-225",
+              "rtt_us": 92578
+            },
+            {
+              "event_sequence": 9,
+              "store_sequence": 142,
+              "scene_revision": 17,
+              "frame_id": "web-frame-232",
+              "rtt_us": 127819
+            },
+            {
+              "event_sequence": 10,
+              "store_sequence": 152,
+              "scene_revision": 18,
+              "frame_id": "web-frame-240",
+              "rtt_us": 99083
+            },
+            {
+              "event_sequence": 11,
+              "store_sequence": 162,
+              "scene_revision": 19,
+              "frame_id": "web-frame-247",
+              "rtt_us": 134430
+            },
+            {
+              "event_sequence": 12,
+              "store_sequence": 172,
+              "scene_revision": 20,
+              "frame_id": "web-frame-254",
+              "rtt_us": 91742
+            },
+            {
+              "event_sequence": 13,
+              "store_sequence": 182,
+              "scene_revision": 21,
+              "frame_id": "web-frame-261",
+              "rtt_us": 138061
+            },
+            {
+              "event_sequence": 14,
+              "store_sequence": 192,
+              "scene_revision": 22,
+              "frame_id": "web-frame-268",
+              "rtt_us": 113767
+            },
+            {
+              "event_sequence": 15,
+              "store_sequence": 202,
+              "scene_revision": 23,
+              "frame_id": "web-frame-276",
+              "rtt_us": 131472
+            }
+          ],
+          "dropped_or_overwritten": 0,
+          "t4_gpu_present_latency_ms": null
+        },
+        "scenario_replay": null,
+        "t4_gpu_present_latency_ms": null,
+        "browser": "chromium",
+        "wasm_rune_web": true,
+        "coop_coep": true,
+        "spidermonkey_worker": true,
+        "browser_tree_rss_kib": 1891392,
+        "ua_memory_bytes": null,
+        "spidermonkey_debug_info": null,
+        "compositor_pixels": {
+          "reference_edge": 224,
+          "filtered_edges": {
+            "content-blur-auto": {
+              "near": 78.67,
+              "far": 224
+            },
+            "backdrop-stage": {
+              "near": 94.33,
+              "far": 223
+            }
+          },
+          "rotation": {
+            "background": [
+              27,
+              28,
+              26
+            ],
+            "original": [
+              27,
+              28,
+              26
+            ],
+            "transformed": [
+              130,
+              157,
+              137
+            ]
+          },
+          "group_opacity": {
+            "red": [
+              146,
+              20,
+              19
+            ],
+            "overlap": [
+              19,
+              20,
+              146
+            ],
+            "blue": [
+              19,
+              20,
+              146
+            ]
+          }
+        },
+        "fetch_gateway_verified": false,
+        "db5_reload_persisted": false
+      }
+    }
+  ]
+}
