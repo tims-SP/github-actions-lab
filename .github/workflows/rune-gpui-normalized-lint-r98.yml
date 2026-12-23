@@ -1,0 +1,148 @@
+name: R98 Rune GPUI normalized selected Clippy diagnostics
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rune-gpui-normalized-lint-r98.yml'
+permissions:
+  contents: read
+concurrency:
+  group: rune-gpui-normalized-lint-r98
+  cancel-in-progress: false
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [rune, gpui]
+    env:
+      CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+      CARGO_INCREMENTAL: '0'
+      ENGINE: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install same Linux prerequisites as verification lane
+        run: |
+          mkdir -p evidence
+          sudo apt-get update
+          sudo apt-get install -y pkg-config clang libssl-dev libfontconfig1-dev libfreetype6-dev libx11-dev libxext-dev libxkbcommon-dev libwayland-dev libvulkan1 mesa-vulkan-drivers vulkan-tools libasound2-dev libudev-dev libxcb1-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev xvfb
+          rustup toolchain install "$(jq -r .rust experiments/rune-gpui/pins.json)" --profile minimal --component clippy
+      - name: Run same forced lint groups against pinned primary library
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import collections, hashlib, json, os, pathlib, platform, subprocess, sys
+          root = pathlib.Path.cwd()
+          out = root / "evidence"
+          pins = json.loads((root / "experiments/rune-gpui/pins.json").read_text())
+          e = os.environ["ENGINE"]
+          p = pins[e]
+          rust = pins["rust"]
+          src = root / "upstream"
+          src.mkdir()
+          def run(args, **kw):
+              return subprocess.run(args, cwd=src, check=True, **kw)
+          run(["git", "init"])
+          run(["git", "fetch", "--depth=1", p["repo"], p["sha"]])
+          run(["git", "checkout", "--detach", "FETCH_HEAD"])
+          sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=src, text=True).strip()
+          assert sha == p["sha"]
+          lock = src / "Cargo.lock"
+          lock_hash = hashlib.sha256(lock.read_bytes()).hexdigest()
+          features = "full-runtime,text-full,retained-paint" if e == "rune" else "test-support"
+          meta = subprocess.check_output(["cargo", "+"+rust, "metadata", "--locked", "--no-deps", "--format-version", "1"], cwd=src)
+          (out / "workspace-metadata.json").write_bytes(meta)
+          m = json.loads(meta)
+          manifest = (src / "crates" / e / "Cargo.toml").resolve()
+          ids = [x["id"] for x in m["packages"] if pathlib.Path(x["manifest_path"]).resolve() == manifest]
+          assert len(ids) == 1
+          (out/"primary-Cargo.toml").write_bytes(manifest.read_bytes())
+          (out/"workspace-Cargo.toml").write_bytes((src/"Cargo.toml").read_bytes())
+          (out/"Cargo.lock").write_bytes(lock.read_bytes())
+          (out/"rustc-version.txt").write_bytes(subprocess.check_output(["rustc", "+"+rust, "-vV"]))
+          (out/"clippy-version.txt").write_bytes(subprocess.check_output(["cargo", "+"+rust, "clippy", "--version"]))
+          args = ["cargo", "+"+rust, "clippy", "--locked", "-p", e, "--lib", "--no-default-features", "--features", features, "-j", "2", "--message-format=json", "--no-deps", "--", "--force-warn", "clippy::correctness", "--force-warn", "clippy::suspicious"]
+          scope = {"engine": e, "pin": sha, "lab_sha": os.environ["GITHUB_SHA"], "rust": rust, "platform": platform.platform(), "features": features, "package_id": ids[0], "lock_sha256": lock_hash, "command": args, "scope": "Primary library only, same forced correctness/suspicious groups. Different feature sets and upstream lint attributes remain; not a normalized whole-engine quality score or test coverage measure."}
+          (out/"scope.json").write_text(json.dumps(scope, indent=2)+"\n")
+          with (out/"messages.jsonl").open("w") as stdout, (out/"stderr.log").open("w") as stderr:
+              try:
+                  code = subprocess.run(args, cwd=src, stdout=stdout, stderr=stderr, timeout=4200).returncode
+              except subprocess.TimeoutExpired:
+                  code = 124
+          counts = collections.Counter()
+          primary = []
+          build_finished = []
+          other = 0
+          for line in (out/"messages.jsonl").open():
+              try: row = json.loads(line)
+              except json.JSONDecodeError: continue
+              if row.get("reason") == "build-finished":
+                  build_finished.append(row.get("success"))
+              if row.get("reason") != "compiler-message": continue
+              if row.get("package_id") != ids[0]:
+                  other += 1
+                  continue
+              d = row["message"]
+              lint = (d.get("code") or {}).get("code") or "(no code)"
+              counts[(d["level"], lint)] += 1
+              primary.append(row)
+          (out/"primary-diagnostics.json").write_text(json.dumps(primary, indent=2)+"\n")
+          intact = hashlib.sha256(lock.read_bytes()).hexdigest() == lock_hash
+          summary = {**scope, "exit_code": code, "lock_unchanged": intact, "build_finished": build_finished, "primary_diagnostic_counts": [{"level": level, "code": lint, "count": n} for (level, lint), n in sorted(counts.items())], "other_compiler_messages": other, "status": "completed" if code == 0 and intact and build_finished and build_finished[-1] is True else "failed"}
+          (out/"summary.json").write_text(json.dumps(summary, indent=2)+"\n")
+          print(json.dumps(summary, indent=2))
+          sys.exit(int(summary["status"] != "completed"))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: normalized-lint-${{ matrix.engine }}-linux
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 90
+  persist:
+    needs: lint
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: normalized-lint-*
+          path: incoming
+      - name: Archive evidence including failed lint runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.lint.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          mkdir -p incoming
+          printf '{"run_id":"%s","attempt":"%s","lab_sha":"%s","job_result":"%s"}\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$RESULT" > incoming/run.json
+          branch=bench/rune-gpui-results
+          git clone --depth 1 --branch "$branch" "https://github.com/$GITHUB_REPOSITORY.git" history
+          cd history
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          dest="runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for i in 1 2 3 4 5; do
+            git fetch --depth=1 origin "$branch"
+            git reset --hard FETCH_HEAD
+            test ! -e "$dest"
+            mkdir -p "$dest"
+            cp -a "$GITHUB_WORKSPACE/incoming/." "$dest/"
+            git add "$dest"
+            git commit -m "bench: archive normalized lint evidence $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
