@@ -19,6 +19,8 @@ fn main(){
     let dir=std::path::PathBuf::from(std::env::args().nth(1).unwrap());
     let mut cx=HeadlessAppContext::with_platform(gpui_platform::current_platform(true).text_system(),Arc::new(()),gpui_platform::current_headless_renderer);
     let win=cx.open_window(size(px(W as f32),px(H as f32)),|_,cx|cx.new(|_|Gallery(0))).unwrap();
+    // Match the Rune fixture's 1 physical pixel per logical pixel.
+    cx.simulate_window_scale_factor_change(win.into(),1.0);
     for(i,offset)in OFFSETS.into_iter().enumerate(){
         win.update(&mut cx,|s,_,cx|{s.0=offset;cx.notify()}).unwrap();
         // Draw outside the typed root entity update; rendering re-enters Gallery.
