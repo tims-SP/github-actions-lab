@@ -1,0 +1,1872 @@
+{
+  "engine": "rune",
+  "status": "pass",
+  "scope": "12 sequential WM close/reopen cycles per fresh native X11 process, same runner ABBA pacing comparison; public API fixture and identical assertions; no physical GPU or leak verdict",
+  "pacing": "no_checkpoint",
+  "cycles": [
+    {
+      "index": 0,
+      "closed_id": "4194305",
+      "reopened_id": "4194317",
+      "B_id": "4194312",
+      "closed_resources": {
+        "rss_bytes": 165273600,
+        "pss_bytes": 157846528,
+        "uss_bytes": 156114944,
+        "threads": 15,
+        "fds": 10,
+        "elapsed_s": 1.3459760199999664
+      },
+      "reopened_resources": {
+        "rss_bytes": 198721536,
+        "pss_bytes": 191294464,
+        "uss_bytes": 189562880,
+        "threads": 18,
+        "fds": 10,
+        "elapsed_s": 2.304565708000041
+      },
+      "events": [
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false"
+      ]
+    },
+    {
+      "index": 1,
+      "closed_id": "4194317",
+      "reopened_id": "4194322",
+      "B_id": "4194312",
+      "closed_resources": {
+        "rss_bytes": 196501504,
+        "pss_bytes": 189074432,
+        "uss_bytes": 187342848,
+        "threads": 15,
+        "fds": 10,
+        "elapsed_s": 2.8399160300000403
+      },
+      "reopened_resources": {
+        "rss_bytes": 229830656,
+        "pss_bytes": 222403584,
+        "uss_bytes": 220672000,
+        "threads": 18,
+        "fds": 10,
+        "elapsed_s": 3.798170357999993
+      },
+      "events": [
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false"
+      ]
+    },
+    {
+      "index": 2,
+      "closed_id": "4194322",
+      "reopened_id": "4194327",
+      "B_id": "4194312",
+      "closed_resources": {
+        "rss_bytes": 227610624,
+        "pss_bytes": 220183552,
+        "uss_bytes": 218451968,
+        "threads": 15,
+        "fds": 10,
+        "elapsed_s": 4.335063858000012
+      },
+      "reopened_resources": {
+        "rss_bytes": 247808000,
+        "pss_bytes": 240380928,
+        "uss_bytes": 238649344,
+        "threads": 18,
+        "fds": 10,
+        "elapsed_s": 5.296300553000037
+      },
+      "events": [
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false"
+      ]
+    },
+    {
+      "index": 3,
+      "closed_id": "4194327",
+      "reopened_id": "4194332",
+      "B_id": "4194312",
+      "closed_resources": {
+        "rss_bytes": 245583872,
+        "pss_bytes": 238156800,
+        "uss_bytes": 236425216,
+        "threads": 15,
+        "fds": 10,
+        "elapsed_s": 5.833286519000012
+      },
+      "reopened_resources": {
+        "rss_bytes": 263102464,
+        "pss_bytes": 255675392,
+        "uss_bytes": 253943808,
+        "threads": 18,
+        "fds": 10,
+        "elapsed_s": 6.794497734999936
+      },
+      "events": [
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false"
+      ]
+    },
+    {
+      "index": 4,
+      "closed_id": "4194332",
+      "reopened_id": "4194337",
+      "B_id": "4194312",
+      "closed_resources": {
+        "rss_bytes": 259272704,
+        "pss_bytes": 251845632,
+        "uss_bytes": 250114048,
+        "threads": 15,
+        "fds": 10,
+        "elapsed_s": 7.331421496999951
+      },
+      "reopened_resources": {
+        "rss_bytes": 290304000,
+        "pss_bytes": 282876928,
+        "uss_bytes": 281145344,
+        "threads": 18,
+        "fds": 10,
+        "elapsed_s": 8.292787943000008
+      },
+      "events": [
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false"
+      ]
+    },
+    {
+      "index": 5,
+      "closed_id": "4194337",
+      "reopened_id": "4194342",
+      "B_id": "4194312",
+      "closed_resources": {
+        "rss_bytes": 279351296,
+        "pss_bytes": 271924224,
+        "uss_bytes": 270192640,
+        "threads": 15,
+        "fds": 10,
+        "elapsed_s": 8.829877013999976
+      },
+      "reopened_resources": {
+        "rss_bytes": 310562816,
+        "pss_bytes": 303135744,
+        "uss_bytes": 301404160,
+        "threads": 18,
+        "fds": 10,
+        "elapsed_s": 9.792845579999948
+      },
+      "events": [
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false"
+      ]
+    },
+    {
+      "index": 6,
+      "closed_id": "4194342",
+      "reopened_id": "4194347",
+      "B_id": "4194312",
+      "closed_resources": {
+        "rss_bytes": 303554560,
+        "pss_bytes": 296127488,
+        "uss_bytes": 294395904,
+        "threads": 15,
+        "fds": 10,
+        "elapsed_s": 10.330841388999943
+      },
+      "reopened_resources": {
+        "rss_bytes": 315289600,
+        "pss_bytes": 307862528,
+        "uss_bytes": 306130944,
+        "threads": 18,
+        "fds": 10,
+        "elapsed_s": 11.29452083199999
+      },
+      "events": [
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false"
+      ]
+    },
+    {
+      "index": 7,
+      "closed_id": "4194347",
+      "reopened_id": "4194352",
+      "B_id": "4194312",
+      "closed_resources": {
+        "rss_bytes": 284270592,
+        "pss_bytes": 276843520,
+        "uss_bytes": 275111936,
+        "threads": 15,
+        "fds": 10,
+        "elapsed_s": 11.832303389999993
+      },
+      "reopened_resources": {
+        "rss_bytes": 304689152,
+        "pss_bytes": 297262080,
+        "uss_bytes": 295530496,
+        "threads": 18,
+        "fds": 10,
+        "elapsed_s": 12.79480364899996
+      },
+      "events": [
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false"
+      ]
+    },
+    {
+      "index": 8,
+      "closed_id": "4194352",
+      "reopened_id": "4194357",
+      "B_id": "4194312",
+      "closed_resources": {
+        "rss_bytes": 302465024,
+        "pss_bytes": 295037952,
+        "uss_bytes": 293306368,
+        "threads": 15,
+        "fds": 10,
+        "elapsed_s": 13.333149014000014
+      },
+      "reopened_resources": {
+        "rss_bytes": 333328384,
+        "pss_bytes": 325901312,
+        "uss_bytes": 324169728,
+        "threads": 18,
+        "fds": 10,
+        "elapsed_s": 14.298502454999948
+      },
+      "events": [
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false"
+      ]
+    },
+    {
+      "index": 9,
+      "closed_id": "4194357",
+      "reopened_id": "4194362",
+      "B_id": "4194312",
+      "closed_resources": {
+        "rss_bytes": 301682688,
+        "pss_bytes": 294255616,
+        "uss_bytes": 292524032,
+        "threads": 15,
+        "fds": 10,
+        "elapsed_s": 14.837341197
+      },
+      "reopened_resources": {
+        "rss_bytes": 332566528,
+        "pss_bytes": 325139456,
+        "uss_bytes": 323407872,
+        "threads": 18,
+        "fds": 10,
+        "elapsed_s": 15.801370237000015
+      },
+      "events": [
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false"
+      ]
+    },
+    {
+      "index": 10,
+      "closed_id": "4194362",
+      "reopened_id": "4194367",
+      "B_id": "4194312",
+      "closed_resources": {
+        "rss_bytes": 328790016,
+        "pss_bytes": 321362944,
+        "uss_bytes": 319631360,
+        "threads": 15,
+        "fds": 10,
+        "elapsed_s": 16.340935175000027
+      },
+      "reopened_resources": {
+        "rss_bytes": 339210240,
+        "pss_bytes": 331783168,
+        "uss_bytes": 330051584,
+        "threads": 18,
+        "fds": 10,
+        "elapsed_s": 17.30480691799994
+      },
+      "events": [
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false"
+      ]
+    },
+    {
+      "index": 11,
+      "closed_id": "4194367",
+      "reopened_id": "4194372",
+      "B_id": "4194312",
+      "closed_resources": {
+        "rss_bytes": 314433536,
+        "pss_bytes": 307006464,
+        "uss_bytes": 305274880,
+        "threads": 15,
+        "fds": 10,
+        "elapsed_s": 17.843974402999947
+      },
+      "reopened_resources": {
+        "rss_bytes": 339910656,
+        "pss_bytes": 332483584,
+        "uss_bytes": 330752000,
+        "threads": 18,
+        "fds": 10,
+        "elapsed_s": 18.810321509000005
+      },
+      "events": [
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false",
+        "LAB_EVENT B true",
+        "LAB_OPEN A",
+        "LAB_EVENT A true",
+        "LAB_EVENT B false"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "label": "initial-A",
+      "window": "4194305",
+      "actual": [
+        255,
+        0,
+        0
+      ],
+      "expected": [
+        255,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "initial-B",
+      "window": "4194312",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "0-closed-B",
+      "window": "4194312",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "0-fresh-A",
+      "window": "4194317",
+      "actual": [
+        255,
+        0,
+        0
+      ],
+      "expected": [
+        255,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "0-open-B",
+      "window": "4194312",
+      "actual": [
+        255,
+        255,
+        0
+      ],
+      "expected": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "0-clicked-A",
+      "window": "4194317",
+      "actual": [
+        0,
+        255,
+        0
+      ],
+      "expected": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "0-A-isolation-B",
+      "window": "4194312",
+      "actual": [
+        255,
+        255,
+        0
+      ],
+      "expected": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "0-reset-B",
+      "window": "4194312",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "0-B-isolation-A",
+      "window": "4194317",
+      "actual": [
+        0,
+        255,
+        0
+      ],
+      "expected": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "1-closed-B",
+      "window": "4194312",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "1-fresh-A",
+      "window": "4194322",
+      "actual": [
+        255,
+        0,
+        0
+      ],
+      "expected": [
+        255,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "1-open-B",
+      "window": "4194312",
+      "actual": [
+        255,
+        255,
+        0
+      ],
+      "expected": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "1-clicked-A",
+      "window": "4194322",
+      "actual": [
+        0,
+        255,
+        0
+      ],
+      "expected": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "1-A-isolation-B",
+      "window": "4194312",
+      "actual": [
+        255,
+        255,
+        0
+      ],
+      "expected": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "1-reset-B",
+      "window": "4194312",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "1-B-isolation-A",
+      "window": "4194322",
+      "actual": [
+        0,
+        255,
+        0
+      ],
+      "expected": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "2-closed-B",
+      "window": "4194312",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "2-fresh-A",
+      "window": "4194327",
+      "actual": [
+        255,
+        0,
+        0
+      ],
+      "expected": [
+        255,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "2-open-B",
+      "window": "4194312",
+      "actual": [
+        255,
+        255,
+        0
+      ],
+      "expected": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "2-clicked-A",
+      "window": "4194327",
+      "actual": [
+        0,
+        255,
+        0
+      ],
+      "expected": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "2-A-isolation-B",
+      "window": "4194312",
+      "actual": [
+        255,
+        255,
+        0
+      ],
+      "expected": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "2-reset-B",
+      "window": "4194312",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "2-B-isolation-A",
+      "window": "4194327",
+      "actual": [
+        0,
+        255,
+        0
+      ],
+      "expected": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "3-closed-B",
+      "window": "4194312",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "3-fresh-A",
+      "window": "4194332",
+      "actual": [
+        255,
+        0,
+        0
+      ],
+      "expected": [
+        255,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "3-open-B",
+      "window": "4194312",
+      "actual": [
+        255,
+        255,
+        0
+      ],
+      "expected": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "3-clicked-A",
+      "window": "4194332",
+      "actual": [
+        0,
+        255,
+        0
+      ],
+      "expected": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "3-A-isolation-B",
+      "window": "4194312",
+      "actual": [
+        255,
+        255,
+        0
+      ],
+      "expected": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "3-reset-B",
+      "window": "4194312",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "3-B-isolation-A",
+      "window": "4194332",
+      "actual": [
+        0,
+        255,
+        0
+      ],
+      "expected": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "4-closed-B",
+      "window": "4194312",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "4-fresh-A",
+      "window": "4194337",
+      "actual": [
+        255,
+        0,
+        0
+      ],
+      "expected": [
+        255,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "4-open-B",
+      "window": "4194312",
+      "actual": [
+        255,
+        255,
+        0
+      ],
+      "expected": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "4-clicked-A",
+      "window": "4194337",
+      "actual": [
+        0,
+        255,
+        0
+      ],
+      "expected": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "4-A-isolation-B",
+      "window": "4194312",
+      "actual": [
+        255,
+        255,
+        0
+      ],
+      "expected": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "4-reset-B",
+      "window": "4194312",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "4-B-isolation-A",
+      "window": "4194337",
+      "actual": [
+        0,
+        255,
+        0
+      ],
+      "expected": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "5-closed-B",
+      "window": "4194312",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "5-fresh-A",
+      "window": "4194342",
+      "actual": [
+        255,
+        0,
+        0
+      ],
+      "expected": [
+        255,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "5-open-B",
+      "window": "4194312",
+      "actual": [
+        255,
+        255,
+        0
+      ],
+      "expected": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "5-clicked-A",
+      "window": "4194342",
+      "actual": [
+        0,
+        255,
+        0
+      ],
+      "expected": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "5-A-isolation-B",
+      "window": "4194312",
+      "actual": [
+        255,
+        255,
+        0
+      ],
+      "expected": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "5-reset-B",
+      "window": "4194312",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "5-B-isolation-A",
+      "window": "4194342",
+      "actual": [
+        0,
+        255,
+        0
+      ],
+      "expected": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "6-closed-B",
+      "window": "4194312",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "6-fresh-A",
+      "window": "4194347",
+      "actual": [
+        255,
+        0,
+        0
+      ],
+      "expected": [
+        255,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "6-open-B",
+      "window": "4194312",
+      "actual": [
+        255,
+        255,
+        0
+      ],
+      "expected": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "6-clicked-A",
+      "window": "4194347",
+      "actual": [
+        0,
+        255,
+        0
+      ],
+      "expected": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "6-A-isolation-B",
+      "window": "4194312",
+      "actual": [
+        255,
+        255,
+        0
+      ],
+      "expected": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "6-reset-B",
+      "window": "4194312",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "6-B-isolation-A",
+      "window": "4194347",
+      "actual": [
+        0,
+        255,
+        0
+      ],
+      "expected": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "7-closed-B",
+      "window": "4194312",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "7-fresh-A",
+      "window": "4194352",
+      "actual": [
+        255,
+        0,
+        0
+      ],
+      "expected": [
+        255,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "7-open-B",
+      "window": "4194312",
+      "actual": [
+        255,
+        255,
+        0
+      ],
+      "expected": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "7-clicked-A",
+      "window": "4194352",
+      "actual": [
+        0,
+        255,
+        0
+      ],
+      "expected": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "7-A-isolation-B",
+      "window": "4194312",
+      "actual": [
+        255,
+        255,
+        0
+      ],
+      "expected": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "7-reset-B",
+      "window": "4194312",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "7-B-isolation-A",
+      "window": "4194352",
+      "actual": [
+        0,
+        255,
+        0
+      ],
+      "expected": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "8-closed-B",
+      "window": "4194312",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "8-fresh-A",
+      "window": "4194357",
+      "actual": [
+        255,
+        0,
+        0
+      ],
+      "expected": [
+        255,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "8-open-B",
+      "window": "4194312",
+      "actual": [
+        255,
+        255,
+        0
+      ],
+      "expected": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "8-clicked-A",
+      "window": "4194357",
+      "actual": [
+        0,
+        255,
+        0
+      ],
+      "expected": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "8-A-isolation-B",
+      "window": "4194312",
+      "actual": [
+        255,
+        255,
+        0
+      ],
+      "expected": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "8-reset-B",
+      "window": "4194312",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "8-B-isolation-A",
+      "window": "4194357",
+      "actual": [
+        0,
+        255,
+        0
+      ],
+      "expected": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "9-closed-B",
+      "window": "4194312",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "9-fresh-A",
+      "window": "4194362",
+      "actual": [
+        255,
+        0,
+        0
+      ],
+      "expected": [
+        255,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "9-open-B",
+      "window": "4194312",
+      "actual": [
+        255,
+        255,
+        0
+      ],
+      "expected": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "9-clicked-A",
+      "window": "4194362",
+      "actual": [
+        0,
+        255,
+        0
+      ],
+      "expected": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "9-A-isolation-B",
+      "window": "4194312",
+      "actual": [
+        255,
+        255,
+        0
+      ],
+      "expected": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "9-reset-B",
+      "window": "4194312",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "9-B-isolation-A",
+      "window": "4194362",
+      "actual": [
+        0,
+        255,
+        0
+      ],
+      "expected": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "10-closed-B",
+      "window": "4194312",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "10-fresh-A",
+      "window": "4194367",
+      "actual": [
+        255,
+        0,
+        0
+      ],
+      "expected": [
+        255,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "10-open-B",
+      "window": "4194312",
+      "actual": [
+        255,
+        255,
+        0
+      ],
+      "expected": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "10-clicked-A",
+      "window": "4194367",
+      "actual": [
+        0,
+        255,
+        0
+      ],
+      "expected": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "10-A-isolation-B",
+      "window": "4194312",
+      "actual": [
+        255,
+        255,
+        0
+      ],
+      "expected": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "10-reset-B",
+      "window": "4194312",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "10-B-isolation-A",
+      "window": "4194367",
+      "actual": [
+        0,
+        255,
+        0
+      ],
+      "expected": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "11-closed-B",
+      "window": "4194312",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "11-fresh-A",
+      "window": "4194372",
+      "actual": [
+        255,
+        0,
+        0
+      ],
+      "expected": [
+        255,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "11-open-B",
+      "window": "4194312",
+      "actual": [
+        255,
+        255,
+        0
+      ],
+      "expected": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "11-clicked-A",
+      "window": "4194372",
+      "actual": [
+        0,
+        255,
+        0
+      ],
+      "expected": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "11-A-isolation-B",
+      "window": "4194312",
+      "actual": [
+        255,
+        255,
+        0
+      ],
+      "expected": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "11-reset-B",
+      "window": "4194312",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "11-B-isolation-A",
+      "window": "4194372",
+      "actual": [
+        0,
+        255,
+        0
+      ],
+      "expected": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "label": "final-B",
+      "window": "4194312",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "label": "final-idle-B",
+      "window": "4194312",
+      "actual": [
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        255
+      ]
+    }
+  ],
+  "idle_checkpoints": [
+    {
+      "label": "final-closed-idle",
+      "seconds": 30,
+      "resources": {
+        "rss_bytes": 148058112,
+        "pss_bytes": 140784640,
+        "uss_bytes": 139206656,
+        "threads": 15,
+        "fds": 9,
+        "elapsed_s": 49.85288991999994
+      }
+    }
+  ],
+  "baseline_resources": {
+    "rss_bytes": 166633472,
+    "pss_bytes": 159206400,
+    "uss_bytes": 157474816,
+    "threads": 18,
+    "fds": 10,
+    "elapsed_s": 0.8027101919999495
+  },
+  "final_closed_resources": {
+    "rss_bytes": 309362688,
+    "pss_bytes": 301935616,
+    "uss_bytes": 300204032,
+    "threads": 15,
+    "fds": 10,
+    "elapsed_s": 19.34914259100003
+  }
+}
