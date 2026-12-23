@@ -1,0 +1,140 @@
+name: R84 Rune shared-element click and reversal
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rune-hero-r84.yml'
+permissions:
+  contents: read
+concurrency:
+  group: rune-hero-r84
+  cancel-in-progress: false
+jobs:
+  paired:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+      CARGO_INCREMENTAL: '0'
+      RUST_LOG: info
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Toolchain and software Vulkan
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          sudo apt-get update
+          sudo apt-get install -y libxcb1-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev xvfb pkg-config clang libssl-dev libfontconfig1-dev libfreetype6-dev libx11-dev libxext-dev libxkbcommon-dev libwayland-dev libvulkan1 mesa-vulkan-drivers vulkan-tools libasound2-dev libudev-dev
+          rustup toolchain install 1.99.1 --profile minimal
+          python -m pip install psutil==7.1.3
+          icd=$(find /usr/share/vulkan/icd.d -name '*lvp*x86_64*.json' -print -quit)
+          if [ -z "$icd" ]; then icd=$(find /usr/share/vulkan/icd.d -name '*lvp*.json' -print -quit); fi
+          test -n "$icd"
+          echo "VK_ICD_FILENAMES=$icd" >> "$GITHUB_ENV"
+          VK_ICD_FILENAMES="$icd" vulkaninfo --summary > evidence/vulkan.txt 2>&1
+          lscpu > evidence/cpu.txt
+      - uses: actions/cache/restore@v4
+        id: rust-cache
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            engine-work/rune-fixture/target
+          key: rune-hero-r84-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('experiments/rune-gpui/pins.json') }}-${{ hashFiles('experiments/rune-gpui/rune_hero_r84.rs') }}
+          restore-keys: |
+            rune-motion-policy-r71-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('experiments/rune-gpui/pins.json') }}-
+            cavetto-rune-lifecycle-r70-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('experiments/rune-gpui/pins.json') }}-
+            cavetto-rune-bridge-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('experiments/rune-gpui/pins.json') }}-
+            verify-paired-cache-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('experiments/rune-gpui/pins.json') }}-
+      - name: Execute R84 real runtime input and geometry assertions
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/evidence"
+          mkdir -p engine-work/rune engine-work/rune-fixture/src
+          cp experiments/rune-gpui/{pins.json,rune_hero_r84.rs} "$out/"
+          pin=$(jq -r .rune.sha experiments/rune-gpui/pins.json)
+          repo=$(jq -r .rune.repo experiments/rune-gpui/pins.json)
+          git -C engine-work/rune init
+          git -C engine-work/rune fetch --depth=1 "$repo" "$pin"
+          git -C engine-work/rune checkout --detach FETCH_HEAD
+          test "$(git -C engine-work/rune rev-parse HEAD)" = "$pin"
+          git -C engine-work/rune rev-parse HEAD > "$out/upstream-sha.txt"
+          cp engine-work/rune/Cargo.lock engine-work/rune-fixture/Cargo.lock
+          cp experiments/rune-gpui/rune_hero_r84.rs engine-work/rune-fixture/src/main.rs
+          cat > engine-work/rune-fixture/Cargo.toml <<'TOML'
+          [package]
+          name = "rune-hero"
+          version = "0.1.0"
+          edition = "2024"
+          [dependencies]
+          rune = {path="../rune/crates/rune", default-features=false, features=["full-runtime","text-full","retained-paint","headless"]}
+          [profile.release]
+          opt-level = 3
+          codegen-units = 16
+          lto = false
+          TOML
+          cd engine-work/rune-fixture
+          cargo +1.99.1 build --release -j 2 2>&1 | tee "$out/build.log"
+          cp Cargo.lock "$out/"
+          ./target/release/rune-hero 2>&1 | tee "$out/frames.log"
+          test "$(grep -c '^PASS ' "$out/frames.log")" = 4
+          git -C ../rune diff --exit-code
+      - uses: actions/cache/save@v4
+        if: always() && steps.rust-cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            engine-work/rune-fixture/target
+          key: rune-hero-r84-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('experiments/rune-gpui/pins.json') }}-${{ hashFiles('experiments/rune-gpui/rune_hero_r84.rs') }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rune-hero-r84-linux
+          path: evidence/
+          if-no-files-found: warn
+  persist:
+    needs: paired
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rune-hero-r84-*
+          path: incoming
+      - name: Append independently with optimistic retry
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.paired.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          mkdir -p incoming
+          printf '{"run_id":"%s","attempt":"%s","lab_sha":"%s","job_result":"%s"}\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$RESULT" > incoming/run.json
+          branch=bench/rune-gpui-results
+          git clone --depth 1 --branch "$branch" "https://github.com/$GITHUB_REPOSITORY.git" history
+          cd history
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          dest="runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for i in 1 2 3 4 5; do
+            git fetch --depth=1 origin "$branch"
+            git reset --hard FETCH_HEAD
+            test ! -e "$dest"
+            mkdir -p "$dest"
+            cp -a "$GITHUB_WORKSPACE/incoming/." "$dest/"
+            git add "$dest"
+            git commit -m "bench: archive R84 Rune shared-element click and reversal $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
