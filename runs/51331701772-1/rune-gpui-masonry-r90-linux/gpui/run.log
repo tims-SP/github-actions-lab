@@ -1,0 +1,12 @@
+
+thread 'main' (15797) panicked at src/main.rs:27:9:
+assertion `left == right` failed
+  left: (512, 480)
+ right: (256, 240)
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: core::panicking::assert_failed_inner
+   3: core::panicking::assert_failed::<(u32, u32), (u32, u32)>
+   4: masonry_fixture::main
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
