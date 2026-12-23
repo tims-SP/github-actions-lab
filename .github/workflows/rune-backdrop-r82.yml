@@ -1,0 +1,142 @@
+name: R82 Rune backdrop blur GPU readback
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rune-backdrop-r82.yml'
+permissions:
+  contents: read
+concurrency:
+  group: rune-backdrop-r82
+  cancel-in-progress: false
+jobs:
+  paired:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    env:
+      CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+      CARGO_INCREMENTAL: '0'
+      RUST_LOG: info
+      WGPU_BACKEND: vulkan
+      WGPU_ADAPTER_NAME: llvmpipe
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Toolchain and software Vulkan
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          sudo apt-get update
+          sudo apt-get install -y pkg-config clang libssl-dev libfontconfig1-dev libfreetype6-dev libx11-dev libxext-dev libxkbcommon-dev libwayland-dev libvulkan1 mesa-vulkan-drivers vulkan-tools libasound2-dev libudev-dev
+          rustup toolchain install 1.99.1 --profile minimal
+          python -m pip install psutil==7.1.3 numpy==2.3.5
+          icd=$(find /usr/share/vulkan/icd.d -name '*lvp*x86_64*.json' -print -quit)
+          if [ -z "$icd" ]; then icd=$(find /usr/share/vulkan/icd.d -name '*lvp*.json' -print -quit); fi
+          test -n "$icd"
+          echo "VK_ICD_FILENAMES=$icd" >> "$GITHUB_ENV"
+          VK_ICD_FILENAMES="$icd" vulkaninfo --summary > evidence/vulkan.txt 2>&1
+          lscpu > evidence/cpu.txt
+      - uses: actions/cache/restore@v4
+        id: rust-cache
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            engine-work/gpu-rune/target
+          key: rune-backdrop-r82-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('experiments/rune-gpui/pins.json') }}-${{ hashFiles('experiments/rune-gpui/backdrop_r82.rs','experiments/rune-gpui/backdrop_r82.py') }}
+          restore-keys: |
+            clip-pair-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('experiments/rune-gpui/pins.json') }}-
+            rounded-pair-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('experiments/rune-gpui/pins.json') }}-
+            gpu-pair-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('experiments/rune-gpui/pins.json') }}-
+      - name: Build pinned Rune public renderer and check actual readback
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/evidence"
+          mkdir -p engine-work/rune engine-work/gpu-rune/src
+          cp experiments/rune-gpui/{pins.json,backdrop_r82.rs,backdrop_r82.py} "$out/"
+          pin=$(jq -r .rune.sha experiments/rune-gpui/pins.json)
+          repo=$(jq -r .rune.repo experiments/rune-gpui/pins.json)
+          git -C engine-work/rune init
+          git -C engine-work/rune fetch --depth=1 "$repo" "$pin"
+          git -C engine-work/rune checkout --detach FETCH_HEAD
+          test "$(git -C engine-work/rune rev-parse HEAD)" = "$pin"
+          git -C engine-work/rune rev-parse HEAD > "$out/upstream-sha.txt"
+          cp engine-work/rune/Cargo.lock engine-work/gpu-rune/Cargo.lock
+          cp experiments/rune-gpui/backdrop_r82.rs engine-work/gpu-rune/src/main.rs
+          cat > engine-work/gpu-rune/Cargo.toml <<'TOML'
+          [package]
+          name = "gpu-rune"
+          version = "0.1.0"
+          edition = "2024"
+          [dependencies]
+          rune = {path="../rune/crates/rune", default-features=false, features=["headless","text-full","wgsl-compiler","retained-paint","layer-effects"]}
+          bytemuck = "1"
+          [profile.release]
+          opt-level = 3
+          codegen-units = 16
+          lto = false
+          TOML
+          cd engine-work/gpu-rune
+          cargo +1.99.1 build --release -j 2 2>&1 | tee "$out/build.log"
+          cp Cargo.lock "$out/"
+          ./target/release/gpu-rune "$out" 2>&1 | tee "$out/render.log"
+          python "$out/backdrop_r82.py" "$out"
+          git -C ../rune diff --exit-code
+      - uses: actions/cache/save@v4
+        if: always() && steps.rust-cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            engine-work/gpu-rune/target
+          key: rune-backdrop-r82-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('experiments/rune-gpui/pins.json') }}-${{ hashFiles('experiments/rune-gpui/backdrop_r82.rs','experiments/rune-gpui/backdrop_r82.py') }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rune-backdrop-r82-linux
+          path: evidence/
+          if-no-files-found: warn
+  persist:
+    needs: paired
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rune-backdrop-r82-*
+          path: incoming
+      - name: Append independently with optimistic retry
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.paired.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          mkdir -p incoming
+          printf '{"run_id":"%s","attempt":"%s","lab_sha":"%s","job_result":"%s"}\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$RESULT" > incoming/run.json
+          branch=bench/rune-gpui-results
+          git clone --depth 1 --branch "$branch" "https://github.com/$GITHUB_REPOSITORY.git" history
+          cd history
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          dest="runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for i in 1 2 3 4 5; do
+            git fetch --depth=1 origin "$branch"
+            git reset --hard FETCH_HEAD
+            test ! -e "$dest"
+            mkdir -p "$dest"
+            cp -a "$GITHUB_WORKSPACE/incoming/." "$dest/"
+            git add "$dest"
+            git commit -m "bench: archive R82 backdrop blur $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
