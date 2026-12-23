@@ -1,4 +1,4 @@
-name: R90 Rune GPUI paired virtual image masonry
+name: R91 Rune GPUI paired virtual image masonry (trait import correction)
 on:
   workflow_dispatch:
   push:

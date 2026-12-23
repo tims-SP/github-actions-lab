@@ -1,6 +1,6 @@
 mod masonry;
 use masonry::*;
-use gpui::{AppContext,Context,IntoElement,Render,Styled,Window,HeadlessAppContext,RenderImage,div,img,px,rgb,size};
+use gpui::{AppContext,Context,IntoElement,Render,Styled,Window,HeadlessAppContext,ParentElement,RenderImage,div,img,px,rgb,size};
 use std::sync::Arc;
 struct Gallery(i32);
 impl Render for Gallery{
