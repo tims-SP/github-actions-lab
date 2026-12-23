@@ -1,0 +1,17 @@
+hz	scenario	curve	input	exit
+60	roundtrip	tween	click	0
+60	roundtrip	tween	update	0
+60	roundtrip	default	click	0
+60	roundtrip	default	update	0
+60	reverse-midflight	tween	click	101
+60	reverse-midflight	tween	update	0
+60	reverse-midflight	default	click	101
+60	reverse-midflight	default	update	0
+120	roundtrip	tween	click	0
+120	roundtrip	tween	update	0
+120	roundtrip	default	click	0
+120	roundtrip	default	update	0
+120	reverse-midflight	tween	click	101
+120	reverse-midflight	tween	update	0
+120	reverse-midflight	default	click	101
+120	reverse-midflight	default	update	0
