@@ -1,0 +1,338 @@
+{
+  "status": "pass",
+  "groups": [
+    {
+      "engine": "rune",
+      "phase": 0,
+      "status": "pass",
+      "pixels": 2048,
+      "errors": 0,
+      "max_error": 0,
+      "sha256": "713e5e6133236f9a25ab75f5c7c764f182eaac11da6c5dfbd3e3450e88f58edf"
+    },
+    {
+      "engine": "rune",
+      "phase": 1,
+      "status": "pass",
+      "pixels": 2048,
+      "errors": 0,
+      "max_error": 0,
+      "sha256": "59542930e9ff8c20d015bd63ec4690bff6f8a6744658dfa27c35bb6b76e82a59"
+    },
+    {
+      "engine": "rune",
+      "phase": 2,
+      "status": "pass",
+      "pixels": 2048,
+      "errors": 0,
+      "max_error": 0,
+      "sha256": "26e57de9a89b4fd1418ff4148beb4a10b296959780c330dc484b905a0e990015"
+    },
+    {
+      "engine": "rune",
+      "phase": 3,
+      "status": "pass",
+      "pixels": 2048,
+      "errors": 0,
+      "max_error": 0,
+      "sha256": "fd2ff0394e5875b71b2525a4e203493d1d6469442c0c530728b225840673815d"
+    },
+    {
+      "engine": "rune",
+      "phase": 4,
+      "status": "pass",
+      "pixels": 2048,
+      "errors": 0,
+      "max_error": 0,
+      "sha256": "a08945a0f4c83e91830db5fe535ddd9346dba3d9cb75d98a00ac493285592366"
+    },
+    {
+      "engine": "rune",
+      "phase": 5,
+      "status": "pass",
+      "pixels": 2048,
+      "errors": 0,
+      "max_error": 0,
+      "sha256": "2bd8173e51fdae9ad35073f683ba64d2af2977060fca0166d8ec8071f083f52c"
+    },
+    {
+      "engine": "rune",
+      "phase": 6,
+      "status": "pass",
+      "pixels": 2048,
+      "errors": 0,
+      "max_error": 0,
+      "sha256": "c8684df0293b5337feac08395ae0d809f0cbec2f6e17ccca34e1516d5e3d804e"
+    },
+    {
+      "engine": "rune",
+      "phase": 7,
+      "status": "pass",
+      "pixels": 2048,
+      "errors": 0,
+      "max_error": 0,
+      "sha256": "affba472f083d40cc623da434496c06956c77e88e555e082d9dc26e8e21c9ec6"
+    },
+    {
+      "engine": "rune",
+      "phase": 8,
+      "status": "pass",
+      "pixels": 2048,
+      "errors": 0,
+      "max_error": 0,
+      "sha256": "5b7377eb1576bf5ddbf68594b224da17925f541556e1a71266214619f9489fc7"
+    },
+    {
+      "engine": "rune",
+      "phase": 9,
+      "status": "pass",
+      "pixels": 2048,
+      "errors": 0,
+      "max_error": 0,
+      "sha256": "6d1c6ac2a5e9aaa6377d05d98cdd35607c10e17cba1330406102be0d858b8d08"
+    },
+    {
+      "engine": "rune",
+      "phase": 10,
+      "status": "pass",
+      "pixels": 2048,
+      "errors": 0,
+      "max_error": 0,
+      "sha256": "43a6e2a26a1329f6ea6ea56692982bd0887d5e4e60f6fda6858c4d45deb54773"
+    },
+    {
+      "engine": "rune",
+      "phase": 11,
+      "status": "pass",
+      "pixels": 2048,
+      "errors": 0,
+      "max_error": 0,
+      "sha256": "fa16df03cec9dece7c2645b5ab4a6b459d6eb6b3940516751015e426545c65c9"
+    },
+    {
+      "engine": "rune",
+      "phase": 12,
+      "status": "pass",
+      "pixels": 2048,
+      "errors": 0,
+      "max_error": 0,
+      "sha256": "20c8aaad5b34a76a4ec49210af09e356eb0895aae0eda4b02ef86c3386a233ef"
+    },
+    {
+      "engine": "rune",
+      "phase": 13,
+      "status": "pass",
+      "pixels": 2048,
+      "errors": 0,
+      "max_error": 1,
+      "sha256": "ba962adb3558cc5509d8ff71df1de9e8c5f09dc9362c43d8239d949d4d4049af"
+    },
+    {
+      "engine": "rune",
+      "phase": 14,
+      "status": "pass",
+      "pixels": 2048,
+      "errors": 0,
+      "max_error": 0,
+      "sha256": "9a8d549912d9dc009303e832237b88933a332b5f83a97410a7cea0c27d9d4ff6"
+    },
+    {
+      "engine": "gpui",
+      "phase": 0,
+      "status": "pass",
+      "pixels": 2048,
+      "errors": 0,
+      "max_error": 1,
+      "sha256": "009e658daca11cfea819b0ccaf12e705c7a2389b3aa7897d309071217c77d87d"
+    },
+    {
+      "engine": "gpui",
+      "phase": 1,
+      "status": "pass",
+      "pixels": 2048,
+      "errors": 0,
+      "max_error": 1,
+      "sha256": "4b3ba2f189fd4171b679e7fe45f51f0310257c29ea43fc1120a0eef0fb1ba485"
+    },
+    {
+      "engine": "gpui",
+      "phase": 2,
+      "status": "pass",
+      "pixels": 2048,
+      "errors": 0,
+      "max_error": 1,
+      "sha256": "c13c851b34bd4b7c5d811f54d63d2c6393c15114cc90601b2357ee2f3b486a7d"
+    },
+    {
+      "engine": "gpui",
+      "phase": 3,
+      "status": "pass",
+      "pixels": 2048,
+      "errors": 0,
+      "max_error": 1,
+      "sha256": "f8fd8d5a613ea892271cf4f94f2e5a6b91732b25c72d0b04d1f87d5e44236cc1"
+    },
+    {
+      "engine": "gpui",
+      "phase": 4,
+      "status": "pass",
+      "pixels": 2048,
+      "errors": 0,
+      "max_error": 1,
+      "sha256": "a861d327e8d46c12b89ebb53619b2a37063dd2b7e969ca0095aa573e2e72e4fb"
+    },
+    {
+      "engine": "gpui",
+      "phase": 5,
+      "status": "pass",
+      "pixels": 2048,
+      "errors": 0,
+      "max_error": 1,
+      "sha256": "5a2dae351c418cd9900d21d436fac9c0aa99ec4a762f5b7b557c4627760663b5"
+    },
+    {
+      "engine": "gpui",
+      "phase": 6,
+      "status": "pass",
+      "pixels": 2048,
+      "errors": 0,
+      "max_error": 1,
+      "sha256": "61898d9e92f33112759301eee64ac643e1ac4e631399b233d52cc4284943585b"
+    },
+    {
+      "engine": "gpui",
+      "phase": 7,
+      "status": "pass",
+      "pixels": 2048,
+      "errors": 0,
+      "max_error": 1,
+      "sha256": "317e7873deee12e9b48a2089ac0155e512cf04d9784037b92d00f9b660662761"
+    },
+    {
+      "engine": "gpui",
+      "phase": 8,
+      "status": "pass",
+      "pixels": 2048,
+      "errors": 0,
+      "max_error": 1,
+      "sha256": "96a3b81a36b6ce74eef6b4a5c5d729a6b24f8790112b14e092956667970c9aa4"
+    },
+    {
+      "engine": "gpui",
+      "phase": 9,
+      "status": "pass",
+      "pixels": 2048,
+      "errors": 0,
+      "max_error": 1,
+      "sha256": "9b18e113c922c64bf90cc9a7011defef0333f162e206227f6c10c56278d27e53"
+    },
+    {
+      "engine": "gpui",
+      "phase": 10,
+      "status": "pass",
+      "pixels": 2048,
+      "errors": 0,
+      "max_error": 0,
+      "sha256": "43a6e2a26a1329f6ea6ea56692982bd0887d5e4e60f6fda6858c4d45deb54773"
+    },
+    {
+      "engine": "gpui",
+      "phase": 11,
+      "status": "pass",
+      "pixels": 2048,
+      "errors": 0,
+      "max_error": 1,
+      "sha256": "f13add48fda8c03d1ba71972874d5d47ab828c640fb74c67b9c55a9612b32d20"
+    },
+    {
+      "engine": "gpui",
+      "phase": 12,
+      "status": "pass",
+      "pixels": 2048,
+      "errors": 0,
+      "max_error": 1,
+      "sha256": "5c9fb9a8561056b4821c6362c3e0c9d2f6c8006025be3fbfc04b9c14d28553f0"
+    },
+    {
+      "engine": "gpui",
+      "phase": 13,
+      "status": "pass",
+      "pixels": 2048,
+      "errors": 0,
+      "max_error": 1,
+      "sha256": "2d140871030557b84e71a05f4f2e59b36a540aee4f6c6ece29a3996b4936a4ab"
+    },
+    {
+      "engine": "gpui",
+      "phase": 14,
+      "status": "pass",
+      "pixels": 2048,
+      "errors": 0,
+      "max_error": 1,
+      "sha256": "725f3238a7359fabf66ca6ef2c67d771109c50694b2da691e39407fa396f4326"
+    }
+  ],
+  "pairs": [
+    {
+      "phase": 0,
+      "max_error": 1
+    },
+    {
+      "phase": 1,
+      "max_error": 1
+    },
+    {
+      "phase": 2,
+      "max_error": 1
+    },
+    {
+      "phase": 3,
+      "max_error": 1
+    },
+    {
+      "phase": 4,
+      "max_error": 1
+    },
+    {
+      "phase": 5,
+      "max_error": 1
+    },
+    {
+      "phase": 6,
+      "max_error": 1
+    },
+    {
+      "phase": 7,
+      "max_error": 1
+    },
+    {
+      "phase": 8,
+      "max_error": 1
+    },
+    {
+      "phase": 9,
+      "max_error": 1
+    },
+    {
+      "phase": 10,
+      "max_error": 0
+    },
+    {
+      "phase": 11,
+      "max_error": 1
+    },
+    {
+      "phase": 12,
+      "max_error": 1
+    },
+    {
+      "phase": 13,
+      "max_error": 1
+    },
+    {
+      "phase": 14,
+      "max_error": 1
+    }
+  ],
+  "scope": "BT.601 full-range constant chroma per phase, spatially varying luma, SDR RGBA, same hosted Intel macOS virtual Metal adapter; no performance, chroma interpolation, HDR or physical GPU claim"
+}
