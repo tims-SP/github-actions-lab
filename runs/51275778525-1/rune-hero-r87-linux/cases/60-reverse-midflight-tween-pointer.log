@@ -1,0 +1,78 @@
+CASE 60 reverse-midflight tween pointer
+{"hz":60,"scenario":"reverse-midflight","step":0,"presses":0,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+POINTER target=[180.0, 120.0, 80.0, 60.0] centre=(220,150)
+AFTER_DOWN presses=0 rect=Some([180.0, 120.0, 80.0, 60.0])
+AFTER_UP presses=0 rect=Some([180.0, 120.0, 80.0, 60.0])
+{"hz":60,"scenario":"reverse-midflight","step":1,"presses":1,"zoom":true,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":2,"presses":1,"zoom":true,"rect":[178.5, 119.0625, 82.0625, 61.5]}
+{"hz":60,"scenario":"reverse-midflight","step":3,"presses":1,"zoom":true,"rect":[173.82813, 116.140625, 88.484375, 66.171875]}
+{"hz":60,"scenario":"reverse-midflight","step":4,"presses":1,"zoom":true,"rect":[165.79688, 111.125, 99.53125, 74.203125]}
+{"hz":60,"scenario":"reverse-midflight","step":5,"presses":1,"zoom":true,"rect":[154.35938, 103.984375, 115.25, 85.625]}
+{"hz":60,"scenario":"reverse-midflight","step":6,"presses":1,"zoom":true,"rect":[139.76563, 94.859375, 135.32813, 100.234375]}
+{"hz":60,"scenario":"reverse-midflight","step":7,"presses":1,"zoom":true,"rect":[122.59375, 84.125, 158.9375, 117.40625]}
+POINTER target=[122.59375, 84.125, 158.9375, 117.40625] centre=(202.0625,142.82813)
+AFTER_DOWN presses=1 rect=Some([122.59375, 84.125, 158.9375, 117.40625])
+AFTER_UP presses=1 rect=Some([122.59375, 84.125, 158.9375, 117.40625])
+{"hz":60,"scenario":"reverse-midflight","step":8,"presses":2,"zoom":false,"rect":[122.59375, 84.125, 158.9375, 117.40625]}
+REVERSAL before=[122.59375, 84.125, 158.9375, 117.40625] after=[122.59375, 84.125, 158.9375, 117.40625] max_delta=0
+{"hz":60,"scenario":"reverse-midflight","step":9,"presses":2,"zoom":false,"rect":[107.390625, 74.625, 179.82813, 132.59375]}
+{"hz":60,"scenario":"reverse-midflight","step":10,"presses":2,"zoom":false,"rect":[97.859375, 68.671875, 192.9375, 142.125]}
+{"hz":60,"scenario":"reverse-midflight","step":11,"presses":2,"zoom":false,"rect":[93.53125, 65.953125, 198.89063, 146.46875]}
+{"hz":60,"scenario":"reverse-midflight","step":12,"presses":2,"zoom":false,"rect":[93.890625, 66.171875, 198.40625, 146.125]}
+{"hz":60,"scenario":"reverse-midflight","step":13,"presses":2,"zoom":false,"rect":[98.328125, 68.953125, 192.29688, 141.67188]}
+{"hz":60,"scenario":"reverse-midflight","step":14,"presses":2,"zoom":false,"rect":[106.09375, 73.8125, 181.625, 133.90625]}
+{"hz":60,"scenario":"reverse-midflight","step":15,"presses":2,"zoom":false,"rect":[116.34375, 80.21875, 167.53125, 123.65625]}
+{"hz":60,"scenario":"reverse-midflight","step":16,"presses":2,"zoom":false,"rect":[128.04688, 87.53125, 151.4375, 111.953125]}
+{"hz":60,"scenario":"reverse-midflight","step":17,"presses":2,"zoom":false,"rect":[140.20313, 95.125, 134.71875, 99.796875]}
+{"hz":60,"scenario":"reverse-midflight","step":18,"presses":2,"zoom":false,"rect":[151.875, 102.421875, 118.671875, 88.125]}
+{"hz":60,"scenario":"reverse-midflight","step":19,"presses":2,"zoom":false,"rect":[162.26563, 108.921875, 104.390625, 77.734375]}
+{"hz":60,"scenario":"reverse-midflight","step":20,"presses":2,"zoom":false,"rect":[170.71875, 114.203125, 92.765625, 69.28125]}
+{"hz":60,"scenario":"reverse-midflight","step":21,"presses":2,"zoom":false,"rect":[176.70313, 117.9375, 84.53125, 63.296875]}
+{"hz":60,"scenario":"reverse-midflight","step":22,"presses":2,"zoom":false,"rect":[179.71875, 119.828125, 80.390625, 60.28125]}
+{"hz":60,"scenario":"reverse-midflight","step":23,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":24,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":25,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":26,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":27,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":28,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":29,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":30,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":31,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":32,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":33,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":34,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":35,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":36,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":37,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":38,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":39,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":40,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":41,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":42,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":43,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":44,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":45,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":46,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":47,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":48,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":49,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":50,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":51,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":52,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":53,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":54,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":55,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":56,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":57,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":58,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":59,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":60,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":61,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":62,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":63,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":64,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":65,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":66,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":67,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+{"hz":60,"scenario":"reverse-midflight","step":68,"presses":2,"zoom":false,"rect":[180.0, 120.0, 80.0, 60.0]}
+PASS 60 reverse-midflight tween pointer
