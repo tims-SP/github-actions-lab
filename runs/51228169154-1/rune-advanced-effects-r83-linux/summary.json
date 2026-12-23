@@ -1,0 +1,62 @@
+{
+  "status": "pass",
+  "scope": "Rune-only offscreen software Vulkan; interior geometry and opaque blend primary colors",
+  "cases": [
+    {
+      "case": "upright",
+      "checked": 16000,
+      "bad": 0,
+      "alpha_bad": 0,
+      "max_error": 0,
+      "passed": true
+    },
+    {
+      "case": "rotate",
+      "checked": 16000,
+      "bad": 0,
+      "alpha_bad": 0,
+      "max_error": 0,
+      "passed": true
+    },
+    {
+      "case": "rotate_back",
+      "checked": 16000,
+      "bad": 0,
+      "alpha_bad": 0,
+      "max_error": 0,
+      "passed": true
+    },
+    {
+      "case": "rounded",
+      "checked": 15468,
+      "bad": 0,
+      "alpha_bad": 0,
+      "max_error": 0,
+      "passed": true
+    },
+    {
+      "case": "multiply",
+      "checked": 15360,
+      "bad": 0,
+      "alpha_bad": 0,
+      "max_error": 0,
+      "passed": true
+    },
+    {
+      "case": "screen",
+      "checked": 15360,
+      "bad": 0,
+      "alpha_bad": 0,
+      "max_error": 0,
+      "passed": true
+    },
+    {
+      "case": "normal",
+      "checked": 15360,
+      "bad": 0,
+      "alpha_bad": 0,
+      "max_error": 0,
+      "passed": true
+    }
+  ]
+}
