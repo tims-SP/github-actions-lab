@@ -21,7 +21,8 @@ fn main(){
     let win=cx.open_window(size(px(W as f32),px(H as f32)),|_,cx|cx.new(|_|Gallery(0))).unwrap();
     for(i,offset)in OFFSETS.into_iter().enumerate(){
         win.update(&mut cx,|s,_,cx|{s.0=offset;cx.notify()}).unwrap();
-        win.update(&mut cx,|_,w,app|{w.refresh();w.draw(app).clear(app);}).unwrap();
+        // Draw outside the typed root entity update; rendering re-enters Gallery.
+        cx.update_window(win.into(),|_,w,app|{w.refresh();w.draw(app).clear(app);}).unwrap();
         let screenshot=cx.capture_screenshot(win.into()).unwrap();
         assert_eq!(screenshot.dimensions(),(W,H));
         std::fs::write(dir.join(format!("{i}.rgba")),screenshot.into_raw()).unwrap();
