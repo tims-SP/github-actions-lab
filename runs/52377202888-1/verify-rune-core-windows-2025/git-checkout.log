@@ -1,0 +1,2 @@
+['git', 'checkout', '--detach', 'FETCH_HEAD']
+HEAD is now at 295c17c7 android: wire rune-notify lifecycle, permissions, and tap intents (#10281)

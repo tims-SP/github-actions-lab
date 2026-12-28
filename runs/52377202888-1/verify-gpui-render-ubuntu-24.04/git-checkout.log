@@ -1,0 +1,2 @@
+['git', 'checkout', '--detach', 'FETCH_HEAD']
+HEAD is now at 610ea4b v1.30.x stable for @JosephTLyons

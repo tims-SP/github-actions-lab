@@ -1,0 +1,2 @@
+['rustup', 'target', 'add', '--toolchain', '1.99.1', 'wasm32-unknown-unknown']
+info: downloading component rust-std
