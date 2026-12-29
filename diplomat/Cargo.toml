@@ -1,0 +1,9 @@
+[package]
+name = "cavetto_diplomat_probe"
+version = "0.1.0"
+edition = "2021"
+[lib]
+crate-type=["cdylib"]
+[dependencies]
+diplomat = "=0.10.0"
+diplomat-runtime = "=0.10.0"
