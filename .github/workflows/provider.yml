@@ -51,10 +51,18 @@ jobs:
           ls -l "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --list_installed
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "system-images;android-35;google_apis;x86_64" "ndk;27.2.12479018" "platform-tools" "emulator"
-          echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd --force --name cavetto-provider --package "system-images;android-35;google_apis;x86_64"
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/cavetto-avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd --force --name cavetto-provider --package "system-images;android-35;google_apis;x86_64" --path "$ANDROID_AVD_HOME/cavetto-provider.avd"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" list avd
+          echo "AVD dir=$ANDROID_AVD_HOME"
+          ls -la "$ANDROID_AVD_HOME"
+          "$ANDROID_HOME/emulator/emulator" -list-avds | tee avds.txt
+          grep -Fx cavetto-provider avds.txt
           ls -l /dev/kvm || true
           if [[ -e /dev/kvm && ! -w /dev/kvm ]]; then sudo chown "$USER" /dev/kvm; fi
-          nohup emulator -avd cavetto-provider -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > emulator.log 2>&1 &
+          nohup "$ANDROID_HOME/emulator/emulator" -avd cavetto-provider -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > emulator.log 2>&1 &
           echo "CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER=$ANDROID_HOME/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/x86_64-linux-android29-clang" >> "$GITHUB_ENV"
       - name: Cross compile and run on actual Android emulator
         run: |
@@ -77,6 +85,7 @@ jobs:
           path: |
             evidence/
             emulator.log
+            avds.txt
   ios:
     if: ${{ !contains(github.event.head_commit.message, '[android-only]') }}
     runs-on: macos-15
