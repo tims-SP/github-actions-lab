@@ -1,0 +1,14 @@
+name: Apple semantic fallback Intel
+on:
+  push:
+    branches: ['lab-native-semantic-apple-intel-20261230']
+jobs:
+  apple:
+    runs-on: macos-15-intel
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          rustc --version
+          cargo run --release --manifest-path apple/Cargo.toml
+          cargo tree --manifest-path apple/Cargo.toml
