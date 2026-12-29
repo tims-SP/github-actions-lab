@@ -7,6 +7,7 @@ permissions:
   contents: read
 jobs:
   desktop:
+    if: ${{ !contains(github.event.head_commit.message, '[android-only]') }}
     strategy:
       fail-fast: false
       matrix:
@@ -39,6 +40,7 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - uses: android-actions/setup-android@v3
       - name: Android SDK and compiler
         shell: bash
         run: |
@@ -46,6 +48,7 @@ jobs:
           rustup toolchain install 1.101.0 --profile minimal --target x86_64-linux-android
           rustup default 1.101.0
           echo "SDK=$ANDROID_HOME"
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
           sdkmanager --install "system-images;android-35;google_apis;x86_64" "ndk;27.2.12479018" "platform-tools" "emulator"
           echo no | avdmanager create avd --force --name cavetto-provider --package "system-images;android-35;google_apis;x86_64"
           ls -l /dev/kvm || true
@@ -55,6 +58,7 @@ jobs:
       - name: Cross compile and run on actual Android emulator
         run: |
           set -e
+          export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
           cargo build --release --manifest-path host/Cargo.toml --target x86_64-linux-android
           timeout 240 adb wait-for-device
           for i in {1..120}; do if [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" == 1 ]]; then break; fi; sleep 2; done
@@ -73,6 +77,7 @@ jobs:
             evidence/
             emulator.log
   ios:
+    if: ${{ !contains(github.event.head_commit.message, '[android-only]') }}
     runs-on: macos-15
     timeout-minutes: 20
     steps:
