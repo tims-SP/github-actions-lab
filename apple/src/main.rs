@@ -19,7 +19,7 @@ fn main() {
     let observer=unsafe { center.addObserverForName_object_queue_usingBlock(Some(&label),None,None,&block) };
     unsafe {center.postNotificationName_object(&label,None)};
     assert_eq!(count.load(Ordering::SeqCst),1);
-    unsafe {center.removeObserver(&observer);center.postNotificationName_object(&label,None)};
+    unsafe {center.removeObserver((*observer).as_ref());center.postNotificationName_object(&label,None)};
     assert_eq!(count.load(Ordering::SeqCst),1);
     let queue=NSOperationQueue::new();
     let done=Arc::new(AtomicU32::new(0));
