@@ -40,7 +40,6 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - uses: android-actions/setup-android@v3
       - name: Android SDK and compiler
         shell: bash
         run: |
@@ -49,8 +48,10 @@ jobs:
           rustup default 1.101.0
           echo "SDK=$ANDROID_HOME"
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
-          sdkmanager --install "system-images;android-35;google_apis;x86_64" "ndk;27.2.12479018" "platform-tools" "emulator"
-          echo no | avdmanager create avd --force --name cavetto-provider --package "system-images;android-35;google_apis;x86_64"
+          ls -l "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --list_installed
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "system-images;android-35;google_apis;x86_64" "ndk;27.2.12479018" "platform-tools" "emulator"
+          echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd --force --name cavetto-provider --package "system-images;android-35;google_apis;x86_64"
           ls -l /dev/kvm || true
           if [[ -e /dev/kvm && ! -w /dev/kvm ]]; then sudo chown "$USER" /dev/kvm; fi
           nohup emulator -avd cavetto-provider -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > emulator.log 2>&1 &
