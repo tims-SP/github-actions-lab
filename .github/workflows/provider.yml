@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15-intel]
+        os: [ubuntu-24.04, windows-2025, macos-15]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
@@ -36,7 +36,6 @@ jobs:
           name: provider-${{ matrix.os }}
           path: evidence/
   android:
-    if: ${{ !contains(github.event.head_commit.message, '[mac-only]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -56,7 +55,7 @@ jobs:
           ls -l /dev/kvm || true
           if [[ -e /dev/kvm && ! -w /dev/kvm ]]; then sudo chown "$USER" /dev/kvm; fi
           nohup emulator -avd cavetto-provider -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > emulator.log 2>&1 &
-          echo "CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER=$ANDROID_HOME/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/x86_64-linux-android24-clang" >> "$GITHUB_ENV"
+          echo "CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER=$ANDROID_HOME/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/x86_64-linux-android29-clang" >> "$GITHUB_ENV"
       - name: Cross compile and run on actual Android emulator
         run: |
           set -e
@@ -79,7 +78,7 @@ jobs:
             evidence/
             emulator.log
   ios:
-    if: ${{ !contains(github.event.head_commit.message, '[android-only]') && !contains(github.event.head_commit.message, '[mac-only]') }}
+    if: ${{ !contains(github.event.head_commit.message, '[android-only]') }}
     runs-on: macos-15
     timeout-minutes: 20
     steps:
