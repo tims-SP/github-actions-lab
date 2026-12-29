@@ -1,0 +1,22 @@
+package cavetto:semantic-probe@0.1.0;
+interface native {
+    resource cancellation {
+        cancel: func();
+        cancelled: func() -> bool;
+        subscribe: func() -> subscription;
+    }
+    resource subscription {
+        count: func() -> u32;
+    }
+    resource read-task {
+        poll: func() -> u32;
+        data: func() -> list<u8>;
+    }
+    create-cancellation: func() -> cancellation;
+    start-read: func(cancel: bool) -> read-task;
+}
+world probe {
+    import native;
+    export verify: func() -> u32;
+    export bench: func(n: u32) -> u32;
+}

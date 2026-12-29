@@ -1,0 +1,20 @@
+package cavetto:gio-probe;
+interface native {
+    resource cancellable;
+    resource file;
+    resource file-info;
+    resource file-input-stream;
+    resource input-stream;
+    file-new-for-path: func(path: list<u8>) -> file;
+    file-get-path: func(self: borrow<file>) -> option<list<u8>>;
+    file-get-basename: func(self: borrow<file>) -> option<list<u8>>;
+    file-query-exists: func(self: borrow<file>, cancellable: option<borrow<cancellable>>) -> bool;
+    file-read: func(self: borrow<file>, cancellable: option<borrow<cancellable>>) -> result<file-input-stream, string>;
+    input-stream-close: func(self: borrow<input-stream>, cancellable: option<borrow<cancellable>>) -> result<bool, string>;
+    cancellable-new: func() -> cancellable;
+    cancellable-cancel: func(self: borrow<cancellable>);
+    cancellable-is-cancelled: func(self: borrow<cancellable>) -> bool;
+    file-info-get-size: func(self: borrow<file-info>) -> s64;
+    file-info-get-name: func(self: borrow<file-info>) -> list<u8>;
+}
+world probe { import native; }

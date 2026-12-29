@@ -1,0 +1,61 @@
+name: Semantic generation comparison and WIT-first validation
+on:
+  push:
+    branches: ['lab-native-semantic-followup-20261230']
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -m pip install playwright
+          python3 browser_guest.py
+          python3 browser_probe.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-results
+          path: browser-results.json
+  wit-first:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y python3-venv python3-gi gir1.2-glib-2.0
+          /usr/bin/python3 -m venv --system-site-packages /tmp/cavvenv
+          /tmp/cavvenv/bin/pip install wasmtime==51.0.0
+          rustup target add wasm32-unknown-unknown
+          curl -fsSL https://github.com/bytecodealliance/wasm-tools/releases/download/v1.264.0/wasm-tools-1.264.0-x86_64-linux.tar.gz | tar -xz
+          TOOL="$(pwd)/wasm-tools-1.264.0-x86_64-linux/wasm-tools"
+          "$TOOL" component wit gir-candidate.wit
+          cd component
+          cargo build --target wasm32-unknown-unknown --release
+          "$TOOL" component new target/wasm32-unknown-unknown/release/semantic_wit_first_guest.wasm -o component.wasm
+          /tmp/cavvenv/bin/python host.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: component-result
+          path: component/component-result.json
+  web-dependencies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git clone --depth 1 https://github.com/wasi-gfx/webidl2wit upstream
+          git -C upstream rev-parse HEAD
+          (cd upstream && cargo build --release -p webidl2wit-cli --locked)
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/wasm-bindgen/wasm-bindgen websys
+          git -C websys sparse-checkout set crates/web-sys/webidls/enabled
+          git -C websys rev-parse HEAD
+          curl -fsSL https://github.com/bytecodealliance/wasm-tools/releases/download/v1.264.0/wasm-tools-1.264.0-x86_64-linux.tar.gz | tar -xz
+          python3 web_groups.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: web-groups
+          path: results/*.json

@@ -1,7 +1,0 @@
-[package]
-name = "cavetto-objc2-probe"
-version = "0.1.0"
-edition = "2021"
-[dependencies]
-objc2 = "0.6"
-objc2-foundation = "0.3"
