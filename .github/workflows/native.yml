@@ -29,7 +29,10 @@ jobs:
             if(!e.IsClosed) throw new Exception("ownership");
             PInvoke.GetSystemTimeAsFileTime(out var ft);
             if(ft.dwHighDateTime==0 && ft.dwLowDateTime==0) throw new Exception("record");
-            Console.WriteLine("PASS SafeHandle ownership, native event worker wait/async completion, FILETIME complex struct");
+            int calls=0;
+            PInvoke.EnumSystemLocalesEx((locale, flags, parameter)=>{calls++;return false;},0,default);
+            if(calls!=1) throw new Exception("callback");
+            Console.WriteLine("PASS SafeHandle ownership, native event worker wait/async completion, FILETIME complex struct, native locale callback");
           }
           '@ | Set-Content Program.cs
           dotnet run -c Release -p:AllowUnsafeBlocks=true -p:EmitCompilerGeneratedFiles=true
@@ -44,7 +47,7 @@ jobs:
           cargo install diplomat-tool --version 0.17.0 --locked
           cd diplomat
           mkdir -p gen
-          diplomat-tool cpp gen
+          diplomat-tool cpp gen --entry "$(pwd)/src/lib.rs"
           cargo build --release
           cat gen/Counter.hpp
           c++ -std=c++20 -O3 -Igen probe.cpp -Ltarget/release -lcavetto_diplomat_probe -Wl,-rpath,"$(pwd)/target/release" -o probe
