@@ -1,3 +1,9 @@
+wit_bindgen::generate!({path:"../wit",world:"probe"});
+use cavetto::generated::native::*;
+use std::cell::RefCell;
+thread_local!{static T:RefCell<Option<Task>>=const{RefCell::new(None)};}
+struct Component;
+impl Guest for Component {
     fn verify()->u32{
         assert!(sqlite3_libversion_number()>3_000_000);assert!(sqlite3_threadsafe()>=0);
         assert!(!sqlite3_libversion().is_empty());assert!(!sqlite3_errstr(1).is_empty());assert!(!zlib_version().is_empty());
@@ -8,3 +14,10 @@
     }
     fn bench(n:u32)->u64{(0..n).map(|_|sqlite3_libversion_number() as u64).sum()}
     fn bench_complex(n:u32)->u64{(0..n).map(|_|sqlite3_libversion().len() as u64).sum()}
+
+    fn task_start()->u32 {T.with(|cell|{let t=sqlite3_sleep_async(100);let status=task_poll(&t);*cell.borrow_mut()=Some(t);status})}
+    fn task_poll()->u32{T.with(|c|task_poll(c.borrow().as_ref().unwrap()))}
+    fn task_cancel(){T.with(|c|task_cancel(c.borrow().as_ref().unwrap()))}
+    fn task_drop(){T.with(|c|{drop(c.borrow_mut().take());})}
+}
+export!(Component);

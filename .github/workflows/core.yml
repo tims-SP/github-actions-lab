@@ -1,0 +1,85 @@
+name: WIT to Core WASM matrix
+on:
+  push:
+    branches: [lab-cavetto-wit-core-20261230]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate official guest and Core descriptor
+        run: |
+          python gen.py
+          rustup target add wasm32-unknown-unknown
+          cargo build --manifest-path guest/Cargo.toml --release --target wasm32-unknown-unknown
+          cp guest/target/wasm32-unknown-unknown/release/abi_guest.wasm core.wasm
+          python fetch_wasm_tools.py
+          ./tool/wasm-tools validate core.wasm
+          ./tool/wasm-tools component new core.wasm -o component.wasm
+          ./tool/wasm-tools validate component.wasm
+          ./tool/wasm-tools print core.wasm | grep -E '^  \((import|export)' > core-abi.txt
+          cat core-abi.txt
+          sha256sum core.wasm component.wasm wit/probe.wit
+      - uses: actions/upload-artifact@v4
+        with:
+          name: common-core
+          path: |
+            core.wasm
+            component.wasm
+            generated
+            core-abi.txt
+  native:
+    needs: build
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [wasmtime, wasmi, wamr]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: common-core
+      - name: Build and run single C host
+        env:
+          ENGINE: ${{ matrix.engine }}
+        run: |
+          sha256sum core.wasm
+          sudo apt-get update -qq
+          sudo apt-get install -y libsqlite3-dev zlib1g-dev cmake
+          bash src/install-native.sh "$ENGINE"
+  ios:
+    needs: build
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: common-core
+      - name: Build device and run iOS simulator interpreter
+        run: |
+          shasum -a 256 core.wasm
+          bash src/ios.sh
+  browser:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: common-core
+      - name: Jco transpile and browsers
+        run: |
+          sha256sum core.wasm
+          npm init -y
+          npm install --save-exact @bytecodealliance/jco playwright sql.js crc-32
+          npm ls --depth=0
+          npx jco transpile component.wasm -o transpiled --instantiation async --no-nodejs
+          ls -lh transpiled
+          echo '{"type":"module"}' > transpiled/package.json
+          npx playwright install --with-deps chromium firefox webkit
+          python3 -m http.server 8000 > server.log 2>&1 &
+          node web/run.mjs

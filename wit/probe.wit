@@ -1,0 +1,30 @@
+package cavetto:generated@0.1.0;
+interface native {
+  resource db;
+  resource task;
+  record status-result { current: s64, high: s64 }
+  sqlite3-libversion-number: func() -> s32;
+  sqlite3-threadsafe: func() -> s32;
+  sqlite3-libversion: func() -> string;
+  sqlite3-errstr: func(code: s32) -> string;
+  db-open: func(name: string) -> db;
+  db-exec-count: func(db: borrow<db>, sql: string) -> result<u32, s32>;
+  sqlite-status: func(op: s32, reset: s32) -> result<status-result, s32>;
+  sqlite3-sleep: func(arg0: s32) -> s32;
+  sqlite3-sleep-async: func(arg0: s32) -> task;
+  zlib-version: func() -> string;
+  compress-bound: func(arg0: u64) -> u64;
+  crc32: func(initial: u64, bytes: list<u8>) -> u64;
+  task-poll: func(task: borrow<task>) -> u32;
+  task-cancel: func(task: borrow<task>);
+}
+world probe {
+  import native;
+  export verify: func() -> u32;
+  export bench: func(n: u32) -> u64;
+  export bench-complex: func(n: u32) -> u64;
+  export task-start: func() -> u32;
+  export task-poll: func() -> u32;
+  export task-cancel: func();
+  export task-drop: func();
+}
