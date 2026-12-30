@@ -1,0 +1,55 @@
+<!doctype html><html><meta charset="utf-8"><title>Cavetto C compiler lab</title>
+<body><h1>Cavetto C compiler lab</h1><p>Local source editor, WebKit-hosted LLVM, no network.</p>
+<textarea id="code" rows="8" cols="50">int answer(void) { return 42; }</textarea><button id="run">Compile and run WebAssembly</button><pre id="log"></pre>
+<script src="shared.js"></script><script>
+const bridge=window.webkit.messageHandlers.lab;
+const log=s=>{document.getElementById('log').textContent+=s+'\n'; bridge.postMessage({kind:'log',text:String(s).slice(0,4000)});};
+const readBuffer=async name=>{const r=await fetch(name);if(!r.ok)throw Error('asset '+name+' '+r.status);return r.arrayBuffer();};
+let api;
+async function getApi(){
+ if(!api){api=new API({readBuffer,compileStreaming:async name=>WebAssembly.compile(await readBuffer(name)),hostWrite:s=>{document.getElementById('log').textContent+=s;},showTiming:true});await api.ready;}
+ return api;
+}
+function to64(a){return btoa(String.fromCharCode(...a));}
+let counter=0;
+async function compile(source,triple,filename){
+ let a=await getApi();let id=++counter;let input='editor'+id+'.c',obj='output'+id+'.o';
+ a.memfs.addFile(input,source);
+ let t=performance.now();
+ await a.run(await a.getModule(a.clangFilename),'clang','-cc1','-triple='+triple,'-emit-obj','-O2','-o',obj,'-x','c',input);
+ let bytes=new Uint8Array(a.memfs.getFileContents(obj));
+ if(bytes.length<16)throw Error('empty object');
+ log('LOCAL_CLANG_OBJECT '+triple+' '+bytes.length+' bytes '+(performance.now()-t).toFixed(3)+' ms');
+ return {a,obj,bytes};
+}
+async function runWasm(source,want){
+ let {a,obj}=await compile(source,'wasm32-unknown-wasi','wasm.o');
+ let out='run'+counter+'.wasm', t=performance.now();
+ await a.run(await a.getModule(a.lldFilename),'wasm-ld','--no-threads','--no-entry','--export=answer',obj,'-o',out);
+ let bytes=new Uint8Array(a.memfs.getFileContents(out));
+ let inst=await WebAssembly.instantiate(bytes,{});
+ let got=inst.instance.exports.answer();
+ log('PASS_CLANG_LOCAL_WASM answer='+got+' bytes='+bytes.length+' link_run_ms='+(performance.now()-t).toFixed(3));
+ if(want!==undefined&&got!==want)throw Error('wrong answer '+got);
+}
+async function nativeObject(source,triple,name,cpu){
+ let {bytes}=await compile(source,triple,name);
+ const d=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+ if(d.getUint32(0,true)!==0xfeedfacf||d.getUint32(4,true)!==cpu||d.getUint32(12,true)!==1)throw Error('not expected Mach-O relocatable object');
+ bridge.postMessage({kind:'object',name,base64:to64(bytes)});
+ log('PASS_CLANG_LOCAL_NATIVE_OBJECT '+triple+' bytes='+bytes.length);
+}
+document.getElementById('run').onclick=()=>runWasm(document.getElementById('code').value).catch(e=>log(String(e)));
+(async()=>{
+ try{
+   await runWasm('int answer(void){return 42;}',42);
+   await runWasm('int answer(void){return 43;}',43);
+   let n=0;
+   for(let [triple,name,cpu] of [['x86_64-apple-ios17.0-simulator','x86_64.o',0x01000007],['arm64-apple-ios17.0','arm64.o',0x0100000c]]){
+    try{await nativeObject('int answer(void){return 42;}',triple,name,cpu);n++;}
+    catch(e){log('FAIL_CLANG_LOCAL_NATIVE_OBJECT '+triple+' '+String(e));}
+   }
+   bridge.postMessage({kind:'done',nativeCount:n});
+ }catch(e){bridge.postMessage({kind:'failed',error:String(e)+' '+e.stack});}
+})();
+</script></body></html>
