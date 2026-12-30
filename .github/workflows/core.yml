@@ -10,6 +10,8 @@ jobs:
       - name: Generate official guest and Core descriptor
         run: |
           python gen.py
+          cargo run --release --manifest-path descriptor/Cargo.toml
+          python compare.py
           rustup target add wasm32-unknown-unknown
           cargo build --manifest-path guest/Cargo.toml --release --target wasm32-unknown-unknown
           cp guest/target/wasm32-unknown-unknown/release/abi_guest.wasm core.wasm
@@ -28,46 +30,16 @@ jobs:
             component.wasm
             generated
             core-abi.txt
-  native:
+  ios:
     needs: build
-    runs-on: ubuntu-22.04
+    runs-on: macos-26
     timeout-minutes: 25
-    strategy:
-      fail-fast: false
-      matrix:
-        engine: [wamr]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: common-core
-      - name: Build and run single C host
-        env:
-          ENGINE: ${{ matrix.engine }}
+      - name: Build device and run iOS simulator interpreter
         run: |
-          sha256sum core.wasm
-          sudo apt-get update -qq
-          sudo apt-get install -y libsqlite3-dev zlib1g-dev cmake
-          bash src/install-native.sh "$ENGINE"
-  browser:
-    needs: build
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: common-core
-      - name: Jco transpile and browsers
-        run: |
-          sha256sum core.wasm
-          npm init -y
-          npm install --save-exact @bytecodealliance/jco@1.44.0 playwright@1.66.1 sql.js@1.17.0 crc-32@1.2.2
-          npm ls --depth=0
-          npx jco transpile component.wasm -o transpiled --instantiation async
-          ls -lh transpiled
-          find transpiled -name "*.d.ts" -exec cat {} \;
-          echo '{"type":"module"}' > transpiled/package.json
-          npx playwright install --with-deps chromium firefox webkit
-          python3 -m http.server 8000 > server.log 2>&1 &
-          node web/run.mjs
+          shasum -a 256 core.wasm
+          bash src/ios.sh
