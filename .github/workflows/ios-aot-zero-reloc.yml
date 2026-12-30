@@ -1,0 +1,62 @@
+name: Cavetto ARM64 zero-relocation XIP compare
+on:
+  push:
+    branches: [lab-cavetto-ios-aot-arm64-20261231]
+    paths: ['.github/workflows/ios-aot-zero-reloc.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  simulator:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: aot-arm64-input
+          run-id: 52853645102
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: out/
+      - uses: actions/download-artifact@v4
+        with:
+          name: xip-no-jump
+          run-id: 52854152394
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: optimized/
+      - uses: actions/download-artifact@v4
+        with:
+          name: generated-apple-input
+          run-id: 52820603245
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: .
+      - name: Verify inspected ARM64 artifact and run signed comparison
+        run: |
+          set -euxo pipefail
+          python3 - <<'PY'
+          import struct,pathlib
+          b=pathlib.Path('optimized/arm64.aot').read_bytes()
+          i=8
+          while i+8<=len(b):
+              sec,n=struct.unpack_from('<II',b,i);i+=8;end=i+n
+              assert end<=len(b)
+              if sec==5:
+                  count=struct.unpack_from('<I',b,i)[0];i+=4+4*count
+                  length=struct.unpack_from('<I',b,i)[0];i+=4+length
+                  i=(i+3)&~3
+                  groups=struct.unpack_from('<I',b,i)[0]
+                  assert groups==0 and i+4==end
+                  print('PASS_ZERO_RELOCATION_GROUPS',len(b))
+                  break
+              i=(end+3)&~3
+          else: raise RuntimeError('missing relocation section')
+          pathlib.Path('out/xip.aot').write_bytes(b)
+          PY
+          cp optimized/arm64.log out/xip.compile.log
+          bash ios-local/aot-arm64.sh compare
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-aot-arm64-zero-reloc-evidence
+          path: out/
