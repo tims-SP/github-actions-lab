@@ -80,7 +80,7 @@ static NSDictionary *Analyze(NSString *logPath,int rc) {
 }
 @interface BenchController:UIViewController
 @property (nonatomic, strong) UIButton *startButton;
-@property (nonatomic, strong) UIButton *copyButton;
+@property (nonatomic, strong) UIButton *exportButton;
 @property (nonatomic, strong) UILabel *status;
 @property (nonatomic, strong) UITextView *output;
 @property (nonatomic, strong) NSString *resultJSON;
@@ -102,9 +102,9 @@ static NSDictionary *Analyze(NSString *logPath,int rc) {
  UILabel *sub=[UILabel new];sub.text=@"WAMR AOT XIP / wasm2c · ARM64 · 三个应用负载";sub.font=[UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline];sub.numberOfLines=0;sub.textColor=UIColor.secondaryLabelColor;
  self.status=[UILabel new];self.status.text=@"准备就绪";self.status.numberOfLines=0;self.status.font=[UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];
  self.startButton=[self button:@"开始测试" action:@selector(start) primary:YES];
- self.copyButton=[self button:@"复制测试数据" action:@selector(copyResult) primary:NO];self.copyButton.enabled=NO;
+ self.exportButton=[self button:@"复制测试数据" action:@selector(copyResult) primary:NO];self.exportButton.enabled=NO;
  self.output=[UITextView new];self.output.editable=NO;self.output.selectable=YES;self.output.font=[UIFont monospacedSystemFontOfSize:13 weight:UIFontWeightRegular];self.output.backgroundColor=UIColor.secondarySystemBackgroundColor;self.output.layer.cornerRadius=12;self.output.textContainerInset=UIEdgeInsetsMake(12,12,12,12);self.output.text=@"测试将在后台串行执行。每种方案 8 轮，首轮预热，取后 7 轮中位数。";
- UIStackView *buttons=[[UIStackView alloc]initWithArrangedSubviews:@[self.startButton,self.copyButton]];buttons.axis=UILayoutConstraintAxisHorizontal;buttons.distribution=UIStackViewDistributionFillEqually;buttons.spacing=10;
+ UIStackView *buttons=[[UIStackView alloc]initWithArrangedSubviews:@[self.startButton,self.exportButton]];buttons.axis=UILayoutConstraintAxisHorizontal;buttons.distribution=UIStackViewDistributionFillEqually;buttons.spacing=10;
  UIStackView *stack=[[UIStackView alloc]initWithArrangedSubviews:@[title,sub,buttons,self.status,self.output]];
  stack.axis=UILayoutConstraintAxisVertical;stack.spacing=14;stack.translatesAutoresizingMaskIntoConstraints=NO;
  [self.view addSubview:stack];UILayoutGuide *g=self.view.safeAreaLayoutGuide;
@@ -116,7 +116,7 @@ static NSDictionary *Analyze(NSString *logPath,int rc) {
  if(self.resultJSON.length){UIPasteboard.generalPasteboard.string=self.resultJSON;self.status.text=@"已复制 JSON 测试数据";}
 }
 - (void)start {
- self.startButton.enabled=NO;self.copyButton.enabled=NO;self.status.text=@"正在测试，请保持 App 在前台…";self.output.text=@"";
+ self.startButton.enabled=NO;self.exportButton.enabled=NO;self.status.text=@"正在测试，请保持 App 在前台…";self.output.text=@"";
  NSString *os=UIDevice.currentDevice.systemVersion;NSUInteger run=++self.runs;
  dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED,0),^{
  @autoreleasepool {
@@ -144,7 +144,7 @@ static NSDictionary *Analyze(NSString *logPath,int rc) {
    [summary appendFormat:@"回放：%@ / 131\n\n",r[@"records"]];
   }
   [summary appendString:json?:@"JSON generation failed"];
-  dispatch_async(dispatch_get_main_queue(),^{self.resultJSON=json;self.output.text=summary;self.status.text=success?@"测试完成，点击复制测试数据":@"测试结束，有失败项，请复制数据";self.copyButton.enabled=json.length>0;self.startButton.enabled=success;});
+  dispatch_async(dispatch_get_main_queue(),^{self.resultJSON=json;self.output.text=summary;self.status.text=success?@"测试完成，点击复制测试数据":@"测试结束，有失败项，请复制数据";self.exportButton.enabled=json.length>0;self.startButton.enabled=success;});
  }
  });
 }
