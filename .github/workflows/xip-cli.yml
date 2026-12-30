@@ -1,0 +1,35 @@
+name: WAMR native CLI local XIP probe
+on:
+  workflow_dispatch:
+  push:
+    branches: [lab-cavetto-xip-cli-20261231]
+jobs:
+  linux:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euxo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y clang lld cmake
+          clang --target=wasm32 -O3 -ffp-contract=off -fno-builtin -nostdlib -Wl,--no-entry -Wl,--export=mix -Wl,--export=memory_work -Wl,--export=float_work src/compute.c -o compute.wasm
+          curl -fL --retry 3 https://github.com/wasm-micro-runtime/wasm-micro-runtime/releases/download/WAMR-2.4.6/wamrc-2.4.6-x86_64-ubuntu-22.04.tar.gz | tar -xz
+          wamrc="$(realpath "$(find . -type f -name wamrc | head -1)")"
+          chmod +x "$wamrc"
+          git clone --depth 1 --branch WAMR-2.4.6 https://github.com/wasm-micro-runtime/wasm-micro-runtime.git wamr
+          cmake -S wamr/product-mini/platforms/linux -B wamr-build -DCMAKE_BUILD_TYPE=Release -DCMAKE_RUNTIME_OUTPUT_DIRECTORY="$PWD/wamr-bin" -DWAMR_BUILD_INTERP=0 -DWAMR_BUILD_AOT=1 -DWAMR_BUILD_JIT=0 -DWAMR_BUILD_FAST_JIT=0
+          cmake --build wamr-build --target iwasm -j 4
+          ls -la wamr-bin wamr-build
+          cli="$PWD/wamr-bin/iwasm"
+          if [[ ! -x "$cli" ]]; then cli="$(find -L wamr-build wamr-bin wamr/product-mini -name iwasm -perm -111 -print | head -1)"; fi
+          test -x "$cli"
+          "$cli" --help || true
+          for mode in ordinary xip; do
+            flags=(--opt-level=3 --size-level=3 --bounds-checks=1)
+            [[ "$mode" = xip ]] && flags+=(--xip)
+            "$wamrc" "${flags[@]}" -o "compute-$mode.aot" compute.wasm
+            for func in mix memory_work float_work; do
+              if "$cli" -f "$func" "compute-$mode.aot" 2000000; then echo PASS_CLI_EXEC "$mode" "$func"; else echo FAIL_CLI_EXEC "$mode" "$func"; fi
+            done
+          done
