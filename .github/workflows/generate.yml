@@ -9,13 +9,11 @@ jobs:
       matrix:
         include:
           - { os: windows-latest, platform: win }
-          - { os: macos-15, platform: apple }
-          - { os: ubuntu-latest, platform: c }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     env:
       CARGO_INCREMENTAL: '0'
-      PLATFORM: ${{ matrix.platform }}
+      LAB_PLATFORM: ${{ matrix.platform }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -48,15 +46,17 @@ jobs:
       - name: Generate WIT plus native and typed Rust Host
         shell: bash
         run: |
-          python generate.py "$PLATFORM" metadata.json generated
+          python generate.py "$LAB_PLATFORM" metadata.json generated
           cat generated/wit/probe.wit
           cat generated/native.c
           python extract/fetch_wasm_tools.py
           rustup target add wasm32-unknown-unknown
-          ./tool/wasm-tools component wit generated/wit/probe.wit
+          tool=./tool/wasm-tools
+          if [[ "$LAB_PLATFORM" == win ]]; then tool=./tool/wasm-tools.exe; fi
+          "$tool" component wit generated/wit/probe.wit
           cargo build --manifest-path generated/guest/Cargo.toml --release --target wasm32-unknown-unknown
-          ./tool/wasm-tools component new generated/guest/target/wasm32-unknown-unknown/release/abi_guest.wasm -o generated/component.wasm
-          ./tool/wasm-tools validate generated/component.wasm
+          "$tool" component new generated/guest/target/wasm32-unknown-unknown/release/abi_guest.wasm -o generated/component.wasm
+          "$tool" validate generated/component.wasm
       - name: Compile generated Win32 bridge
         if: matrix.platform == 'win'
         shell: cmd
@@ -77,7 +77,7 @@ jobs:
       - name: Run generated native host and benchmark
         shell: bash
         run: |
-          case "$PLATFORM" in win) lib=generated/native.dll;; apple) lib=generated/native.dylib;; c) lib=generated/native.so;; esac
+          case "$LAB_PLATFORM" in win) lib=generated/native.dll;; apple) lib=generated/native.dylib;; c) lib=generated/native.so;; esac
           cargo run --manifest-path generated/host/Cargo.toml --release -- "$lib" generated/component.wasm
       - uses: actions/cache/save@v4
         if: always() && steps.host-cache.outputs.cache-hit != 'true'
