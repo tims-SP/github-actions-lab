@@ -1,0 +1,61 @@
+name: Cavetto iOS compiler feasibility
+on:
+  push:
+    branches: [lab-cavetto-ios-local-compile-20261231]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash ios-local/prepare.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: generated-apple-input
+          path: |
+            generated/
+            apple-ir/
+  simulator:
+    runs-on: macos-15-intel
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash ios-local/apple.sh local
+      - uses: actions/checkout@v4
+        with:
+          repository: tims-SP/Cavetto
+          ref: 967a90322246d42e68f1006b31271a87ba77dd33
+          path: cavetto
+          persist-credentials: false
+          submodules: false
+      - name: Verify Scene and Rune on macOS from iOS simulator app outputs
+        env:
+          CARGO_NET_GIT_FETCH_WITH_CLI: "true"
+        run: |
+          cargo build --release --manifest-path renderer/Cargo.toml
+          renderer/target/release/cavetto-app-replay-render out/wamr.json | tee out/rune.log
+          test "$(grep -c '^RUNE_RESULT' out/rune.log)" = 3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-local-and-interpreter
+          path: out/
+  signed-and-object:
+    needs: prepare
+    runs-on: macos-15-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: generated-apple-input
+      - run: bash ios-local/apple.sh object
+      - run: bash src/ios-apps.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-signed-and-object
+          path: out/
