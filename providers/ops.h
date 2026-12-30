@@ -1,0 +1,3 @@
+#pragma once
+#include <stdint.h>
+enum {OWNER=0, OPEN=1, VALUE=2, STAMP=3, SUB=4, EMIT=5, SUB_COUNT=6, DROP=7, START=8, POLL=9, TRIGGER=10, CANCEL=11, ACTIVE=12};
