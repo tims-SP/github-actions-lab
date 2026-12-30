@@ -1,0 +1,19 @@
+name: Cavetto iOS on-device C compiler via public WebKit
+on:
+  push:
+    branches: [lab-cavetto-ios-clang-webkit-20261231]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compiler:
+    runs-on: macos-15-intel
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash ios-clang/run.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-local-clang
+          path: out/
