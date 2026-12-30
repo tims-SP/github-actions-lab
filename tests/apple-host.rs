@@ -1,0 +1,2 @@
+fn direct_scalar(f:&Native,n:u32)->u64{(0..n).map(|_|black_box(unsafe{(f.ns_thread_is_main_thread)()}) as u64).sum()}
+fn direct_complex(f:&Native,n:u32)->u64{let t=unsafe{(f.text_new)(c"cavetto".as_ptr())};assert!(t>0);let mut sum=0;for _ in 0..n{let s=unsafe{(f.text_utf8)(t)};assert!(!s.is_null());sum+=black_box(unsafe{CStr::from_ptr(s)}.to_bytes().len()) as u64;unsafe{(f.free)(s)};}unsafe{(f.drop_text)(t)};sum}
