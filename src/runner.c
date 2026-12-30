@@ -51,7 +51,7 @@ static uint8_t *mdata(Instance*i){return w2c_app_memory(&i->guest)->data;}
 #elif defined(NATIVE_WAMR)
 struct Instance {wasm_module_inst_t inst;wasm_exec_env_t exec;wasm_function_inst_t init,prep,turn,out;uint64_t seed;};
 static wasm_module_t wamr_module;
-static size_t msize(Instance*i){wasm_memory_inst_t m=wasm_runtime_get_default_memory(i->inst);return wasm_memory_get_cur_page_count(m)*wasm_memory_get_bytes_per_page(m);}
+static size_t msize(Instance*i){uint64_t start=0,end=0;if(wasm_runtime_get_app_addr_range(i->inst,0,&start,&end)) return (size_t)(end-start);wasm_memory_inst_t m=wasm_runtime_get_default_memory(i->inst);return wasm_memory_get_cur_page_count(m)*wasm_memory_get_bytes_per_page(m);}
 static uint8_t *mdata(Instance*i){return (uint8_t*)wasm_runtime_addr_app_to_native(i->inst,0);}
 #else
 typedef struct {Instance*i;int kind;} Binding;
@@ -60,7 +60,14 @@ static wasm_engine_t *engine;static wasm_store_t *store;static wasm_module_t *mo
 static size_t msize(Instance*i){return wasm_memory_data_size(i->mem);}
 static uint8_t *mdata(Instance*i){return (uint8_t*)wasm_memory_data(i->mem);}
 #endif
-static uint8_t *mem(Instance*i,uint32_t p,size_t l){size_t n=msize(i);ck(p<=n&&l<=n-p,"memory bounds");return mdata(i)+p;}
+static uint8_t *mem(Instance*i,uint32_t p,size_t l){
+#ifdef NATIVE_WAMR
+ if(!wasm_runtime_validate_app_addr(i->inst,p,l)){fprintf(stderr,"WAMR_BOUNDS p=%u len=%zu size=%zu\n",p,l,msize(i));exit(2);}
+ uint8_t*b=wasm_runtime_addr_app_to_native(i->inst,p);ck(b!=NULL||l==0,"native memory address");return b;
+#else
+ size_t n=msize(i);if(!(p<=n&&l<=n-p)){fprintf(stderr,"MEM_BOUNDS p=%u len=%zu size=%zu\n",p,l,n);exit(2);}return mdata(i)+p;
+#endif
+}
 static void w32(Instance*i,uint32_t p,uint32_t v){uint8_t*b=mem(i,p,4);for(int j=0;j<4;j++)b[j]=(uint8_t)(v>>(8*j));}
 static uint32_t r32(Instance*i,uint32_t p){uint8_t*b=mem(i,p,4);return (uint32_t)b[0]|(uint32_t)b[1]<<8|(uint32_t)b[2]<<16|(uint32_t)b[3]<<24;}
 /* Six known imports; deterministic random fixture only for reproducible HashMap order.
@@ -95,7 +102,7 @@ static NativeSymbol symbols[]={
  {"random_get",(void*)nrng,"(ii)i",NULL},{"environ_get",(void*)nenv,"(ii)i",NULL},{"environ_sizes_get",(void*)nsize,"(ii)i",NULL},
  {"clock_time_get",(void*)nclk,"(iIi)i",NULL},{"fd_write",(void*)nwrite,"(iiii)i",NULL},{"proc_exit",(void*)nexit,"(i)",NULL}};
 static void startup(const char*path){
- ck(wasm_runtime_init(),"runtime init");ck(wasm_runtime_register_natives("wasi_snapshot_preview1",symbols,6),"native imports");
+ ck(wasm_runtime_init(),"runtime init");
  FILE*f=fopen(path,"rb");ck(f!=NULL,"guest file");fseek(f,0,SEEK_END);long n=ftell(f);rewind(f);ck(n>0,"guest size");uint8_t*b=malloc(n);ck(fread(b,1,n,f)==(size_t)n,"guest read");fclose(f);
  char error[256]={0};wamr_module=wasm_runtime_load(b,n,error,sizeof(error));if(!wamr_module)fprintf(stderr,"LOAD %s\n",error);ck(wamr_module!=NULL,"module");
 }
@@ -103,7 +110,7 @@ static uint32_t ncall(Instance*i,wasm_function_inst_t f,int argc,uint32_t n){ck(
 static void instance(Instance*i){char error[256]={0};i->seed=123456789;i->inst=wasm_runtime_instantiate(wamr_module,1024*1024,0,error,sizeof(error));if(!i->inst)fprintf(stderr,"INSTANTIATE %s\n",error);ck(i->inst!=NULL,"instance");
  wasm_runtime_set_custom_data(i->inst,i);i->exec=wasm_runtime_create_exec_env(i->inst,1024*1024);ck(i->exec!=NULL,"exec env");
  i->init=wasm_runtime_lookup_function(i->inst,"init");i->prep=wasm_runtime_lookup_function(i->inst,"prepare_input");i->turn=wasm_runtime_lookup_function(i->inst,"turn");i->out=wasm_runtime_lookup_function(i->inst,"output_ptr");
- ncall(i,wasm_runtime_lookup_function(i->inst,"_initialize"),0,0);
+ /* Reactor initialization is performed by WAMR on instantiation. */
 }
 static uint32_t init(Instance*i,unsigned a){return ncall(i,i->init,1,a);}
 static uint32_t prep(Instance*i,uint32_t n){return ncall(i,i->prep,1,n);}
