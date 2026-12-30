@@ -10,7 +10,7 @@ clang --target=wasm32 -O3 -ffp-contract=off -fno-builtin -nostdlib -Wl,--no-entr
 sha256sum core.wasm compute.wasm
 curl -fL --retry 3 https://github.com/wasm-micro-runtime/wasm-micro-runtime/releases/download/WAMR-2.4.6/wamrc-2.4.6-x86_64-ubuntu-22.04.tar.gz | tar -xz
 WAMRC="$(realpath "$(find . -type f -name wamrc | head -1)")"
-chmod +x "$WAMRC"; "$WAMRC" --version; "$WAMRC" --help
+chmod +x "$WAMRC"; "$WAMRC" --version; "$WAMRC" --help || true
 mkdir -p out
 for name in compute core; do
  for mode in ordinary xip; do

@@ -17,7 +17,7 @@ int main(int argc,char **argv){
  wasm_module_t *m=mode?cached:wasm_module_new(s,&bin);ck(m!=NULL,"module");
  wasm_trap_t *trap=NULL;wasm_instance_t *i=wasm_instance_new(s,m,&imports,&trap);ck(i!=NULL&&!trap,"instance");
  wasm_exporttype_vec_t et;wasm_module_exports(m,&et);wasm_extern_vec_t ex;wasm_instance_exports(i,&ex);wasm_func_t *fn=NULL;
- for(size_t q=0;q<et.size;q++){const wasm_name_t *name=wasm_exporttype_name(et.data[q]);if(name->size==3&&!memcmp(name->data,"mix",3))fn=wasm_extern_as_func(ex.data[q]);}
+ for(size_t q=0;q<et.size;q++){const wasm_name_t *name=wasm_exporttype_name(et.data[q]);if((name->size==3||(name->size==4&&name->data[3]==0))&&!memcmp(name->data,"mix",3))fn=wasm_extern_as_func(ex.data[q]);}
  ck(fn!=NULL,"export");wasm_val_t av[1]={{.kind=WASM_I32,.of.i32=2000000}},rv[1]={{.kind=WASM_I32}};wasm_val_vec_t a={1,av},r={1,rv};
  /* Only check the full computation once per mode; short calls validate every instance. */
  if(j)av[0].of.i32=0;
