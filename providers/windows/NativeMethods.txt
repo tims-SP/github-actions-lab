@@ -1,8 +1,0 @@
-CreateEvent
-CloseHandle
-SetEvent
-WaitForSingleObject
-GetSystemTimeAsFileTime
-GetCurrentThreadId
-GetCurrentProcessId
-EnumSystemLocalesEx
