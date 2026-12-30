@@ -18,6 +18,7 @@ impl Guest for G {
   let moved=arr.copy_within(1,0,Some(2));assert_eq!(moved.values(),[11,11,5,3]);
   let part=arr.slice(0,2);let view=arr.subarray(0,2);arr.set_index(0,9);
   assert_eq!(part.values(),[11,11]);assert_eq!(view.values(),[9,11]);
+  drop(view);drop(part);drop(moved);drop(filled);drop(arr);drop(buf);drop(bytes);drop(encoder);
   19
  }
 }

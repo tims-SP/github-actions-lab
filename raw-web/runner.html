@@ -1,9 +1,10 @@
+<meta charset="utf-8">
 <script type="module">
 import * as guest from './component.js';
 import * as host from './provider.js';
 try{
- const count=guest.verify();const expected=Array.from(new TextEncoder().encode("cavetto Ω"));
- if(count!==19||host.slots!==0||JSON.stringify(host.encoded)!==JSON.stringify(expected))throw Error("raw mismatch");
+ const count=guest.verify();const expected=Array.from(new TextEncoder().encode("cavetto \u03A9"));
+ if(count!==19||host.slots!==0||JSON.stringify(host.encoded)!==JSON.stringify(expected))throw Error("raw mismatch "+JSON.stringify({count,remaining:host.slots,bytes:host.encoded,expected}));
  window.result={count,remaining:host.slots,bytes:host.encoded};console.log("PASS_WEBIDL_PROJECTED_RUNTIME "+JSON.stringify(window.result))
 }catch(e){window.failure=String(e.stack||e);console.error(e)}
 </script>

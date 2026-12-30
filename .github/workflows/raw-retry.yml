@@ -3,33 +3,6 @@ on:
   push:
     branches: ['lab-native-semantic-raw-20261230']
 jobs:
-  raw-gir:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    steps:
-      - uses: actions/checkout@v4
-      - run: |
-          sudo apt-get install -y python3-gi gir1.2-glib-2.0
-          /usr/bin/python3 -m venv --system-site-packages .venv
-          .venv/bin/pip install wasmtime==51.0.0
-          rustup target add wasm32-unknown-unknown
-          curl -fsSL https://github.com/bytecodealliance/wasm-tools/releases/download/v1.264.0/wasm-tools-1.264.0-x86_64-linux.tar.gz | tar -xz
-          TOOL="$(pwd)/wasm-tools-1.264.0-x86_64-linux/wasm-tools"
-          cd raw-gir
-          ../.venv/bin/python project.py
-          python3 patch.py
-          "$TOOL" component wit wit/probe.wit
-          cargo build --target wasm32-unknown-unknown --release
-          "$TOOL" component new target/wasm32-unknown-unknown/release/raw_gir_guest.wasm -o component.wasm
-          ../.venv/bin/python host.py
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: raw-gir
-          path: |
-            raw-gir/gir-candidate.wit
-            raw-gir/gir-results.json
-            raw-gir/wit/probe.wit
   raw-web:
     runs-on: ubuntu-latest
     timeout-minutes: 16

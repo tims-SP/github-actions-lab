@@ -1,0 +1,9 @@
+[package]
+name = "matrix_diplomat_callback"
+version = "0.1.0"
+edition = "2021"
+[lib]
+crate-type=["cdylib"]
+[dependencies]
+diplomat = "=0.17.0"
+diplomat-runtime = "=0.16.3"

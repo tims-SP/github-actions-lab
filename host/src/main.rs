@@ -3,9 +3,9 @@ use wasmtime::{Engine, Store, Result};
 use wasmtime::component::{bindgen, Component, Linker, HasSelf, Resource, ResourceTable};
 use libloading::Library;
 
-struct Source(u32);
-struct Subscription(u32);
-struct Task(u32);
+pub struct Source(u32);
+pub struct Subscription(u32);
+pub struct Task(u32);
 bindgen!({
     path: "../guest/wit",
     world: "probe",
