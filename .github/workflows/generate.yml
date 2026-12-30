@@ -9,6 +9,8 @@ jobs:
       matrix:
         include:
           - { os: windows-latest, platform: win }
+          - { os: macos-15, platform: apple }
+          - { os: ubuntu-latest, platform: c }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     env:
