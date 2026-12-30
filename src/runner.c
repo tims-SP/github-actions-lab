@@ -110,7 +110,7 @@ static uint32_t ncall(Instance*i,wasm_function_inst_t f,int argc,uint32_t n){ck(
 static void instance(Instance*i){char error[256]={0};i->seed=123456789;i->inst=wasm_runtime_instantiate(wamr_module,1024*1024,0,error,sizeof(error));if(!i->inst)fprintf(stderr,"INSTANTIATE %s\n",error);ck(i->inst!=NULL,"instance");
  wasm_runtime_set_custom_data(i->inst,i);i->exec=wasm_runtime_create_exec_env(i->inst,1024*1024);ck(i->exec!=NULL,"exec env");
  i->init=wasm_runtime_lookup_function(i->inst,"init");i->prep=wasm_runtime_lookup_function(i->inst,"prepare_input");i->turn=wasm_runtime_lookup_function(i->inst,"turn");i->out=wasm_runtime_lookup_function(i->inst,"output_ptr");
- ncall(i,wasm_runtime_lookup_function(i->inst,"_initialize"),0,0);
+ /* Reactor initialization is performed by WAMR on instantiation. */
 }
 static uint32_t init(Instance*i,unsigned a){return ncall(i,i->init,1,a);}
 static uint32_t prep(Instance*i,uint32_t n){return ncall(i,i->prep,1,n);}
