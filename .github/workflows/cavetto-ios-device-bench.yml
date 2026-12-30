@@ -2,7 +2,7 @@ name: Cavetto iPhone benchmark IPA
 on:
   push:
     branches: [lab/cavetto-ios-device-bench-20261231]
-    paths: [".github/workflows/cavetto-ios-device-bench.yml"]
+    paths: [".github/workflows/cavetto-ios-device-bench.yml", "device-bench/**"]
   workflow_dispatch:
 permissions:
   contents: read
