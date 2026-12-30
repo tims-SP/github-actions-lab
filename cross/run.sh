@@ -17,7 +17,9 @@ python src/assets.py wasm-micro-runtime/wasm-micro-runtime WAMR-2.4.6 'wamrc-2\.
 wamrc=$(find . -type f -name wamrc | head -1);chmod +x "$wamrc"
 for n in provider caller;do "$wamrc" --opt-level=3 --size-level=0 -o $n.aot $n.wasm;done
 git clone --depth 1 --branch WAMR-2.4.6 https://github.com/wasm-micro-runtime/wasm-micro-runtime.git wamr
-cmake -S wamr/product-mini/platforms/linux -B wamr-build -DCMAKE_BUILD_TYPE=Release -DWAMR_BUILD_INTERP=0 -DWAMR_BUILD_AOT=1 -DWAMR_BUILD_JIT=0 -DWAMR_BUILD_FAST_JIT=0 -DWAMR_BUILD_LIBC_WASI=0 -DWAMR_BUILD_LIBC_BUILTIN=0 -DWAMR_BUILD_REF_TYPES=1
+cmake -S wamr/product-mini/platforms/linux -B wamr-build -DCMAKE_BUILD_TYPE=Release -DWAMR_BUILD_INTERP=0 -DWAMR_BUILD_AOT=1 -DWAMR_BUILD_JIT=0 -DWAMR_BUILD_FAST_JIT=0 -DWAMR_BUILD_LIBC_WASI=0 -DWAMR_BUILD_LIBC_BUILTIN=0 -DWAMR_BUILD_REF_TYPES=1 -DWAMR_BUILD_MULTI_MODULE=1
 cmake --build wamr-build --target vmlib -j 4
 clang -O3 -DWAMR -Iwamr/core/iwasm/include cross/cross.c wamr-build/libiwasm.a -ldl -lpthread -lm -lrt -o cross-wamr
-./cross-wamr | tee out/wamr.log
+./cross-wamr 2>&1 | tee out/wamr.log || true
+clang -O3 -DWAMR -DWAMR_DIRECT -Iwamr/core/iwasm/include cross/cross.c wamr-build/libiwasm.a -ldl -lpthread -lm -lrt -o cross-wamr-direct
+./cross-wamr-direct 2>&1 | tee out/wamr-direct.log

@@ -16,8 +16,15 @@ static void ck(int x){if(!x){fprintf(stderr,"WAMR fail\n");exit(2);}}
 static uint32_t call(wasm_exec_env_t e,wasm_function_inst_t f,uint32_t x){uint32_t a[]={x};if(!wasm_runtime_call_wasm(e,f,1,a)){fprintf(stderr,"%s\n",wasm_runtime_get_exception(wasm_runtime_get_module_inst(e)));exit(2);}return a[0];}
 static uint32_t bridge(wasm_exec_env_t e,uint32_t x){(void)e;return call(pe,step,x);}
 static NativeSymbol sym[]={{"step",(void*)bridge,"(i)i",NULL}};
-static wasm_module_inst_t load(const char*path){FILE*f=fopen(path,"rb");ck(f!=NULL);fseek(f,0,SEEK_END);long n=ftell(f);rewind(f);uint8_t*b=malloc(n);ck(fread(b,1,n,f)==(size_t)n);fclose(f);char err[256]={0};wasm_module_t m=wasm_runtime_load(b,n,err,sizeof(err));if(!m){fprintf(stderr,"%s\n",err);exit(2);}wasm_module_inst_t i=wasm_runtime_instantiate(m,65536,0,err,sizeof(err));if(!i){fprintf(stderr,"%s\n",err);exit(2);}return i;}
-static void setup(void){ck(wasm_runtime_init());ck(wasm_runtime_register_natives("provider",sym,1));pi=load("provider.aot");pe=wasm_runtime_create_exec_env(pi,65536);step=wasm_runtime_lookup_function(pi,"step");ck(pe&&step);ci=load("caller.aot");ce=wasm_runtime_create_exec_env(ci,65536);loop=wasm_runtime_lookup_function(ci,"run");ck(ce&&loop);}
+static wasm_module_t load_module(const char*path){FILE*f=fopen(path,"rb");ck(f!=NULL);fseek(f,0,SEEK_END);long n=ftell(f);rewind(f);uint8_t*b=malloc(n);ck(fread(b,1,n,f)==(size_t)n);fclose(f);char err[256]={0};wasm_module_t m=wasm_runtime_load(b,n,err,sizeof(err));if(!m){fprintf(stderr,"%s\n",err);exit(2);}return m;}
+static wasm_module_inst_t load(const char*path){char err[256]={0};wasm_module_t m=load_module(path);wasm_module_inst_t i=wasm_runtime_instantiate(m,65536,0,err,sizeof(err));if(!i){fprintf(stderr,"%s\n",err);exit(2);}return i;}
+static void setup(void){ck(wasm_runtime_init());
+#ifdef WAMR_DIRECT
+char err[256]={0};wasm_module_t m=load_module("provider.aot");if(!wasm_runtime_register_module("provider",m,err,sizeof(err))){fprintf(stderr,"%s\n",err);exit(2);}
+#else
+ck(wasm_runtime_register_natives("provider",sym,1));pi=load("provider.aot");pe=wasm_runtime_create_exec_env(pi,65536);step=wasm_runtime_lookup_function(pi,"step");ck(pe&&step);
+#endif
+ci=load("caller.aot");ce=wasm_runtime_create_exec_env(ci,65536);loop=wasm_runtime_lookup_function(ci,"run");ck(ce&&loop);}
 static uint32_t run(uint32_t n){return call(ce,loop,n);}
 #else
 #include "wasm.h"
