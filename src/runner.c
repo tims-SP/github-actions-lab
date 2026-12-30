@@ -102,7 +102,7 @@ static NativeSymbol symbols[]={
  {"random_get",(void*)nrng,"(ii)i",NULL},{"environ_get",(void*)nenv,"(ii)i",NULL},{"environ_sizes_get",(void*)nsize,"(ii)i",NULL},
  {"clock_time_get",(void*)nclk,"(iIi)i",NULL},{"fd_write",(void*)nwrite,"(iiii)i",NULL},{"proc_exit",(void*)nexit,"(i)",NULL}};
 static void startup(const char*path){
- ck(wasm_runtime_init(),"runtime init");ck(wasm_runtime_register_natives("wasi_snapshot_preview1",symbols,6),"native imports");
+ ck(wasm_runtime_init(),"runtime init");
  FILE*f=fopen(path,"rb");ck(f!=NULL,"guest file");fseek(f,0,SEEK_END);long n=ftell(f);rewind(f);ck(n>0,"guest size");uint8_t*b=malloc(n);ck(fread(b,1,n,f)==(size_t)n,"guest read");fclose(f);
  char error[256]={0};wamr_module=wasm_runtime_load(b,n,error,sizeof(error));if(!wamr_module)fprintf(stderr,"LOAD %s\n",error);ck(wamr_module!=NULL,"module");
 }
