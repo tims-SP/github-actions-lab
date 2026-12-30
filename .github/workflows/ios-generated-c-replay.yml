@@ -1,0 +1,70 @@
+name: Cavetto replay C emitted inside iOS Simulator
+on:
+  push:
+    branches: [lab-cavetto-ios-generated-c-replay-20261231]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  await-output:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Wait for prior simulator compiler artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 60); do
+            if gh api repos/${{ github.repository }}/actions/runs/52820603245/artifacts --jq '.artifacts[].name' | grep -Fx ios-local-and-interpreter; then exit 0; fi
+            sleep 10
+          done
+          echo BLOCKED_NO_SIMULATOR_C_ARTIFACT; exit 1
+  replay:
+    needs: await-output
+    runs-on: macos-15-intel
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ios-local-and-interpreter
+          run-id: 52820603245
+          github-token: ${{ github.token }}
+          path: incoming
+      - name: Compile and sign actual simulator-generated C
+        run: |
+          set -euxo pipefail
+          grep -q PASS_LOCAL_COMPILER_ALL incoming/localcompiler.log
+          test -s incoming/local-generated/full-app.c
+          test -s incoming/local-generated/full-app.h
+          mkdir -p generated out
+          cp incoming/local-generated/full-app.c generated/local.c
+          cp incoming/local-generated/full-app.h generated/local.h
+          shasum -a 256 generated/local.c generated/local.h
+          git clone --depth 1 --branch 1.0.42 https://github.com/WebAssembly/wabt.git wabt-src
+          cp wabt-src/wasm2c/wasm-rt* generated/
+          python3 src/restore.py
+          python3 - <<'PY'
+          from pathlib import Path
+          s=Path('src/runner.c').read_text().replace('"app.h"','"local.h"').replace('wasm2c_app','wasm2c_local').replace('w2c_app','w2c_local')
+          Path('out/local-runner.c').write_text(s)
+          PY
+          for arch in arm64 x86_64; do
+            sdk=iphoneos;triple=arm64-apple-ios17.0
+            if [ "$arch" = x86_64 ]; then sdk=iphonesimulator;triple=x86_64-apple-ios17.0-simulator; fi
+            xcrun --sdk "$sdk" clang -target "$triple" -O3 -ffp-contract=off -DSTATIC_WASM2C -DWASM_RT_USE_MMAP=0 -DWASM_RT_MEMCHECK_BOUNDS_CHECK=1 -I generated out/local-runner.c generated/local.c generated/wasm-rt-impl.c generated/wasm-rt-mem-impl.c -o "out/local-$arch"
+            echo "PASS_SIMULATOR_GENERATED_C_LINK $arch"
+          done
+          bash ios-local/sim.sh localreplay out/local-x86_64 trace.bin
+          cp out/localreplay.log out/wasm2c.log
+          grep -q '^PASS_APP_REPLAY' out/wasm2c.log
+          python3 src/verify.py out
+          python3 src/snapshot_check.py out/wasm2c.json | tee out/snapshot.log
+          test "$(grep -c 'diff 0' out/snapshot.log)" = 3
+          python3 -c 'import json; s=json.load(open("out/summary.json"))["wasm2c"]; assert s["pass"] and s["records"]==131 and s["scene_ops"]==[728,490,941]'
+          echo PASS_SIGNED_REPLAY_OF_SIMULATOR_GENERATED_C
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: simulator-produced-c-replay
+          path: out/
