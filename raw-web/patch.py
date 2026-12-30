@@ -1,4 +1,5 @@
 from pathlib import Path
+Path("wit").mkdir(exist_ok=True)
 s=Path("raw.wit").read_text()
 # Preserve original converter output. The missing encoder factory must be provided explicitly.
 s=s.replace("interface default {","interface default {\n  make-encoder: func() -> text-encoder;")

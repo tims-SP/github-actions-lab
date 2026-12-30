@@ -85,7 +85,7 @@ jobs:
           cd ../..
           cargo run --manifest-path host/Cargo.toml --release -- providers/diplomat/libreverse.so
   raw-gir:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
