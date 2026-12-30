@@ -1,0 +1,34 @@
+name: Cavetto AOT XIP relocation diagnostics
+on:
+  push:
+    branches: [lab-cavetto-ios-aot-compare-20261231]
+    paths: ['.github/workflows/aot-xip-relocations.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euxo pipefail
+          python3 src/restore.py
+          curl -fL --retry 3 https://github.com/wasm-micro-runtime/wasm-micro-runtime/releases/download/WAMR-2.4.6/wamrc-2.4.6-x86_64-ubuntu-22.04.tar.gz | tar -xz
+          w=$(find . -type f -name wamrc | head -1); chmod +x "$w"
+          mkdir -p out
+          for mode in small small-const small-all; do
+            args=(--target=x86_64-unknown-linux-gnu --opt-level=3 --size-level=3 --bounds-checks=1 --xip)
+            [[ "$mode" != small-const ]] || args+=(--enable-builtin-intrinsics=constop)
+            [[ "$mode" != small-all ]] || args+=(--enable-builtin-intrinsics=all)
+            if { time "$w" "${args[@]}" -o "out/$mode.aot" guest.wasm; } >"out/$mode.log" 2>&1; then
+              echo PASS_DIAGNOSTIC "$mode"
+              wc -c "out/$mode.aot"
+            else echo FAIL_DIAGNOSTIC "$mode";fi
+            cat "out/$mode.log"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xip-relocation-diagnostics
+          path: out/
