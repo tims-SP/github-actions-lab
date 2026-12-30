@@ -1,0 +1,19 @@
+name: Cavetto Diplomat generated callback
+on:
+  push:
+    branches: ['lab-native-semantic-diplomat-callback-20261230']
+jobs:
+  current:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cargo install diplomat-tool --version 0.17.0 --locked
+          cd diplomat-callback
+          cargo build --release
+          mkdir gen
+          diplomat-tool cpp gen --entry "$(pwd)/src/lib.rs"
+          cat gen/CallbackProbe.hpp
+          c++ -std=c++20 -O3 -Igen probe.cpp -Ltarget/release -lmatrix_diplomat_callback -Wl,-rpath,"$(pwd)/target/release" -o probe
+          ./probe
