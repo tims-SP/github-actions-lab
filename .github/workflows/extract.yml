@@ -1,0 +1,51 @@
+name: Native SDK metadata projection
+on:
+  push:
+    branches: ['lab-cavetto-native-codegen-extract-20261230']
+jobs:
+  win:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - shell: pwsh
+        run: |
+          $ver = '71.0.45-preview'
+          curl.exe -fSL "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.win32metadata/$ver/microsoft.windows.sdk.win32metadata.$ver.nupkg" -o winmd.zip
+          Expand-Archive winmd.zip winmd
+          $file = (Get-ChildItem winmd -Recurse -Filter Windows.Win32.winmd | Select-Object -First 1).FullName
+          if (!$file) { throw 'WinMD missing' }
+          dotnet run --project extract/read-winmd -- "$file" config/selection.json metadata.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -c "import json; x=json.load(open('metadata.json')); print('META_JSON',json.dumps(x))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: win-metadata
+          path: metadata.json
+  apple:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -m venv .venv
+          .venv/bin/pip install clang
+          .venv/bin/python extract/scan_clang.py apple metadata.json
+          python3 -c "import json; x=json.load(open('metadata.json')); print('META_JSON',json.dumps(x))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apple-metadata
+          path: metadata.json
+  c:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get install -y libsqlite3-dev zlib1g-dev clang
+          python3 extract/scan_clang.py c metadata.json
+          python3 -c "import json; x=json.load(open('metadata.json')); print('META_JSON',json.dumps(x))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c-metadata
+          path: metadata.json
