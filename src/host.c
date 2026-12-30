@@ -37,6 +37,9 @@ static void write64(uint8_t *p,uint64_t v){for(int i=0;i<8;i++)p[i]=(uint8_t)(v>
 static uint32_t guest_realloc(Context *c,uint32_t len){
  wasm_val_t av[4]={{.kind=WASM_I32,.of.i32=0},{.kind=WASM_I32,.of.i32=0},{.kind=WASM_I32,.of.i32=1},{.kind=WASM_I32,.of.i32=(int32_t)len}},rv[1]={{.kind=WASM_I32}};
  wasm_val_vec_t a={4,av},r={1,rv};
+#ifdef USE_WAMR
+ a.num_elems=4;a.size_of_elem=sizeof(wasm_val_t);r.num_elems=1;r.size_of_elem=sizeof(wasm_val_t);
+#endif
  wasm_trap_t *t=wasm_func_call(c->realloc_fn,&a,&r);check(!t,"guest cabi_realloc");
  return (uint32_t)rv[0].of.i32;
 }
@@ -104,15 +107,22 @@ static wasm_extern_t *export_named(const wasm_exporttype_vec_t *types,const wasm
 }
 static uint64_t call(wasm_func_t *f,int arg,uint32_t n,int result){
  wasm_val_t av[1]={{.kind=WASM_I32,.of.i32=(int32_t)n}},rv[1]={{.kind=result==2?WASM_I64:WASM_I32}};
- wasm_val_vec_t a={arg,av},r={result?1:0,rv};wasm_trap_t *t=wasm_func_call(f,&a,&r);
+ wasm_val_vec_t a={arg,av},r={result?1:0,rv};
+#ifdef USE_WAMR
+ a.num_elems=arg;a.size_of_elem=sizeof(wasm_val_t);r.num_elems=result?1:0;r.size_of_elem=sizeof(wasm_val_t);
+#endif
+ wasm_trap_t *t=wasm_func_call(f,&a,&r);
  if(t){wasm_message_t msg;wasm_trap_message(t,&msg);fprintf(stderr,"TRAP %.*s\n",(int)msg.size,msg.data);abort();}
  return result==2?(uint64_t)rv[0].of.i64:result?(uint32_t)rv[0].of.i32:0;
 }
 static int order(const void *a,const void *b){double x=*(const double*)a,y=*(const double*)b;return (x>y)-(x<y);}
 static int run(const char *file){
+ wasm_engine_t *engine=wasm_engine_new();check(engine!=NULL,"engine");Context ctx={0};ctx.store=wasm_store_new(engine);
  FILE *f=fopen(file,"rb");check(f!=NULL,"open guest");fseek(f,0,SEEK_END);long len=ftell(f);rewind(f);check(len>0,"guest size");
  wasm_byte_vec_t bin;wasm_byte_vec_new_uninitialized(&bin,len);check(fread(bin.data,1,len,f)==(size_t)len,"read");fclose(f);
- wasm_engine_t *engine=wasm_engine_new();check(engine!=NULL,"engine");Context ctx={0};ctx.store=wasm_store_new(engine);
+ #ifdef USE_WAMR
+ bin.num_elems=bin.size;
+#endif
  wasm_module_t *m=wasm_module_new(ctx.store,&bin);check(m!=NULL,"module load");
  wasm_importtype_vec_t it;wasm_module_imports(m,&it);wasm_extern_vec_t imports;wasm_extern_vec_new_uninitialized(&imports,it.size);
  Binding *bindings=calloc(it.size,sizeof(*bindings));unsigned masks=0;
@@ -131,7 +141,15 @@ static int run(const char *file){
  }
  check(it.size==sizeof(descs)/sizeof(*descs),"all WIT imports present");
  printf("PASS_CORE_SIGNATURES imports=%zu\n",it.size);fflush(stdout);
- wasm_trap_t *trap=NULL;wasm_instance_t *inst=wasm_instance_new(ctx.store,m,&imports,&trap);check(inst!=NULL&&!trap,"instantiate");
+ wasm_trap_t *trap=NULL;
+#ifdef USE_WAMR
+ imports.num_elems=imports.size;
+ wasm_instance_t *inst=wasm_instance_new_with_args(ctx.store,m,&imports,&trap,512*1024,0);
+#else
+ wasm_instance_t *inst=wasm_instance_new(ctx.store,m,&imports,&trap);
+#endif
+ if(trap){wasm_message_t msg;wasm_trap_message(trap,&msg);fprintf(stderr,"INSTANTIATION: %.*s\n",(int)msg.size,msg.data);}
+ check(inst!=NULL&&!trap,"instantiate");
  wasm_exporttype_vec_t et;wasm_module_exports(m,&et);wasm_extern_vec_t ev;wasm_instance_exports(inst,&ev);
  #define FN(n) wasm_extern_as_func(export_named(&et,&ev,n))
  ctx.mem=wasm_extern_as_memory(export_named(&et,&ev,"memory"));ctx.realloc_fn=FN("cabi_realloc");

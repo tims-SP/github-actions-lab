@@ -35,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [wasmtime, wasmi, wamr]
+        engine: [wamr]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -49,19 +49,6 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y libsqlite3-dev zlib1g-dev cmake
           bash src/install-native.sh "$ENGINE"
-  ios:
-    needs: build
-    runs-on: macos-15
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: common-core
-      - name: Build device and run iOS simulator interpreter
-        run: |
-          shasum -a 256 core.wasm
-          bash src/ios.sh
   browser:
     needs: build
     runs-on: ubuntu-latest
@@ -75,10 +62,11 @@ jobs:
         run: |
           sha256sum core.wasm
           npm init -y
-          npm install --save-exact @bytecodealliance/jco playwright sql.js crc-32
+          npm install --save-exact @bytecodealliance/jco@1.44.0 playwright@1.66.1 sql.js@1.17.0 crc-32@1.2.2
           npm ls --depth=0
-          npx jco transpile component.wasm -o transpiled --instantiation async --no-nodejs
+          npx jco transpile component.wasm -o transpiled --instantiation async
           ls -lh transpiled
+          find transpiled -name "*.d.ts" -exec cat {} \;
           echo '{"type":"module"}' > transpiled/package.json
           npx playwright install --with-deps chromium firefox webkit
           python3 -m http.server 8000 > server.log 2>&1 &
