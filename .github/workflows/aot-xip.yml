@@ -1,0 +1,53 @@
+name: WAMR AOT XIP static link and cache lab
+on:
+  workflow_dispatch:
+  push:
+    branches: [lab-cavetto-wamr-aot-xip-20261231]
+jobs:
+  aot-linux:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build same WIT guest, compile and run AOT and XIP
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y clang lld llvm cmake time libsqlite3-dev zlib1g-dev
+          bash src/aot-lab.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aot-static-targets
+          path: out
+  wasmi-cache:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and reuse Wasmi modules in one process
+        run: |
+          sudo apt-get update -qq; sudo apt-get install -y clang lld
+          clang --target=wasm32 -O3 -ffp-contract=off -fno-builtin -nostdlib -Wl,--no-entry -Wl,--export=mix -Wl,--export=memory_work -Wl,--export=float_work src/compute.c -o compute.wasm
+          git clone --depth 1 --branch v2.0.6 --recurse-submodules --shallow-submodules https://github.com/wasmi-labs/wasmi.git wasmi
+          cargo build --release --manifest-path wasmi/crates/c_api/artifact/Cargo.toml
+          h="$(find wasmi -name wasm.h | head -1)"
+          a="$(find wasmi/target/release -maxdepth 1 -name 'libwasmi*.a' | head -1)"
+          clang -O3 -I "$(dirname "$h")" src/wasmi-cache.c "$a" -lpthread -lm -ldl -o wasmi-cache
+          ./wasmi-cache compute.wasm
+  ios-static:
+    needs: aot-linux
+    runs-on: macos-15-intel
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: aot-static-targets
+          path: out
+      - name: Build iOS runtime and attempt signed prelinked XIP
+        run: bash src/aot-ios.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-static-results
+          path: out
