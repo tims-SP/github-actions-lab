@@ -2,7 +2,7 @@ name: Cavetto ARM64 iOS AOT compare
 on:
   push:
     branches: [lab-cavetto-ios-aot-arm64-20261231]
-    paths: ['.github/workflows/ios-aot-arm64.yml']
+    paths: ['.github/workflows/ios-aot-arm64.yml', 'ios-local/aot-arm64.sh']
   workflow_dispatch:
 permissions:
   contents: read
