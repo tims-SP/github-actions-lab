@@ -1,0 +1,93 @@
+name: Cavetto native runtime retry and Rune
+on:
+  workflow_dispatch:
+  push:
+    branches: [lab-cavetto-full-app-retry-20261231]
+jobs:
+  generate:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash src/build-static.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: generated-C
+          path: generated
+  desktop:
+    needs: generate
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, macos-15-intel, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: generated-C
+          path: generated
+      - uses: msys2/setup-msys2@v2
+        if: runner.os == 'Windows'
+        with:
+          msystem: MINGW64
+          update: false
+          install: mingw-w64-x86_64-gcc mingw-w64-x86_64-cmake mingw-w64-x86_64-ninja mingw-w64-x86_64-python git curl tar
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -y clang cmake
+      - if: runner.os != 'Windows'
+        shell: bash
+        run: bash src/platform.sh
+      - if: runner.os == 'Windows'
+        shell: msys2 {0}
+        run: bash src/platform.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: apps-${{ matrix.os }}
+          path: out
+      - uses: actions/checkout@v4
+        with:
+          repository: tims-SP/Cavetto
+          ref: 967a90322246d42e68f1006b31271a87ba77dd33
+          path: cavetto
+          persist-credentials: false
+          submodules: false
+      - if: runner.os == 'Linux'
+        run: sudo apt-get install -y pkg-config libxkbcommon-dev libxkbcommon-x11-dev libxcb1-dev libx11-xcb-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libwayland-dev libfontconfig1-dev libfreetype6-dev libdbus-1-dev libudev-dev libxi-dev libxrandr-dev libxcursor-dev
+      - name: Real Cavetto Rune offscreen replay
+        shell: bash
+        env:
+          CARGO_NET_GIT_FETCH_WITH_CLI: "true"
+        run: |
+          cargo build --release --manifest-path renderer/Cargo.toml
+          exe=renderer/target/release/cavetto-app-replay-render
+          [ -x "$exe" ] || exe="$exe.exe"
+          args=()
+          for r in wasmtime wamr wasm2c; do
+            [[ -s "out/$r.json" ]] && args+=("out/$r.json")
+          done
+          test "${#args[@]}" -gt 0
+          "$exe" "${args[@]}" | tee out/rune.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: render-${{ matrix.os }}
+          path: out/rune.log
+  ios:
+    needs: generate
+    runs-on: macos-15-intel
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: generated-C
+          path: generated
+      - run: bash src/ios-apps.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-apps
+          path: out

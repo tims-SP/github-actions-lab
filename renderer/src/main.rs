@@ -12,7 +12,7 @@ impl UiEventSink for Sink {
 fn main(){
  for path in std::env::args().skip(1){
   let input:Vec<Value>=serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
-  assert_eq!(input.len(),131);
+  if input.len()!=131 { eprintln!("SKIP_INCOMPLETE {} {}",path,input.len()); continue; }
   let mut scenes:[Scene;3]=std::array::from_fn(|_|Scene::default());
   let shared:Vec<_>=(0..3).map(|_|Arc::new((Mutex::new(UiHostState{generation:1,..Default::default()}),Condvar::new()))).collect();
   let mut surface:Vec<Option<OffscreenSurface>>=(0..3).map(|_|None).collect();

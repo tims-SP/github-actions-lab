@@ -25,3 +25,4 @@ xcrun simctl install "$id" AppProbe.app
 xcrun simctl launch --console "$id" org.cavetto.appreplay > out/wasm2c.log 2>out/sim.stderr
 grep -E '^APP_START|^APP_ROUND|PASS_APP_REPLAY' out/wasm2c.log
 python3 src/verify.py out
+python3 src/snapshot_check.py out/*.json

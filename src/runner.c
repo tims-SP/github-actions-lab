@@ -1,4 +1,5 @@
 #define _POSIX_C_SOURCE 200809L
+#define _DARWIN_C_SOURCE 1
 #include <stdint.h>
 #include <stdlib.h>
 #include <stdio.h>
@@ -12,6 +13,8 @@
 #endif
 #ifdef STATIC_WASM2C
 #include "app.h"
+#elif defined(NATIVE_WAMR)
+#include "wasm_export.h"
 #else
 #ifdef USE_WAMR
 #include "wasm_c_api.h"
@@ -45,6 +48,11 @@ struct w2c_wasi__snapshot__preview1 {Instance *owner;};
 struct Instance { w2c_app guest; struct w2c_wasi__snapshot__preview1 wasi; uint64_t seed; };
 static size_t msize(Instance*i){return w2c_app_memory(&i->guest)->size;}
 static uint8_t *mdata(Instance*i){return w2c_app_memory(&i->guest)->data;}
+#elif defined(NATIVE_WAMR)
+struct Instance {wasm_module_inst_t inst;wasm_exec_env_t exec;wasm_function_inst_t init,prep,turn,out;uint64_t seed;};
+static wasm_module_t wamr_module;
+static size_t msize(Instance*i){wasm_memory_inst_t m=wasm_runtime_get_default_memory(i->inst);return wasm_memory_get_cur_page_count(m)*wasm_memory_get_bytes_per_page(m);}
+static uint8_t *mdata(Instance*i){return (uint8_t*)wasm_runtime_addr_app_to_native(i->inst,0);}
 #else
 typedef struct {Instance*i;int kind;} Binding;
 struct Instance {wasm_instance_t *inst;wasm_memory_t *mem;wasm_func_t *init,*prep,*turn,*out,*initialize;Binding bindings[6];uint64_t seed;};
@@ -75,6 +83,32 @@ static uint32_t init(Instance*i,unsigned a){return w2c_app_init(&i->guest,a);}
 static uint32_t prep(Instance*i,uint32_t n){return w2c_app_prepare_input(&i->guest,n);}
 static uint32_t turn(Instance*i){return w2c_app_turn(&i->guest);}
 static uint32_t out(Instance*i){return w2c_app_output_ptr(&i->guest);}
+#elif defined(NATIVE_WAMR)
+static Instance* owner(wasm_exec_env_t e){Instance*i=wasm_runtime_get_custom_data(wasm_runtime_get_module_inst(e));ck(i!=NULL,"native WASI owner");return i;}
+static uint32_t nrng(wasm_exec_env_t e,uint32_t a,uint32_t b){return rng(owner(e),a,b);}
+static uint32_t nenv(wasm_exec_env_t e,uint32_t a,uint32_t b){(void)e;(void)a;(void)b;return 0;}
+static uint32_t nsize(wasm_exec_env_t e,uint32_t a,uint32_t b){return envsize(owner(e),a,b);}
+static uint32_t nclk(wasm_exec_env_t e,uint32_t a,uint64_t b,uint32_t c){return clk(owner(e),a,b,c);}
+static uint32_t nwrite(wasm_exec_env_t e,uint32_t a,uint32_t b,uint32_t c,uint32_t d){return fdwrite(owner(e),a,b,c,d);}
+static void nexit(wasm_exec_env_t e,uint32_t a){(void)e;fprintf(stderr,"unexpected proc_exit %u\n",a);exit(2);}
+static NativeSymbol symbols[]={
+ {"random_get",(void*)nrng,"(ii)i",NULL},{"environ_get",(void*)nenv,"(ii)i",NULL},{"environ_sizes_get",(void*)nsize,"(ii)i",NULL},
+ {"clock_time_get",(void*)nclk,"(iIi)i",NULL},{"fd_write",(void*)nwrite,"(iiii)i",NULL},{"proc_exit",(void*)nexit,"(i)",NULL}};
+static void startup(const char*path){
+ ck(wasm_runtime_init(),"runtime init");ck(wasm_runtime_register_natives("wasi_snapshot_preview1",symbols,6),"native imports");
+ FILE*f=fopen(path,"rb");ck(f!=NULL,"guest file");fseek(f,0,SEEK_END);long n=ftell(f);rewind(f);ck(n>0,"guest size");uint8_t*b=malloc(n);ck(fread(b,1,n,f)==(size_t)n,"guest read");fclose(f);
+ char error[256]={0};wamr_module=wasm_runtime_load(b,n,error,sizeof(error));if(!wamr_module)fprintf(stderr,"LOAD %s\n",error);ck(wamr_module!=NULL,"module");
+}
+static uint32_t ncall(Instance*i,wasm_function_inst_t f,int argc,uint32_t n){ck(f!=NULL,"native export");uint32_t argv[2]={n,0};if(!wasm_runtime_call_wasm(i->exec,f,argc,argv)){fprintf(stderr,"TRAP %s\n",wasm_runtime_get_exception(i->inst));exit(2);}return argv[0];}
+static void instance(Instance*i){char error[256]={0};i->seed=123456789;i->inst=wasm_runtime_instantiate(wamr_module,1024*1024,0,error,sizeof(error));if(!i->inst)fprintf(stderr,"INSTANTIATE %s\n",error);ck(i->inst!=NULL,"instance");
+ wasm_runtime_set_custom_data(i->inst,i);i->exec=wasm_runtime_create_exec_env(i->inst,1024*1024);ck(i->exec!=NULL,"exec env");
+ i->init=wasm_runtime_lookup_function(i->inst,"init");i->prep=wasm_runtime_lookup_function(i->inst,"prepare_input");i->turn=wasm_runtime_lookup_function(i->inst,"turn");i->out=wasm_runtime_lookup_function(i->inst,"output_ptr");
+ ncall(i,wasm_runtime_lookup_function(i->inst,"_initialize"),0,0);
+}
+static uint32_t init(Instance*i,unsigned a){return ncall(i,i->init,1,a);}
+static uint32_t prep(Instance*i,uint32_t n){return ncall(i,i->prep,1,n);}
+static uint32_t turn(Instance*i){return ncall(i,i->turn,0,0);}
+static uint32_t out(Instance*i){return ncall(i,i->out,0,0);}
 #else
 static int eq(const wasm_name_t*n,const char*s){size_t l=n->size;if(l&&n->data[l-1]==0)l--;return l==strlen(s)&&!memcmp(n->data,s,l);}
 static wasm_trap_t *dispatch(void*env,const wasm_val_vec_t*a,wasm_val_vec_t*r){Binding*b=env;Instance*i=b->i;uint32_t v=0;

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -uxo pipefail
+export PYTHONUTF8=1
 mkdir -p out
 python src/restore.py
 os=$(uname -s)
@@ -41,7 +42,7 @@ build_wamr(){
  [[ -n "$wamrc" ]] || return 1
  chmod +x "$wamrc"
  "$wamrc" --version || true
- time "$wamrc" --opt-level=3 --size-level=0 --invoke-c-api-import -o out/guest.aot guest.wasm || return
+ time "$wamrc" --opt-level=3 --size-level=0 -o out/guest.aot guest.wasm || return
  git clone --depth 1 --branch WAMR-2.4.6 https://github.com/wasm-micro-runtime/wasm-micro-runtime.git wamr || return
  if [[ "$platform" == windows ]];then
   cmake -G Ninja -S wamr/product-mini/platforms/windows -B wamr-build -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++ -DWAMR_BUILD_TARGET=X86_64 -DWAMR_BUILD_INTERP=0 -DWAMR_BUILD_AOT=1 -DWAMR_BUILD_JIT=0 -DWAMR_BUILD_FAST_JIT=0 -DWAMR_BUILD_LIBC_WASI=0 -DWAMR_BUILD_LIBC_BUILTIN=0 || return
@@ -51,7 +52,7 @@ build_wamr(){
  cmake --build wamr-build --target vmlib -j 4 || return
  a=$(find wamr-build -name 'libvmlib.a' -o -name 'libiwasm.a' -o -name 'liblibiwasm.a' | head -1)
  [[ -n "$a" ]] || return 1
- "$cc" -O3 -DUSE_WAMR -I wamr/core/iwasm/include src/runner.c "$a" "${libs[@]}" -o "out/wamr$ext" || return
+ "$cc" -O3 -DNATIVE_WAMR -I wamr/core/iwasm/include src/runner.c "$a" "${libs[@]}" -o "out/wamr$ext" || return
  wc -c "out/wamr$ext" out/guest.aot
  run_and_capture wamr "out/wamr$ext" out/guest.aot trace.bin
 }
@@ -65,3 +66,4 @@ build_wasmtime || echo FAILED_WASMTIME
 build_wamr || echo FAILED_WAMR
 build_wasm2c || echo FAILED_WASM2C
 python src/verify.py out
+python src/snapshot_check.py out/*.json
