@@ -56,7 +56,7 @@ Wasmi 2.0.6 was actually built as static libraries for both `aarch64-apple-ios` 
 - Compile evidence: https://github.com/tims-SP/github-actions-lab/actions/runs/52782741895/job/163375553099
 - Static archives: https://github.com/tims-SP/github-actions-lab/actions/runs/52782741895/artifacts/18253712410
 
-The Apple SDK application link, actual iOS Simulator run and iOS-side performance **have not been verified**. At the checkpoint, macos-15 was cancelled before execution, macos-26 remained queued, and macos-15-intel had started but had not finished:
+The Apple SDK application link, actual iOS Simulator run and iOS-side performance **have not been verified**. At the checkpoint, macos-15 was cancelled before execution, macos-26 was also cancelled before execution, and macos-15-intel had started but had not finished:
 - https://github.com/tims-SP/github-actions-lab/actions/runs/52780595221/job/163368515847
 - https://github.com/tims-SP/github-actions-lab/actions/runs/52781813890/job/163373067605
 - https://github.com/tims-SP/github-actions-lab/actions/runs/52782269822/job/163374421971
