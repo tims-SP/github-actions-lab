@@ -7,7 +7,7 @@ if [[ "$mode" == prepare ]]; then
  curl -fL --retry 3 https://github.com/wasm-micro-runtime/wasm-micro-runtime/releases/download/WAMR-2.4.6/wamrc-2.4.6-x86_64-ubuntu-22.04.tar.gz | tar -xz
  w=$(find . -type f -name wamrc | head -1);chmod +x "$w";"$w" --version
  for kind in ordinary xip;do
-  flags=(--target=aarch64v8 --target-abi=gnu --cpu-features=+reserve-x18 --opt-level=3 --size-level=0 --bounds-checks=1)
+  flags=(--target=aarch64v8 --target-abi=gnu --cpu=generic --cpu-features=+reserve-x18 --opt-level=3 --size-level=0 --bounds-checks=1)
   if [[ "$kind" == xip ]];then flags+=(--xip);fi
   if { time "$w" "${flags[@]}" -o "out/$kind.aot" guest.wasm; } >"out/$kind.compile.log" 2>&1;then
    echo PASS_AOT_COMPILE "$kind";wc -c "out/$kind.aot"
