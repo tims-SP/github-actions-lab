@@ -1,0 +1,31 @@
+name: Wasmi pure computation and ARM64 iOS acceptance
+on:
+  workflow_dispatch:
+  push:
+    branches: [lab-cavetto-wasmi-perf-20261230]
+jobs:
+  compute:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and run four engines on same VM
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y clang lld cmake time
+          bash src/compute.sh
+  ios-arm64:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate same WIT guest and test on ARM64 iOS simulator
+        run: |
+          test "$(uname -m)" = arm64
+          cargo run --release --manifest-path descriptor/Cargo.toml
+          python3 render.py
+          rustup target add wasm32-unknown-unknown
+          cargo build --manifest-path guest/Cargo.toml --release --target wasm32-unknown-unknown
+          cp guest/target/wasm32-unknown-unknown/release/abi_guest.wasm core.wasm
+          shasum -a 256 core.wasm
+          bash src/ios.sh
