@@ -1,0 +1,41 @@
+name: Cavetto WAMR corrected Mach-O object check
+on:
+  push:
+    branches: [lab-cavetto-ios-macho-check-20261231]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  object:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: generated-apple-input
+          run-id: 52820603245
+          github-token: ${{ github.token }}
+      - run: |
+          set -euxo pipefail
+          command -v clang-18 || sudo apt-get install -y clang-18 llvm-18
+          mkdir -p result
+          rc=0
+          for f in apple-ir/*.apple.ll; do
+            case "$f" in *aarch64-apple-ios17.0*) triple=arm64-apple-ios17.0;; *x86_64-apple-ios17.0-simulator*) triple=x86_64-apple-ios17.0-simulator;; *) exit 2;; esac
+            name=$(basename "$f" .apple.ll)
+            if clang-18 -target "$triple" -c "$f" -o "result/$name.o" >"result/$name.log" 2>&1; then
+              file "result/$name.o"
+              llvm-objdump-18 --section-headers "result/$name.o" | head -35
+              echo "PASS_MACHO_CROSS_OBJECT $name"
+            else
+              cat "result/$name.log"
+              echo "FAIL_MACHO_CROSS_OBJECT $name"
+              rc=1
+            fi
+          done
+          exit "$rc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mch-objects
+          path: result/
