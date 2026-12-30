@@ -8,5 +8,5 @@ cmake --build wamr-msvc --config Release --target vmlib --parallel 4 || exit /b 
 set "WLIB="
 for /r wamr-msvc %%i in (iwasm.lib vmlib.lib libiwasm.lib) do if exist "%%i" set "WLIB=%%i"
 if not defined WLIB exit /b 5
-cl /nologo /O2 /std:c11 /DNATIVE_WAMR /Iwamr\core\iwasm\include src\runner.c "!WLIB!" ws2_32.lib ntdll.lib psapi.lib bcrypt.lib userenv.lib advapi32.lib shlwapi.lib shell32.lib /Fe:out\wamr.exe || exit /b 6
+cl /nologo /O2 /std:c11 /DNATIVE_WAMR /DWASM_RUNTIME_API_EXTERN= /Iwamr\core\iwasm\include src\runner.c "!WLIB!" ws2_32.lib ntdll.lib psapi.lib bcrypt.lib userenv.lib advapi32.lib shlwapi.lib shell32.lib /Fe:out\wamr.exe || exit /b 6
 exit /b 0
