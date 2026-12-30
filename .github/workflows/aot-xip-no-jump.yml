@@ -1,0 +1,33 @@
+name: Cavetto XIP no jump tables
+on:
+  push:
+    branches: [lab-cavetto-ios-aot-compare-20261231]
+    paths: ['.github/workflows/aot-xip-no-jump.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euxo pipefail
+          python3 src/restore.py
+          curl -fL --retry 3 https://github.com/wasm-micro-runtime/wasm-micro-runtime/releases/download/WAMR-2.4.6/wamrc-2.4.6-x86_64-ubuntu-22.04.tar.gz | tar -xz
+          w=$(find . -type f -name wamrc | head -1); chmod +x "$w"
+          mkdir -p out
+          for arch in x86_64 arm64; do
+            args=(--target=x86_64-unknown-linux-gnu)
+            [[ "$arch" != arm64 ]] || args=(--target=aarch64v8 --target-abi=gnu --cpu=generic --cpu-features=+reserve-x18)
+            if { time "$w" "${args[@]}" --opt-level=3 --size-level=3 --bounds-checks=1 --xip --enable-builtin-intrinsics=all --disable-llvm-jump-tables -o "out/$arch.aot" guest.wasm; } >"out/$arch.log" 2>&1; then
+              echo PASS_DIAGNOSTIC "$arch"
+              wc -c "out/$arch.aot"
+            else echo FAIL_DIAGNOSTIC "$arch";fi
+            cat "out/$arch.log"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xip-no-jump
+          path: out/
