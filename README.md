@@ -56,15 +56,31 @@ Wasmi 2.0.6 was actually built as static libraries for both `aarch64-apple-ios` 
 - Compile evidence: https://github.com/tims-SP/github-actions-lab/actions/runs/52782741895/job/163375553099
 - Static archives: https://github.com/tims-SP/github-actions-lab/actions/runs/52782741895/artifacts/18253712410
 
-The Apple SDK application link, actual iOS Simulator run and iOS-side performance **have not been verified**. At the checkpoint, macos-15 was cancelled before execution, macos-26 was also cancelled before execution, and macos-15-intel had started but had not finished:
-- https://github.com/tims-SP/github-actions-lab/actions/runs/52780595221/job/163368515847
-- https://github.com/tims-SP/github-actions-lab/actions/runs/52781813890/job/163373067605
+Apple SDK 18.5 via Xcode 16.4 actually linked x86_64 simulator and arm64 device executables, and ran the same guest in the Intel-hosted simulator (iPhone 17 Pro simulator). PASS_IOS_DEVICE_LINK, PASS_IOS_SIMULATOR_INTERPRETER, 16 imports, 12 native exercises, logical async completion/cancellation, active=0. Median scalar 452.260 ns, string 2856.800 ns, direct provider 15.180/63.300 ns. Core bytes=23519 and linear memory 1179648 bytes. Runner was heavily noisy (scalar 359.950–1858.320 ns, string 1598.700–20030.250 ns across seven samples). These are simulator numbers, not physical iPhone performance.
 - https://github.com/tims-SP/github-actions-lab/actions/runs/52782269822/job/163374421971
 
-Do not treat a static archive build as an iOS Host runtime PASS. Simulators are not a substitute for physical iPhone/iPad measurements or distribution policy verification. The jobs are preserved so their eventual results can be checked without re-running the native or Web tests.
+Physical iPhone/iPad run and distribution policy are not verified. ARM64 simulator run is a separate optional gate; previous ARM CI jobs were cancelled in queue. The connected Mac was offline when checked.
+
+## Follow-up: actual pure compute benchmark
+
+Evidence: https://github.com/tims-SP/github-actions-lab/actions/runs/52786933950/job/163389939771
+Ubuntu 22.04 x86_64, AMD EPYC 7763; core guest SHA-256 2f95aec132cbaaf654129b1ca92a10c2d572ba82339486534adefcfa77f1bd24. Same C source compiled native and wasm32 at O3 with FMA contraction off. Three 2,000,000-iteration kernels, warmup then seven samples, median ms. All four engines returned identical native checksums for all three kernels.
+
+| Engine | Scalar integer mix ms | Random memory ms | FP iteration ms | Init+load+instance ms | Peak process RSS KiB |
+|---|---:|---:|---:|---:|---:|
+| Wasmtime | 4.363 | 13.841 | 5.211 | 2.473 | 18688 |
+| Wasmi | 15.149 | 40.991 | 41.069 | 0.181 | 4736 |
+| WAMR Fast Interpreter | 45.430 | 80.743 | 83.961 | 6.763 | 12416 |
+| WAMR AOT O3 | 4.394 | 13.208 | 11.539 | 6.744 | 12416 |
+| Native C (Wasmi process) | 4.660 | 13.233 | 11.851 | — | — |
+
+Wasmi costs 3.10–3.47x native time and beats WAMR Fast Interpreter by 1.97–3.00x on this selected fixture. Lowest measured startup and RSS. WAMR has fast interpreter plus AOT enabled, both JIT backends disabled; no standalone minimum-footprint WAMR build. Startup includes engine/store creation and file read; RSS is entire benchmark process. This is not the real three App workload, not production app RSS; LLVM/JIT optimization differs between engines and native clang. No claim for universal computation speed or physical iPhone.
+ARM64 iOS simulator follow-up: https://github.com/tims-SP/github-actions-lab/actions/runs/52786933950/job/163389939309 (queued at checkpoint; does not replace real iPhone tests).
 
 ## Decision
 
-Keep WIT / Component Model Canonical ABI as the single public interface contract. Build one Core WASM from official bindings, and optionally wrap the same guest into a component for Jco or native Component Model runtimes. Use the official parser and one native host adapter for engines without native Component Model support; the runtime-specific binding is a backend detail. For the selected native fixture, WAMR AOT is fastest, Wasmi is the non-JIT candidate, Wasmtime is a verified native implementation, Jco is the mature browser path. The iOS runtime acceptance is still pending. No main repository modifications.
+Keep WIT / Component Model Canonical ABI as the single public interface contract. Build one Core WASM from official bindings, and optionally wrap the same guest into a component for Jco or native Component Model runtimes. Use the official parser and one native host adapter for engines without native Component Model support; the runtime-specific binding is a backend detail. For the selected native fixture, WAMR AOT is fastest, Wasmi is the non-JIT candidate, Wasmtime is a verified native implementation, Jco is the mature browser path. iOS Intel simulator runtime is verified; physical iPhone execution is not. No main repository modifications.
 
 Initial failures were infrastructure/adapter issues, not counted as passes: an obsolete Jco CLI option, WAMR's vector initialized before its engine plus its extra vector fields. Both fixed and retested. Final workflow restores the full official-generation matrix and retains reference scripts for regression evidence only.
+
+Follow-up compute sources: https://github.com/tims-SP/github-actions-lab/tree/lab-cavetto-wasmi-perf-20261230
