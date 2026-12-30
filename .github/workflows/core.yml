@@ -12,6 +12,10 @@ jobs:
           python gen.py
           cargo run --release --manifest-path descriptor/Cargo.toml
           python compare.py
+          cp generated/abi.h generated/reference.h
+          python render.py
+          cmp generated/reference.h generated/abi.h
+          echo PASS_OFFICIAL_HEADER_IDENTICAL
           rustup target add wasm32-unknown-unknown
           cargo build --manifest-path guest/Cargo.toml --release --target wasm32-unknown-unknown
           cp guest/target/wasm32-unknown-unknown/release/abi_guest.wasm core.wasm
@@ -32,7 +36,7 @@ jobs:
             core-abi.txt
   ios:
     needs: build
-    runs-on: macos-26
+    runs-on: macos-15-intel
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -43,3 +47,23 @@ jobs:
         run: |
           shasum -a 256 core.wasm
           bash src/ios.sh
+  native-same-machine:
+    needs: build
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: common-core
+      - name: All native runtimes on one machine
+        run: |
+          sha256sum core.wasm
+          lscpu | grep -E 'Model name|Architecture|CPU\(s\):'
+          sudo apt-get update -qq
+          sudo apt-get install -y libsqlite3-dev zlib1g-dev cmake
+          for engine in wasmtime wasmi wamr; do
+            echo "BEGIN_ENGINE $engine"
+            bash src/install-native.sh "$engine"
+            echo "END_ENGINE $engine"
+          done

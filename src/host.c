@@ -159,6 +159,10 @@ static int run(const char *file){
  printf("PASS_CORE_TASKS completion=1 cancellation=2 active=0\n");fflush(stdout);
  for(int k=0;k<2;k++){uint32_t n=k?20000:100000;double samples[7];for(int j=0;j<8;j++){uint64_t st=nanos();uint64_t result=call(k?complex:bench,1,n,2);double ns=(double)(nanos()-st)/n;uint64_t want=(uint64_t)n*(k?strlen(sqlite3_libversion()):sqlite3_libversion_number());check(result==want,"benchmark checksum");if(j)samples[j-1]=ns;}
   qsort(samples,7,sizeof(double),order);printf("PASS_CORE_BENCH complex=%d ns=%.3f min=%.3f max=%.3f n=%u\n",k,samples[3],samples[0],samples[6],n);fflush(stdout);}
+ /* Same-run native business-call baseline; no guest memory/allocator. */
+ for(int k=0;k<2;k++){uint32_t n=k?20000:100000;double samples[7];const Desc *d=&descs[k?OP_SQLITE3_LIBVERSION:OP_SQLITE3_LIBVERSION_NUMBER];Value (*volatile invoke)(Context*,const Desc*,Value*)=provider;
+  for(int j=0;j<8;j++){uint64_t st=nanos(),sum=0;for(uint32_t q=0;q<n;q++){Value v=invoke(&ctx,d,NULL);sum+=k?v.len:v.a;}double ns=(double)(nanos()-st)/n;check(sum==(uint64_t)n*(k?strlen(sqlite3_libversion()):sqlite3_libversion_number()),"native checksum");if(j)samples[j-1]=ns;}
+  qsort(samples,7,sizeof(double),order);printf("PASS_DIRECT_BENCH complex=%d ns=%.3f\n",k,samples[3]);}
  printf("PASS_CORE_ALL bytes=%ld memory=%zu active=%u\n",len,wasm_memory_data_size(ctx.mem),ctx.active);fflush(stdout);
  /* Process exit handles runtime teardown; explicit guest resource cleanup above. */
  return 0;

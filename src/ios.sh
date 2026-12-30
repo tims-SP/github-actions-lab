@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 set -euxo pipefail
 git clone --depth 1 --branch v2.0.6 --recurse-submodules --shallow-submodules https://github.com/wasmi-labs/wasmi.git wasmi
-rustup target add aarch64-apple-ios-sim aarch64-apple-ios
+if [[ "$(uname -m)" == arm64 ]]; then simtarget=aarch64-apple-ios-sim; simarch=arm64; else simtarget=x86_64-apple-ios; simarch=x86_64; fi
+rustup target add "$simtarget" aarch64-apple-ios
 h="$(find wasmi -name wasm.h | head -1)";test -n "$h"
 # Wasmi is an interpreter. No JIT backend is linked.
-for target in aarch64-apple-ios-sim aarch64-apple-ios; do
+for target in "$simtarget" aarch64-apple-ios; do
  cargo build --release --manifest-path wasmi/crates/c_api/artifact/Cargo.toml --target "$target"
  a="$(find "wasmi/target/$target/release" -maxdepth 1 -name 'libwasmi*.a' | head -1)";test -n "$a"
- if [[ "$target" == *-sim ]]; then sdk=iphonesimulator; triple=arm64-apple-ios17.0-simulator; out=Probe.app/Probe; mkdir -p Probe.app
+ if [[ "$target" == "$simtarget" ]]; then sdk=iphonesimulator; triple="$simarch-apple-ios17.0-simulator"; out=Probe.app/Probe; mkdir -p Probe.app
  else sdk=iphoneos; triple=arm64-apple-ios17.0; out=Probe-device; fi
  xcrun --sdk "$sdk" clang -target "$triple" -isysroot "$(xcrun --sdk "$sdk" --show-sdk-path)" -O3 -I "$(dirname "$h")" -I generated src/host.c "$a" -lsqlite3 -lz -framework Foundation -framework Security -liconv -lresolv -o "$out"
  file "$out"
