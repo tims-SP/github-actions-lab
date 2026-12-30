@@ -1,0 +1,34 @@
+name: Cavetto native AOT bounds diagnosis
+on:
+  workflow_dispatch:
+  push:
+    branches: [lab-cavetto-wamr-app-bounds-20261231]
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-2022, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        if: runner.os == 'Windows'
+        with:
+          msystem: MINGW64
+          update: false
+          install: mingw-w64-x86_64-gcc mingw-w64-x86_64-cmake mingw-w64-x86_64-ninja mingw-w64-x86_64-python git curl tar
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -y clang cmake
+      - if: runner.os != 'Windows'
+        shell: bash
+        run: WAMR_ONLY=1 bash src/platform.sh
+      - if: runner.os == 'Windows'
+        shell: msys2 {0}
+        run: WAMR_ONLY=1 bash src/platform.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wamr-repair-${{ matrix.os }}
+          path: out

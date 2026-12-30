@@ -51,7 +51,7 @@ static uint8_t *mdata(Instance*i){return w2c_app_memory(&i->guest)->data;}
 #elif defined(NATIVE_WAMR)
 struct Instance {wasm_module_inst_t inst;wasm_exec_env_t exec;wasm_function_inst_t init,prep,turn,out;uint64_t seed;};
 static wasm_module_t wamr_module;
-static size_t msize(Instance*i){wasm_memory_inst_t m=wasm_runtime_get_default_memory(i->inst);return wasm_memory_get_cur_page_count(m)*wasm_memory_get_bytes_per_page(m);}
+static size_t msize(Instance*i){uint64_t start=0,end=0;if(wasm_runtime_get_app_addr_range(i->inst,0,&start,&end)) return (size_t)(end-start);wasm_memory_inst_t m=wasm_runtime_get_default_memory(i->inst);return wasm_memory_get_cur_page_count(m)*wasm_memory_get_bytes_per_page(m);}
 static uint8_t *mdata(Instance*i){return (uint8_t*)wasm_runtime_addr_app_to_native(i->inst,0);}
 #else
 typedef struct {Instance*i;int kind;} Binding;
@@ -60,7 +60,14 @@ static wasm_engine_t *engine;static wasm_store_t *store;static wasm_module_t *mo
 static size_t msize(Instance*i){return wasm_memory_data_size(i->mem);}
 static uint8_t *mdata(Instance*i){return (uint8_t*)wasm_memory_data(i->mem);}
 #endif
-static uint8_t *mem(Instance*i,uint32_t p,size_t l){size_t n=msize(i);ck(p<=n&&l<=n-p,"memory bounds");return mdata(i)+p;}
+static uint8_t *mem(Instance*i,uint32_t p,size_t l){
+#ifdef NATIVE_WAMR
+ if(!wasm_runtime_validate_app_addr(i->inst,p,l)){fprintf(stderr,"WAMR_BOUNDS p=%u len=%zu size=%zu\n",p,l,msize(i));exit(2);}
+ uint8_t*b=wasm_runtime_addr_app_to_native(i->inst,p);ck(b!=NULL||l==0,"native memory address");return b;
+#else
+ size_t n=msize(i);if(!(p<=n&&l<=n-p)){fprintf(stderr,"MEM_BOUNDS p=%u len=%zu size=%zu\n",p,l,n);exit(2);}return mdata(i)+p;
+#endif
+}
 static void w32(Instance*i,uint32_t p,uint32_t v){uint8_t*b=mem(i,p,4);for(int j=0;j<4;j++)b[j]=(uint8_t)(v>>(8*j));}
 static uint32_t r32(Instance*i,uint32_t p){uint8_t*b=mem(i,p,4);return (uint32_t)b[0]|(uint32_t)b[1]<<8|(uint32_t)b[2]<<16|(uint32_t)b[3]<<24;}
 /* Six known imports; deterministic random fixture only for reproducible HashMap order.

@@ -62,8 +62,12 @@ build_wasm2c(){
  wc -c "out/wasm2c$ext"
  run_and_capture wasm2c "out/wasm2c$ext" guest.wasm trace.bin
 }
-build_wasmtime || echo FAILED_WASMTIME
-build_wamr || echo FAILED_WAMR
-build_wasm2c || echo FAILED_WASM2C
+if [[ "${WAMR_ONLY:-0}" == 1 ]];then
+ build_wamr || echo FAILED_WAMR
+else
+ build_wasmtime || echo FAILED_WASMTIME
+ build_wamr || echo FAILED_WAMR
+ build_wasm2c || echo FAILED_WASM2C
+fi
 python src/verify.py out
 python src/snapshot_check.py out/*.json
