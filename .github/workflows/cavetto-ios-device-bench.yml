@@ -9,9 +9,9 @@ permissions:
   actions: read
 jobs:
   build-iphoneos:
-    # The deliverable is a physical-device ARM64 IPA. Keep simulator validation
-    # out of this job so a queued simulator runner cannot block the IPA result.
-    runs-on: macos-15
+    # Cross-compile the physical-device ARM64 IPA on the Intel Xcode 16.4 image
+    # to avoid the currently delayed macOS ARM64 runner partition.
+    runs-on: macos-15-intel
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
