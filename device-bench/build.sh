@@ -92,7 +92,7 @@ if [[ "$sdk" == iphoneos ]]; then
  # This is an unsigned package awaiting the user's ordinary developer signature.
  codesign --remove-signature "$app/CavettoBench" || true
  cp -R "$app" "$dest/Payload/"
- (cd "$dest" && zip -qry "$OLDPWD/dist/CavettoBench-iOS-ARM64-unsigned.ipa" Payload)
+ (cd "$dest" && zip -qry "$OLDPWD/dist/Cavetto-iOS-ARM64-unsigned.ipa" Payload)
  cp "$dest/build-platform.txt" dist/
  cp "$dest/macho.txt" dist/
 else
