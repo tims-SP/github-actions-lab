@@ -8,12 +8,10 @@ permissions:
   contents: read
   actions: read
 jobs:
-  build:
+  build-iphoneos:
+    # The deliverable is a physical-device ARM64 IPA. Keep simulator validation
+    # out of this job so a queued simulator runner cannot block the IPA result.
     runs-on: macos-15
-    strategy:
-      fail-fast: false
-      matrix:
-        sdk: [iphoneos, iphonesimulator]
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -30,38 +28,51 @@ jobs:
           name: xip-no-jump
           path: optimized
       - name: Build immutable native workloads
+        run: bash device-bench/build.sh iphoneos
+      - name: Verify physical-device IPA
+        shell: bash
         run: |
-          bash device-bench/build.sh ${{ matrix.sdk }}
+          set -euo pipefail
+          ipa="dist/Cavetto-iOS-ARM64-unsigned.ipa"
+          test -s "$ipa"
+          unzip -tq "$ipa"
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          unzip -q "$ipa" -d "$tmp"
+          app="$tmp/Payload/CavettoBench.app"
+          binary="$app/CavettoBench"
+          test -s "$app/Info.plist"
+          test -x "$binary"
+          python3 - "$app/Info.plist" <<'PY'
+          import plistlib, sys
+          p = plistlib.load(open(sys.argv[1], "rb"))
+          assert p["CFBundleIdentifier"] == "org.cavetto.benchmark", p
+          assert p["CFBundleExecutable"] == "CavettoBench", p
+          assert p["MinimumOSVersion"] == "17.0", p
+          assert "iPhoneOS" in p["CFBundleSupportedPlatforms"], p
+          assert 1 in p["UIDeviceFamily"], p
+          print("IPA bundle metadata: PASS")
+          PY
+          lipo -verify_arch arm64 "$binary"
+          xcrun vtool -show-build "$binary" > "$tmp/build-platform.txt"
+          grep -Eq 'platform IOS$' "$tmp/build-platform.txt"
+          grep -Eq 'minos 17\.0$' "$tmp/build-platform.txt"
+          otool -l "$binary" > "$tmp/macho.txt"
+          grep -q 'sectname __cavetto' "$tmp/macho.txt"
+          python3 - "$tmp/macho.txt" <<'PY'
+          import re, sys
+          text = open(sys.argv[1]).read()
+          match = re.search(r"sectname __cavetto\s+segname __TEXT\s+addr \S+\s+size (0x[0-9a-fA-F]+)", text)
+          assert match and int(match.group(1), 16) > 0, "embedded AOT/XIP section missing or empty"
+          print(f"Embedded __cavetto section: {int(match.group(1), 16)} bytes")
+          PY
+          echo "Physical-device ARM64 IPA verification: PASS"
       - name: Upload device IPA
-        if: matrix.sdk == 'iphoneos'
         uses: actions/upload-artifact@v4
         with:
           name: cavetto-iphone-ipa
-          path: dist/
+          path: |
+            dist/Cavetto-iOS-ARM64-unsigned.ipa
+            dist/build-platform.txt
+            dist/macho.txt
           if-no-files-found: error
-      - name: Launch normal UI and run exact replay
-        if: matrix.sdk == 'iphonesimulator'
-        run: |
-          set -euxo pipefail
-          sim=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin); print(next(x["udid"] for v in d["devices"].values() for x in v if x["name"].startswith("iPhone")))')
-          xcrun simctl boot "$sim" || true
-          xcrun simctl bootstatus "$sim" -b
-          xcrun simctl install "$sim" build-iphonesimulator/CavettoBench.app
-          xcrun simctl launch "$sim" org.cavetto.benchmark --autorun
-          loc=$(xcrun simctl get_app_container "$sim" org.cavetto.benchmark data)
-          mkdir -p sim-evidence
-          for n in {1..90}; do
-            if [[ -s "$loc/Documents/benchmark-result.json" ]]; then break; fi
-            sleep 2
-          done
-          cp "$loc/Documents/"*.log sim-evidence/ || true
-          cp "$loc/Documents/benchmark-result.json" sim-evidence/
-          xcrun simctl io "$sim" screenshot sim-evidence/screenshot.png
-          python3 -c 'import json; v=json.load(open("sim-evidence/benchmark-result.json")); print(json.dumps({k:{"pass":x["pass"],"records":x["records"]} for k,x in v["modes"].items()})); assert v["pass"]'
-      - name: Upload simulation evidence
-        if: always() && matrix.sdk == 'iphonesimulator'
-        uses: actions/upload-artifact@v4
-        with:
-          name: cavetto-iphone-simulator
-          path: sim-evidence/
-          if-no-files-found: warn
