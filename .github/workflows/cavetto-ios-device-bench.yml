@@ -53,7 +53,7 @@ jobs:
           assert 1 in p["UIDeviceFamily"], p
           print("IPA bundle metadata: PASS")
           PY
-          lipo -verify_arch arm64 "$binary"
+          lipo "$binary" -verify_arch arm64
           xcrun vtool -show-build "$binary" > "$tmp/build-platform.txt"
           grep -Eq 'platform IOS$' "$tmp/build-platform.txt"
           grep -Eq 'minos 17[.]0([[:space:]]|$)' "$tmp/build-platform.txt"
