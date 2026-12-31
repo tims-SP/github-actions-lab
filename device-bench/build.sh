@@ -17,7 +17,7 @@ static void startup(const char*path){
  (void)path;ck(wasm_runtime_init(),"runtime init");
  uint32_t n=(uint32_t)(cavetto_aot_end-cavetto_aot_start);
  ck(wasm_runtime_is_xip_file(cavetto_aot_start,n),"XIP file");
- char error[256]={0};LoadArgs args={0};args.wasm_binary_freeable=true;
+ char error[256]={0};LoadArgs args={0};args.wasm_binary_freeable=false;
  wamr_module=wasm_runtime_load_ex((uint8_t*)cavetto_aot_start,n,&args,error,sizeof(error));
  if(!wamr_module)fprintf(stderr,"XIP LOAD %s\\n",error);
  ck(wamr_module!=NULL,"XIP module");
