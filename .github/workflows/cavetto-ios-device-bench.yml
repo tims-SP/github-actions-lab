@@ -56,7 +56,7 @@ jobs:
           lipo -verify_arch arm64 "$binary"
           xcrun vtool -show-build "$binary" > "$tmp/build-platform.txt"
           grep -Eq 'platform IOS$' "$tmp/build-platform.txt"
-          grep -Eq 'minos 17\.0$' "$tmp/build-platform.txt"
+          grep -Eq 'minos 17\\.0([[:space:]]|$)' "$tmp/build-platform.txt"
           otool -l "$binary" > "$tmp/macho.txt"
           grep -q 'sectname __cavetto' "$tmp/macho.txt"
           python3 - "$tmp/macho.txt" <<'PY'
